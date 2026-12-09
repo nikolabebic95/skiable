@@ -21,6 +21,10 @@ Resorts in v1:
 | Mölltaler Gletscher | moelltaler-gletscher.at [open lifts & slopes](https://www.moelltaler-gletscher.at/en/gletscher/open-lifts-slopes) |
 | Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | [Intermaps](https://winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data?lang=en) |
 | Kopaonik | [Skijališta Srbije](https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-kopaonik) |
+| Zlatibor (Tornik) | [Skijališta Srbije](https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-tornik) |
+| Stara Planina | [Skijališta Srbije](https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-stara-planina) |
+| Jahorina | [OC Jahorina ski info](https://www.oc-jahorina.com/ski-info/) |
+| Kolašin 1600 (Kolašin 1450 has no live status online) | [Skijališta Crne Gore ski info](https://skijalista.me/ski-info) |
 | Val Gardena & Alpe di Siusi (Dolomiti Superski, Sella Ronda) | valgardena.it [open slopes](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-slopes/) and [open lifts](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/) |
 | Alta Badia (Sella Ronda) | [altabadia.org](https://www.altabadia.org/en/open-lifts-snow-report-dolomites), every "load more" page, so it's checked at most every 30 min instead of 10 |
 | Arabba & Marmolada (Sella Ronda) | Lifts only, from the valgardena.it [open lifts](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/) page, which lists every Sella Ronda valley. Runs come from a hand-transcribed [schedule](resorts/arabba/schedule.yaml) of the Dolomiti Superski slope list (whose site is Cloudflare-blocked): open within each run's season dates, overridden for a single day by a hand capture of the live list |
@@ -65,7 +69,7 @@ npm ci
 npm start
 ```
 
-`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 19 resorts (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
+`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 23 resorts (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
 
 | Command | What it does |
 |---|---|
@@ -103,7 +107,7 @@ Every run writes a match report per resort: matched / unmatched counts, which me
 ## Add a resort
 
 1. **Find its ski area in OpenSkiData**: search for it on [openskimap.org](https://openskimap.org), open the ski area and note its OpenStreetMap id (e.g. `relation/14346576`). OpenSkiData's own ids change daily, so always use the OSM id.
-2. **Find a status source**: the resort's "open lifts & slopes" page, or the JSON behind its interactive map (many Alpine resorts use Intermaps: `https://winter.intermaps.com/<resort>/data?lang=en`). Check the site's terms and keep it to one request per run. If the list is paged, set `paginate` on the source and `min_interval_minutes` on the resort so the many requests don't happen on every run (see Alta Badia).
+2. **Find a status source**: the resort's "open lifts & slopes" page, or the JSON behind its interactive map (many Alpine resorts use Intermaps: `https://winter.intermaps.com/<resort>/data?lang=en`). Check the site's terms and keep it to one request per run. If the list is paged, set `paginate` on the source and `min_interval_minutes` on the resort so the many requests don't happen on every run (see Alta Badia). If robots.txt sets a `Crawl-delay`, put it on the source as `crawl_delay_seconds`; requests to that host are then spaced out, even across resorts (see the Serbian resorts).
 3. **Create `resorts/<id>/resort.yaml`** (copy an existing one): `id`, `name`, `country`, `bbox` `[west, south, east, north]`, `center`, `zoom`, `run_convention` (`europe` / `north_america` / `japan`), `ski_areas`, `status_sources` and `matching_last_verified`.
 4. **Save a fixture**: `npx tsx scripts/capture-fixtures.ts <id>` writes `resorts/<id>/fixtures/<key>.<ext>`.
 5. **Write the adapter** `resorts/<id>/adapter.ts` (`export default { parse(raw, config) { … } } satisfies StatusAdapter`, see the Intermaps ones for JSON or Schmitten/Kopaonik for HTML parsing with cheerio) and an `adapter.test.ts` against the fixture. Register it in [resorts/registry.ts](resorts/registry.ts).

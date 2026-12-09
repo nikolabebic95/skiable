@@ -22,4 +22,8 @@ export const registry: Record<string, () => Promise<{ default: StatusAdapter }>>
   turracherhoehe: () => import('./turracherhoehe/adapter.ts'),
   gerlitzen: () => import('./gerlitzen/adapter.ts'),
   moelltal: () => import('./moelltal/adapter.ts'),
+  jahorina: () => import('./jahorina/adapter.ts'),
+  zlatibor: () => import('./zlatibor/adapter.ts'),
+  staraplanina: () => import('./staraplanina/adapter.ts'),
+  kolasin: () => import('./kolasin/adapter.ts'),
 };

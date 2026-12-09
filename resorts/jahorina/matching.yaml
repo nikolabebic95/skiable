@@ -1,0 +1,22 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- jahorina <text>).
+# The source has no lift numbers; OSM lift names carry the official numbers, e.g. "(2) Ogorjelica I šestosjed".
+# Note: an override's ids are withheld from automatic matching, so pistes sharing ways are overridden together.
+# Verified against OpenSkiData / OSM 2026-12-09.
+match:
+  "lift:Šestosjed Skočine": [way/105481243] # (6) Skočine (Prača) šestosjed
+  "lift:Šestosjed Ogorjelica": [way/105475527] # (2) Ogorjelica I šestosjed
+  "lift:Dvosjed Ogorjelica": [way/105475546] # (3) Ogorjelica II dvosjed
+  "lift:Ski lift Javor": [way/990089936] # (11) Javor sidro (T-bar)
+  "lift:Ski lift Trnovo": [way/1307498176] # (14) Trnovo I ski lift
+  # Connector way/1009132171 (name=1a, route "Vezni put [1a] (1,2,8 -> 1a,9)") was also number-matched to 2 and 9.
+  "run:1a": [way/751515232, way/751795521, way/294175252, way/993857602, way/753365323, way/1009132171]
+  "run:1c": [way/294175252, way/386031224, way/751515233] # top way shared with 1a
+  "run:2": [way/294175251, way/386031218, way/753359680, way/1480689307, way/751029702, way/1484478692, way/753359684, way/1379196438]
+  "run:9": [way/993857602, way/990851296] # first section shared with 1a
+
+ignore:
+  # OSM's relation "4b Rajska dolina" holds only way/753360881, which is itself named "4a" (latest edit, Mar 2026)
+  # and is matched to 4a; no separate 4b is mapped. (Likewise relation "2b Ogorjelica" holds way/386031219 named
+  # "2а", which is the source's run 2a and is matched by number.)
+  "run:4b": not distinguishable in OpenStreetMap (relation "4b" contains the way named "4a")

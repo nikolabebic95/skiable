@@ -32,6 +32,8 @@ export interface StatusSourceConfig {
   /** For "load more" lists: `{page}` in url/body is replaced by from, from+1, ... while each response contains
    *  more_marker, up to max_pages requests. The pages are joined into one raw response. */
   paginate?: { from: number; more_marker: string; max_pages: number };
+  /** The host's robots.txt Crawl-delay: requests to this host are spaced at least this far apart, across resorts. */
+  crawl_delay_seconds?: number;
 }
 
 /** Raw responses keyed by StatusSourceConfig.key. */

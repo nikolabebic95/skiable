@@ -18,4 +18,5 @@ status_sources:
   - key: skijalista
     name: Skijališta Srbije – Prohodnost staza i rad žičara
     url: https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-kopaonik
+    crawl_delay_seconds: 10  # robots.txt Crawl-delay; shared host
 matching_last_verified: 2026-12-08

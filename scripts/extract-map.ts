@@ -59,6 +59,8 @@ async function scan(file: string, targets: Target[], kind: 'runs' | 'lifts') {
     return targets.some((t) => x >= t.scanBox[0] && x <= t.scanBox[2] && y >= t.scanBox[1] && y <= t.scanBox[3]);
   };
   for await (const f of readFeatures(file, prefilter)) {
+    // Planned, proposed, disused and abandoned lifts aren't skiable; drawn without a status they'd stand out more than real ones.
+    if (f.properties.status && f.properties.status !== 'operating') continue;
     const areaIds = ((f.properties.skiAreas ?? []) as { properties: { id: string } }[]).map((a) => a.properties.id);
     for (const t of targets) {
       const member = areaIds.some((a) => t.areaHashes.has(a));

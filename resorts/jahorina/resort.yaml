@@ -1,0 +1,22 @@
+id: jahorina
+name: Jahorina
+country: BA
+website: https://www.oc-jahorina.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [18.55, 43.71, 18.60, 43.745]
+center: [18.574, 43.727]
+zoom: 13
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/10350897
+# Official operator AD Olimpijski centar Jahorina: "Ski info" page (WordPress plugin "oc-jahorina-dnevni-info"),
+# server-rendered lists of lifts (Žičare) and runs (Staze, with piste numbers), linked from the site's main menu.
+# The site redirects any Accept-Language other than a bare South Slavic one to /en/; ask for the local (Serbian)
+# names, which are the ones OpenStreetMap uses.
+status_sources:
+  - key: skiinfo
+    name: OC Jahorina – Ski info (stanje staza i žičara)
+    url: https://www.oc-jahorina.com/ski-info/
+    headers: { Accept-Language: sr }
+matching_last_verified: 2026-12-09

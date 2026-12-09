@@ -1,0 +1,22 @@
+id: zlatibor
+name: Zlatibor (Tornik)
+country: RS
+website: https://www.skijalistasrbije.rs
+# [west, south, east, north] incl. a small margin around the Tornik runs and lifts
+bbox: [19.632, 43.649, 19.652, 43.676]
+center: [19.642, 43.6625]
+zoom: 13
+run_convention: europe
+# OpenStreetMap id of the OpenSkiData ski area; OpenSkiData's own ids change daily.
+# Only Tornik: the Zlatibor gondola (relation/13472638 "Avantura park") and the Obudovica slope in town
+# (relation/13472628) are separate ski areas that the status page below doesn't cover.
+ski_areas:
+  - relation/3920815
+# Official operator JP "Skijališta Srbije": lift table (Instalacije), run table (Ski staze, piste number in
+# "Oznaka") and ski road table (Ski putevi) on one UTF-8 Drupal page, same layout as Kopaonik.
+status_sources:
+  - key: skijalista
+    name: Skijališta Srbije – Prohodnost staza i rad žičara Tornik
+    url: https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-tornik
+    crawl_delay_seconds: 10  # robots.txt Crawl-delay; shared host
+matching_last_verified: 2026-12-09

@@ -1,0 +1,14 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- kolasin <text>).
+# OSM carries the piste numbers as run names ("1".."17") and names the chairlifts "K7"/"K8", so all of those match
+# by number. Checked against the official lengths/difficulties; OSM marks 3 red (official blue) and 14 red
+# (official black), and maps 5, 9, 10, 14 and 15 as two ways each.
+# The planned lifts K1 Jezerine, K2 Kolašin and K3 Cupovi in the ski area have no status and stay unmatched.
+# Verified against OpenSkiData 2026-12-09.
+ignore:
+  "lift:L1": "Sidro T-bar (Leitner, 2025) is not in OpenStreetMap yet"
+  "lift:L2": "Tanjir platter (Leitner, 2025) is not in OpenStreetMap yet"
+  "lift:Pokretna traka": "beginners' conveyor at the K8 base is not in OpenStreetMap"
+  # Possibly the unnamed snow playground polygon relation/15473617 at the K8 base, but it is outside the ski area
+  # and untagged, so it is left unmapped.
+  "run:T": "90 m beginners' area at the K8 base, not mapped as a run in OpenStreetMap"

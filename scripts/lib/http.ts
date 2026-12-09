@@ -11,8 +11,24 @@ export interface FetchResult {
   fetchedAt: string;
 }
 
-/** One polite request: descriptive UA, timeout, no retries. */
-export async function politeFetch(src: Pick<StatusSourceConfig, 'url' | 'method' | 'headers' | 'body'>, timeoutMs = 30_000): Promise<FetchResult> {
+const nextSlotByHost = new Map<string, number>();
+
+/** Waits for this host's next free slot; slots are reserved synchronously, so concurrent callers queue up too. */
+async function honourCrawlDelay(url: string, delaySeconds?: number): Promise<void> {
+  if (!delaySeconds) return;
+  const host = new URL(url).host;
+  const now = Date.now();
+  const at = Math.max(now, nextSlotByHost.get(host) ?? 0);
+  nextSlotByHost.set(host, at + delaySeconds * 1000);
+  if (at > now) await new Promise((r) => setTimeout(r, at - now));
+}
+
+/** One polite request: descriptive UA, timeout, no retries, the host's crawl delay if declared. */
+export async function politeFetch(
+  src: Pick<StatusSourceConfig, 'url' | 'method' | 'headers' | 'body' | 'crawl_delay_seconds'>,
+  timeoutMs = 30_000,
+): Promise<FetchResult> {
+  await honourCrawlDelay(src.url, src.crawl_delay_seconds);
   const res = await fetch(src.url, {
     method: src.method ?? 'GET',
     headers: { 'User-Agent': USER_AGENT, 'Accept-Language': 'en,de;q=0.8', ...src.headers },

@@ -1,0 +1,14 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- zlatibor <text>).
+# The ski roads ("Ski putevi") are numbered 1-3 in their own series and OSM tags them with the same refs as
+# runs 1-3, so they are pinned here; that keeps runs 1 and 2 off the roads' ways.
+# Verified against OpenSkiData 2026-12-09.
+match:
+  "run:3": [way/773315974] # Stankova ravan, easy, ref 3 (OSM puts it outside the ski area polygon, so ref 3 hit the ski road)
+  "run:Ribnički put": [way/294971061] # ski road 1, OSM ref 1, intermediate
+  "run:Vezni put Bandera": [way/294971066] # ski road 2 (difficult), OSM "Ski put Bandera" ref 2, advanced
+  "run:Vezni put Tornik": [way/169464975, way/169464976] # ski road 3 (easy), OSM "Ski put Tornik" ref 3, easy
+
+ignore:
+  "lift:Pokretna traka velika": conveyor (magic carpet) not in OpenStreetMap at Tornik
+  "lift:Pokretna traka tunel": conveyor (magic carpet) not in OpenStreetMap at Tornik

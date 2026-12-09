@@ -1,0 +1,22 @@
+id: kolasin
+name: Kolašin 1600
+country: ME
+website: https://skijalista.me
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [19.625, 42.82, 19.67, 42.857]
+center: [19.647, 42.839]
+zoom: 13
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Kolašin 1600 appears twice in OpenSkiData (landuse area + site relation). Kolašin 1450 (relation/10374197) is left
+# out: its operator publishes no live status (the lift-status widget on kolasin1450.com is commented out).
+ski_areas:
+  - way/893812560
+  - relation/10744381
+# Official operator "Skijališta Crne Gore": Next.js ski-info page whose server-rendered payload carries every lift with
+# its runs and open flags. robots.txt disallows /api/, so only the page itself is fetched.
+status_sources:
+  - key: skiinfo
+    name: Skijališta Crne Gore – Ski info Kolašin 1600
+    url: https://skijalista.me/ski-info
+matching_last_verified: 2026-12-09
