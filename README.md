@@ -1,0 +1,143 @@
+# Skiable
+
+A ski map for your phone that shows **which runs and lifts are open right now**. It's an installable web app (PWA) for Android and iPhone: an OpenSkiMap-style piste map with your live GPS position and live open/closed status for each run and lift. It needs a connection: the base map loads live, worldwide.
+
+Resorts in v1:
+
+| Resort | Status source |
+|---|---|
+| Schmittenhöhe (Zell am See) | [schmitten.at open slopes & facilities](https://www.schmitten.at/en/Winter-on-the-mountain/Skiing/Open-slopes-facilities) |
+| Kitzsteinhorn & Maiskogel (Kaprun) | [Intermaps](https://winter.intermaps.com/kitzsteinhorn/data?lang=en) |
+| Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | [Intermaps](https://winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data?lang=en) |
+| Kopaonik | [Skijališta Srbije](https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-kopaonik) |
+
+## What you see
+
+- **Runs** coloured by difficulty (European blue/red/black), **lifts** in dark red, your position as a blue dot with an accuracy circle and (where the phone provides it) a heading cone.
+- **Open** runs and lifts are the bold, coloured lines with a white halo. **Closed** ones fade into the background as thin, faint dashed lines, so your eye goes to what you can actually ski. **Unknown** (the resort didn't report it, or status is unavailable) is a thinner plain light-grey line, so nothing is ever shown as open by mistake. The full legend is in the menu.
+- **Freshness**, always visible: "Status updated 6 min ago" (green), amber with a banner when older than 30 minutes or offline, red "Status unavailable" when the resort's website didn't answer. Status older than 12 hours is treated as unknown.
+- **Tap** a run or lift for its name, status, what the resort calls it, and when the status was updated.
+- **Battery-friendly**: no polling and no wake lock. Status is fetched when the app opens or comes back to the foreground, only if what you have is older than 15 minutes, plus the big refresh button. GPS runs only while the app is visible.
+- Big text and big buttons (≥ 48 px, most 72 px) for gloves and bright sun.
+
+## Install on your phone
+
+The app lives at **https://nikolabebic95.github.io/skiable/** once GitHub Pages is enabled (see [Deploying](#deploying)).
+
+**Android (Chrome)**
+
+1. Open the link in Chrome.
+2. Tap **Install app** in the menu (☰), or Chrome's ⋮ menu → **Install app** / **Add to Home screen**.
+3. Open Skiable from the home screen and allow location when asked.
+
+**iPhone (Safari)**
+
+1. Open the link in **Safari** (other iOS browsers can't install web apps on older iOS versions).
+2. Tap the **Share** button → **Add to Home Screen** → **Add**. The app explains this once on first visit, and again via ☰ → **Install app**.
+3. Open Skiable from the home screen and allow location when asked.
+
+**No signal on the mountain**: the installed app still opens and shows the last status it got, clearly labelled with its age, but the map itself (base map, runs and lifts) needs a connection.
+
+## Run it locally
+
+Requires Node.js 22+.
+
+```sh
+npm ci
+npm start
+```
+
+`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 4 resorts (one request per source) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
+
+| Command | What it does |
+|---|---|
+| `npm start -- --refresh` | Re-extract runs and lifts even if extracts exist |
+| `npm start -- --fixtures` | Use the saved fixtures in `resorts/<id>/fixtures/` instead of calling the resorts' websites |
+| `npm start -- schmitten` | Only one (or a few) resorts |
+| `npm run status -- --match-report` | Re-fetch status and rewrite the match reports |
+| `npm test` | Unit tests (adapters against fixtures, matching, status freshness) |
+| `npm run e2e` | Playwright on a Pixel 7 (Chromium) and an iPhone 14 (WebKit) viewport — needs `npm start` data, internet access (for the base map) and `npx playwright install chromium webkit` once |
+| `npm run typecheck` | TypeScript |
+
+Extracted map data and status are generated into `app/public/{data,status}/` and are **never committed**; each status run also writes its raw responses, normalized items and match report to `.runs/<timestamp>/` for debugging.
+
+## How it works
+
+```
+OpenSkiData (weekly) ──► runs/lifts GeoJSON per resort ─┐
+resort websites (10 min) ─► adapter ─► matcher ─────────┴──► GitHub Pages ──► app (MapLibre)
+                                                              status/<id>.json     ▲
+OpenFreeMap (base map) + Mapterhorn (terrain), live ───────────────────────────────┘
+```
+
+- **Status adapters** (`resorts/<id>/adapter.ts`) are pure functions: raw response → `[{kind: run|lift, source_name, source_id?, status: open|closed|unknown}]`. They're tested against saved fixtures.
+- **Matching** joins each reported item to OpenStreetMap features: hand overrides first (`resorts/<id>/matching.yaml`), then piste number, then exact name, then a conservative fuzzy name match. Unmatched items stay "unknown" on the map, never "open".
+- **Published status** `status/<id>.json` has `fetched_at`, the source, per-item status joined to OSM ids, and matched/unmatched counts.
+
+### Match reports and the debug view
+
+Every run writes a match report per resort: matched / unmatched counts, which method matched each item, source items with no map feature, map features with no status, and — compared to the previous week — **regressions** (items that matched before but don't now) and **stale overrides** (hand matches pointing at OSM features that are gone). The weekly workflow also lists features removed, added or renamed in OpenStreetMap since last week.
+
+- In the app: ☰ → **Debug: matching report**.
+- In the repo: `app/public/data/<id>/match-report.md` after `npm start` or `npm run status -- --match-report`.
+- In GitHub: the job summary of each **Weekly extract** run, plus its artifact.
+
+## Add a resort
+
+1. **Find its ski area in OpenSkiData**: search for it on [openskimap.org](https://openskimap.org), open the ski area and note its OpenStreetMap id (e.g. `relation/14346576`). OpenSkiData's own ids change daily, so always use the OSM id.
+2. **Find a status source**: the resort's "open lifts & slopes" page, or the JSON behind its interactive map (many Alpine resorts use Intermaps: `https://winter.intermaps.com/<resort>/data?lang=en`). Check the site's terms and keep it to one request per run.
+3. **Create `resorts/<id>/resort.yaml`** (copy an existing one): `id`, `name`, `country`, `bbox` `[west, south, east, north]`, `center`, `zoom`, `run_convention` (`europe` / `north_america` / `japan`), `ski_areas`, `status_sources` and `matching_last_verified`.
+4. **Save a fixture**: `npx tsx scripts/capture-fixtures.ts <id>` writes `resorts/<id>/fixtures/<key>.<ext>`.
+5. **Write the adapter** `resorts/<id>/adapter.ts` (`export default { parse(raw, config) { … } } satisfies StatusAdapter`, see the Intermaps ones for JSON or Schmitten/Kopaonik for HTML parsing with cheerio) and an `adapter.test.ts` against the fixture. Register it in [resorts/registry.ts](resorts/registry.ts).
+6. **Extract and match**: `npm start -- <id>`, then read `app/public/data/<id>/match-report.md`. For anything unmatched, find the OSM feature with `npm run find -- <id> <text> [run|lift]` and add it to `resorts/<id>/matching.yaml` (`match:` to map an item to one or more OSM ids, `ignore:` with a reason for items that aren't on the map). Re-run `npm run status -- <id> --match-report` until the report is clean.
+7. After merging, run the **Weekly extract** workflow once by hand so the new resort's map is published.
+
+## Deploying
+
+Everything is hosted together on GitHub Pages with `actions/deploy-pages` (artifact deploy, nothing generated is committed):
+
+- [.github/workflows/status.yml](.github/workflows/status.yml) — every 10 minutes from 04:00 to 16:59 UTC (covers ~06:30–17:30 Vienna/Belgrade time in both winter and summer time), on every push to `main`, and on demand. Restores the latest extracts from the Actions cache (it never downloads the worldwide dump), fetches status, builds and deploys. Raw responses, normalized status and match reports of every run are kept as a `status-run-*` artifact for 14 days, and a status table is in the job summary.
+- [.github/workflows/weekly-extract.yml](.github/workflows/weekly-extract.yml) — Mondays 02:00 UTC and on demand. Downloads OpenSkiData, extracts runs and lifts, regenerates the automatic matching and compares it with what's deployed, saves the extracts to the Actions cache for the status job, and deploys. Extracts and match reports are kept as a `weekly-extract-*` artifact for 90 days.
+
+Both share one concurrency group, so deploys never overlap. Actions are pinned to commit SHAs.
+
+**One-time setup**
+
+1. Make the repository public (Pages on a private repository needs a paid plan).
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+3. **Actions → Weekly extract → Run workflow** once. The status workflow fails with a clear message until this first extract exists.
+
+The site is then at https://nikolabebic95.github.io/skiable/. GitHub Pages serves HTTP range requests, which the map tiles use. The soft limit of 10 Pages builds per hour doesn't apply to custom Actions workflows.
+
+## Verification
+
+Automated (`npm run e2e`, Playwright on Pixel 7 / Chromium and iPhone 14 / WebKit): the map, a simulated GPS position, closed runs and lifts and the freshness label render; tapping a lift shows its status; follow mode centres on you; refresh re-fetches and nothing polls in the background; stale and unavailable states are flagged; text and buttons are large enough; the manifest, icons and service worker are installable (plus Chrome's own installability check); and the map zooms out and pans anywhere in the world with a base map there.
+
+Only verifiable on a real phone:
+
+- **Installing** from Chrome's prompt and Safari's Add to Home Screen, and the app opening full-screen from the icon.
+- **Compass heading**: the heading cone needs a real magnetometer; on iPhone it also needs a tap to grant motion access.
+- **GPS accuracy** and behaviour on the mountain (the tests use a simulated position).
+- **Readability in sun and with gloves**, and battery use over a ski day.
+- Real Safari: Playwright's WebKit is close to Safari but isn't Safari.
+
+## Why this base map
+
+OpenSkiMap.org draws its ski data from OpenSkiData over its own map style and tile server, which aren't offered for third-party apps (the style isn't published). OpenSkiData itself is openly licensed and may be downloaded automatically (at most daily), so Skiable uses the data, and for the base map the same two public services OpenSkiMap's terrain style is built on:
+
+- **[OpenFreeMap](https://openfreemap.org)** with its Liberty style: OpenStreetMap vector tiles for the whole world in full detail (forest, rock, glaciers, water, roads, buildings and place names). Free, no API key, no request limits.
+- **[Mapterhorn](https://mapterhorn.com) terrain** (up to z12) for hillshade and contour lines (drawn in the browser with `maplibre-contour`), from its public tile endpoint.
+
+Both load live, straight from those services, so the map looks the same everywhere you pan and there's nothing to host or rebuild. The flip side is that the map needs a connection, and depends on those two services being up.
+
+## Credits and licences
+
+- Ski runs, lifts and ski areas: **[OpenSkiData / OpenSkiMap.org](https://openskimap.org)**, © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), Skimap.org, Who's On First.
+- Base map: **[OpenFreeMap](https://openfreemap.org)** (Liberty style), © [OpenMapTiles](https://openmaptiles.org), © OpenStreetMap contributors (ODbL).
+- Terrain: **© [Mapterhorn](https://mapterhorn.com)** and its upstream elevation sources.
+- Live status belongs to each resort and its data provider (see the table above); Skiable fetches each source once per run with a descriptive User-Agent and links back to it.
+- Map rendering: [MapLibre GL JS](https://maplibre.org) (BSD-3-Clause).
+
+The attribution is always shown in the map's ⓘ control. Skiable's own code is under the [MIT licence](LICENSE).
+
+Status data is best-effort: always check the resort's own signs and information.

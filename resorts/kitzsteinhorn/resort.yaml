@@ -1,0 +1,17 @@
+id: kitzsteinhorn
+name: Kitzsteinhorn & Maiskogel
+country: AT
+website: https://www.kitzsteinhorn.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.655, 47.175, 12.80, 47.30]
+center: [12.70, 47.215]
+zoom: 13
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - relation/14346576
+status_sources:
+  - key: intermaps
+    name: Intermaps (Kitzsteinhorn & Maiskogel)
+    url: https://winter.intermaps.com/kitzsteinhorn/data?lang=en
+matching_last_verified: 2026-12-08

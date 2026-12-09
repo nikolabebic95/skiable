@@ -1,0 +1,12 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- kitzsteinhorn <text>).
+# Verified against OpenSkiData 2026-12-08.
+match:
+  "lift:3K K-onnection": [way/673539309] # OSM: "3K K-onnection Kaprun Kitzsteinhorn"
+  "lift:Almbahn": [way/14804031] # OSM: "Almbahn Kaprun" (Maiskogel)
+  # The resort reports grouped drag lifts; OSM maps each one.
+  "lift:Maisilifte": [way/462979775, way/1300051635] # Maisilift I + II
+  "lift:Lechnerberglifte": [way/462979776, way/462979777] # Lechnerberg 1a + 1b
+  "lift:Lechnerberglift 2": [way/226625461] # OSM: "Lechnerberg 2"
+
+# Not yet in OpenStreetMap: run 40 Lechnerbergpiste.

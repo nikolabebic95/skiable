@@ -1,0 +1,110 @@
+name: Weekly extract
+
+# Downloads the latest OpenSkiData dump once, extracts each resort's runs and lifts, regenerates the
+# automatic matching and its report, then publishes it all with the app. The status workflow reuses
+# these extracts through the Actions cache. (The base map and terrain load live from OpenFreeMap and
+# Mapterhorn, so nothing else needs building.)
+on:
+  schedule:
+    # Mondays 02:00 UTC, outside the status job's hours.
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Shared with status.yml so two deploys never race each other.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '22.23.5'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci
+
+      # The deployed site holds last week's extract and match report; this week's run is compared
+      # against them so removed/renamed features and matching regressions get flagged.
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Extract runs and lifts from OpenSkiData
+        run: npm run extract
+        env:
+          SKIABLE_PREVIOUS_URL: ${{ steps.pages.outputs.base_url }}
+
+      # A resort website being down must not block publishing fresh extracts.
+      - name: Fetch status and regenerate matching
+        id: status
+        continue-on-error: true
+        run: npm run status -- --match-report
+        env:
+          SKIABLE_PREVIOUS_URL: ${{ steps.pages.outputs.base_url }}
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Extract changes vs ${{ steps.pages.outputs.base_url }}"
+            echo
+            echo "| Resort | Runs | Lifts | Removed | Added | Renamed |"
+            echo "|---|---|---|---|---|---|"
+            for f in app/public/data/*/extract.json; do
+              jq -r '"| \(.resort) | \(.counts.runs_in_resort) | \(.counts.lifts_in_resort) | \(.changes.removed | length) | \(.changes.added | length) | \(.changes.renamed | length) |"' "$f"
+            done
+            echo
+            for f in app/public/data/*/match-report.md; do cat "$f"; echo; done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload extracts and match reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: weekly-extract-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            app/public/data/resorts.json
+            app/public/data/*/*.geojson
+            app/public/data/*/*.json
+            app/public/data/*/match-report.md
+            .runs/
+          retention-days: 90
+          if-no-files-found: warn
+
+      # Saved before deploying so the very next status run already uses this week's extracts.
+      - name: Save site data for the status job
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: app/public/data
+          key: site-data-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

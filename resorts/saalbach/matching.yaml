@@ -1,0 +1,13 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- saalbach <text>).
+# Verified against OpenSkiData 2026-12-08.
+match:
+  "lift:A7": [way/93220496, way/642161979] # "Oberschwarzachlifte" = Oberschwarzachlift I + II (no ref in OSM)
+  "lift:D1b": [way/1514822049] # Reiterkogel II, OSM "Reiterkogelbahn II" (no ref)
+  "lift:I5": [way/440930214] # Übungslift Vorderglemm, OSM "Babylift Vorderglemm"
+  "lift:I6": [way/440930069] # Übungslift Viehhofen, OSM "Babylift Viehhofen"
+  "lift:L9": [way/204806058] # Beginner's lift Asitz, OSM "Übungslift Asitz"
+  "lift:Timoks Zauberteppich": [way/1565499027] # OSM "Zauberteppich"
+
+# Not yet in OpenStreetMap (left unmatched so they auto-match once mapped):
+#   runs 103, 104, 214, 11a, 40b and the unnumbered side runs/ski routes; lift L13 Leos Kids Area.

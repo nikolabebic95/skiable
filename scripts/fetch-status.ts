@@ -1,0 +1,140 @@
+// Fetches live status for every resort, joins it to the map extracts and writes:
+//   app/public/status/<id>.json        published status (per item, joined to OSM ids)
+//   app/public/status/index.json       summary of all resorts
+//   .runs/<run-id>/<id>/...            raw responses, normalized items, match report (debug artifact)
+// With --match-report it also writes the weekly matching artefacts into app/public/data/<id>/:
+//   matching.auto.json, match-report.json, match-report.md
+// Usage: npm run status [-- resort-id ...] [--match-report] [--fixtures]
+//   --fixtures parses resorts/<id>/fixtures/* instead of fetching (offline matching work).
+// Env SKIABLE_PREVIOUS_URL=https://<site> compares match reports against the deployed site.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { cliResorts, loadResort, PUBLIC_DIR, resortIds, RUNS_DIR } from './lib/resorts.ts';
+import { extensionFor, politeFetch, type FetchResult } from './lib/http.ts';
+import { indexByOsm, matchItems, reportToMarkdown, type MapFeature, type MatchReport } from './lib/match.ts';
+import type { ResortStatus, StatusEntry } from './lib/types.ts';
+import { isMain } from './lib/cli.ts';
+import { loadFixtures } from './lib/fixtures.ts';
+
+export function loadMapFeatures(id: string): MapFeature[] {
+  const out: MapFeature[] = [];
+  for (const kind of ['run', 'lift'] as const) {
+    const file = join(PUBLIC_DIR, 'data', id, `${kind}s.geojson`);
+    if (!existsSync(file)) throw new Error(`Missing ${file}; run "npm run extract" first`);
+    const fc = JSON.parse(readFileSync(file, 'utf8')) as { features: { properties: Record<string, any> }[] };
+    for (const f of fc.features) {
+      const p = f.properties;
+      out.push({ kind, osm: p.osm, name: p.name, ref: p.ref, in_resort: p.in_resort, uses: p.uses });
+    }
+  }
+  return out;
+}
+
+async function previousReport(id: string): Promise<MatchReport | null> {
+  const base = process.env.SKIABLE_PREVIOUS_URL;
+  if (base) {
+    try {
+      const res = await fetch(`${base.replace(/\/$/, '')}/data/${id}/match-report.json`);
+      if (res.ok) return (await res.json()) as MatchReport;
+    } catch {
+      // fall through to the local copy
+    }
+  }
+  const local = join(PUBLIC_DIR, 'data', id, 'match-report.json');
+  return existsSync(local) ? (JSON.parse(readFileSync(local, 'utf8')) as MatchReport) : null;
+}
+
+function emptyCounts(): ResortStatus['counts'] {
+  return { runs: { total: 0, matched: 0, open: 0, closed: 0 }, lifts: { total: 0, matched: 0, open: 0, closed: 0 } };
+}
+
+function countEntries(entries: StatusEntry[]): ResortStatus['counts'] {
+  const c = emptyCounts();
+  for (const e of entries) {
+    const k = e.kind === 'run' ? c.runs : c.lifts;
+    k.total++;
+    if (e.osm_ids.length) k.matched++;
+    if (e.status === 'open') k.open++;
+    if (e.status === 'closed') k.closed++;
+  }
+  return c;
+}
+
+export async function fetchStatus(ids: string[], opts: { matchReport?: boolean; fixtures?: boolean } = {}) {
+  const runId = new Date().toISOString().replace(/[:.]/g, '-');
+  const runDir = join(RUNS_DIR, runId);
+  const statusDir = join(PUBLIC_DIR, 'status');
+  mkdirSync(statusDir, { recursive: true });
+  // One request per distinct source per run, even if several resorts share it.
+  const fetched = new Map<string, Promise<FetchResult>>();
+  const summary: { resort: string; ok: boolean; fetched_at: string; error?: string; counts: ResortStatus['counts'] }[] = [];
+
+  for (const id of ids) {
+    const dir = join(runDir, id);
+    mkdirSync(dir, { recursive: true });
+    const fetchedAt = new Date().toISOString();
+    let status: ResortStatus;
+    try {
+      const { config, adapter, overrides } = await loadResort(id);
+      const raw: Record<string, string> = opts.fixtures ? loadFixtures(id) : {};
+      for (const src of opts.fixtures ? [] : config.status_sources) {
+        const key = `${src.method ?? 'GET'} ${src.url} ${src.body ?? ''}`;
+        if (!fetched.has(key)) fetched.set(key, politeFetch(src));
+        const res = await fetched.get(key)!;
+        writeFileSync(join(dir, `${src.key}.${extensionFor(res.contentType, res.body)}`), res.body);
+        if (res.status >= 400) throw new Error(`${src.name}: HTTP ${res.status}`);
+        raw[src.key] = res.body;
+      }
+      if (!config.status_sources.length) throw new Error('no status_sources configured');
+      const items = adapter.parse(raw, config);
+      writeFileSync(join(dir, 'normalized.json'), JSON.stringify(items, null, 1));
+
+      const prev = await previousReport(id);
+      const { entries, report } = matchItems(id, items, loadMapFeatures(id), overrides, prev);
+      writeFileSync(join(dir, 'match-report.json'), JSON.stringify(report, null, 1));
+      writeFileSync(join(dir, 'match-report.md'), reportToMarkdown(report));
+      if (opts.matchReport) {
+        const dataDir = join(PUBLIC_DIR, 'data', id);
+        writeFileSync(join(dataDir, 'match-report.json'), JSON.stringify(report, null, 1));
+        writeFileSync(join(dataDir, 'match-report.md'), reportToMarkdown(report));
+        writeFileSync(join(dataDir, 'matching.auto.json'), JSON.stringify(report.matches, null, 1));
+      }
+      status = {
+        resort: id,
+        ok: true,
+        fetched_at: fetchedAt,
+        source: config.status_sources.map((s) => ({ name: s.name, url: s.url })),
+        counts: countEntries(entries),
+        items: entries,
+        by_osm: indexByOsm(entries),
+      };
+      const c = status.counts;
+      console.log(
+        `${id}: runs ${c.runs.open} open/${c.runs.total} (matched ${c.runs.matched}), lifts ${c.lifts.open} open/${c.lifts.total} (matched ${c.lifts.matched})` +
+          (report.regressions?.length ? `  ⚠️ ${report.regressions.length} regressions` : '') +
+          (report.stale_override_osm_ids.length ? `  ⚠️ ${report.stale_override_osm_ids.length} stale override ids` : ''),
+      );
+    } catch (e) {
+      const msg = (e as Error).message;
+      console.error(`${id}: FAILED: ${msg}`);
+      writeFileSync(join(dir, 'error.txt'), (e as Error).stack ?? msg);
+      status = { resort: id, ok: false, fetched_at: fetchedAt, source: [], error: msg, counts: emptyCounts(), items: [], by_osm: {} };
+    }
+    writeFileSync(join(statusDir, `${id}.json`), JSON.stringify(status));
+    summary.push({ resort: id, ok: status.ok, fetched_at: status.fetched_at, error: status.error, counts: status.counts });
+  }
+  writeFileSync(join(statusDir, 'index.json'), JSON.stringify({ generated_at: new Date().toISOString(), resorts: summary }, null, 1));
+  writeFileSync(join(runDir, 'summary.json'), JSON.stringify(summary, null, 1));
+  console.log(`Debug artifacts: ${runDir}`);
+  return summary;
+}
+
+if (isMain(import.meta.url)) {
+  const summary = await fetchStatus(resortIds(cliResorts()), {
+    matchReport: process.argv.includes('--match-report'),
+    fixtures: process.argv.includes('--fixtures'),
+  });
+  // Partial failure is reported but does not fail the job (other resorts still publish);
+  // only fail when every resort failed.
+  if (summary.every((s) => !s.ok)) process.exit(1);
+}

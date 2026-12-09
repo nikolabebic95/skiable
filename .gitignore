@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dev-dist/
+# Generated map extracts and status (published by the workflows, never committed)
+app/public/data/
+app/public/status/
+# Local download cache and per-run debug artifacts
+.cache/
+.runs/
+test-results/
+playwright-report/
+*.tsbuildinfo

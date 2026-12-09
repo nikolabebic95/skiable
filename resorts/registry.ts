@@ -1,0 +1,10 @@
+import type { StatusAdapter } from '../scripts/lib/types.ts';
+
+// Register new resorts here: folder name -> lazy adapter import.
+// Lazy so that one broken adapter module only fails its own resort.
+export const registry: Record<string, () => Promise<{ default: StatusAdapter }>> = {
+  schmitten: () => import('./schmitten/adapter.ts'),
+  kitzsteinhorn: () => import('./kitzsteinhorn/adapter.ts'),
+  saalbach: () => import('./saalbach/adapter.ts'),
+  kopaonik: () => import('./kopaonik/adapter.ts'),
+};

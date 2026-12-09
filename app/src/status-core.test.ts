@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+import { annotate, featureStatus, freshness, lookupOrder, needsRefresh, type ResortStatus, type SkiCollection, type StatusEntry } from './status-core.ts';
+
+const NOW = Date.parse('2025-01-15T10:00:00Z');
+const minutesAgo = (m: number) => new Date(NOW - m * 60_000).toISOString();
+
+function entry(name: string, status: StatusEntry['status'], osm_ids: string[]): StatusEntry {
+  return { kind: 'run', source_name: name, status, osm_ids, match: 'name' };
+}
+
+function statusOf(items: StatusEntry[], fetched_at = minutesAgo(5), ok = true): ResortStatus {
+  const zero = { total: 0, matched: 0, open: 0, closed: 0 };
+  return { resort: 'test', ok, fetched_at, source: [], counts: { runs: zero, lifts: zero }, items, by_osm: {} };
+}
+
+const fc = (osm: string[]): SkiCollection => ({
+  type: 'FeatureCollection',
+  features: [{ type: 'Feature', geometry: { type: 'LineString', coordinates: [] }, properties: { osm } }],
+});
+
+describe('status join', () => {
+  it('prefers way ids over route relations', () => {
+    expect(lookupOrder(['relation/1', 'way/2', 'way/3'])).toEqual(['way/2', 'way/3', 'relation/1']);
+    // The relation (a whole route) says closed, but this segment's own way is reported open.
+    const s = statusOf([entry('Route', 'closed', ['relation/1']), entry('Segment', 'open', ['way/2'])]);
+    expect(featureStatus(['relation/1', 'way/2'], s)).toBe('open');
+    expect(featureStatus(['relation/1', 'way/9'], s)).toBe('closed');
+  });
+
+  it('draws the most open of several items reported for one feature', () => {
+    const s = statusOf([entry('13a', 'closed', ['way/5']), entry('13b', 'open', ['way/5'])]);
+    expect(featureStatus(['way/5'], s)).toBe('open');
+  });
+
+  it('is unknown when unmatched, when the source failed, and when status is expired', () => {
+    const s = statusOf([entry('A', 'closed', ['way/1'])]);
+    expect(featureStatus(['way/2'], s)).toBe('unknown');
+    expect(featureStatus(['way/1'], statusOf(s.items, minutesAgo(5), false))).toBe('unknown');
+    expect(annotate(fc(['way/1']), s, NOW).features[0].properties.st).toBe('closed');
+    expect(annotate(fc(['way/1']), statusOf(s.items, minutesAgo(13 * 60)), NOW).features[0].properties.st).toBe('unknown');
+  });
+});
+
+describe('freshness', () => {
+  it('classifies by age', () => {
+    expect(freshness(undefined, NOW)).toBe('none');
+    expect(freshness(statusOf([], minutesAgo(10), false), NOW)).toBe('unavailable');
+    expect(freshness(statusOf([], minutesAgo(10)), NOW)).toBe('fresh');
+    expect(freshness(statusOf([], minutesAgo(45)), NOW)).toBe('stale');
+    expect(freshness(statusOf([], minutesAgo(12 * 60)), NOW)).toBe('expired');
+  });
+
+  it('refreshes only when older than 15 min and not checked in the last 2 min', () => {
+    expect(needsRefresh(undefined, NOW, NOW)).toBe(true);
+    expect(needsRefresh(statusOf([], minutesAgo(10)), 0, NOW)).toBe(false);
+    expect(needsRefresh(statusOf([], minutesAgo(20)), 0, NOW)).toBe(true);
+    expect(needsRefresh(statusOf([], minutesAgo(20)), NOW - 60_000, NOW)).toBe(false);
+  });
+});

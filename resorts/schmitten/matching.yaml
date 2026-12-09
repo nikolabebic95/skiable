@@ -1,0 +1,12 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- schmitten <text>).
+# Verified against OpenSkiData 2026-12-08.
+match:
+  # No number on the resort page; OSM maps it as "Hahnkopf" (ref 7).
+  "run:Hahnkopf-Piste": [way/30473155]
+  "run:Dragon tunnel piste": [way/963661741] # OSM: "Drachenpiste"
+  "run:Connection Pinzgauer Hütte": [way/542465919, way/759922193] # OSM: "Verbindung Pinzgauer Hütte"
+
+# Not yet in OpenStreetMap (left unmatched so they auto-match once mapped):
+#   run 9a Skiweg Kapellen, run X1 Breiteck Route, lift 23 Bambilift,
+#   beginner runs Magic Carpet / Fallegglift / Enzianlift / Bambilift piste.

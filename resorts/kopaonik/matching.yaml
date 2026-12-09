@@ -1,0 +1,12 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- kopaonik <text>).
+# The source has no lift numbers; OSM lifts carry the official numbers as ref.
+# Verified against OpenSkiData 2026-12-08.
+match:
+  "lift:Gobelja": [way/44225644] # lift 13, OSM "Gobelja greben" ("Gobelja relej" is listed separately)
+  "lift:Krčmar BMW": [way/44225634] # lift 21, OSM "Krčmar"
+  "lift:Marine vode": [way/47867550] # lift 9 (both 9 and 9a are named "Marine vode" in OSM)
+  "lift:Marine vode A": [way/727150342] # lift 9a
+  "run:Snow park": [way/753197140]
+
+# Not yet in OpenStreetMap: lift "Brzeće-Mali karaman", lift "Ski vrtić" (kids' area conveyor).

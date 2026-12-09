@@ -1,0 +1,41 @@
+{
+  "name": "skiable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Installable ski map (PWA) with live open/closed runs and lifts",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx scripts/start.ts",
+    "extract": "tsx scripts/extract-map.ts",
+    "status": "tsx scripts/fetch-status.ts",
+    "find": "tsx scripts/find-feature.ts",
+    "icons": "tsx scripts/make-icons.ts",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "maplibre-contour": "0.2.0",
+    "maplibre-gl": "6.20.0",
+    "workbox-precaching": "7.4.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/geojson": "7946.0.16",
+    "@types/node": "26.6.11",
+    "cheerio": "1.2.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

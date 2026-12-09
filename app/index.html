@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="description" content="Ski map with your position and live open/closed runs and lifts" />
+    <meta name="theme-color" content="#0b3d91" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Skiable" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+    <title>Skiable</title>
+  </head>
+  <body>
+    <div id="map" aria-label="Ski map"></div>
+
+    <header id="top">
+      <button id="resort-btn" class="pill" aria-label="Choose resort">
+        <span id="resort-name">Skiable</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+      <button id="fresh" class="pill fresh" aria-live="polite" aria-label="Status freshness, tap to refresh">Loading status…</button>
+    </header>
+    <div id="banners" aria-live="polite"></div>
+
+    <div id="fabs">
+      <button id="refresh-btn" class="fab" aria-label="Refresh status">
+        <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+      <button id="follow-btn" class="fab" aria-label="Follow my location" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor" /><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+    <button id="menu-btn" class="fab small" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
+    </button>
+
+    <div id="toast" role="status" hidden></div>
+    <section id="sheet" hidden></section>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

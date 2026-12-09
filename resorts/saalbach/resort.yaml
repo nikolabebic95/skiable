@@ -1,0 +1,19 @@
+id: saalbach
+name: Skicircus Saalbach Hinterglemm Leogang Fieberbrunn
+country: AT
+website: https://www.saalbach.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.515, 47.335, 12.905, 47.495]
+center: [12.64, 47.39]
+zoom: 12
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - way/342018770
+# Intermaps feed behind the official live page (https://www.saalbach.com/en/live-info/lifts-and-pistes);
+# covers all lifts and runs incl. Fieberbrunn and zellamseeXpress.
+status_sources:
+  - key: intermaps
+    name: Intermaps (Skicircus Saalbach Hinterglemm Leogang Fieberbrunn)
+    url: https://winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data?lang=en
+matching_last_verified: 2026-12-08

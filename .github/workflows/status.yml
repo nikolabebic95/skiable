@@ -1,0 +1,94 @@
+name: Status
+
+# Fetches live run/lift status for every resort (one request per source), joins it to the latest
+# weekly extracts, builds the app and deploys everything to GitHub Pages.
+on:
+  schedule:
+    # Every 10 minutes during ski hours: ~06:30-17:30 Europe/Vienna is 05:30-16:30 UTC in winter
+    # and 04:30-15:30 UTC in summer, so 04:00-16:59 UTC covers both.
+    - cron: '*/10 4-16 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Shared with weekly-extract.yml so two deploys never race each other.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '22.23.5'
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci
+
+      # Map extracts saved by the newest weekly-extract run. The status job never downloads the
+      # worldwide OpenSkiData dump itself.
+      - name: Restore site data
+        id: data
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: app/public/data
+          key: site-data-${{ github.run_id }}
+          restore-keys: site-data-
+
+      - name: Require site data
+        if: steps.data.outputs.cache-matched-key == ''
+        run: |
+          echo "::error::No map extracts cached yet. Run the 'Weekly extract' workflow once (Actions > Weekly extract > Run workflow), then re-run this one."
+          exit 1
+
+      - name: Fetch live status
+        run: npm run status
+
+      - name: Summary
+        if: always() && hashFiles('app/public/status/index.json') != ''
+        run: |
+          echo "Site data: ${{ steps.data.outputs.cache-matched-key }}" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"| Resort | Status | Runs open | Lifts open | Matched runs / lifts |", "|---|---|---|---|---|", (.resorts[] | "| \(.resort) | \(if .ok then "ok" else "FAILED: " + (.error // "") end) | \(.counts.runs.open)/\(.counts.runs.total) | \(.counts.lifts.open)/\(.counts.lifts.total) | \(.counts.runs.matched) / \(.counts.lifts.matched) |")' app/public/status/index.json >> "$GITHUB_STEP_SUMMARY"
+
+      # Raw responses, normalized items and match report of this run, for debugging later.
+      - name: Upload run artifacts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: status-run-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .runs/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - run: npm run build
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,21 @@
+id: kopaonik
+name: Kopaonik
+country: RS
+website: https://www.skijalistasrbije.rs
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [20.78, 43.255, 20.89, 43.335]
+center: [20.81, 43.285]
+zoom: 13
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Kopaonik currently appears twice in OpenSkiData (landuse area + site relation).
+ski_areas:
+  - way/1245646562
+  - relation/10372357
+# Official operator JP "Skijališta Srbije": lift table (Instalacije) plus run table (Ski staze)
+# with piste numbers ("Oznaka") on one UTF-8 Drupal page. infoKOP.net mirrors the same data.
+status_sources:
+  - key: skijalista
+    name: Skijališta Srbije – Prohodnost staza i rad žičara
+    url: https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-kopaonik
+matching_last_verified: 2026-12-08
