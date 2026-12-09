@@ -4,9 +4,9 @@ Skiable is a PWA ski map with live open/closed status per run and lift. Each res
 
 ## Slope capture issues
 
-Issues labelled `slope-capture` carry screenshots of a resort's official slope list. The resort's runs come from the hand-transcribed `resorts/<id>/schedule.yaml` (format and rules in `scripts/lib/schedule.ts` and the comment at the top of the file). Update only that file.
+Issues labelled `slope-capture` carry screenshots of a resort's official slope list (and, for resorts whose lifts are scheduled too, its lift list). The resort's runs come from the hand-transcribed `resorts/<id>/schedule.yaml` (format and rules in `scripts/lib/schedule.ts` and the comment at the top of the file). Update only that file.
 
-**"Today's open/closed slopes"**: add or replace the `captures` entry for that date. Use the date from the issue, or the day the issue was opened in Europe/Rome if none is given. List every item number from `items` in either `open` or `closed`. A run is open when the screenshot shows it as open, and closed in every other state. Keep older captures.
+**"Today's open/closed slopes"**: add or replace the `captures` entry for that date. Use the date from the issue, or the day the issue was opened in Europe/Rome if none is given. List every item from `items` in either `open` or `closed`: runs by number, lifts as `L<number>`, and items that have a `ref` by that ref. An item is open when the screenshot shows it as open, and closed in every other state. Keep older captures.
 
 **"Season dates"**: update each item's `season: YYYY-MM-DD..YYYY-MM-DD`. Remove `season` for runs that show no dates. Update the "as listed by … on <date>" line in the header comment.
 

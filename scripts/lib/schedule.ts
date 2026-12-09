@@ -12,12 +12,18 @@ import type { ItemKind, SourceItem } from './types.ts';
 export interface Schedule {
   source: { name: string; url: string };
   timezone: string;
+  /** Match items to the map by their number (OSM piste ref) before their name; set when the map's refs are the official numbers. */
+  match_by_number?: boolean;
   items: ScheduledItem[];
-  captures?: { date: string; open?: number[]; closed?: number[] }[];
+  /** Items listed by their ref (see captureRef). */
+  captures?: { date: string; open?: (number | string)[]; closed?: (number | string)[] }[];
 }
 
 export interface ScheduledItem {
-  no: number;
+  /** The official number; with match_by_number also the item's source_id. */
+  no?: number;
+  /** How captures name this item, when the number alone can't (repeated or missing in the official list); also its source_id. */
+  ref?: string;
   name: string;
   kind?: ItemKind;
   difficulty?: string;
@@ -34,19 +40,27 @@ export function loadSchedule(id: string): Schedule | null {
 const SEASON = /^(\d{4}-\d{2}-\d{2})\.\.(\d{4}-\d{2}-\d{2})$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+/** What captures list an item by: its `ref`, else its number (lifts as "L<no>", so they don't clash with runs). */
+export function captureRef(it: ScheduledItem): string {
+  return it.ref ?? (it.kind === 'lift' ? `L${it.no}` : String(it.no));
+}
+
 export function validateSchedule(s: Schedule, id: string): Schedule {
   const where = `${id}/schedule.yaml`;
   if (!s?.source?.name || !s.source.url || !s.timezone || !s.items?.length) throw new Error(`${where}: needs source.name, source.url, timezone and items`);
-  const nos = new Set<number>();
+  const refs = new Set<string>();
   for (const it of s.items) {
-    if (!Number.isInteger(it.no) || !it.name) throw new Error(`${where}: every item needs a numeric "no" and a "name"`);
-    if (nos.has(it.no)) throw new Error(`${where}: no. ${it.no} is listed twice`);
-    nos.add(it.no);
-    if (it.season !== undefined && !SEASON.test(it.season)) throw new Error(`${where}: no. ${it.no} season "${it.season}" is not YYYY-MM-DD..YYYY-MM-DD`);
+    if (!it.name) throw new Error(`${where}: every item needs a "name"`);
+    if (it.no !== undefined && !Number.isInteger(it.no)) throw new Error(`${where}: ${it.name}: "no" must be a whole number`);
+    if (it.no === undefined && !it.ref) throw new Error(`${where}: ${it.name} needs a "no" or a "ref"`);
+    const ref = captureRef(it);
+    if (refs.has(ref)) throw new Error(`${where}: ${ref} is listed twice; give the repeats a "ref"`);
+    refs.add(ref);
+    if (it.season !== undefined && !SEASON.test(it.season)) throw new Error(`${where}: ${ref} season "${it.season}" is not YYYY-MM-DD..YYYY-MM-DD`);
   }
   for (const c of s.captures ?? []) {
     if (!DATE.test(String(c.date))) throw new Error(`${where}: capture date "${c.date}" is not YYYY-MM-DD`);
-    for (const no of [...(c.open ?? []), ...(c.closed ?? [])]) if (!nos.has(no)) throw new Error(`${where}: capture ${c.date} lists unknown no. ${no}`);
+    for (const ref of [...(c.open ?? []), ...(c.closed ?? [])]) if (!refs.has(String(ref))) throw new Error(`${where}: capture ${c.date} lists unknown ${ref}`);
   }
   return s;
 }
@@ -59,9 +73,18 @@ export function localDate(now: Date, timeZone: string): string {
 export function scheduledItems(s: Schedule, now: Date): SourceItem[] {
   const today = localDate(now, s.timezone);
   const capture = s.captures?.find((c) => String(c.date) === today);
+  const listed = (refs: (number | string)[] | undefined, ref: string) => !!refs?.some((r) => String(r) === ref);
   return s.items.map((it) => {
-    const base = { kind: it.kind ?? 'run', source_name: it.name, sector: it.sector, raw_status: [`no. ${it.no}`, it.difficulty].filter(Boolean).join('; ') };
-    const captured = capture?.open?.includes(it.no) ? 'open' : capture?.closed?.includes(it.no) ? 'closed' : undefined;
+    const ref = captureRef(it);
+    const sourceId = it.ref ?? (s.match_by_number && it.no !== undefined ? String(it.no) : undefined);
+    const base = {
+      kind: it.kind ?? 'run',
+      source_name: it.name,
+      ...(sourceId ? { source_id: sourceId } : {}),
+      sector: it.sector,
+      raw_status: [it.no !== undefined ? `no. ${it.no}` : undefined, it.difficulty].filter(Boolean).join('; '),
+    };
+    const captured = listed(capture?.open, ref) ? 'open' : listed(capture?.closed, ref) ? 'closed' : undefined;
     if (captured) return { ...base, status: captured, basis: `as captured by hand on ${today}` };
     const [, from, to] = it.season?.match(SEASON) ?? [];
     if (!from) return { ...base, status: 'closed', basis: 'no season announced' };

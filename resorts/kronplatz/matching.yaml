@@ -1,0 +1,12 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- kronplatz <text>).
+# The overrides below are the small areas on the ski pass, where the map has no numbers and few names; each run was
+# checked to lie along its lift, and where a lift has two runs the map's difficulty tells them apart.
+# Verified against OpenSkiData / OSM 2026-12-10.
+match:
+  "lift:501": [way/96638931] # Terenten: mapped as "Panorama"
+  "run:57": [way/101787951] # Terenten: the unnamed run along lift 501
+  "run:59": [way/464415364, way/245612123] # Antermoia: both unnamed runs along lift 601 (the feed lists one slope)
+  "lift:405": [way/451698077] # Pichl Gsies: mapped as "Skilift Pichl"
+  "run:56": [way/982919761] # Puregg: the easy unnamed run along lift 405
+  "run:56R": [way/1349462067] # Hintna Riese: the advanced unnamed run along lift 405

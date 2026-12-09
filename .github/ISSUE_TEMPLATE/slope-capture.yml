@@ -1,6 +1,6 @@
 name: Slope capture
 description: Screenshots of a resort's official slope list, for resorts whose runs come from a hand-transcribed schedule.
-title: "Slope capture: arabba"
+title: "Slope capture: "
 labels: [slope-capture]
 body:
   - type: dropdown
@@ -9,6 +9,7 @@ body:
       label: Resort
       options:
         - arabba
+        - cortina
     validations:
       required: true
   - type: input

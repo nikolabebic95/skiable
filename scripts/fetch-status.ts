@@ -146,7 +146,7 @@ export async function fetchStatus(ids: string[], opts: { matchReport?: boolean; 
           continue;
         }
       }
-      const raw: Record<string, string> = opts.fixtures ? loadFixtures(id) : {};
+      const raw: Record<string, string> = opts.fixtures && config.status_sources.length ? loadFixtures(id) : {};
       for (const src of opts.fixtures ? [] : config.status_sources) {
         const key = `${src.method ?? 'GET'} ${src.url} ${src.body ?? ''}`;
         if (!fetched.has(key)) fetched.set(key, fetchSource(src));
@@ -160,8 +160,8 @@ export async function fetchStatus(ids: string[], opts: { matchReport?: boolean; 
           console.warn(`${id}: optional source ${src.name} failed, continuing without it: ${(e as Error).message}`);
         }
       }
-      if (!config.status_sources.length) throw new Error('no status_sources configured');
       const schedule = loadSchedule(id);
+      if (!config.status_sources.length && !schedule) throw new Error('no status_sources configured and no schedule.yaml');
       const items = schedule ? withSchedule(adapter.parse(raw, config), scheduledItems(schedule, new Date(fetchedAt))) : adapter.parse(raw, config);
       writeFileSync(join(dir, 'normalized.json'), JSON.stringify(items, null, 1));
       const hours = resortHours(config, adapter, raw, items, new Date(fetchedAt));

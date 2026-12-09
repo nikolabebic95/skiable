@@ -1,0 +1,28 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- cortina <text>).
+# Items come from schedule.yaml; numbered ones match OSM's ref (the Dolomiti Superski number), rows with a "ref" use it
+# as their key. Where OSM's names or refs disagree with the official list, the difficulty and the lift a run lies
+# along decide. Verified against OpenSkiData / OSM 2026-12-10.
+match:
+  "run:Collegamento Col Gallina-Lagazuoi": [way/850618476] # OSM "Collegamento Lagazuoi - Col Gallina", tagged ref 2
+  "run:connection Pocol Socrepes": [way/49358888] # OSM "Pista di Collegamento", from the end of Olympia Pocol towards Socrepes
+  "run:34": [way/1498994064] # Cacciatori, medium: the intermediate way tagged ref 34
+  "run:47": [way/49358896] # Cacciatori, easy: the easy way along lift 29 Cacciatori, which OSM also tags ref 34
+  "run:35 Stratofana Olimpica (Schuss)": [way/243086802, way/1476589947] # medium: OSM's intermediate "Stratofana (Olimpia delle Tofane)"
+  "run:35 Olympia - Stratofana (pista Schuss)": [way/99343082] # hard: OSM's advanced "Schuss (Olimpia delle Tofane)"
+  "run:62 Vitelli": [way/144919094, way/858820399] # hard: OSM "Vitelli Alta" (Vitelli Bassa is the medium 62)
+  "run:86": [way/374180250, way/374180251] # Caprioli 1 (San Vito): OSM "Caprioli"
+  "run:93": [way/374172316] # Raccordo Follina: OSM "Follina"
+  "run:94": [way/374172317, way/374172318] # Malón: OSM "Malon 1", "Malon 2", along lift 82
+  "run:95": [way/374172312, way/374172311] # A. Tomba: OSM "Alberto Tomba"
+  "run:Campo scuola Ansiei": [way/374172313] # OSM "Ansiei", along lift 84 Ansiei
+  "lift:82": [way/39987787] # Malón: OSM "Malón - Monte Agudo" (AU 82); by name it also took Taiarezze - Malón (80)
+  "lift:62": [way/235865933] # Loita: OSM "La Loita" (MI 62)
+  "lift:L28 chairlift": [way/33208987] # Pian Ra Valles chairlift: OSM "Bus Tofana" (ref 28)
+ignore:
+  "run:37": Vertigine Bianca, hard; OSM has one Vertigine Bianca way, tagged 33, and by name no. 37 took it
+  "run:44": Stries isn't in OpenStreetMap (no run with ref 44 or this name)
+  "run:52": Ra Stradéla isn't in OpenStreetMap (no run with ref 52 or this name)
+  "run:Tambres 2": OSM's three Tambres ways can't be told apart; they go to no. 84 Tambres
+  "run:Rio Gere - Pian de Ra Bigontina": no run along lift 55 in OpenStreetMap; by name it took no. 73 Rio Gere
+  "lift:L28 cable car": the Pian Ra Valles cable car isn't in OpenStreetMap

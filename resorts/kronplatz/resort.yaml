@@ -1,0 +1,24 @@
+id: kronplatz
+name: Kronplatz / Plan de Corones
+country: IT
+timezone: Europe/Rome
+website: https://www.kronplatz.com
+# [west, south, east, north] incl. a small margin around the runs and lifts; wide because the ski pass also covers
+# the small outlying areas Terenten (west), Riepen and the Gsieser Tal (east).
+bbox: [11.77, 46.68, 12.26, 46.86]
+center: [11.955, 46.745]
+zoom: 12
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/474258174 # Kronplatz - Plan de Corones
+  - way/909762715 # Terenten - Terento
+  - way/909762716 # Antermoia / Untermoi
+  - relation/12350096 # Gsieser Tal / Valle di Casies
+# The Intermaps JSON behind Kronplatz's interactive ski map: every lift and slope, with their official numbers, in one
+# response. (dolomitisuperski.com refuses non-browser clients.)
+status_sources:
+  - key: intermaps
+    name: Intermaps (Kronplatz)
+    url: https://winter.intermaps.com/kronplatz/data?lang=en
+matching_last_verified: 2026-12-10

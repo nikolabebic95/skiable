@@ -1,0 +1,155 @@
+# Cortina's runs and lifts are only published by Dolomiti Superski, whose site is Cloudflare-blocked for scripts, so
+# they're transcribed by hand from its slope and lift lists (see scripts/lib/schedule.ts). Each item's state is, in order:
+#   1. a capture for today's date (Europe/Rome) below;
+#   2. its season: open from the first to the last day, closed outside it; no season listed = closed.
+# Captures list items by number: runs as the number, lifts as "L<number>". Rows whose number repeats or is missing in
+# the official list have a "ref" instead (number and name, lift number and type, or just the name); list those by ref.
+# The ski bus Armentarola - Passo Falzarego is left out. Lifts are from the lift list,
+# https://www.dolomitisuperski.com/en/live-info/lifts/cortina-d-ampezzo (its first table; lift 27 Ra Valles/Cima
+# Tofana is only in the second, points table, so it's left out too).
+# Numbers and seasons as listed by Dolomiti Superski on 2026-12-10.
+source:
+  name: Dolomiti Superski slope and lift lists (transcribed by hand)
+  url: https://www.dolomitisuperski.com/en/live-info/open-slopes/cortina-d-ampezzo
+timezone: Europe/Rome
+match_by_number: true
+items:
+  # Runs
+  # Runs: Falzarego
+  - { no: 1, name: Armentarola, difficulty: medium, sector: Falzarego }
+  - { no: 2, name: Lagazuoi, difficulty: medium, sector: Falzarego }
+  - { no: 5, name: Col Gallina, difficulty: easy, sector: Falzarego }
+  - { no: 4, name: Falzarego, difficulty: easy, sector: Falzarego }
+  - { no: 6, name: Ovest, difficulty: medium, sector: Falzarego, season: 2026-11-27..2027-05-02 }
+  - { no: 7, name: Limedes, difficulty: medium, sector: Falzarego }
+  - { no: 8, name: Falzarego Bai de Dones, difficulty: medium, sector: Falzarego }
+  - { no: 9, name: Averau, difficulty: easy, sector: Falzarego, season: 2026-12-05..2027-04-04 }
+  - { no: 10, name: Potor, difficulty: medium, sector: Falzarego }
+  - { no: 11, name: 5 Torri, difficulty: medium, sector: Falzarego }
+  - { no: 12, name: Scoiattoli, difficulty: medium, sector: Falzarego }
+  - { no: 14, name: Lino Lacedelli, difficulty: medium, sector: Falzarego, season: 2026-12-05..2027-04-04 }
+  - { no: 90, name: Nuvolau, difficulty: medium, sector: Falzarego }
+  - { no: 91, name: Raccordo Nuvolau, difficulty: easy, sector: Falzarego }
+  - { no: 92, name: Skiweg Croda Negra, difficulty: medium, sector: Falzarego }
+  - { ref: Collegamento Col Gallina-Lagazuoi, name: Collegamento Col Gallina-Lagazuoi, difficulty: medium, sector: Falzarego }
+  # Runs: Tofana
+  - { ref: Campo Scuola Socrepes, name: Campo Scuola Socrepes, difficulty: easy, sector: Tofana }
+  - { no: 19, name: Costón del Falco, difficulty: easy, sector: Tofana }
+  - { no: 21, name: Olympia Pocol, difficulty: easy, sector: Tofana }
+  - { no: 23, name: Rosà, difficulty: easy, sector: Tofana }
+  - { no: 22, name: Rosà, difficulty: easy, sector: Tofana }
+  - { ref: connection Pocol Socrepes, name: connection Pocol Socrepes, difficulty: easy, sector: Tofana }
+  - { no: 25, name: Socrepes, difficulty: easy, sector: Tofana }
+  - { no: 26, name: Redoncè, difficulty: easy, sector: Tofana }
+  - { no: 27, name: Roncato, difficulty: easy, sector: Tofana }
+  - { no: 28, name: San Zan, difficulty: easy, sector: Tofana }
+  - { no: 29, name: Col Tarón, difficulty: easy, sector: Tofana }
+  - { no: 31, name: Valón, difficulty: medium, sector: Tofana }
+  - { no: 32, name: Canalone, difficulty: medium, sector: Tofana }
+  - { no: 33, name: Vertigine Bianca, difficulty: hard, sector: Tofana }
+  - { no: 34, name: Cacciatori, difficulty: medium, sector: Tofana }
+  - { no: 35, ref: 35 Stratofana Olimpica (Schuss), name: Stratofana Olimpica (Schuss), difficulty: medium, sector: Tofana }
+  - { no: 35, ref: 35 Olympia - Stratofana (pista Schuss), name: Olympia - Stratofana (pista Schuss), difficulty: hard, sector: Tofana }
+  - { no: 36, name: Caprioli, difficulty: medium, sector: Tofana }
+  - { no: 37, name: Vertigine Bianca, difficulty: hard, sector: Tofana }
+  - { no: 40, name: Col Drusciè B, difficulty: easy, sector: Tofana }
+  - { no: 38, name: Tofanina, difficulty: easy, sector: Tofana }
+  - { no: 41, name: Col Druscié A, difficulty: hard, sector: Tofana }
+  - { no: 42, name: Raccordo Piè Tofana, difficulty: easy, sector: Tofana }
+  - { no: 43, name: Muro de Ra Cioures, difficulty: easy, sector: Tofana }
+  - { no: 44, name: Stries, difficulty: easy, sector: Tofana }
+  - { no: 45, name: Stries, difficulty: easy, sector: Tofana }
+  - { no: 46, name: Busc, difficulty: medium, sector: Tofana }
+  - { no: 47, name: Cacciatori, difficulty: easy, sector: Tofana }
+  - { no: 48, ref: 48 Canalini 1, name: Canalini 1, difficulty: medium, sector: Tofana }
+  - { no: 48, ref: 48 Canalini 2, name: Canalini 2, difficulty: medium, sector: Tofana }
+  - { no: 49, name: Pian Ra Valles, difficulty: easy, sector: Tofana }
+  - { no: 50, name: Variante Pian Ra Valles, difficulty: medium, sector: Tofana }
+  - { no: 51, name: Forcella Rossa, difficulty: hard, sector: Tofana }
+  - { no: 52, name: Ra Stradéla, difficulty: easy, sector: Tofana }
+  # Runs: Faloria
+  - { no: 60, name: Faloria Normale, difficulty: medium, sector: Faloria, season: 2026-12-05..2027-05-02 }
+  - { no: 61, name: Tondi Normale, difficulty: medium, sector: Faloria, season: 2026-12-05..2027-05-02 }
+  - { no: 62, ref: 62 Vitelli, name: Vitelli, difficulty: hard, sector: Faloria }
+  - { no: 62, ref: 62 Vitelli Bassa, name: Vitelli Bassa, difficulty: medium, sector: Faloria }
+  - { no: 63, name: Canalone Franchetti, difficulty: hard, sector: Faloria }
+  - { no: 64, name: Stratondi, difficulty: hard, sector: Faloria }
+  - { no: 65, name: Slittone, difficulty: medium, sector: Faloria }
+  - { no: 66, name: Bigontina, difficulty: hard, sector: Faloria }
+  - { no: 67, name: Monti, difficulty: medium, sector: Faloria }
+  - { no: 68, name: Scoiattolo, difficulty: hard, sector: Faloria }
+  - { ref: Rio Gere - Pian de Ra Bigontina, name: Rio Gere - Pian de Ra Bigontina, difficulty: easy, sector: Faloria }
+  # Runs: Cristallo
+  - { no: 73, name: Rio Gere, difficulty: medium, sector: Cristallo }
+  - { no: 70, name: Padeón, difficulty: medium, sector: Cristallo }
+  - { no: 71, name: Creste Bianche, difficulty: medium, sector: Cristallo }
+  - { no: 72, name: Son Forca, difficulty: easy, sector: Cristallo }
+  # Runs: Auronzo
+  - { no: 95, name: A. Tomba, difficulty: medium, sector: Auronzo }
+  - { no: 96, name: Taiarezze, difficulty: easy, sector: Auronzo }
+  - { no: 97, name: Fedo, difficulty: hard, sector: Auronzo }
+  - { no: 93, name: Raccordo Follina, difficulty: easy, sector: Auronzo }
+  - { no: 94, name: Malón, difficulty: easy, sector: Auronzo }
+  - { ref: Campo scuola Ansiei, name: Campo scuola Ansiei, difficulty: easy, sector: Auronzo }
+  # Runs: Misurina
+  - { no: 75, name: Col de Varda, difficulty: medium, sector: Misurina }
+  - { no: 76, name: La Pala, difficulty: hard, sector: Misurina }
+  - { no: 78, name: Loita, difficulty: easy, sector: Misurina }
+  - { no: 77, name: Mazzorana, difficulty: medium, sector: Misurina }
+  # Runs: San Vito di Cadore
+  - { no: 87, name: Donarié, difficulty: easy, sector: San Vito di Cadore, season: 2026-12-05..2026-12-08 }
+  - { ref: Donarié, name: Donarié, difficulty: easy, sector: San Vito di Cadore, season: 2026-12-05..2026-12-08 }
+  - { no: 84, name: Tambres, difficulty: easy, sector: San Vito di Cadore, season: 2026-12-05..2026-12-08 }
+  - { ref: Tambres 2, name: Tambres 2, difficulty: easy, sector: San Vito di Cadore, season: 2026-12-06..2026-12-08 }
+  - { no: 85, name: Ciastèl, difficulty: hard, sector: San Vito di Cadore }
+  - { no: 86, name: Caprioli 1, difficulty: medium, sector: San Vito di Cadore }
+  - { no: 88, name: Brosolàs, difficulty: easy, sector: San Vito di Cadore }
+  - { no: 82, name: Serpentina, difficulty: medium, sector: San Vito di Cadore }
+  - { no: 83, name: Bianca, difficulty: medium, sector: San Vito di Cadore }
+  - { no: 89, name: Antelao, difficulty: medium, sector: San Vito di Cadore }
+  # Lifts
+  # Lifts: Falzarego
+  - { no: 1, name: Falzarego - Lagazuoi, kind: lift, sector: Falzarego, season: 2026-12-23..2027-04-04 }
+  - { no: 2, name: Falzarego, kind: lift, sector: Falzarego, season: 2026-11-27..2027-05-02 }
+  - { no: 3, name: Col Gallina, kind: lift, sector: Falzarego }
+  - { no: 4, name: 5 Torri, kind: lift, sector: Falzarego, season: 2026-12-05..2027-04-04 }
+  - { no: 5, name: 5 Torri, kind: lift, sector: Falzarego }
+  - { no: 8, name: Croda Negra, kind: lift, sector: Falzarego }
+  - { no: 7, name: Fedare, kind: lift, sector: Falzarego }
+  - { no: 85, name: Skyline Cortina, kind: lift, sector: Falzarego }
+  # Lifts: Tofana
+  - { no: 14, name: Olimpia, kind: lift, sector: Tofana }
+  - { no: 16, name: Baby Socrepes, kind: lift, sector: Tofana }
+  - { no: 15, name: Lacedel-Socrepes, kind: lift, sector: Tofana, season: 2026-12-04..2027-04-05 }
+  - { no: 19, name: Tofana Express, kind: lift, sector: Tofana }
+  - { no: 21, name: "Piè Tofana - Duca d'Aosta", kind: lift, sector: Tofana, season: 2026-12-04..2027-04-05 }
+  - { no: 22, name: "Duca D'Aosta/Pomedes", kind: lift, sector: Tofana, season: 2026-12-04..2027-04-05 }
+  - { no: 25, name: Cortina - Col Drusciè, kind: lift, sector: Tofana, season: 2026-12-04..2027-04-04 }
+  - { no: 28, ref: L28 chairlift, name: Pian Ra Valles, kind: lift, sector: Tofana, season: 2026-12-07..2027-04-04 }
+  - { no: 28, ref: L28 cable car, name: Pian Ra Valles, kind: lift, sector: Tofana, season: 2026-12-07..2027-04-04 }
+  - { no: 29, name: Cacciatori, kind: lift, sector: Tofana, season: 2026-12-04..2027-04-04 }
+  # Lifts: Faloria
+  - { no: 52, name: Sciovia Tondi di Faloria, kind: lift, sector: Faloria, season: 2026-12-05..2027-05-02 }
+  - { no: 54, name: Vitelli, kind: lift, sector: Faloria, season: 2026-12-05..2027-05-02 }
+  - { no: 51, name: Funivia Faloria, kind: lift, sector: Faloria, season: 2026-12-05..2027-05-02 }
+  - { no: 56, name: Seggiovia Pian de Ra Bigontina, kind: lift, sector: Faloria, season: 2026-12-05..2027-05-02 }
+  - { no: 55, name: Rio Gere - Pian de Ra Bigontina, kind: lift, sector: Faloria, season: 2026-12-05..2027-05-02 }
+  # Lifts: Cristallo
+  - { no: 59, name: Padeon, kind: lift, sector: Cristallo }
+  - { no: 57, name: Rio Gere/Son Forca, kind: lift, sector: Cristallo }
+  - { no: 26, name: Col Drusciè /Ra Valles, kind: lift, sector: Cristallo, season: 2026-12-04..2027-04-04 }
+  # Lifts: San Vito di Cadore
+  - { no: 71, name: Donariè, kind: lift, sector: San Vito di Cadore, season: 2026-12-05..2027-03-14 }
+  - { no: 72, name: Tambres, kind: lift, sector: San Vito di Cadore, season: 2026-12-05..2027-03-14 }
+  - { no: 73, name: San Marco, kind: lift, sector: San Vito di Cadore }
+  # Lifts: Auronzo
+  - { no: 80, name: Taiarezze/Malon, kind: lift, sector: Auronzo, season: 2026-12-19..2027-03-14 }
+  - { no: 82, name: Malón, kind: lift, sector: Auronzo, season: 2026-12-19..2027-03-14 }
+  - { no: 84, name: Ansiei, kind: lift, sector: Auronzo, season: 2026-12-19..2027-03-14 }
+  # Lifts: Misurina
+  - { no: 61, name: Misurina - Col de Varda, kind: lift, sector: Misurina }
+  - { no: 62, name: Loita, kind: lift, sector: Misurina }
+captures:
+  - date: 2026-12-10
+    open: [6, 14, Campo Scuola Socrepes, 25, 27, 29, 31, 32, 35 Stratofana Olimpica (Schuss), 40, 41, 42, 43, 46, 49, 52, 60, 61, L2, L4, L16, L15, L19, L21, L22, L25, L28 chairlift, L28 cable car, L54, L51, L56, L55]
+    closed: [1, 2, 5, 4, 7, 8, 9, 10, 11, 12, 90, 91, 92, Collegamento Col Gallina-Lagazuoi, 19, 21, 23, 22, connection Pocol Socrepes, 26, 28, 33, 34, 35 Olympia - Stratofana (pista Schuss), 36, 37, 38, 44, 45, 47, 48 Canalini 1, 48 Canalini 2, 50, 51, 62 Vitelli, 62 Vitelli Bassa, 63, 64, 65, 66, 67, 68, Rio Gere - Pian de Ra Bigontina, 73, 70, 71, 72, 95, 96, 97, 93, 94, Campo scuola Ansiei, 75, 76, 78, 77, 87, Donarié, 84, Tambres 2, 85, 86, 88, 82, 83, 89, L1, L3, L5, L8, L7, L85, L14, L29, L52, L59, L57, L26, L71, L72, L73, L80, L82, L84, L61, L62]
