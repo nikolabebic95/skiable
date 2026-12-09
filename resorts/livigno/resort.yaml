@@ -1,0 +1,27 @@
+id: livigno
+name: Livigno (Mottolino, Carosello 3000, Sitas)
+country: IT
+timezone: Europe/Rome
+website: https://www.livigno.eu
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [10.06, 46.50, 10.19, 46.56]
+center: [10.12, 46.53]
+zoom: 12
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/540676705 # Livigno
+# The tourism board's "Infolive Impianti" page, kept up to date by the Livigno ski pass office: server-rendered
+# (HubSpot) list of every lift of the three operators (Mottolino, Carosello 3000, Sitas) with its official number,
+# today's hours and status. The Italian page is used: the English one (/en/lifts) lists only a few lifts.
+# No source publishes Livigno's slope status (mottolino.com refuses non-browser clients), so runs take their status
+# from the lifts that serve them, per Skipass Livigno's official lift-slope table.
+status_sources:
+  - key: lifts
+    name: Livigno – Infolive impianti (livigno.eu)
+    url: https://www.livigno.eu/impianti-di-risalita
+  - key: slopes
+    name: Skipass Livigno – lifts and slopes
+    url: https://www.skipasslivigno.com/en/lifts-and-slopes/
+    optional: true # without it the lifts still publish; runs then go unknown
+matching_last_verified: 2026-12-10

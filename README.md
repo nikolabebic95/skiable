@@ -29,6 +29,7 @@ Resorts in v1:
 | Alta Badia (Sella Ronda) | [altabadia.org](https://www.altabadia.org/en/open-lifts-snow-report-dolomites), every "load more" page, so it's checked at most every 30 min instead of 10 |
 | Arabba & Marmolada (Sella Ronda) | Lifts only, from the valgardena.it [open lifts](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/) page, which lists every Sella Ronda valley. Runs come from a hand-transcribed [schedule](resorts/arabba/schedule.yaml) of the Dolomiti Superski slope list (whose site is Cloudflare-blocked): open within each run's season dates, overridden for a single day by a hand capture of the live list |
 | Val di Fassa & Carezza (Sella Ronda) | fassa.com area pages: [Belvedere](https://www.fassa.com/en/ski-lifts-slopes/ski-areas/belvedere-col-rodella), [Buffaure](https://www.fassa.com/en/ski-lifts-slopes/ski-areas/buffaure-ciampac), [Catinaccio](https://www.fassa.com/en/ski-lifts-slopes/ski-areas/catinaccio), [Carezza](https://www.fassa.com/en/ski-lifts-slopes/ski-areas/carezza) |
+| Livigno (Mottolino, Carosello 3000, Sitas) | Lifts from livigno.eu [Infolive impianti](https://www.livigno.eu/impianti-di-risalita) (the Italian page; the English one lists only a few lifts). No source publishes slope status, so each run takes it from the lifts that serve it, per Skipass Livigno's [lift and slope table](https://www.skipasslivigno.com/en/lifts-and-slopes/): open when any of them is open |
 
 The Dolomiti Superski site itself is behind bot protection, so the Dolomites resorts read each valley's own page instead.
 
@@ -70,7 +71,7 @@ npm ci
 npm start
 ```
 
-`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 23 resorts (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
+`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 24 resorts (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
 
 | Command | What it does |
 |---|---|

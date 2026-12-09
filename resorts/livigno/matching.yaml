@@ -1,0 +1,26 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- livigno <text>).
+# Lifts match by their official number, which OSM has as ref. Runs (Skipass Livigno's slope table) match by name;
+# the overrides below are name variants, each checked to lie at its serving lift. Where the table splits a slope
+# OSM maps as one (destra/sinistra, I/II), both share the way; they are served by the same lift, so the status agrees.
+# Verified against OpenSkiData / OSM 2026-12-10.
+match:
+  "lift:2": [way/761337677] # Planon Skilift (2): the number is only in the name, the way has no ref
+  "run:Degli amanti": [way/49774222, way/761337681, way/761337665, way/761337667, way/761337680] # incl. "[5] Degli Amant"
+  "run:Mottolino I": [way/49774199] # [3] Mottolino
+  "run:Mottolino II": [way/49774199]
+  "run:Passo Eira I": [way/53129035] # [7] Passo d'Eira
+  "run:Passo Eira II": [way/53129035]
+  "run:Trepalle I": [way/761530515] # Trepalle
+  "run:Blesaccia II": [way/49766646, way/49766781] # Blesaccia
+  "run:Lac Salin destra": [way/49764848] # Lac Salin
+  "run:Lac Salin sinistra": [way/49764848]
+  "run:Federia destra": [way/49764841] # Federia
+  "run:Federia sinistra": [way/49764841]
+  "run:Gessi": [way/761566151, way/49764849] # Gessi Alti, Gessi Bassi
+  "run:K.L.": [way/49764847] # KL
+  "run:Doss": [way/49766841] # Doss 1
+  "run:Ski School Area": [way/472364196, way/1207280314] # Ski School Area 1, 2
+  "run:Zeta": [way/49766980] # Li Zeta
+  "run:Larice - FIS": [way/49766964] # Larici
+  "run:Cassana": [way/761566113, way/464143283] # Cassana 1, 2
