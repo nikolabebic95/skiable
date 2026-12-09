@@ -234,6 +234,32 @@ test.describe('map', () => {
     await snap(page, info, 'unavailable');
   });
 
+  test('keeps drawing the last known status however old, and a failed refresh does not replace it', async ({ page, context }) => {
+    await skipIOSHint(page);
+    let current = syntheticStatus({ minutesOld: 2 * 24 * 60 });
+    await serveStatus(context, () => current);
+    await page.goto('./');
+    await mapReady(page);
+    await expect(page.locator('#fresh')).toHaveClass(/\bbad\b/);
+    await expect(page.locator('#banners')).toContainText('may be out of date');
+    expect(await rendered(page, ['run-closed', 'run-area-closed', 'lift-closed'])).toBeGreaterThan(0);
+
+    current = syntheticStatus({ ok: false });
+    await page.locator('#refresh-btn').click();
+    await expect(page.locator('#refresh-btn')).toHaveAttribute('aria-busy', 'false');
+    await expect(page.locator('#fresh')).not.toHaveText('Status unavailable');
+    expect(await rendered(page, ['run-closed', 'run-area-closed', 'lift-closed'])).toBeGreaterThan(0);
+  });
+
+  test("keeps the last good status when the resort's website fails, and says so", async ({ page, context }) => {
+    await skipIOSHint(page);
+    await serveStatus(context, () => ({ ...syntheticStatus({ minutesOld: 90 }), error: 'HTTP 503', failed_at: new Date().toISOString() }));
+    await page.goto('./');
+    await mapReady(page);
+    await expect(page.locator('#banners')).toContainText("Couldn't reach");
+    expect(await rendered(page, ['run-closed', 'run-area-closed', 'lift-closed'])).toBeGreaterThan(0);
+  });
+
   test('is readable with gloves: big text and buttons, nothing overflowing', async ({ page, context }) => {
     await skipIOSHint(page);
     await serveStatus(context, () => syntheticStatus());

@@ -33,6 +33,8 @@ export async function loadStatus(id: string, opts: { force?: boolean } = {}): Pr
     const res = await fetch(new URL(`status/${id}.json`, document.baseURI).href, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const status = (await res.json()) as ResortStatus;
+    // A failed fetch never replaces a good copy we already have: the last known status stays on the map.
+    if (!status.ok && cached?.ok) return { status: cached, offline: false };
     // Keep the newest copy: a CDN edge might briefly serve an older file than we already have.
     if (!cached || Date.parse(status.fetched_at) >= Date.parse(cached.fetched_at)) {
       localStorage.setItem(key(id), JSON.stringify(status));

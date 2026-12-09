@@ -81,6 +81,8 @@ export interface ResortStatus {
   fetched_at: string;
   source: { name: string; url: string }[];
   error?: string;
+  /** Set when the latest fetch failed and this is the last good status, republished; `error` says why. */
+  failed_at?: string;
   counts: {
     runs: { total: number; matched: number; open: number; closed: number };
     lifts: { total: number; matched: number; open: number; closed: number };

@@ -36,6 +36,10 @@ jobs:
 
       - run: npm ci
 
+      # The deployed site's status files: a resort whose website fails keeps its last good status.
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
       # Map extracts saved by the newest weekly-extract run. The status job never downloads the
       # worldwide OpenSkiData dump itself.
       - name: Restore site data
@@ -54,6 +58,8 @@ jobs:
 
       - name: Fetch live status
         run: npm run status
+        env:
+          SKIABLE_PREVIOUS_URL: ${{ steps.pages.outputs.base_url }}
 
       - name: Summary
         if: always() && hashFiles('app/public/status/index.json') != ''
@@ -72,8 +78,6 @@ jobs:
           if-no-files-found: ignore
 
       - run: npm run build
-
-      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

@@ -16,7 +16,7 @@ Resorts in v1:
 - **All resorts on one map**: pan or zoom anywhere and every resort's runs and lifts are there, each with its own live status. The resort button at the top shows the resort in view (or "All resorts" when zoomed out) and its list just takes you there; the status pill and banners describe the resort in view. On launch the app opens where you left off, or at the resort you're standing in.
 - **Runs** coloured by difficulty (European blue/red/black), **lifts** in dark red, your position as a blue dot with an accuracy circle and (where the phone provides it) a heading cone.
 - **Open** runs and lifts are the bold, coloured lines with a white halo. **Closed** ones fade into the background as thin, faint dashed lines, so your eye goes to what you can actually ski. **Unknown** (the resort didn't report it, or status is unavailable) is a thinner plain light-grey line, so nothing is ever shown as open by mistake. The full legend is in the menu.
-- **Freshness**, always visible: "Status updated 6 min ago" (green), amber with a banner when older than 30 minutes or offline, red "Status unavailable" when the resort's website didn't answer. Status older than 12 hours is treated as unknown.
+- **Freshness**, always visible: "Status updated 6 min ago" (green), amber with a banner when older than 30 minutes or offline, red after 12 hours. However old it is, the last known status stays on the map — the label tells you its age and you decide. If a resort's website stops answering, the map keeps that resort's last good status and a banner says the latest check failed; only a resort that has never had a good status shows "Status unavailable" with grey runs.
 - **Tap** a run or lift for its name, resort, status, what the resort calls it, and when the status was updated.
 - **Battery-friendly**: no polling and no wake lock. Status is fetched when the app opens or comes back to the foreground, only if what you have is older than 15 minutes, plus the big refresh button. GPS runs only while the app is visible.
 - Big text and big buttons (≥ 48 px, most 72 px) for gloves and bright sun.
@@ -112,7 +112,7 @@ The site is then at https://nikolabebic95.github.io/skiable/. GitHub Pages serve
 
 ## Verification
 
-Automated (`npm run e2e`, Playwright on Pixel 7 / Chromium and iPhone 14 / WebKit): the map, a simulated GPS position, closed runs and lifts and the freshness label render; tapping a lift shows its status; follow mode centres on you; refresh re-fetches and nothing polls in the background; stale and unavailable states are flagged; text and buttons are large enough; the manifest, icons and service worker are installable (plus Chrome's own installability check); and the map zooms out and pans anywhere in the world with a base map there, with every resort's runs and lifts on it at once.
+Automated (`npm run e2e`, Playwright on Pixel 7 / Chromium and iPhone 14 / WebKit): the map, a simulated GPS position, closed runs and lifts and the freshness label render; tapping a lift shows its status; follow mode centres on you; refresh re-fetches and nothing polls in the background; stale and unavailable states are flagged, and an old or failed status keeps the last known one on the map; text and buttons are large enough; the manifest, icons and service worker are installable (plus Chrome's own installability check); and the map zooms out and pans anywhere in the world with a base map there, with every resort's runs and lifts on it at once.
 
 Only verifiable on a real phone:
 

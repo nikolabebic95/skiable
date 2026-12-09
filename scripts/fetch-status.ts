@@ -6,7 +6,8 @@
 //   matching.auto.json, match-report.json, match-report.md
 // Usage: npm run status [-- resort-id ...] [--match-report] [--fixtures]
 //   --fixtures parses resorts/<id>/fixtures/* instead of fetching (offline matching work).
-// Env SKIABLE_PREVIOUS_URL=https://<site> compares match reports against the deployed site.
+// Env SKIABLE_PREVIOUS_URL=https://<site> compares match reports against the deployed site, and is where a
+// resort's last good status is taken from when its website fails (so the map keeps showing it, marked as failed).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cliResorts, loadResort, PUBLIC_DIR, resortIds, RUNS_DIR } from './lib/resorts.ts';
@@ -44,6 +45,25 @@ async function previousReport(id: string): Promise<MatchReport | null> {
   return existsSync(local) ? (JSON.parse(readFileSync(local, 'utf8')) as MatchReport) : null;
 }
 
+async function previousStatus(id: string): Promise<ResortStatus | null> {
+  const base = process.env.SKIABLE_PREVIOUS_URL;
+  if (base) {
+    try {
+      const res = await fetch(`${base.replace(/\/$/, '')}/status/${id}.json`);
+      if (res.ok) return (await res.json()) as ResortStatus;
+    } catch {
+      // fall through to the local copy
+    }
+  }
+  const local = join(PUBLIC_DIR, 'status', `${id}.json`);
+  return existsSync(local) ? (JSON.parse(readFileSync(local, 'utf8')) as ResortStatus) : null;
+}
+
+/** A failed fetch republishes the last good status (its own fetched_at kept) with the failure attached. */
+export function carryForward(prev: ResortStatus | null, error: string, failedAt: string): ResortStatus | null {
+  return prev?.ok ? { ...prev, error, failed_at: failedAt } : null;
+}
+
 function emptyCounts(): ResortStatus['counts'] {
   return { runs: { total: 0, matched: 0, open: 0, closed: 0 }, lifts: { total: 0, matched: 0, open: 0, closed: 0 } };
 }
@@ -74,6 +94,7 @@ export async function fetchStatus(ids: string[], opts: { matchReport?: boolean; 
     mkdirSync(dir, { recursive: true });
     const fetchedAt = new Date().toISOString();
     let status: ResortStatus;
+    let ok = true;
     try {
       const { config, adapter, overrides } = await loadResort(id);
       const raw: Record<string, string> = opts.fixtures ? loadFixtures(id) : {};
@@ -118,10 +139,14 @@ export async function fetchStatus(ids: string[], opts: { matchReport?: boolean; 
       const msg = (e as Error).message;
       console.error(`${id}: FAILED: ${msg}`);
       writeFileSync(join(dir, 'error.txt'), (e as Error).stack ?? msg);
-      status = { resort: id, ok: false, fetched_at: fetchedAt, source: [], error: msg, counts: emptyCounts(), items: [], by_osm: {} };
+      ok = false;
+      const kept = opts.fixtures ? null : carryForward(await previousStatus(id), msg, fetchedAt);
+      if (kept) console.error(`${id}: keeping last good status from ${kept.fetched_at}`);
+      status = kept ?? { resort: id, ok: false, fetched_at: fetchedAt, source: [], error: msg, counts: emptyCounts(), items: [], by_osm: {} };
     }
     writeFileSync(join(statusDir, `${id}.json`), JSON.stringify(status));
-    summary.push({ resort: id, ok: status.ok, fetched_at: status.fetched_at, error: status.error, counts: status.counts });
+    // The summary reports this run's outcome, even when an older good status is republished.
+    summary.push({ resort: id, ok, fetched_at: fetchedAt, error: status.error, counts: status.counts });
   }
   writeFileSync(join(statusDir, 'index.json'), JSON.stringify({ generated_at: new Date().toISOString(), resorts: summary }, null, 1));
   writeFileSync(join(runDir, 'summary.json'), JSON.stringify(summary, null, 1));

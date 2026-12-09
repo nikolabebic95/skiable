@@ -32,12 +32,12 @@ describe('status join', () => {
     expect(featureStatus(['way/5'], s)).toBe('open');
   });
 
-  it('is unknown when unmatched, when the source failed, and when status is expired', () => {
+  it('is unknown when unmatched or when the source failed, but keeps drawing a good status however old', () => {
     const s = statusOf([entry('A', 'closed', ['way/1'])]);
     expect(featureStatus(['way/2'], s)).toBe('unknown');
     expect(featureStatus(['way/1'], statusOf(s.items, minutesAgo(5), false))).toBe('unknown');
-    expect(annotate(fc(['way/1']), s, NOW).features[0].properties.st).toBe('closed');
-    expect(annotate(fc(['way/1']), statusOf(s.items, minutesAgo(13 * 60)), NOW).features[0].properties.st).toBe('unknown');
+    expect(annotate(fc(['way/1']), s).features[0].properties.st).toBe('closed');
+    expect(annotate(fc(['way/1']), statusOf(s.items, minutesAgo(3 * 24 * 60))).features[0].properties.st).toBe('closed');
   });
 });
 

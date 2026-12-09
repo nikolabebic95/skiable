@@ -283,8 +283,8 @@ function renderStatusUI(): void {
   if (state.dataError) banners.push({ level: 'error', text: state.dataError });
   if (state.offline) banners.push({ level: 'warn', text: s ? `Offline — status from ${ago(s.fetched_at)}` : 'Offline — no status available' });
   if (state.resort && f === 'unavailable') banners.push({ level: 'error', text: `Live status for ${state.resort.name} is unavailable right now (the resort's website didn't answer). Its runs and lifts are shown grey.` });
-  else if (state.resort && f === 'expired') banners.push({ level: 'error', text: `Status for ${state.resort.name} is out of date — its runs and lifts are shown grey until it refreshes.` });
-  else if (state.resort && f === 'stale' && !state.offline) banners.push({ level: 'warn', text: `Status is ${ago(s!.fetched_at).replace(' ago', '')} old — may be out of date.` });
+  else if (state.resort && s?.ok && s.failed_at && !state.offline) banners.push({ level: 'warn', text: `Couldn't reach ${state.resort.name}'s website ${ago(s.failed_at)} — showing the last known status, from ${ago(s.fetched_at)}.` });
+  else if (state.resort && (f === 'stale' || f === 'expired') && !state.offline) banners.push({ level: 'warn', text: `Status is ${ago(s!.fetched_at).replace(' ago', '')} old — may be out of date.` });
   setBanners(banners);
 }
 
@@ -312,7 +312,7 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
   const isLift = f.layer.source === 'lifts' || f.layer.source === 'lift-stations';
   const resort = state.resorts.find((r) => r.id === p.resort);
   const s = resort && state.statuses[resort.id];
-  const usable = freshness(s) === 'fresh' || freshness(s) === 'stale' ? s : undefined;
+  const usable = s?.ok ? s : undefined;
   const st = featureStatus(osm, usable);
   const items = itemsForFeature(osm, usable);
   const title = (p.label as string) || (isLift ? 'Unnamed lift' : 'Unnamed run');

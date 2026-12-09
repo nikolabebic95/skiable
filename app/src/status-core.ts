@@ -7,7 +7,7 @@ export type { ItemStatus, ResortStatus, StatusEntry };
 export const REFRESH_AFTER_MS = 15 * 60_000;
 /** Show a stale warning after this. */
 export const STALE_AFTER_MS = 30 * 60_000;
-/** Older than this, statuses are not drawn at all (yesterday's "open" must not look open today). */
+/** Older than this the freshness pill turns red. The status is still drawn: it's the last known one, labelled with its age. */
 export const EXPIRED_AFTER_MS = 12 * 60 * 60_000;
 
 export interface SkiProps {
@@ -77,9 +77,9 @@ export function featureStatus(osm: string[], status: ResortStatus | undefined): 
   return items.reduce<ItemStatus>((best, it) => (RANK[it.status] > RANK[best] ? it.status : best), items[0].status);
 }
 
-/** Copy of the collection with `st` (open | closed | unknown) set on every feature. */
-export function annotate(fc: SkiCollection, status: ResortStatus | undefined, now = Date.now()): SkiCollection {
-  const usable = status?.ok && now - Date.parse(status.fetched_at) < EXPIRED_AFTER_MS ? status : undefined;
+/** Copy of the collection with `st` (open | closed | unknown) set on every feature, from the last good status however old. */
+export function annotate(fc: SkiCollection, status: ResortStatus | undefined): SkiCollection {
+  const usable = status?.ok ? status : undefined;
   return {
     type: 'FeatureCollection',
     features: fc.features.map((f) => ({ ...f, properties: { ...f.properties, st: featureStatus(f.properties.osm ?? [], usable) } })),
