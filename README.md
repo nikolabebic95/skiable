@@ -8,6 +8,7 @@ Resorts in v1:
 |---|---|
 | Schmittenhöhe (Zell am See) | [schmitten.at open slopes & facilities](https://www.schmitten.at/en/Winter-on-the-mountain/Skiing/Open-slopes-facilities) |
 | Kitzsteinhorn & Maiskogel (Kaprun) | [Intermaps](https://winter.intermaps.com/kitzsteinhorn/data?lang=en) |
+| KitzSki (Kitzbühel, incl. Kitzbüheler Horn and Pass Thurn) | The JSON behind kitzski.at's [lift status](https://www.kitzski.at/en/current-info/kitz-lift-status.html) page |
 | Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | [Intermaps](https://winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data?lang=en) |
 | Kopaonik | [Skijališta Srbije](https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-kopaonik) |
 | Val Gardena & Alpe di Siusi (Dolomiti Superski, Sella Ronda) | valgardena.it [open slopes](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-slopes/) and [open lifts](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/) |
@@ -54,7 +55,7 @@ npm ci
 npm start
 ```
 
-`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 8 resorts (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
+`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 9 resorts (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
 
 | Command | What it does |
 |---|---|

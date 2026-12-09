@@ -1,0 +1,28 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- kitzbuehel <text>).
+# Where several items share a way, the app shows it open if any of them is open.
+# Verified against OpenSkiData 2026-12-09.
+match:
+  # Three pistes are numbered 21, so by number each would take all of them. Split by OSM name; the segments OSM names
+  # "Streif-Rennstrecke, Walde" / "…, Streif Familienabfahrt" go to both pistes that use them.
+  "run:21 Streif-Rennstrecke": [way/229219551, way/229220048, way/183009202, way/229220044, way/547439924, way/1472105874, way/320430167, way/1037424943, way/956695993, way/229220049, way/956695997]
+  "run:21 Streif-Familienabfahrt": [way/547439925, way/319921373, way/319923954, way/364619005, way/229219552, way/371927264, way/956695996, way/229220049, way/956695997]
+  "run:21 Walde": [way/956695994, way/1005821141, way/319921374, way/956695992, way/956695995, way/956695993]
+  # By name these also took other "Verbindung - …" connectors; only their own ways:
+  "run:Verbindung - Trattenbach": [way/91081512] # ref 68a
+  "run:Verbindung - Hausleiten": [way/319925856, way/319925860, way/319925862]
+  "run:Verbindung - Rasmusleiten": [way/474426156]
+  # OSM's four unnamed-by-number "Übungswiese" ways are all at Reith, beside the E3 Übungslift Reith; OSM doesn't say
+  # which is meadow I and which II, so both get all four.
+  "run:Übungswiese Reith I": [way/522944939, way/522944938, way/522944936, way/369895189]
+  "run:Übungswiese Reith II": [way/522944939, way/522944938, way/522944936, way/369895189]
+ignore:
+  "run:26b": ski route 26b Kaser-Krin isn't in OpenStreetMap (the unnumbered "Kaser" ways continue 26a)
+  "run:75b": ski route 75b Zweitausender-Skiroute isn't in OpenStreetMap (only 74a, 75, 75a)
+  "lift:H12": conveyor H12 Schneekatze isn't in OpenStreetMap
+  "run:Übungswiese Aschau": no practice meadow is mapped at Aschau
+  "run:Übungswiese Kirchberg": no practice meadow is mapped at Kirchberg
+  "run:Verbindung - Trattalmmulde": no run in OpenStreetMap has this name
+  "run:Verbindung - Resterhöhe": no run in OpenStreetMap has this name
+  "run:Verbindung - Resterkogel": no run in OpenStreetMap has this name
+  "run:Verbindung - Hartkaser": no run in OpenStreetMap has this name

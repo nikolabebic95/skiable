@@ -1,0 +1,20 @@
+id: kitzbuehel
+name: KitzSki (Kitzbühel)
+country: AT
+website: https://www.kitzski.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.29, 47.27, 12.48, 47.485]
+center: [12.37, 47.42]
+zoom: 12
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# KitzSki is one area: Hahnenkamm, Kirchberg, Pengelstein, Jochberg, Pass Thurn/Resterhöhe and the Kitzbüheler Horn.
+ski_areas:
+  - relation/10938000
+# The JSON behind kitzski.at's lift status page (https://www.kitzski.at/en/current-info/kitz-lift-status.html):
+# every lift, piste and ski route of KitzSki in one response.
+status_sources:
+  - key: facilities
+    name: KitzSki lift & slope status (kitzski.at)
+    url: https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https%3A%2F%2Fsgm.kitzski.at&lang=en&region=kitzski&season=winter
+matching_last_verified: 2026-12-09
