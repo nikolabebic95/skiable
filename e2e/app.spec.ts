@@ -217,6 +217,13 @@ test.describe('map', () => {
     await expect(page.locator('#sheet .status-chip')).toHaveText('Open · closes in 20 min');
     await expect(page.locator('#sheet .hours')).toHaveText('Hours today: 08:30–16:00 (resort-wide)');
     await snap(page, info, 'closing-details');
+
+    // After closing, the pill shows the day's hours.
+    await page.clock.setFixedTime(Date.parse('2027-01-15T17:30:00+01:00'));
+    await page.reload();
+    await mapReady(page);
+    await expect(page.locator('#fresh')).toContainText('Lifts 08:30–16:00');
+    await expect(page.locator('#banners')).not.toContainText('Last lifts');
   });
 
   test('follow button centres the map on my position', async ({ page, context }, info) => {

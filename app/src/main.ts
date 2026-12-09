@@ -306,9 +306,9 @@ function renderStatusUI(): void {
   if (closing) {
     const line =
       closing.phase === 'before'
-        ? `Lifts open ${s!.hours!.reduce((a, h) => (h.opens < a ? h.opens : a), s!.hours![0].opens)}`
+        ? `Lifts open ${closing.opens}`
         : closing.phase === 'after'
-          ? 'Lifts closed for today'
+          ? `Lifts ${closing.opens}–${closing.closes}`
           : `Lifts close ${closing.closes} · ${duration(closing.minutesLeft)}`;
     label.append(el('span', { class: `hours-line${closing.phase === 'closing' ? ' closing' : ''}` }, line));
   }
@@ -550,7 +550,7 @@ window.addEventListener('offline', () => {
   renderStatusUI();
 });
 // Keeps "updated N min ago" and the closing-time line honest, and redraws the map when a lift's hours phase changes
-// (closing soon / closed for today). Never touches the network.
+// (closing soon / after closing). Never touches the network.
 setInterval(() => {
   if (document.visibilityState !== 'visible') return;
   if (currentHoursKey(Date.now()) !== lastHoursKey) drawSki();

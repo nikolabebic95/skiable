@@ -156,7 +156,7 @@ describe('operating hours', () => {
     expect(openChipText(h, 16 * 60)).toBe('Open today · until 16:00');
     expect(hoursText(h)).toBe('08:30–16:00 · last ascent 15:45');
     expect(hoursText({ ...h, last_ascent: '16:00' })).toBe('08:30–16:00');
-    expect(resortClosing(withHours([]), at('15:20'))).toEqual({ closes: '16:30', minutesLeft: 70, phase: 'open' });
+    expect(resortClosing(withHours([]), at('15:20'))).toEqual({ opens: '08:00', closes: '16:30', minutesLeft: 70, phase: 'open' });
     expect(resortClosing(withHours([]), at('16:05'))?.phase).toBe('closing');
     expect(resortClosing({ ...withHours([]), hours: undefined }, NOW)).toBeUndefined();
   });

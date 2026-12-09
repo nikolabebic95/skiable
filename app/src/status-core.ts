@@ -197,12 +197,12 @@ export function openChipText(h: Hours, minutes: number): string {
 }
 
 /** When the resort's last lifts close today (latest closing over its sectors), for the header and the banner. */
-export function resortClosing(status: ResortStatus | undefined, now: number): { closes: string; minutesLeft: number; phase: HoursPhase } | undefined {
+export function resortClosing(status: ResortStatus | undefined, now: number): { opens: string; closes: string; minutesLeft: number; phase: HoursPhase } | undefined {
   if (!status?.hours?.length || !hoursUsable(status, now)) return undefined;
   const { minutes } = localClock(now, status.timezone!);
   const opens = status.hours.reduce((a, h) => (toMin(h.opens) < toMin(a) ? h.opens : a), status.hours[0].opens);
   const closes = status.hours.reduce((a, h) => (toMin(h.closes) > toMin(a) ? h.closes : a), status.hours[0].closes);
-  return { closes, minutesLeft: toMin(closes) - minutes, phase: hoursPhase({ opens, closes }, minutes) };
+  return { opens, closes, minutesLeft: toMin(closes) - minutes, phase: hoursPhase({ opens, closes }, minutes) };
 }
 
 /** Changes only when some item's (or the resort's) hours phase changes, so the map is redrawn only then. */
