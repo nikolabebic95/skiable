@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
 import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { parseTimeRange } from '../../scripts/lib/hours.ts';
 
 // Source: https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-kopaonik (UTF-8).
 // The page has Drupal view tables headed by <h3>: "Instalacije" (lifts and attractions),
@@ -10,6 +11,7 @@ import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/ty
 //   "Da" (yes) -> open
 //   "Ne" (no)  -> closed
 //   anything else / empty -> unknown
+// Hours: column "Radno vreme" (td.views-field-field-radni-sati, "09:00 do 15:30"), filled only while running.
 
 const LIFT_TYPES = /sed$|^ski lift|gondola|pokretna traka|žičara|kabin/i;
 const EXCLUDED_RUNS = /nordijsk|trčanj|sank/i;
@@ -61,7 +63,8 @@ const adapter: StatusAdapter = {
       const type = cell(row, 'field-tip-icare');
       if (!name || !LIFT_TYPES.test(type)) continue; // snow park, bob, zipline, tubing, kids' park, ...
       const rawStatus = cell(row, 'field-u-funkciji');
-      items.push({ kind: 'lift', source_name: name, status: mapStatus(rawStatus), raw_status: rawStatus });
+      const hours = parseTimeRange(cell(row, 'field-radni-sati'));
+      items.push({ kind: 'lift', source_name: name, status: mapStatus(rawStatus), raw_status: rawStatus, ...(hours ? { hours } : {}) });
     }
 
     for (const row of findTable($, 'Ski staze').find('tbody tr').toArray().map((el) => $(el))) {
@@ -71,6 +74,8 @@ const adapter: StatusAdapter = {
       const item: SourceItem = { kind: 'run', source_name: name, status: mapStatus(rawStatus), raw_status: rawStatus, sector: name };
       const id = normalizeRunId(cell(row, 'field-oznaka'));
       if (id) item.source_id = id;
+      const hours = parseTimeRange(cell(row, 'field-radni-sati'));
+      if (hours) item.hours = hours;
       items.push(item);
     }
 

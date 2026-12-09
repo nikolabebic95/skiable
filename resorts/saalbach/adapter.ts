@@ -1,4 +1,5 @@
-import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import type { Hours, ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { parseTime, parseTimeRange } from '../../scripts/lib/hours.ts';
 
 // Source: the Intermaps JSON feed that also powers the official live page
 // https://www.saalbach.com/en/live-info/lifts-and-pistes. Shape (abridged):
@@ -13,6 +14,9 @@ import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/ty
 //   closed, in_preparation, preparation,
 //   prepared_later, out_of_order, ...      -> closed (anything matching /clos|prep|out_of/)
 //   unknown, missing or any other code     -> unknown
+//
+// Lift hours: popup.info "opening-hours-from"/"-to" when present, else the winter part of the free-text
+// searchdesc ("Operating hours winter: 08.30 am - 04.15 pm, 04.15 pm last ascent ... summer: ...").
 
 interface IntermapsPopup {
   'lynx-type'?: string;
@@ -20,6 +24,8 @@ interface IntermapsPopup {
   number?: string | null;
   subtitle?: string;
   status?: string;
+  info?: { 'opening-hours-from'?: string; 'opening-hours-to'?: string };
+  searchdesc?: string;
 }
 
 interface IntermapsItem {
@@ -27,6 +33,7 @@ interface IntermapsItem {
   number?: string | null;
   status?: string;
   subtitle?: string;
+  searchdesc?: string;
   popup?: IntermapsPopup;
 }
 
@@ -84,6 +91,23 @@ function rawStatus(it: IntermapsItem): string | undefined {
   return it.status ?? it.popup?.status ?? undefined;
 }
 
+const TIME_TEXT = String.raw`\d{1,2}[.:]\d{2}(?:\s*[ap]\.?\s?m\.?)?`;
+const WINTER = /winter\s*:?\s*(.*?)(?=operat\w*\s+hours\s+summer|summer|$)/is;
+const LAST_ASCENT = new RegExp(`(${TIME_TEXT})\\s*last ascent|last ascent\\s*:?\\s*(${TIME_TEXT})`, 'i');
+
+/** Structured popup.info hours when present, else the winter part of the free-text description
+ *  ("Operating hours winter: 08.30 am - 04.15 pm, 04.15 pm last ascent ... Operating hours summer: ..."). */
+function liftHours(it: IntermapsItem): Hours | undefined {
+  const info = it.popup?.info;
+  const structured = parseTimeRange(`${info?.['opening-hours-from'] ?? ''} - ${info?.['opening-hours-to'] ?? ''}`);
+  const winter = WINTER.exec(it.searchdesc ?? it.popup?.searchdesc ?? '')?.[1];
+  const hours = structured ?? parseTimeRange(winter);
+  if (!hours) return undefined;
+  const la = winter ? LAST_ASCENT.exec(winter) : null;
+  const lastAscent = la ? parseTime(la[1] ?? la[2]) : undefined;
+  return lastAscent && lastAscent >= hours.opens && lastAscent <= hours.closes ? { ...hours, last_ascent: lastAscent } : hours;
+}
+
 function parseLift(it: IntermapsItem): SourceItem | undefined {
   const title = it.popup?.title?.trim();
   if (!title || NON_SKI.test(it.popup?.subtitle ?? it.subtitle ?? '')) return undefined;
@@ -91,6 +115,7 @@ function parseLift(it: IntermapsItem): SourceItem | undefined {
   const code = m?.[1];
   const name = (m?.[2] ?? title).trim();
   const raw = rawStatus(it);
+  const hours = liftHours(it);
   return {
     kind: 'lift',
     source_name: name,
@@ -98,6 +123,7 @@ function parseLift(it: IntermapsItem): SourceItem | undefined {
     status: mapStatus(raw),
     raw_status: raw,
     ...(liftSector(code, name) ? { sector: liftSector(code, name) } : {}),
+    ...(hours ? { hours } : {}),
   };
 }
 

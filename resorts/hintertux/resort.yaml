@@ -1,6 +1,7 @@
 id: hintertux
 name: Hintertux Glacier
 country: AT
+timezone: Europe/Vienna
 website: https://www.hintertuxergletscher.at
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [11.635, 47.043, 11.70, 47.131]
@@ -20,3 +21,12 @@ status_sources:
     name: Intermaps (Hintertux Glacier)
     url: https://winter.intermaps.com/hintertuxer_gletscher/data?lang=en
 matching_last_verified: 2026-12-09
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Hintertuxer Gletscher – Betriebszeiten
+    url: https://www.hintertuxergletscher.at/de/informationen/service/betriebszeiten/
+  periods:
+    - opens: "08:15"
+      closes: "16:30"

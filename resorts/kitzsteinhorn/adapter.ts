@@ -1,4 +1,6 @@
-import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import * as cheerio from 'cheerio';
+import type { Hours, ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { hoursLookup, parseTime, parseTimeRange } from '../../scripts/lib/hours.ts';
 
 // Source: the Intermaps JSON feed behind the interactive map on kitzsteinhorn.at
 // (https://winter.intermaps.com/kitzsteinhorn). It covers Kitzsteinhorn and Maiskogel. Shape (abridged):
@@ -16,6 +18,9 @@ import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/ty
 // Sector: the feed has none, so it is derived. Maiskogel runs are numbered 30-49 on the
 // official piste map; Maiskogel lifts are recognised by name. The 3K K-onnection
 // (Maiskogel -> Langwied) is assigned to Maiskogel, where it starts.
+//
+// Hours (optional second source "hours"): the server-rendered hours-of-operation page lists each lift's hours
+// ("08:15 am - 04:45 pm") and often its last ascent ("last ascent 3:30 p.m."); matched to the feed's lifts by name.
 
 interface IntermapsItem {
   id?: string;
@@ -70,6 +75,22 @@ function parseItem(it: IntermapsItem, kind: 'run' | 'lift'): SourceItem | undefi
   };
 }
 
+/** The lift rows of https://www.kitzsteinhorn.at/en/service/information/hours-of-operation (div#collapse-<area>-lift). */
+function liftHours(html: string): [string, Hours][] {
+  const $ = cheerio.load(html);
+  const out: [string, Hours][] = [];
+  $('[id^="collapse-"][id$="-lift"] .live-status__table-body > .live-status__table-row').each((_, row) => {
+    const cells = $(row).children('div').toArray().map((d) => $(d).text().replace(/\s+/g, ' ').trim());
+    const h = parseTimeRange(cells[4]);
+    if (!cells[1] || !h) return;
+    // "last ascent 3:30 p.m."; other notes ("open again December 5 as a shuttle ...") are kept as the note.
+    const last = /last ascent/i.test(cells[5] ?? '') ? parseTime(cells[5]) : undefined;
+    const note = !last && cells[5] ? cells[5] : undefined;
+    out.push([cells[1], { ...h, ...(last ? { last_ascent: last } : {}), ...(note ? { note } : {}) }]);
+  });
+  return out;
+}
+
 const adapter: StatusAdapter = {
   parse(raw) {
     const body = raw.intermaps;
@@ -87,6 +108,13 @@ const adapter: StatusAdapter = {
     const runs = data.slopes.map((it) => parseItem(it, 'run')).filter((x): x is SourceItem => !!x);
     if (lifts.length === 0 || runs.length === 0) {
       throw new Error(`kitzsteinhorn: parsed ${lifts.length} lifts and ${runs.length} runs from intermaps; expected both > 0`);
+    }
+    if (raw.hours) {
+      const lookup = hoursLookup(liftHours(raw.hours));
+      for (const l of lifts) {
+        const h = lookup(l.source_name);
+        if (h) l.hours = h;
+      }
     }
     return [...runs, ...lifts];
   },

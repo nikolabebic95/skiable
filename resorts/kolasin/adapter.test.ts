@@ -50,3 +50,15 @@ describe('kolasin adapter', () => {
     expect(() => adapter.parse({}, config)).toThrow(/missing/);
   });
 });
+
+describe('kolasin hours', () => {
+  const hc = loadResortConfig('kolasin');
+  const hraw = loadFixtures('kolasin');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('reads the status tile\'s hours, not the office\'s', () => {
+    expect(adapter.hours!(hraw, hc)).toEqual([{ opens: '09:00', closes: '16:00' }]);
+  });
+});

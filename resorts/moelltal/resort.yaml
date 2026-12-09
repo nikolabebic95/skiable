@@ -1,6 +1,7 @@
 id: moelltal
 name: Mölltaler Gletscher
 country: AT
+timezone: Europe/Vienna
 website: https://www.moelltaler-gletscher.at
 # [west, south, east, north] incl. a small margin around the runs and lifts (and the funicular's
 # valley station in Innerfragant, south-east of the slopes)
@@ -24,3 +25,14 @@ status_sources:
     name: Mölltaler Gletscher slopes (moelltaler-gletscher.at)
     url: https://laravel.moelltaler-gletscher.at/api/molltaler/snehove-zjazdovky?lang=en
 matching_last_verified: 2026-12-09
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Mölltaler Gletscher – Öffnungszeiten
+    url: https://www.moelltaler-gletscher.at/gletscher/oeffnungszeiten
+  periods:
+    - from: "2026-11-06"
+      to: "2027-05-30"
+      opens: "08:00"
+      closes: "16:30"

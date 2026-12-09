@@ -1,6 +1,7 @@
 id: jahorina
 name: Jahorina
 country: BA
+timezone: Europe/Sarajevo
 website: https://www.oc-jahorina.com
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [18.55, 43.71, 18.60, 43.745]

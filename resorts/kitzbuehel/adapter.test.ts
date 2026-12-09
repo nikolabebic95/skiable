@@ -28,6 +28,12 @@ describe('kitzbuehel adapter', () => {
     expect(items.every((i) => i.status !== 'unknown')).toBe(true);
   });
 
+  it('reads per-lift operating hours', () => {
+    expect(lifts.find((l) => l.source_id === 'A1')?.hours).toEqual({ opens: '08:30', closes: '16:00' });
+    expect(lifts.find((l) => l.source_id === 'C1')?.hours).toEqual({ opens: '08:45', closes: '15:45' });
+    expect(lifts.filter((l) => l.hours)).toHaveLength(32);
+  });
+
   it('throws on unrecognised input', () => {
     expect(() => adapter.parse({}, config)).toThrow(/missing/);
     expect(() => adapter.parse({ facilities: '<html>' }, config)).toThrow(/not JSON/);

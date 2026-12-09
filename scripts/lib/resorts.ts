@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import type { MatchingOverrides, ResortConfig, StatusAdapter } from './types.ts';
 import { registry } from '../../resorts/registry.ts';
+import { validateHoursConfig } from './hours.ts';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const RESORTS_DIR = join(ROOT, 'resorts');
@@ -16,6 +17,8 @@ export function loadResortConfig(id: string): ResortConfig {
   const cfg = parseYaml(readFileSync(file, 'utf8')) as ResortConfig;
   if (cfg.id !== id) throw new Error(`${file}: id "${cfg.id}" does not match folder "${id}"`);
   cfg.matching_last_verified = String(cfg.matching_last_verified);
+  if (!cfg.timezone) throw new Error(`${file}: needs a timezone (IANA, e.g. Europe/Vienna)`);
+  if (cfg.hours) validateHoursConfig(cfg.hours, file);
   return cfg;
 }
 

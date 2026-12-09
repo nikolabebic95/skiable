@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { carryForward, withinInterval } from './fetch-status.ts';
-import type { ResortStatus } from './lib/types.ts';
+import { carryForward, resortHours, withinInterval } from './fetch-status.ts';
+import type { Hours, HoursPeriod, ResortConfig, ResortStatus, SourceItem, StatusAdapter } from './lib/types.ts';
 
 const zero = { total: 0, matched: 0, open: 0, closed: 0 };
 const status = (ok: boolean): ResortStatus => ({
@@ -23,6 +23,40 @@ describe('a failed status fetch', () => {
   it('has nothing to keep when there was no good status before', () => {
     expect(carryForward(null, 'x', 'y')).toBeNull();
     expect(carryForward(status(false), 'x', 'y')).toBeNull();
+  });
+});
+
+describe('resortHours', () => {
+  const config = { id: 'r', timezone: 'Europe/Vienna' } as ResortConfig;
+  const lift = (name: string, hours?: Hours): SourceItem => ({ kind: 'lift', source_name: name, status: 'open', ...(hours ? { hours } : {}) });
+  // 23:30 UTC on 14 Jan is already 15 Jan in Vienna.
+  const now = new Date('2025-01-14T23:30:00Z');
+  const adapter = (periods: HoursPeriod[]): StatusAdapter => ({ parse: () => [], hours: () => periods });
+
+  it('prefers the source, then resort.yaml, then the items, picking the periods for the local date', () => {
+    const src = adapter([{ opens: '09:00', closes: '16:00', from: '2025-01-15' }, { opens: '08:00', closes: '17:00', to: '2025-01-14' }]);
+    expect(resortHours(config, src, {}, [], now)).toEqual({ hours: [{ opens: '09:00', closes: '16:00' }], hours_basis: 'source' });
+    const withConfig = { ...config, hours: { source: { name: 'n', url: 'u' }, periods: [{ opens: '08:30', closes: '16:30' }] } };
+    expect(resortHours(withConfig, adapter([]), {}, [], now)).toMatchObject({ hours_basis: 'config', hours: [{ opens: '08:30' }] });
+    const items = [lift('A', { opens: '08:30', closes: '16:00' }), lift('B', { opens: '09:00', closes: '16:30' })];
+    expect(resortHours(config, { parse: () => [] }, {}, items, now)).toEqual({ hours: [{ opens: '08:30', closes: '16:30' }], hours_basis: 'derived' });
+    expect(resortHours(config, { parse: () => [] }, {}, [lift('A')], now)).toEqual({});
+  });
+
+  it('gives item-specific periods to the matching items only', () => {
+    const items = [lift('Millennium-Express Sektion I'), lift('Other'), lift('Own', { opens: '07:00', closes: '15:00' })];
+    const src = adapter([
+      { opens: '09:00', closes: '16:00' },
+      { opens: '08:30', closes: '16:30', item: 'Millennium-Express' },
+      { opens: '06:00', closes: '18:00', item: 'Own' },
+    ]);
+    expect(resortHours(config, src, {}, items, now).hours).toEqual([{ opens: '09:00', closes: '16:00' }]);
+    expect(items.map((i) => i.hours?.closes)).toEqual(['16:30', undefined, '15:00']);
+  });
+
+  it('only warns when the adapter cannot read hours', () => {
+    const broken: StatusAdapter = { parse: () => [], hours: () => { throw new Error('boom'); } };
+    expect(resortHours(config, broken, {}, [], now)).toEqual({});
   });
 });
 

@@ -1,6 +1,7 @@
 id: kopaonik
 name: Kopaonik
 country: RS
+timezone: Europe/Belgrade
 website: https://www.skijalistasrbije.rs
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [20.78, 43.255, 20.89, 43.335]

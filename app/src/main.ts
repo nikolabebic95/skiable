@@ -6,7 +6,27 @@ import type { StyleSpecification } from 'maplibre-gl';
 import type { ResortIndexEntry } from '../../scripts/lib/types.ts';
 import './styles.css';
 import { BASE_STYLE_URL, buildStyle, FALLBACK_BASE, TAP_LAYERS, TERRAIN_MAXZOOM, TERRAIN_TILES } from './mapstyle.ts';
-import { ago, annotate, freshness, itemsForFeature, featureStatus, mergeResorts, type ResortStatus, type SkiCollection } from './status-core.ts';
+import {
+  ago,
+  annotate,
+  duration,
+  featureHours,
+  freshness,
+  hoursKey,
+  hoursPhase,
+  hoursText,
+  hoursUsable,
+  itemsForFeature,
+  featureStatus,
+  effectiveHours,
+  LAST_LIFTS_BANNER_MIN,
+  localClock,
+  mergeResorts,
+  openChipText,
+  resortClosing,
+  type ResortStatus,
+  type SkiCollection,
+} from './status-core.ts';
 import { cachedStatus, loadStatus } from './status.ts';
 import { currentFix, distanceKm, enableCompass, fixGeoJSON, needsCompassPermission, onFix, startGps, type Fix } from './gps.ts';
 import { closeSheet, el, openSheet, setBanners, toast, type BannerLevel } from './ui.ts';
@@ -126,10 +146,12 @@ function drawSki(): void {
   // Not map.isStyleLoaded(): that stays false while any tile source is still loading.
   const loaded = state.resorts.filter((r) => state.data[r.id]);
   if (!loaded.length) return;
+  const now = Date.now();
+  lastHoursKey = currentHoursKey(now);
   const merged = (kind: 'runs' | 'lifts') =>
     mergeResorts(
       loaded.map((r) => {
-        const fc = annotate(state.data[r.id][kind], state.statuses[r.id]);
+        const fc = annotate(state.data[r.id][kind], state.statuses[r.id], now);
         return { resort: r.id, fc: { ...fc, features: fc.features.map((f) => ({ ...f, properties: { ...f.properties, conv: r.run_convention } })) } };
       }),
     );
@@ -138,6 +160,12 @@ function drawSki(): void {
   source('runs')?.setData(state.runs as GeoJSON.FeatureCollection);
   source('lifts')?.setData(state.lifts as GeoJSON.FeatureCollection);
   source('lift-stations')?.setData(stations(state.lifts));
+}
+
+/** Operating-hours phases of every resort: the map only needs redrawing when this changes. */
+let lastHoursKey = '';
+function currentHoursKey(now: number): string {
+  return state.resorts.map((r) => hoursKey(state.statuses[r.id], now)).join('|');
 }
 
 function drawMe(fix: Fix | undefined): void {
@@ -272,8 +300,19 @@ function renderStatusUI(): void {
       : f === 'unavailable'
         ? 'Status unavailable'
         : `Status updated ${ago(s!.fetched_at)}`;
-  label.textContent = text;
-  label.className = `pill fresh ${f === 'fresh' && !state.offline ? 'ok' : f === 'stale' || state.offline ? 'warn' : 'bad'}`;
+  // Today's closing time of the resort in view, as a second line (the first then drops "Status" to fit a phone).
+  const closing = state.resort && s?.ok ? resortClosing(s, Date.now()) : undefined;
+  label.replaceChildren(el('span', {}, closing ? text.replace(/^Status updated/, 'Updated') : text));
+  if (closing) {
+    const line =
+      closing.phase === 'before'
+        ? `Lifts open ${s!.hours!.reduce((a, h) => (h.opens < a ? h.opens : a), s!.hours![0].opens)}`
+        : closing.phase === 'after'
+          ? 'Lifts closed for today'
+          : `Lifts close ${closing.closes} · ${duration(closing.minutesLeft)}`;
+    label.append(el('span', { class: `hours-line${closing.phase === 'closing' ? ' closing' : ''}` }, line));
+  }
+  label.className = `pill fresh ${f === 'fresh' && !state.offline ? 'ok' : f === 'stale' || state.offline ? 'warn' : 'bad'}${closing ? ' with-hours' : ''}`;
   if (s && s.ok) {
     const r = s.counts.runs, l = s.counts.lifts;
     label.title = `${r.open}/${r.total} runs and ${l.open}/${l.total} lifts open`;
@@ -285,6 +324,9 @@ function renderStatusUI(): void {
   if (state.resort && f === 'unavailable') banners.push({ level: 'error', text: `Live status for ${state.resort.name} is unavailable right now (the resort's website didn't answer). Its runs and lifts are shown grey.` });
   else if (state.resort && s?.ok && s.failed_at && !state.offline) banners.push({ level: 'warn', text: `Couldn't reach ${state.resort.name}'s website ${ago(s.failed_at)} — showing the last known status, from ${ago(s.fetched_at)}.` });
   else if (state.resort && (f === 'stale' || f === 'expired') && !state.offline) banners.push({ level: 'warn', text: `Status is ${ago(s!.fetched_at).replace(' ago', '')} old — may be out of date.` });
+  if (closing && closing.phase === 'closing' && closing.minutesLeft <= LAST_LIFTS_BANNER_MIN) {
+    banners.push({ level: 'warn', text: `Last lifts close at ${closing.closes} (in ${duration(closing.minutesLeft)}) — plan your way down.` });
+  }
   setBanners(banners);
 }
 
@@ -317,16 +359,35 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
   const items = itemsForFeature(osm, usable);
   const title = (p.label as string) || (isLift ? 'Unnamed lift' : 'Unnamed run');
   const kind = isLift ? String(p.liftType ?? 'lift').replace(/_/g, ' ') : String(p.difficulty ?? 'run');
+  // Today's hours (only when the status is from today, in the resort's timezone).
+  const now = Date.now();
+  const today = usable && hoursUsable(usable, now) ? usable : undefined;
+  const fh = today && featureHours(osm, today);
+  const minutes = today && localClock(now, today.timezone!).minutes;
+  const phase = fh && minutes !== undefined ? hoursPhase(fh.hours, minutes) : undefined;
+  const chipPhase = st === 'open' && phase === 'closing' ? phase : undefined;
+  const chipText = st === 'open' && fh && minutes !== undefined ? openChipText(fh.hours, minutes) : STATUS_TEXT[st];
+  const ownHours = (it: (typeof items)[number]) => (today && items.length > 1 && it.hours ? ` · ${hoursText(effectiveHours(it, today)!.hours)}` : '');
   openSheet(
     title,
-    el('p', { class: `status-chip ${st}` }, STATUS_TEXT[st]),
+    el('p', { class: `status-chip ${st}${chipPhase ? ` ${chipPhase}` : ''}` }, chipText),
     el('p', { class: 'muted' }, resort ? `${kind} · ${resort.name}` : kind),
+    fh
+      ? el(
+          'p',
+          { class: 'hours' },
+          el('strong', {}, 'Hours today: '),
+          hoursText(fh.hours),
+          fh.resortWide ? el('span', { class: 'muted small' }, ' (resort-wide)') : null,
+          fh.hours.note ? el('span', { class: 'muted small' }, ` — ${fh.hours.note}`) : null,
+        )
+      : null,
     items.length
       ? el(
           'div',
           {},
           el('h3', {}, items.length > 1 ? 'Resort reports' : 'Resort reports it as'),
-          el('ul', { class: 'items' }, ...items.map((it) => el('li', {}, el('strong', {}, it.source_name), ` — ${STATUS_TEXT[it.status]}${it.sector ? ` (${it.sector})` : ''}`, it.basis ? el('span', { class: 'muted small' }, ` · ${it.basis}`) : null))),
+          el('ul', { class: 'items' }, ...items.map((it) => el('li', {}, el('strong', {}, it.source_name), ` — ${STATUS_TEXT[it.status]}${it.sector ? ` (${it.sector})` : ''}${ownHours(it)}`, it.basis ? el('span', { class: 'muted small' }, ` · ${it.basis}`) : null))),
         )
       : el('p', {}, s?.ok ? "The resort's status page doesn't list this one (or it couldn't be matched), so its status is unknown." : 'No live status available.'),
     s && el('p', { class: 'muted' }, `Last update: ${new Date(s.fetched_at).toLocaleString()} (${ago(s.fetched_at)})`),
@@ -488,9 +549,12 @@ window.addEventListener('offline', () => {
   state.offline = true;
   renderStatusUI();
 });
-// Keeps "updated N min ago" honest. Only rewrites a label; never touches the network.
+// Keeps "updated N min ago" and the closing-time line honest, and redraws the map when a lift's hours phase changes
+// (closing soon / closed for today). Never touches the network.
 setInterval(() => {
-  if (document.visibilityState === 'visible') renderStatusUI();
+  if (document.visibilityState !== 'visible') return;
+  if (currentHoursKey(Date.now()) !== lastHoursKey) drawSki();
+  renderStatusUI();
 }, 30_000);
 
 async function boot(): Promise<void> {

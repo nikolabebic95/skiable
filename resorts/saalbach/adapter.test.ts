@@ -49,3 +49,17 @@ describe('saalbach adapter', () => {
     expect(() => adapter.parse({}, config)).toThrow(/missing/);
   });
 });
+
+describe('saalbach hours', () => {
+  const hc = loadResortConfig('saalbach');
+  const hraw = loadFixtures('saalbach');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('reads lift hours with the last ascent from the popup or the description', () => {
+    expect(hours('12er KOGEL I')).toEqual({ opens: '08:30', closes: '16:15' });
+    expect(hours('Asitz cable car I')).toEqual({ opens: '08:00', closes: '16:15', last_ascent: '16:15' });
+    expect(withHours('lift')).toBe(24);
+  });
+});

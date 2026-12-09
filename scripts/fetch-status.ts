@@ -14,10 +14,11 @@ import { join } from 'node:path';
 import { cliResorts, loadResort, PUBLIC_DIR, resortIds, RUNS_DIR } from './lib/resorts.ts';
 import { extensionFor, fetchSource, type FetchResult } from './lib/http.ts';
 import { indexByOsm, matchItems, reportToMarkdown, type MapFeature, type MatchReport } from './lib/match.ts';
-import type { ResortStatus, StatusEntry } from './lib/types.ts';
+import type { HoursPeriod, RawResponses, ResortConfig, ResortStatus, SourceItem, StatusAdapter, StatusEntry } from './lib/types.ts';
 import { isMain } from './lib/cli.ts';
 import { loadFixtures } from './lib/fixtures.ts';
-import { loadSchedule, scheduledItems, withSchedule } from './lib/schedule.ts';
+import { loadSchedule, localDate, scheduledItems, withSchedule } from './lib/schedule.ts';
+import { applyItemHours, derivedHours, hoursOn } from './lib/hours.ts';
 
 export function loadMapFeatures(id: string): MapFeature[] {
   const out: MapFeature[] = [];
@@ -73,6 +74,36 @@ export function withinInterval(prev: ResortStatus | null, minutes: number | unde
   return now - Date.parse(prev.fetched_at) < (minutes - 5) * 60_000;
 }
 
+/**
+ * Today's resort-wide hours (in the resort's timezone): what the status source publishes, else resort.yaml's
+ * hand-maintained hours, else the earliest opening and latest closing of the items' own hours. Hours are
+ * supplementary, so a parser that can't read them only warns.
+ */
+export function resortHours(
+  config: ResortConfig,
+  adapter: StatusAdapter,
+  raw: RawResponses,
+  items: SourceItem[],
+  now: Date,
+): Pick<ResortStatus, 'hours' | 'hours_basis'> {
+  const today = localDate(now, config.timezone);
+  let live: HoursPeriod[] = [];
+  try {
+    live = adapter.hours?.(raw, config) ?? [];
+  } catch (e) {
+    console.warn(`${config.id}: could not read hours: ${(e as Error).message}`);
+  }
+  // Item-specific periods fill in items that have no hours of their own (so they must run before derivedHours).
+  applyItemHours(items, live, today);
+  if (config.hours) applyItemHours(items, config.hours.periods, today);
+  const fromSource = hoursOn(live, today);
+  if (fromSource.length) return { hours: fromSource, hours_basis: 'source' };
+  const fromConfig = config.hours ? hoursOn(config.hours.periods, today) : [];
+  if (fromConfig.length) return { hours: fromConfig, hours_basis: 'config' };
+  const derived = derivedHours(items);
+  return derived ? { hours: [derived], hours_basis: 'derived' } : {};
+}
+
 function emptyCounts(): ResortStatus['counts'] {
   return { runs: { total: 0, matched: 0, open: 0, closed: 0 }, lifts: { total: 0, matched: 0, open: 0, closed: 0 } };
 }
@@ -119,15 +150,21 @@ export async function fetchStatus(ids: string[], opts: { matchReport?: boolean; 
       for (const src of opts.fixtures ? [] : config.status_sources) {
         const key = `${src.method ?? 'GET'} ${src.url} ${src.body ?? ''}`;
         if (!fetched.has(key)) fetched.set(key, fetchSource(src));
-        const res = await fetched.get(key)!;
-        writeFileSync(join(dir, `${src.key}.${extensionFor(res.contentType, res.body)}`), res.body);
-        if (res.status >= 400) throw new Error(`${src.name}: HTTP ${res.status}`);
-        raw[src.key] = res.body;
+        try {
+          const res = await fetched.get(key)!;
+          writeFileSync(join(dir, `${src.key}.${extensionFor(res.contentType, res.body)}`), res.body);
+          if (res.status >= 400) throw new Error(`${src.name}: HTTP ${res.status}`);
+          raw[src.key] = res.body;
+        } catch (e) {
+          if (!src.optional) throw e;
+          console.warn(`${id}: optional source ${src.name} failed, continuing without it: ${(e as Error).message}`);
+        }
       }
       if (!config.status_sources.length) throw new Error('no status_sources configured');
       const schedule = loadSchedule(id);
       const items = schedule ? withSchedule(adapter.parse(raw, config), scheduledItems(schedule, new Date(fetchedAt))) : adapter.parse(raw, config);
       writeFileSync(join(dir, 'normalized.json'), JSON.stringify(items, null, 1));
+      const hours = resortHours(config, adapter, raw, items, new Date(fetchedAt));
 
       const prev = await previousReport(id);
       const { entries, report } = matchItems(id, items, loadMapFeatures(id), overrides, prev);
@@ -144,7 +181,13 @@ export async function fetchStatus(ids: string[], opts: { matchReport?: boolean; 
         ok: true,
         fetched_at: fetchedAt,
         ...(config.min_interval_minutes ? { refresh_minutes: config.min_interval_minutes } : {}),
-        source: [...config.status_sources.map((s) => ({ name: s.name, url: s.url })), ...(schedule ? [schedule.source] : [])],
+        timezone: config.timezone,
+        ...hours,
+        source: [
+          ...config.status_sources.map((s) => ({ name: s.name, url: s.url })),
+          ...(schedule ? [schedule.source] : []),
+          ...(hours.hours_basis === 'config' ? [config.hours!.source] : []),
+        ],
         counts: countEntries(entries),
         items: entries,
         by_osm: indexByOsm(entries),

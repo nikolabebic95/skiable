@@ -1,6 +1,7 @@
 id: valdifassa
 name: Val di Fassa / Carezza
 country: IT
+timezone: Europe/Rome
 website: https://www.fassa.com
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [11.55, 46.39, 11.84, 46.52]

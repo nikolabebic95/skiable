@@ -32,3 +32,16 @@ describe('altabadia adapter', () => {
     expect(() => adapter.parse({ ...raw, lifts_more: short }, config)).toThrow(/page says 54/);
   });
 });
+
+describe('altabadia hours', () => {
+  const hc = loadResortConfig('altabadia');
+  const hraw = loadFixtures('altabadia');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('reads every lift\'s hours', () => {
+    expect(hours('Falzarego - Lagazuoi')).toEqual({ opens: '09:00', closes: '16:30' });
+    expect(withHours('lift')).toBe(54);
+  });
+});

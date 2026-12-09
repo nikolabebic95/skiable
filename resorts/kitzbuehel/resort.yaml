@@ -1,6 +1,7 @@
 id: kitzbuehel
 name: KitzSki (Kitzbühel)
 country: AT
+timezone: Europe/Vienna
 website: https://www.kitzski.at
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [12.29, 47.27, 12.48, 47.485]

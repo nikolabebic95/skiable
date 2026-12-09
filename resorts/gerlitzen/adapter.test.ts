@@ -35,3 +35,25 @@ describe('gerlitzen adapter', () => {
     expect(() => adapter.parse({ intermaps: '{"lifts":[],"slopes":[]}' }, config)).toThrow(/expected both/);
   });
 });
+
+describe('gerlitzen hours', () => {
+  const hc = loadResortConfig('gerlitzen');
+  const hraw = loadFixtures('gerlitzen');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('matches the hours page\'s six main lifts by name and dates the resort hours by the season', () => {
+    expect(hours('A Kanzelbahn I')).toEqual({ opens: '07:55', closes: '16:30' });
+    expect(hours('B 10er Kanzelbahn II')).toEqual({ opens: '08:10', closes: '16:00' });
+    expect(hours('Klösterlebahn II')).toEqual({ opens: '08:40', closes: '16:00' });
+    expect(hours('Wörthersee 6er Family Jet')).toEqual({ opens: '08:25', closes: '16:00' });
+    expect(hours('Wörthersee 4er-Freeride-Jet')).toBeUndefined();
+    expect(withHours('lift')).toBe(6);
+    expect(adapter.hours!(hraw, hc)).toEqual([{ opens: '07:55', closes: '16:30', from: '2026-11-28', to: '2027-04-04' }]);
+  });
+
+  it('works without the hours page', () => {
+    expect(adapter.parse({ intermaps: hraw.intermaps }, hc).some((i) => i.hours)).toBe(false);
+  });
+});

@@ -58,3 +58,22 @@ describe('pitztal adapter', () => {
     expect(() => adapter.parse({ official: page('', '') }, config)).toThrow(/expected both/);
   });
 });
+
+describe('pitztal hours', () => {
+  const hc = loadResortConfig('pitztal');
+  const hraw = loadFixtures('pitztal');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('reads each lift\'s hours and the winter seasons of both areas', () => {
+    expect(hours('Gletscherexpress')).toEqual({ opens: '08:40', closes: '16:20' });
+    expect(hours('Wildspitzbahn')).toEqual({ opens: '09:00', closes: '15:45' });
+    expect(withHours('lift')).toBe(11);
+    expect(withHours('run')).toBe(0);
+    expect(adapter.hours!(hraw, hc)).toEqual([
+      { opens: '08:40', closes: '16:20', from: '2026-09-26', to: '2027-05-02', sector: 'Pitztal Glacier' },
+      { opens: '08:30', closes: '16:00', from: '2026-12-12', to: '2027-04-04', sector: 'Rifflsee' },
+    ]);
+  });
+});

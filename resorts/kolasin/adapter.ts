@@ -1,4 +1,5 @@
 import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { parseTimeRange } from '../../scripts/lib/hours.ts';
 
 // Source: https://skijalista.me/ski-info, the official Kolašin 1600 page of the operator "Skijališta Crne Gore".
 // It is a Next.js page; its React Server Components payload (self.__next_f.push([1, "<chunk>"]) scripts) contains
@@ -9,6 +10,8 @@ import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/ty
 //
 // When nothing has been entered for the current day yet, the page shows the last entered day's status with the
 // banner "Podaci za danas još nisu uneseni, prikazano je stanje zabilježeno <date>." That date becomes the basis.
+//
+// Hours: the status tile's "Radno vrijeme 09:00 – 16:00" (resort-wide).
 
 interface Trail {
   id: string;
@@ -64,6 +67,12 @@ function parseLifts(html: string): Lift[] {
 }
 
 const adapter: StatusAdapter = {
+  hours(raw) {
+    // "Radno vrijeme 09:00 – 16:00" in the status tile; the contact block's "Radno vrijeme (administracija)" is office hours.
+    const m = /Radno vrijeme(?!\s*\(administracija)(?:<!-- -->|\s)*(\d{1,2}[:.]\d{2}\s*[–—-]\s*\d{1,2}[:.]\d{2})/.exec(raw.skiinfo ?? '');
+    const h = parseTimeRange(m?.[1]);
+    return h ? [h] : [];
+  },
   parse(raw) {
     const html = raw.skiinfo;
     if (!html) throw new Error('kolasin: missing raw response "skiinfo"');

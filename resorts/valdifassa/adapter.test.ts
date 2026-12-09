@@ -31,3 +31,17 @@ describe('valdifassa adapter', () => {
     expect(() => adapter.parse({ ...raw, buffaure: '<table><tr><th>Queue</th></tr></table>' }, config)).toThrow(/no lift table on the "buffaure" page/);
   });
 });
+
+describe('valdifassa hours', () => {
+  const hc = loadResortConfig('valdifassa');
+  const hraw = loadFixtures('valdifassa');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('reads lift hours and gives each run the widest hours of the lifts serving it', () => {
+    expect(hours('Col dei Rossi')).toEqual({ opens: '08:30', closes: '16:40' });
+    expect(withHours('lift')).toBe(54);
+    expect(withHours('run')).toBe(91);
+  });
+});

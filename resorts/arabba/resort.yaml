@@ -1,6 +1,7 @@
 id: arabba
 name: Arabba / Marmolada
 country: IT
+timezone: Europe/Rome
 website: https://www.arabba.it
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [11.80, 46.41, 11.97, 46.53]

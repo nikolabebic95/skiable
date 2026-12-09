@@ -40,3 +40,21 @@ describe('nassfeld adapter', () => {
     expect(() => adapter.parse({ lifts: '<html></html>', slopes: raw.slopes }, config)).toThrow(/allLift/);
   });
 });
+
+describe('nassfeld hours', () => {
+  const hc = loadResortConfig('nassfeld');
+  const hraw = loadFixtures('nassfeld');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('reads the dated resort hours, the Millennium-Express\'s own and Christmas Eve', () => {
+    expect(adapter.hours!(hraw, hc)).toEqual([
+      { opens: '09:00', closes: '16:00', from: '2026-12-04', to: '2027-02-28' },
+      { opens: '08:30', closes: '16:00', from: '2027-03-01', to: '2027-04-04' },
+      { opens: '08:30', closes: '16:30', from: '2026-12-04', to: '2027-02-28', item: 'Millennium-Express' },
+      { opens: '08:00', closes: '16:30', from: '2027-03-01', to: '2027-04-04', item: 'Millennium-Express' },
+      { opens: '09:00', closes: '15:00', from: '2026-12-24', to: '2026-12-24' },
+    ]);
+  });
+});

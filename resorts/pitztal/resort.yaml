@@ -1,6 +1,7 @@
 id: pitztal
 name: Pitztal Glacier & Rifflsee
 country: AT
+timezone: Europe/Vienna
 website: https://www.pitztaler-gletscher.at
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [10.825, 46.90, 10.92, 46.98]

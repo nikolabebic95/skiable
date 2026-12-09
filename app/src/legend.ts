@@ -1,16 +1,16 @@
 import { el, openSheet } from './ui.ts';
-import { CLOSED_COLOUR, CLOSED_OPACITY, LIFT_COLOUR, RUN_COLOURS, UNKNOWN_COLOUR } from './mapstyle.ts';
+import { CLOSED_COLOUR, CLOSED_OPACITY, CLOSING_COLOUR, LIFT_COLOUR, RUN_COLOURS, UNKNOWN_COLOUR } from './mapstyle.ts';
 
 const dashes = (colour: string, on: number, off: number) => `repeating-linear-gradient(90deg,${colour} 0 ${on}px,transparent ${on}px ${on + off}px)`;
 
-function swatch(colour: string, opts: { closed?: boolean; dashed?: boolean; thin?: boolean } = {}): HTMLElement {
+function swatch(colour: string, opts: { closed?: boolean; dashed?: boolean; thin?: boolean; closing?: boolean } = {}): HTMLElement {
   // Closed: thin, faint dashes with no white halo, like on the map.
   if (opts.closed) {
     return el('span', { class: 'swatch' }, el('span', { style: `background:${dashes(colour, 5, 5)};opacity:${CLOSED_OPACITY};height:3px` }));
   }
   return el(
     'span',
-    { class: 'swatch', style: 'background:#fff' },
+    { class: 'swatch', style: `background:${opts.closing ? dashes(CLOSING_COLOUR, 8, 8) : '#fff'}` },
     el('span', { style: `background:${opts.dashed ? dashes(colour, 6, 6) : colour};${opts.thin ? 'height:4px' : ''}` }),
   );
 }
@@ -31,6 +31,7 @@ export function showLegend(): void {
       row(swatch(RUN_COLOURS.red, { closed: true }), 'Closed run: faint thin dashes in its colour'),
       row(swatch(CLOSED_COLOUR, { closed: true }), 'Closed lift: faint thin grey dashes'),
       row(swatch(UNKNOWN_COLOUR, { thin: true }), 'Light grey: status unknown — not confirmed open'),
+      row(swatch(LIFT_COLOUR, { closing: true }), 'Amber dashed halo: open, but closes within 45 min (where the resort publishes hours)'),
     ),
   );
 }

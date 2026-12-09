@@ -17,6 +17,34 @@ export interface SourceItem {
   sector?: string;
   /** Why this status, when it isn't live (e.g. "by season dates, …"); shown in the app. */
   basis?: string;
+  /** Today's operating hours of this item, when the source publishes them per item. */
+  hours?: Hours;
+}
+
+/** Operating hours in the resort's local time, "HH:MM" (24 h). */
+export interface Hours {
+  opens: string;
+  closes: string;
+  /** Last ride up, "HH:MM", when published separately from the closing time. */
+  last_ascent?: string;
+  note?: string;
+}
+
+/** Hours that apply on a range of dates (inclusive, YYYY-MM-DD; open-ended when absent), optionally only to a sector
+ *  or to one item. */
+export interface HoursPeriod extends Hours {
+  from?: string;
+  to?: string;
+  /** Matches SourceItem.sector; absent means the whole resort. */
+  sector?: string;
+  /** Matches one item's source_name (or source_id): these hours are that item's own, not resort-wide. */
+  item?: string;
+}
+
+/** Hand-maintained resort-wide hours in resort.yaml, for resorts whose status source doesn't publish them. */
+export interface HoursConfig {
+  source: { name: string; url: string };
+  periods: HoursPeriod[];
 }
 
 /** A status source declared in resort.yaml. */
@@ -34,6 +62,8 @@ export interface StatusSourceConfig {
   paginate?: { from: number; more_marker: string; max_pages: number };
   /** The host's robots.txt Crawl-delay: requests to this host are spaced at least this far apart, across resorts. */
   crawl_delay_seconds?: number;
+  /** Supplementary source (e.g. an operating-hours page): when it fails, the adapter simply doesn't get it. */
+  optional?: boolean;
 }
 
 /** Raw responses keyed by StatusSourceConfig.key. */
@@ -42,6 +72,8 @@ export type RawResponses = Record<string, string>;
 export interface StatusAdapter {
   /** Pure function: raw responses -> normalized items. Must not do I/O. */
   parse(raw: RawResponses, config: ResortConfig): SourceItem[];
+  /** Resort-wide operating hours the source publishes (pure, like parse); fetch-status picks today's. */
+  hours?(raw: RawResponses, config: ResortConfig): HoursPeriod[];
 }
 
 export interface ResortConfig {
@@ -62,6 +94,10 @@ export interface ResortConfig {
   run_convention: 'europe' | 'north_america' | 'japan';
   matching_last_verified: string;
   website?: string;
+  /** IANA timezone the resort's hours are in, e.g. "Europe/Vienna". */
+  timezone: string;
+  /** Resort-wide hours when the status source doesn't publish them. */
+  hours?: HoursConfig;
 }
 
 /** Hand overrides in matching.yaml. Keys are "<kind>:<source_id or source_name>". */
@@ -80,6 +116,7 @@ export interface StatusEntry {
   status: ItemStatus;
   sector?: string;
   basis?: string;
+  hours?: Hours;
   /** OSM ids this item was joined to (empty when unmatched). */
   osm_ids: string[];
   match: 'override' | 'ref' | 'name' | 'fuzzy' | 'ignored' | 'none';
@@ -95,6 +132,12 @@ export interface ResortStatus {
   failed_at?: string;
   /** The resort's min_interval_minutes, so the app doesn't call a deliberately slower refresh stale. */
   refresh_minutes?: number;
+  /** The resort's IANA timezone; hours are local times there. */
+  timezone?: string;
+  /** Resort-wide hours for the day of fetched_at (one per sector when they differ). */
+  hours?: (Hours & { sector?: string })[];
+  /** Where `hours` came from: the status source, resort.yaml, or derived from the items' own hours (earliest–latest). */
+  hours_basis?: 'source' | 'config' | 'derived';
   counts: {
     runs: { total: number; matched: number; open: number; closed: number };
     lifts: { total: number; matched: number; open: number; closed: number };

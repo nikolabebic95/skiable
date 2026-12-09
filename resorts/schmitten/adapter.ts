@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
 import type { ItemKind, ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { parseTimeRange } from '../../scripts/lib/hours.ts';
 
 // Source: the official "Open facilities" page of Schmittenbahnen AG (server-rendered HTML),
 // https://www.schmitten.at/en/Winter-on-the-mountain/Skiing/Open-slopes-facilities
@@ -8,7 +9,8 @@ import type { ItemKind, ItemStatus, SourceItem, StatusAdapter } from '../../scri
 //   "Pistes"     -> runs,  rows like "1 Breiteckpiste, open from 4. December" (number + name + optional note;
 //                   the note is moved into raw_status). Some runs appear twice (separate segments).
 //   "Highlights" -> Nightslope, Snowpark, Kidsslope, winter hiking, cross-country, ... (ignored)
-// Each row's first cell (.state-icon-container) holds the status icon.
+// Each row's first cell (.state-icon-container) holds the status icon. Lift rows end with a cell like
+// "planned: 11 December 2026 - 29 March 2027<br>8.30 am - 5.00 pm"; the time range is read as the hours.
 //
 // Status mapping (classes of the status icon, per the page's own legend):
 //   icon-status-offen (text-success)               -> open
@@ -52,6 +54,7 @@ function parseTable($: cheerio.CheerioAPI, pane: cheerio.Cheerio<any>, kind: Ite
     const id = m?.[1];
     const classes = (icon.attr('class') ?? '').split(/\s+/).filter(Boolean);
     const raw = [classes.filter((c) => !GENERIC_CLASSES.has(c)).join(' '), note].filter(Boolean).join('; ');
+    const hours = parseTimeRange(cells.slice(2).text().replace(/\s+/g, ' '));
     items.push({
       kind,
       // Lifts: the number is a code, the name is what OSM uses. Runs: keep the full label.
@@ -59,6 +62,7 @@ function parseTable($: cheerio.CheerioAPI, pane: cheerio.Cheerio<any>, kind: Ite
       ...(id ? { source_id: id } : {}),
       status: mapStatus(classes),
       raw_status: raw,
+      ...(hours ? { hours } : {}),
     });
   });
   return items;

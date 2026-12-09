@@ -1,6 +1,7 @@
 id: stubai
 name: Stubai Glacier (Stubaier Gletscher)
 country: AT
+timezone: Europe/Vienna
 website: https://www.stubaier-gletscher.com
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [11.08, 46.96, 11.175, 47.023]
@@ -19,3 +20,13 @@ status_sources:
     name: Intermaps (Stubai Glacier)
     url: https://winter.intermaps.com/stubaier_gletscher/data?lang=en
 matching_last_verified: 2026-12-09
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Stubaier Gletscher – opening hours
+    url: https://www.stubaier-gletscher.com/en/ski-area/opening-hours/
+  periods:
+    - opens: "08:30"
+      closes: "16:30"
+      note: last ride 16:15

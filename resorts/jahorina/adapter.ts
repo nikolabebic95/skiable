@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
-import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import type { Hours, ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { parseTimeRange } from '../../scripts/lib/hours.ts';
 
 // Source: https://www.oc-jahorina.com/ski-info/ (UTF-8, WordPress plugin "oc-jahorina-dnevni-info"), fetched with
 // Accept-Language: sr so it isn't redirected to the English page /en/ski-info/.
@@ -11,6 +12,8 @@ import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/ty
 //   oc-dsi-on  ("Radi" / "Otvorena") -> open
 //   oc-dsi-off ("Ne radi" / "Zatvorena") -> closed
 //   neither -> unknown
+//
+// Hours: each card header has span.oc-dsi-card-hours ("09:00–16:00"); the lift card's hours are the resort's.
 
 const CYR_TO_LAT: Record<string, string> = { а: 'a', б: 'b', в: 'v', ц: 'c', д: 'd', е: 'e', ф: 'f' };
 
@@ -45,27 +48,39 @@ function items($: cheerio.CheerioAPI, card: string) {
   });
 }
 
+function cardHours($: cheerio.CheerioAPI, card: string): Hours | undefined {
+  return parseTimeRange($(`.oc-dsi-card--${card} .oc-dsi-card-hours`).first().text());
+}
+
 const adapter: StatusAdapter = {
+  hours(raw) {
+    const h = raw.skiinfo ? cardHours(cheerio.load(raw.skiinfo), 'zicare') : undefined;
+    return h ? [h] : [];
+  },
   parse(raw) {
     const html = raw.skiinfo;
     if (!html) throw new Error('jahorina: missing raw response "skiinfo"');
     const $ = cheerio.load(html);
     const out: SourceItem[] = [];
+    const liftHours = cardHours($, 'zicare');
+    const runHours = cardHours($, 'staze');
+    const withLift = liftHours ? { hours: liftHours } : {};
+    const withRun = runHours ? { hours: runHours } : {};
 
     for (const it of items($, 'zicare')) {
       if (!it.name) continue;
-      out.push({ kind: 'lift', source_name: it.name, status: it.status, raw_status: it.raw });
+      out.push({ kind: 'lift', source_name: it.name, status: it.status, raw_status: it.raw, ...withLift });
     }
 
     for (const it of items($, 'staze')) {
       // "Staza 1a – Poljice" (or "Slope 1a – Poljice" on the English page) -> id "1a", name "Poljice"
       const m = /^(?:Staza|Slope)\s+(\d+\s*[a-zа-я]?)\s*[–—-]\s*(.+)$/i.exec(it.name);
       if (!m) {
-        if (it.name) out.push({ kind: 'run', source_name: it.name, status: it.status, raw_status: it.raw });
+        if (it.name) out.push({ kind: 'run', source_name: it.name, status: it.status, raw_status: it.raw, ...withRun });
         continue;
       }
       const name = m[2];
-      out.push({ kind: 'run', source_name: name, source_id: normalizeRunId(m[1].replace(/\s+/g, '')), status: it.status, raw_status: it.raw, sector: name });
+      out.push({ kind: 'run', source_name: name, source_id: normalizeRunId(m[1].replace(/\s+/g, '')), status: it.status, raw_status: it.raw, sector: name, ...withRun });
     }
 
     const lifts = out.filter((i) => i.kind === 'lift').length;

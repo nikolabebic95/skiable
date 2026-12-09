@@ -1,6 +1,7 @@
 id: badkleinkirchheim
 name: Bad Kleinkirchheim
 country: AT
+timezone: Europe/Vienna
 website: https://www.badkleinkirchheim.com
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [13.725, 46.77, 13.85, 46.865]
@@ -19,3 +20,12 @@ status_sources:
     name: Intermaps (Bad Kleinkirchheim)
     url: https://winter.intermaps.com/bad_kleinkirchheim/data?lang=en
 matching_last_verified: 2026-12-09
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Bad Kleinkirchheim – Preise & Öffnungszeiten
+    url: https://www.badkleinkirchheim.com/skigebiet/preise-oeffnungszeiten/
+  periods:
+    - opens: "09:00"
+      closes: "16:00"

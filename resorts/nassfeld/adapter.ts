@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
-import type { ItemKind, ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import type { HoursPeriod, ItemKind, ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { parseDatedHours } from '../../scripts/lib/hours.ts';
 
 // Source: the official status pages on nassfeld.at (server-rendered HTML):
 //   lifts:  https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Anlagen
@@ -18,6 +19,9 @@ import type { ItemKind, ItemStatus, SourceItem, StatusAdapter } from '../../scri
 //   status-open    -> open
 //   status-closed  -> closed
 //   anything else  -> unknown
+//
+// Hours: the "OPERATING HOURS" text block on the lifts page ("4 Dec 2026 – 28 Feb 2027: 9:00 am – 4:00 pm"), with
+// separate lines for the Millennium-Express and for single days such as 24 December.
 
 const NUMBER = /^\d{1,3}[a-z]?$/i;
 const BRACKET_NUMBER = /\((\d{1,3}[a-z]?)\)\s*$/i;
@@ -63,6 +67,29 @@ function parseTab(html: string, sectionId: string, kind: ItemKind): SourceItem[]
   });
 }
 
+/**
+ * The "OPERATING HOURS" text block on the lifts page: resort-wide dated lines, per-lift paragraphs headed
+ * "<strong>Millennium-Express:</strong>", and single days ("Lift operations on 24 Dec 2026: ..."), which come last
+ * and so win over the season band for that day.
+ */
+function operatingHours(html: string): HoursPeriod[] {
+  const $ = cheerio.load(html);
+  const block = $('.wysiwyg-area__content')
+    .filter((_, el) => /operating hours|betriebszeiten/i.test($(el).text()))
+    .first();
+  const out: HoursPeriod[] = [];
+  block.find('p').each((_, p) => {
+    const heading = clean($(p).children('strong').first().text());
+    const item = /:$/.test(heading) ? heading.slice(0, -1).trim() : undefined;
+    const lines = ($(p).html() ?? '').split(/<br\s*\/?>/i).map((l) => clean(cheerio.load(l).text()));
+    for (const line of lines) {
+      const period = parseDatedHours(line);
+      if (period) out.push(item ? { ...period, item } : period);
+    }
+  });
+  return out;
+}
+
 const adapter: StatusAdapter = {
   parse(raw) {
     if (!raw.lifts) throw new Error('nassfeld: missing "lifts" response');
@@ -73,6 +100,9 @@ const adapter: StatusAdapter = {
       throw new Error(`nassfeld: parsed ${lifts.length} lifts and ${runs.length} runs; expected both > 0`);
     }
     return [...runs, ...lifts];
+  },
+  hours(raw) {
+    return raw.lifts ? operatingHours(raw.lifts) : [];
   },
 };
 

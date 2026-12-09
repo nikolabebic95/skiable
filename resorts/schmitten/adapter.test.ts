@@ -54,3 +54,16 @@ describe('schmitten adapter', () => {
     expect(() => adapter.parse({}, config)).toThrow(/missing/);
   });
 });
+
+describe('schmitten hours', () => {
+  const hc = loadResortConfig('schmitten');
+  const hraw = loadFixtures('schmitten');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('reads every lift\'s hours', () => {
+    expect(hours('Schmittenhöhebahn')).toEqual({ opens: '08:30', closes: '17:00' });
+    expect(withHours('lift')).toBe(27);
+  });
+});

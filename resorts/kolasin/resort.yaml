@@ -1,6 +1,7 @@
 id: kolasin
 name: Kolašin 1600
 country: ME
+timezone: Europe/Podgorica
 website: https://skijalista.me
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [19.625, 42.82, 19.67, 42.857]

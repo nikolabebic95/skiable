@@ -1,6 +1,7 @@
 id: kaunertal
 name: Kaunertal Glacier (Kaunertaler Gletscher)
 country: AT
+timezone: Europe/Vienna
 website: https://www.kaunertaler-gletscher.at
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [10.68, 46.84, 10.735, 46.895]
@@ -18,3 +19,14 @@ status_sources:
     name: Kaunertal Glacier lift & slope status (kaunertaler-gletscher.at)
     url: https://www.kaunertaler-gletscher.at/en/kaunertal-glacier/nowbox.html
 matching_last_verified: 2026-12-09
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Kaunertal Tourismus – Kaunertaler Gletscher
+    url: https://www.kaunertal.com/en/Your-kaunertal/In-Winter/Kaunergrat-Nature-Park/Kaunertaler-Gletscher_i-2876
+  periods:
+    - from: "2026-09-26"
+      to: "2027-05-17"
+      opens: "09:00"
+      closes: "16:00"

@@ -1,6 +1,7 @@
 id: saalbach
 name: Skicircus Saalbach Hinterglemm Leogang Fieberbrunn
 country: AT
+timezone: Europe/Vienna
 website: https://www.saalbach.com
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [12.515, 47.335, 12.905, 47.495]

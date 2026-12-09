@@ -1,6 +1,7 @@
 id: staraplanina
 name: Stara Planina
 country: RS
+timezone: Europe/Belgrade
 website: https://www.skijalistasrbije.rs
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [22.575, 43.355, 22.635, 43.39]

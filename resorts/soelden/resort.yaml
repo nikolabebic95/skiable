@@ -1,6 +1,7 @@
 id: soelden
 name: Sölden
 country: AT
+timezone: Europe/Vienna
 website: https://www.soelden.com
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [10.905, 46.905, 11.04, 46.99]
@@ -18,3 +19,15 @@ status_sources:
     name: Intermaps (Sölden)
     url: https://winter.intermaps.com/soelden/data?lang=en
 matching_last_verified: 2026-12-09
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Ötztal Tourismus – Giggijochbahn
+    url: https://www.oetztal.com/de/regionen-orte/oetztal-a-z/giggijochbahn.i-93ccf5ab-f1a1-43bb-a48b-fe0198cf5423
+  periods:
+    - from: "2026-11-06"
+      to: "2027-04-18"
+      opens: "08:00"
+      closes: "16:00"
+      note: Giggijochbahn (valley lift), last ride down 16:30; some lifts open later, e.g. Rotkoglbahn 08:45

@@ -1,6 +1,7 @@
 id: turracherhoehe
 name: Turracher Höhe
 country: AT
+timezone: Europe/Vienna
 website: https://www.turracherhoehe.at
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [13.845, 46.909, 13.901, 46.947]
@@ -20,3 +21,14 @@ status_sources:
     name: Intermaps (Turracher Höhe)
     url: https://winter.intermaps.com/turracher_hoehe/data?lang=en
 matching_last_verified: 2026-12-09
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Turracher Höhe – Bahnen & Pisten
+    url: https://www.turracherhoehe.at/de/winter/bahnen-und-pisten
+  periods:
+    - from: "2026-11-21"
+      to: "2027-04-18"
+      opens: "09:00"
+      closes: "16:00"

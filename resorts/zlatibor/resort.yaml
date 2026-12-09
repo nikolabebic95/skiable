@@ -1,6 +1,7 @@
 id: zlatibor
 name: Zlatibor (Tornik)
 country: RS
+timezone: Europe/Belgrade
 website: https://www.skijalistasrbije.rs
 # [west, south, east, north] incl. a small margin around the Tornik runs and lifts
 bbox: [19.632, 43.649, 19.652, 43.676]

@@ -276,6 +276,26 @@ button {
 .status-chip.closed {
   background: var(--bad);
 }
+.status-chip.open.closing {
+  background: var(--warn);
+}
+.fresh.with-hours {
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 10px;
+  font-size: 16px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.hours-line {
+  font-size: 14px;
+  font-weight: 600;
+}
+.hours-line.closing {
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--warn);
+}
 .items {
   padding-left: 20px;
 }

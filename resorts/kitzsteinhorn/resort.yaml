@@ -1,6 +1,7 @@
 id: kitzsteinhorn
 name: Kitzsteinhorn & Maiskogel
 country: AT
+timezone: Europe/Vienna
 website: https://www.kitzsteinhorn.at
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [12.655, 47.175, 12.80, 47.30]
@@ -14,4 +15,9 @@ status_sources:
   - key: intermaps
     name: Intermaps (Kitzsteinhorn & Maiskogel)
     url: https://winter.intermaps.com/kitzsteinhorn/data?lang=en
+  # Lift hours only; the status still works without it.
+  - key: hours
+    name: Kitzsteinhorn hours of operation
+    url: https://www.kitzsteinhorn.at/en/service/information/hours-of-operation
+    optional: true
 matching_last_verified: 2026-12-08

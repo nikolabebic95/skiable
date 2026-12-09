@@ -1,6 +1,7 @@
 id: altabadia
 name: Alta Badia
 country: IT
+timezone: Europe/Rome
 website: https://www.altabadia.org
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [11.79, 46.50, 12.03, 46.64]

@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
 import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { parseTimeRange, widest } from '../../scripts/lib/hours.ts';
 
 // Source: the Val di Fassa tourism board, one server-rendered page per ski area
 // (https://www.fassa.com/en/ski-lifts-slopes/ski-areas/<area>): belvedere (Canazei/Campitello/Alba, on the Sella
@@ -9,6 +10,7 @@ import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/ty
 //   td3: a nested table of the slopes served by that lift, each row with a difficulty img (alt LBL_RED/...),
 //   td.td-slope-name "Col dei Rossi ( 1673 m)" and td.aperto-chiuso-piste-impianti "Open"/"Closed".
 // A slope served by several lifts repeats under each one, so slopes are de-duplicated by name + length.
+// Hours: td2 ("08:30-16:40") per lift; a slope gets the widest hours of the lifts serving it.
 // tr.table-collapser rows hold ticket prices, not lifts. A summary box states "20 / 23 Open ski lifts".
 
 const AREAS = ['belvedere', 'buffaure', 'catinaccio', 'carezza'];
@@ -40,12 +42,14 @@ function parseArea(html: string, area: string): SourceItem[] {
     const info = clean(tds.eq(0).text());
     const number = info.match(/n\.\s*(\d+)/)?.[1];
     const state = clean(tds.eq(1).text());
+    const hours = parseTimeRange(clean(tds.eq(2).text()));
     lifts.push({
       kind: 'lift',
       source_name: name,
       status: fassaStatus(state),
       raw_status: [state, number && `no. ${number}`].filter(Boolean).join('; '),
       sector: area,
+      ...(hours ? { hours } : {}),
     });
     tds.eq(3).find('tr').each((_, sr) => {
       const $sr = $(sr);
@@ -54,7 +58,13 @@ function parseArea(html: string, area: string): SourceItem[] {
       const m = label.match(/^(.*?)\s*\(\s*(\d+)\s*m\s*\)$/);
       const runName = m ? m[1] : label;
       const key = `${runName}|${m?.[2] ?? ''}`;
-      if (runs.has(key)) return;
+      const seen = runs.get(key);
+      if (seen) {
+        // A run is skiable while any lift serving it runs.
+        const h = widest([seen.hours, hours]);
+        if (h) seen.hours = h;
+        return;
+      }
       const runState = clean($sr.find('td.aperto-chiuso-piste-impianti').text());
       const difficulty = $sr.find('img[alt^="LBL_"]').attr('alt') ?? '';
       runs.set(key, {
@@ -63,6 +73,7 @@ function parseArea(html: string, area: string): SourceItem[] {
         status: fassaStatus(runState),
         raw_status: [runState, difficulty, m && `${m[2]} m`].filter(Boolean).join('; '),
         sector: area,
+        ...(hours ? { hours: { ...hours } } : {}),
       });
     });
   });

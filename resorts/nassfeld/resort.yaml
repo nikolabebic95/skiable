@@ -1,6 +1,7 @@
 id: nassfeld
 name: Nassfeld
 country: AT
+timezone: Europe/Vienna
 website: https://www.nassfeld.at
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [13.215, 46.55, 13.325, 46.62]

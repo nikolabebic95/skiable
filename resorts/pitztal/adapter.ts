@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
-import type { ItemKind, ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import type { HoursPeriod, ItemKind, ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { parseTimeRange } from '../../scripts/lib/hours.ts';
 
 // Source: the official status page of Pitztaler Gletscherbahn (server-rendered HTML),
 // https://www.pitztaler-gletscher.at/en/status. It covers the Pitztal Glacier and Rifflsee; Hochzeiger isn't on it.
@@ -14,6 +15,9 @@ import type { ItemKind, ItemStatus, SourceItem, StatusAdapter } from '../../scri
 //   tableDot          -> open
 //   tableDot closed   -> closed
 //   any other class   -> unknown
+//
+// Hours: per lift from td.workingPeriod ("08.40 - 16.20 UHR"); per area from the page's schema.org JSON-LD
+// (SkiResort.openingHoursSpecification, "Pitztaler Gletscher Wintersaison 2026/27" 2026-09-26..2027-05-02 08:40-16:20).
 
 const SECTORS: Record<string, string> = { GLE: 'Pitztal Glacier', RIFF: 'Rifflsee' };
 const PREFIX = /^([A-Z]+)\s*\|\|\s*(.+)$/;
@@ -59,6 +63,7 @@ function parseTable($: cheerio.CheerioAPI, tableId: string, kind: ItemKind): Sou
     }
     const { sector, name } = splitPrefix(label);
     if (!name || NON_SKI.test(name)) return;
+    const liftHours = kind === 'lift' ? parseTimeRange(hours) : undefined;
     items.push({
       kind,
       source_name: name,
@@ -66,9 +71,42 @@ function parseTable($: cheerio.CheerioAPI, tableId: string, kind: ItemKind): Sou
       status: mapStatus(classes),
       raw_status: [classes.join(' ') || 'open', kind === 'lift' ? hours : ''].filter(Boolean).join('; '),
       ...(sector ? { sector } : {}),
+      ...(liftHours ? { hours: liftHours } : {}),
     });
   });
   return items;
+}
+
+interface OpeningHoursSpecification {
+  name?: string;
+  validFrom?: string;
+  validThrough?: string;
+  opens?: string;
+  closes?: string;
+}
+
+/** The page's schema.org SkiResort openingHoursSpecification, winter seasons only (summer ones overlap them). */
+function seasonHours(html: string): HoursPeriod[] {
+  const $ = cheerio.load(html);
+  const out: HoursPeriod[] = [];
+  $('script[type="application/ld+json"]').each((_, el) => {
+    let json: { '@graph'?: unknown[] };
+    try {
+      json = JSON.parse($(el).text());
+    } catch {
+      return;
+    }
+    for (const node of (json['@graph'] ?? [json]) as { openingHoursSpecification?: OpeningHoursSpecification[] }[]) {
+      for (const s of node.openingHoursSpecification ?? []) {
+        if (!/winter/i.test(s.name ?? '')) continue;
+        const h = parseTimeRange(`${s.opens} - ${s.closes}`);
+        if (!h) continue;
+        const sector = /rifflsee/i.test(s.name!) ? 'Rifflsee' : /gletscher|glacier/i.test(s.name!) ? 'Pitztal Glacier' : undefined;
+        out.push({ ...h, from: s.validFrom, to: s.validThrough, ...(sector ? { sector } : {}) });
+      }
+    }
+  });
+  return out;
 }
 
 const adapter: StatusAdapter = {
@@ -82,6 +120,9 @@ const adapter: StatusAdapter = {
       throw new Error(`pitztal: parsed ${lifts.length} lifts and ${runs.length} runs; expected both > 0`);
     }
     return [...runs, ...lifts];
+  },
+  hours(raw) {
+    return raw.official ? seasonHours(raw.official) : [];
   },
 };
 

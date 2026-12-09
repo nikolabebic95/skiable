@@ -41,3 +41,16 @@ describe('zlatibor adapter', () => {
     expect(() => adapter.parse({}, config)).toThrow(/missing/);
   });
 });
+
+describe('zlatibor hours', () => {
+  const hc = loadResortConfig('zlatibor');
+  const hraw = loadFixtures('zlatibor');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('reads the hours column', () => {
+    expect(hours('Tornik')).toEqual({ opens: '10:00', closes: '17:00' });
+    expect(withHours('lift')).toBe(5);
+  });
+});

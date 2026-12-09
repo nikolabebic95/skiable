@@ -1,6 +1,7 @@
 id: valgardena
 name: Val Gardena / Alpe di Siusi
 country: IT
+timezone: Europe/Rome
 website: https://www.valgardena.it
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [11.53, 46.49, 11.83, 46.62]

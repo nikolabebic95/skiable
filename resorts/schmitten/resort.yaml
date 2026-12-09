@@ -1,6 +1,7 @@
 id: schmitten
 name: Schmittenhöhe
 country: AT
+timezone: Europe/Vienna
 website: https://www.schmitten.at
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [12.70, 47.29, 12.81, 47.375]

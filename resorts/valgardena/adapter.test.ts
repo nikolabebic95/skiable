@@ -31,3 +31,16 @@ describe('valgardena adapter', () => {
     expect(() => adapter.parse({ slopes: raw.slopes, lifts: '<div class="row row-caption">Arabba</div>' }, config)).toThrow(/not found/);
   });
 });
+
+describe('valgardena hours', () => {
+  const hc = loadResortConfig('valgardena');
+  const hraw = loadFixtures('valgardena');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('reads lift hours from the openingtimes data', () => {
+    expect(hitems.find((i) => i.kind === 'lift' && i.source_name === 'Val')?.hours).toEqual({ opens: '08:30', closes: '16:30' });
+    expect(withHours('lift')).toBe(73);
+  });
+});

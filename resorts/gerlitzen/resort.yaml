@@ -1,6 +1,7 @@
 id: gerlitzen
 name: Gerlitzen Alpe
 country: AT
+timezone: Europe/Vienna
 website: https://www.gerlitzen.com
 # [west, south, east, north] incl. a small margin around the runs and lifts
 # (down to the Kanzelbahn valley station in Annenheim on the Ossiacher See).
@@ -18,4 +19,9 @@ status_sources:
   - key: intermaps
     name: Intermaps (Gerlitzen Alpe)
     url: https://winter.intermaps.com/gerlitzen/data?lang=en
+  # Lift hours only; the status still works without it.
+  - key: hours
+    name: Gerlitzen Alpe opening hours
+    url: https://www.gerlitzen.com/en/gerlitzen-alpe-ski-resort/opening-hours
+    optional: true
 matching_last_verified: 2026-12-09

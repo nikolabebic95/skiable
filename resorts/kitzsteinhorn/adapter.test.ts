@@ -49,3 +49,23 @@ describe('kitzsteinhorn adapter', () => {
     expect(() => adapter.parse({}, config)).toThrow(/missing/);
   });
 });
+
+describe('kitzsteinhorn hours', () => {
+  const hc = loadResortConfig('kitzsteinhorn');
+  const hraw = loadFixtures('kitzsteinhorn');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('takes lift hours and last ascents from the optional hours page', () => {
+    expect(hours('Panoramabahn')).toEqual({ opens: '08:15', closes: '16:30', last_ascent: '15:30' });
+    expect(hours('Gletscherjet 3')).toEqual({ opens: '09:00', closes: '15:40', last_ascent: '15:40' });
+    expect(hours('3K K-onnection')?.note).toMatch(/shuttle/);
+    expect(hours('Sonnenkarbahn 2')).toBeUndefined();
+    expect(withHours('lift')).toBe(16);
+  });
+
+  it('works without the hours page', () => {
+    expect(adapter.parse({ intermaps: hraw.intermaps }, hc).some((i) => i.hours)).toBe(false);
+  });
+});

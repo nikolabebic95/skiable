@@ -23,6 +23,8 @@ export const CLOSED_COLOUR = 'hsl(0, 0%, 40%)';
 export const CLOSED_OPACITY = 0.35;
 /** Unmatched or unknown status: plain light grey, so it never reads as an open (coloured) run or lift. */
 export const UNKNOWN_COLOUR = 'hsl(0, 0%, 60%)';
+/** Halo dashes on open runs and lifts that close within the hour (operating hours). */
+export const CLOSING_COLOUR = 'hsl(33, 100%, 50%)';
 
 /** Difficulty -> colour per regional convention (OpenSkiMap's mapping). */
 export function difficultyColour(convention: 'europe' | 'north_america' | 'japan'): ExpressionSpecification {
@@ -65,6 +67,8 @@ const byStatus = (open: unknown, closed: unknown, unknown: unknown): ExpressionS
 /** Like w(), but with a different base width per status (zoom must stay the outermost expression). */
 const wBy = (open: number, closed: number, unknown: number): ExpressionSpecification =>
   ['interpolate', ['linear'], ['zoom'], ...[[12, 0.5], [15, 1], [17, 1.6]].flatMap(([z, k]) => [z, byStatus(open * k, closed * k, unknown * k)])] as unknown as ExpressionSpecification;
+/** Set by annotate() on open features within the last 45 minutes of today's operating hours. */
+const isClosing: ExpressionSpecification = ['==', ['get', 'hp'], 'closing'];
 
 const isLine: ExpressionSpecification = ['==', ['geometry-type'], 'LineString'];
 const isArea: ExpressionSpecification = ['==', ['geometry-type'], 'Polygon'];
@@ -121,6 +125,14 @@ export function skiLayers(): LayerSpecification[] {
       paint: { 'line-color': '#ffffff', 'line-width': w(9) as never, 'line-opacity': byStatus(1, 0, 0.5) as never },
     },
     {
+      // Open runs closing within the hour: the halo turns amber-dashed.
+      id: 'run-closing',
+      type: 'line',
+      source: 'runs',
+      filter: ['all', isLine, skiRun, isClosing],
+      paint: { 'line-color': CLOSING_COLOUR, 'line-width': w(9), 'line-dasharray': [1, 1] },
+    },
+    {
       // Closed runs recede: a thin, faint dashed ghost, so the eye goes to what's open.
       id: 'run-closed',
       type: 'line',
@@ -151,6 +163,13 @@ export function skiLayers(): LayerSpecification[] {
       source: 'lifts',
       layout: { 'line-cap': 'round' },
       paint: { 'line-color': '#ffffff', 'line-width': w(8), 'line-opacity': byStatus(1, 0, 0.5) as never },
+    },
+    {
+      id: 'lift-closing',
+      type: 'line',
+      source: 'lifts',
+      filter: isClosing,
+      paint: { 'line-color': CLOSING_COLOUR, 'line-width': w(8), 'line-dasharray': [1, 1] },
     },
     {
       id: 'lift-closed',

@@ -1,6 +1,7 @@
 import * as cheerio from 'cheerio';
 import { PAGE_SEPARATOR } from '../../scripts/lib/http.ts';
 import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { parseTimeRange } from '../../scripts/lib/hours.ts';
 
 // Source: the Alta Badia tourism board (https://www.altabadia.org/en/winter-holidays/ski-area/lifts-and-slopes).
 //   page: the server-rendered page has the first 12 lifts (inside [data-content-uid="2518"]) and the first 12 slopes
@@ -9,7 +10,8 @@ import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/ty
 //     and joined with PAGE_SEPARATOR; each page is a bare run of <tr> rows.
 // Row: tr.f_entity-element; svg.icon-checked-circle = open, svg.icon-not-checked-circle = closed; name in
 //   .name-cell-inner. Lifts: [status, name, type, number, alert, season, hours]; slopes: [status, name,
-//   difficulty (span.color-item blue/red/black + text), number, season].
+//   difficulty (span.color-item blue/red/black + text), number, season]. Lift hours ("08:45 - 16:15") are read;
+//   slopes publish none.
 // Lift and slope numbers restart in each village (two lift 1s, two slope 1s), so they go to raw_status, not source_id.
 
 function rowStatus(classes: string): ItemStatus {
@@ -29,11 +31,13 @@ function parseRows($: cheerio.CheerioAPI, rows: cheerio.Cheerio<any>, kind: 'lif
     const classes = tds.eq(0).find('svg').attr('class') ?? '';
     const detail = clean(tds.eq(2).text());
     const number = clean(tds.eq(3).text());
+    const hours = kind === 'lift' ? parseTimeRange(clean(tds.eq(6).text())) : undefined;
     items.push({
       kind,
       source_name: name,
       status: rowStatus(classes),
       raw_status: [classes, detail, number && `no. ${number}`].filter(Boolean).join('; '),
+      ...(hours ? { hours } : {}),
     });
   });
   return items;

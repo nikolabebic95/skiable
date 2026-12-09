@@ -43,3 +43,16 @@ describe('kopaonik adapter', () => {
     expect(() => adapter.parse({}, config)).toThrow(/missing/);
   });
 });
+
+describe('kopaonik hours', () => {
+  const hc = loadResortConfig('kopaonik');
+  const hraw = loadFixtures('kopaonik');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('reads the hours column', () => {
+    expect(hours('Malo jezero')).toEqual({ opens: '09:00', closes: '15:30' });
+    expect(withHours('lift')).toBe(7);
+  });
+});

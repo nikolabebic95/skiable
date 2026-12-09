@@ -17,8 +17,8 @@ interface Feature {
 const readFeatures = (file: string): Feature[] => JSON.parse(readFileSync(join(DATA, file), 'utf8')).features;
 
 /** Every downhill run and lift, with every `closedEvery`-th one closed (0 = all open). */
-function syntheticStatus(opts: { minutesOld?: number; closedEvery?: number; ok?: boolean } = {}): ResortStatus {
-  const { minutesOld = 1, closedEvery = 2, ok = true } = opts;
+function syntheticStatus(opts: { minutesOld?: number; closedEvery?: number; ok?: boolean; now?: number; hours?: ResortStatus['hours'] } = {}): ResortStatus {
+  const { minutesOld = 1, closedEvery = 2, ok = true, now = Date.now(), hours } = opts;
   const runs = readFeatures('runs.geojson').filter((f) => f.properties.uses?.includes('downhill'));
   const lifts = readFeatures('lifts.geojson');
   const items: StatusEntry[] = [
@@ -38,9 +38,10 @@ function syntheticStatus(opts: { minutesOld?: number; closedEvery?: number; ok?:
   return {
     resort: RESORT,
     ok,
-    fetched_at: new Date(Date.now() - minutesOld * 60_000).toISOString(),
+    fetched_at: new Date(now - minutesOld * 60_000).toISOString(),
     source: [{ name: 'test', url: 'https://example.invalid' }],
     ...(ok ? {} : { error: 'source did not answer' }),
+    ...(hours ? { timezone: 'Europe/Vienna', hours, hours_basis: 'config' as const } : {}),
     counts: { runs: count('run'), lifts: count('lift') },
     items: ok ? items : [],
     by_osm: {},
@@ -179,6 +180,43 @@ test.describe('map', () => {
     await expect(page.locator('#sheet')).toBeVisible();
     await expect(page.locator('#sheet .status-chip')).toHaveText(/Open|Closed/);
     await snap(page, info, 'details');
+  });
+
+  test('shows when the lifts close, warns in the last half hour and marks what closes soon', async ({ page, context }, info) => {
+    // 15:40 in Schmitten, 20 minutes before its lifts close.
+    const now = Date.parse('2027-01-15T15:40:00+01:00');
+    await page.clock.setFixedTime(now);
+    await skipIOSHint(page);
+    await serveStatus(context, () => syntheticStatus({ now, closedEvery: 0, hours: [{ opens: '08:30', closes: '16:00' }] }));
+    await page.goto('./');
+    await mapReady(page);
+
+    await expect(page.locator('#fresh')).toContainText('Lifts close 16:00 · 20 min');
+    await expect(page.locator('#banners')).toContainText('Last lifts close at 16:00');
+    // The extra line still fits a phone: big enough for gloves, not pushed under the banners.
+    expect(await page.locator('#fresh').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(16);
+    const pill = (await page.locator('#fresh').boundingBox())!;
+    expect(pill.y + pill.height).toBeLessThanOrEqual((await page.locator('#banners').boundingBox())!.y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await expect.poll(() => rendered(page, ['lift-closing'])).toBeGreaterThan(0);
+    await snap(page, info, 'closing-soon');
+
+    const point = await page.evaluate(() => {
+      const { map } = (window as any).skiable;
+      // Clear of the header, banners and buttons that sit over the map.
+      const { width, height } = map.getCanvas().getBoundingClientRect();
+      const inside = (p: any) => p.x > 40 && p.x < width - 120 && p.y > 220 && p.y < height - 160;
+      for (const f of map.queryRenderedFeatures({ layers: ['lift-closing'] })) {
+        if (f.geometry.type !== 'LineString') continue;
+        const p = f.geometry.coordinates.map((c: any) => map.project(c)).find(inside);
+        if (p) return { x: p.x, y: p.y };
+      }
+    });
+    expect(point).toBeTruthy();
+    await page.mouse.click(point!.x, point!.y);
+    await expect(page.locator('#sheet .status-chip')).toHaveText('Open · closes in 20 min');
+    await expect(page.locator('#sheet .hours')).toHaveText('Hours today: 08:30–16:00 (resort-wide)');
+    await snap(page, info, 'closing-details');
   });
 
   test('follow button centres the map on my position', async ({ page, context }, info) => {

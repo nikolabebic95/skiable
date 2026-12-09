@@ -47,3 +47,16 @@ describe('jahorina adapter', () => {
     expect(() => adapter.parse({}, config)).toThrow(/missing/);
   });
 });
+
+describe('jahorina hours', () => {
+  const hc = loadResortConfig('jahorina');
+  const hraw = loadFixtures('jahorina');
+  const hitems = adapter.parse(hraw, hc);
+  const hours = (name: string) => hitems.find((i) => i.source_name === name)?.hours;
+  const withHours = (kind: string) => hitems.filter((i) => i.kind === kind && i.hours).length;
+
+  it('gives lifts the lift card\'s hours and runs the runs card\'s', () => {
+    expect(adapter.hours!(hraw, hc)).toEqual([{ opens: '09:00', closes: '16:00' }]);
+    expect(hitems.every((i) => i.hours?.opens === '09:00' && i.hours.closes === '16:00')).toBe(true);
+  });
+});
