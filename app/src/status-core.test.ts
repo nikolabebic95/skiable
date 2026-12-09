@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { annotate, featureStatus, freshness, lookupOrder, needsRefresh, type ResortStatus, type SkiCollection, type StatusEntry } from './status-core.ts';
+import { annotate, featureStatus, freshness, lookupOrder, mergeResorts, needsRefresh, type ResortStatus, type SkiCollection, type StatusEntry } from './status-core.ts';
 
 const NOW = Date.parse('2025-01-15T10:00:00Z');
 const minutesAgo = (m: number) => new Date(NOW - m * 60_000).toISOString();
@@ -38,6 +38,30 @@ describe('status join', () => {
     expect(featureStatus(['way/1'], statusOf(s.items, minutesAgo(5), false))).toBe('unknown');
     expect(annotate(fc(['way/1']), s, NOW).features[0].properties.st).toBe('closed');
     expect(annotate(fc(['way/1']), statusOf(s.items, minutesAgo(13 * 60)), NOW).features[0].properties.st).toBe('unknown');
+  });
+});
+
+describe('merging resorts', () => {
+  const feature = (osm: string[], st: string, in_resort: boolean) => ({ type: 'Feature' as const, geometry: { type: 'LineString', coordinates: [] }, properties: { osm, st, in_resort } });
+  const col = (...features: ReturnType<typeof feature>[]): SkiCollection => ({ type: 'FeatureCollection', features });
+
+  it('keeps a feature shared by neighbouring resorts once, from the resort that reports it', () => {
+    const merged = mergeResorts([
+      { resort: 'a', fc: col(feature(['way/1'], 'unknown', false), feature(['way/2'], 'open', true)) },
+      { resort: 'b', fc: col(feature(['way/1'], 'closed', true), feature(['way/2'], 'unknown', false)) },
+    ]);
+    expect(merged.features.map((f) => [f.properties.osm[0], f.properties.resort, f.properties.st])).toEqual([
+      ['way/2', 'a', 'open'],
+      ['way/1', 'b', 'closed'],
+    ]);
+  });
+
+  it('prefers the resort the feature belongs to when neither reports it, and keeps all of its own copies', () => {
+    const merged = mergeResorts([
+      { resort: 'a', fc: col(feature(['way/1'], 'unknown', false)) },
+      { resort: 'b', fc: col(feature(['way/1'], 'unknown', true), feature(['way/1'], 'unknown', true)) },
+    ]);
+    expect(merged.features.map((f) => f.properties.resort)).toEqual(['b', 'b']);
   });
 });
 

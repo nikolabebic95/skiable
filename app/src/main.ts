@@ -6,7 +6,7 @@ import type { StyleSpecification } from 'maplibre-gl';
 import type { ResortIndexEntry } from '../../scripts/lib/types.ts';
 import './styles.css';
 import { BASE_STYLE_URL, buildStyle, FALLBACK_BASE, TAP_LAYERS, TERRAIN_MAXZOOM, TERRAIN_TILES } from './mapstyle.ts';
-import { ago, annotate, freshness, itemsForFeature, featureStatus, type ResortStatus, type SkiCollection, type SkiFeature } from './status-core.ts';
+import { ago, annotate, freshness, itemsForFeature, featureStatus, mergeResorts, type ResortStatus, type SkiCollection } from './status-core.ts';
 import { cachedStatus, loadStatus } from './status.ts';
 import { currentFix, distanceKm, enableCompass, fixGeoJSON, needsCompassPermission, onFix, startGps, type Fix } from './gps.ts';
 import { closeSheet, el, openSheet, setBanners, toast, type BannerLevel } from './ui.ts';
@@ -21,10 +21,13 @@ const LS_IOS_HINT = 'skiable.iosHintShown';
 
 const state = {
   resorts: [] as ResortIndexEntry[],
+  /** The resort in view (drives the header, the status pill and banners); undefined when zoomed out or elsewhere. */
   resort: undefined as ResortIndexEntry | undefined,
+  data: {} as Record<string, { runs: SkiCollection; lifts: SkiCollection }>,
+  statuses: {} as Record<string, ResortStatus | undefined>,
+  /** Every resort's runs and lifts merged, as drawn. */
   runs: undefined as SkiCollection | undefined,
   lifts: undefined as SkiCollection | undefined,
-  status: undefined as ResortStatus | undefined,
   offline: !navigator.onLine,
   refreshing: false,
   follow: false,
@@ -75,7 +78,7 @@ function contourTilesUrl(): string {
   return contourTiles;
 }
 
-/** OpenFreeMap's base style, fetched once per launch. A failed fetch is retried on the next resort change. */
+/** OpenFreeMap's base style, fetched once per launch. A failed fetch is retried when the connection comes back. */
 let baseStyle: Promise<StyleSpecification> | undefined;
 async function loadBaseStyle(): Promise<StyleSpecification> {
   baseStyle ??= fetch(BASE_STYLE_URL).then((res) => {
@@ -121,12 +124,20 @@ function source(id: string): maplibregl.GeoJSONSource | undefined {
 
 function drawSki(): void {
   // Not map.isStyleLoaded(): that stays false while any tile source is still loading.
-  if (!state.runs || !state.lifts) return;
-  const runs = annotate(state.runs, state.status);
-  const lifts = annotate(state.lifts, state.status);
-  source('runs')?.setData(runs as GeoJSON.FeatureCollection);
-  source('lifts')?.setData(lifts as GeoJSON.FeatureCollection);
-  source('lift-stations')?.setData(stations(lifts));
+  const loaded = state.resorts.filter((r) => state.data[r.id]);
+  if (!loaded.length) return;
+  const merged = (kind: 'runs' | 'lifts') =>
+    mergeResorts(
+      loaded.map((r) => {
+        const fc = annotate(state.data[r.id][kind], state.statuses[r.id]);
+        return { resort: r.id, fc: { ...fc, features: fc.features.map((f) => ({ ...f, properties: { ...f.properties, conv: r.run_convention } })) } };
+      }),
+    );
+  state.runs = merged('runs');
+  state.lifts = merged('lifts');
+  source('runs')?.setData(state.runs as GeoJSON.FeatureCollection);
+  source('lifts')?.setData(state.lifts as GeoJSON.FeatureCollection);
+  source('lift-stations')?.setData(stations(state.lifts));
 }
 
 function drawMe(fix: Fix | undefined): void {
@@ -139,54 +150,104 @@ async function fetchJSON<T>(path: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-async function selectResort(resort: ResortIndexEntry, opts: { fly?: boolean } = {}): Promise<void> {
-  const changed = state.resort?.id !== resort.id;
-  state.resort = resort;
-  localStorage.setItem(LS_RESORT, resort.id);
-  document.getElementById('resort-name')!.textContent = resort.name;
-  if (changed) {
-    state.runs = state.lifts = undefined;
-    state.status = cachedStatus(resort.id);
-    state.dataError = undefined;
-    if (opts.fly !== false) map.jumpTo({ center: resort.center, zoom: resort.zoom });
-    const base = await loadBaseStyle();
-    if (state.resort?.id !== resort.id) return;
-    map.setStyle(buildStyle(base, { convention: resort.run_convention, contourTiles: base === FALLBACK_BASE ? undefined : contourTilesUrl() }), { diff: false });
-    map.once('style.load', () => {
-      drawSki();
-      drawMe(currentFix());
-      collapseAttribution();
-    });
-    try {
-      const [runs, lifts] = await Promise.all([
-        fetchJSON<SkiCollection>(`data/${resort.id}/runs.geojson`),
-        fetchJSON<SkiCollection>(`data/${resort.id}/lifts.geojson`),
-      ]);
-      if (state.resort?.id !== resort.id) return;
-      state.runs = labelled(runs);
-      state.lifts = labelled(lifts);
-      drawSki();
-    } catch {
-      state.dataError = state.offline
-        ? `${resort.name} needs a connection — the map isn't available offline.`
-        : `Couldn't load the ${resort.name} map data.`;
-    }
-  }
+let usingFallback = false;
+async function applyStyle(): Promise<void> {
+  const base = await loadBaseStyle();
+  usingFallback = base === FALLBACK_BASE;
+  map.setStyle(buildStyle(base, { contourTiles: usingFallback ? undefined : contourTilesUrl() }), { diff: false });
+  map.once('style.load', () => {
+    drawSki();
+    drawMe(currentFix());
+    collapseAttribution();
+  });
+}
+
+/** Every resort's runs and lifts, loaded once; they're all on the map at the same time. */
+async function loadData(): Promise<void> {
+  const failed: string[] = [];
+  await Promise.all(
+    state.resorts
+      .filter((r) => !state.data[r.id])
+      .map(async (r) => {
+        try {
+          const [runs, lifts] = await Promise.all([
+            fetchJSON<SkiCollection>(`data/${r.id}/runs.geojson`),
+            fetchJSON<SkiCollection>(`data/${r.id}/lifts.geojson`),
+          ]);
+          state.data[r.id] = { runs: labelled(runs), lifts: labelled(lifts) };
+        } catch {
+          failed.push(r.name);
+        }
+      }),
+  );
+  const names = failed.join(', ');
+  state.dataError = !failed.length
+    ? undefined
+    : state.offline
+      ? `The map needs a connection — couldn't load ${names}.`
+      : `Couldn't load the map data for ${names}.`;
+  drawSki();
   renderStatusUI();
-  await refreshStatus(false);
+}
+
+// ---------------------------------------------------------------- resort in view
+
+/** Below this zoom no single resort is "in view": the header shows all resorts. */
+const FOCUS_MIN_ZOOM = 9;
+/** A resort counts as in view when the map centre is inside it or within this distance of its centre. */
+const FOCUS_RADIUS_KM = 25;
+
+function inside(r: ResortIndexEntry, lon: number, lat: number, marginDeg = 0.05): boolean {
+  const [w, s, e, n] = r.bbox;
+  return lon >= w - marginDeg && lon <= e + marginDeg && lat >= s - marginDeg && lat <= n + marginDeg;
+}
+
+/** The resort at a point: inside its area (the nearest centre wins where neighbours overlap) or close to it. */
+function resortAt(lon: number, lat: number, radiusKm: number): ResortIndexEntry | undefined {
+  return state.resorts
+    .map((r) => ({ r, km: distanceKm([lon, lat], r.center), in: inside(r, lon, lat) }))
+    .filter((x) => x.in || x.km <= radiusKm)
+    .sort((a, b) => Number(b.in) - Number(a.in) || a.km - b.km)[0]?.r;
+}
+
+function updateFocus(): void {
+  const c = map.getCenter();
+  const r = map.getZoom() >= FOCUS_MIN_ZOOM ? resortAt(c.lng, c.lat, FOCUS_RADIUS_KM) : undefined;
+  if (r?.id === state.resort?.id && state.resort) return;
+  state.resort = r;
+  if (r) localStorage.setItem(LS_RESORT, r.id);
+  document.getElementById('resort-name')!.textContent = r?.name ?? 'All resorts';
+  renderStatusUI();
+}
+map.on('moveend', updateFocus);
+
+function goToResort(r: ResortIndexEntry, animate = true): void {
+  const view = { center: r.center, zoom: r.zoom };
+  if (animate) map.flyTo({ ...view, essential: true });
+  else map.jumpTo(view);
 }
 
 // ---------------------------------------------------------------- status
 
+/** The status the pill describes: the resort in view, or, zoomed out, the oldest one (so it never overstates freshness). */
+function shownStatus(): ResortStatus | undefined {
+  if (state.resort) return state.statuses[state.resort.id];
+  const all = state.resorts.map((r) => state.statuses[r.id]).filter((s): s is ResortStatus => !!s);
+  const ok = all.filter((s) => s.ok).sort((a, b) => Date.parse(a.fetched_at) - Date.parse(b.fetched_at));
+  return ok[0] ?? all[0];
+}
+
 async function refreshStatus(force: boolean): Promise<void> {
-  const resort = state.resort;
-  if (!resort || state.refreshing) return;
+  if (!state.resorts.length || state.refreshing) return;
   state.refreshing = true;
   renderStatusUI();
   try {
-    const { status, offline } = await loadStatus(resort.id, { force });
-    if (state.resort?.id !== resort.id) return;
-    state.status = status;
+    const results = await Promise.all(state.resorts.map(async (r) => ({ id: r.id, ...(await loadStatus(r.id, { force })) })));
+    let offline = false;
+    for (const res of results) {
+      state.statuses[res.id] = res.status;
+      offline ||= res.offline;
+    }
     state.offline = offline || !navigator.onLine;
     drawSki();
     if (force && offline) toast('No connection — showing the last known status');
@@ -201,7 +262,7 @@ function renderStatusUI(): void {
   const refresh = document.getElementById('refresh-btn')!;
   refresh.classList.toggle('spinning', state.refreshing);
   refresh.setAttribute('aria-busy', String(state.refreshing));
-  const s = state.status;
+  const s = shownStatus();
   const f = freshness(s);
   const text =
     f === 'none'
@@ -221,9 +282,9 @@ function renderStatusUI(): void {
   const banners: { level: BannerLevel; text: string; action?: { label: string; run: () => void } }[] = [];
   if (state.dataError) banners.push({ level: 'error', text: state.dataError });
   if (state.offline) banners.push({ level: 'warn', text: s ? `Offline — status from ${ago(s.fetched_at)}` : 'Offline — no status available' });
-  if (f === 'unavailable') banners.push({ level: 'error', text: `Live status for ${state.resort?.name} is unavailable right now (the resort's website didn't answer). Runs and lifts are shown grey.` });
-  else if (f === 'expired') banners.push({ level: 'error', text: 'Status is out of date — runs and lifts are shown grey until it refreshes.' });
-  else if (f === 'stale' && !state.offline) banners.push({ level: 'warn', text: `Status is ${ago(s!.fetched_at).replace(' ago', '')} old — may be out of date.` });
+  if (state.resort && f === 'unavailable') banners.push({ level: 'error', text: `Live status for ${state.resort.name} is unavailable right now (the resort's website didn't answer). Its runs and lifts are shown grey.` });
+  else if (state.resort && f === 'expired') banners.push({ level: 'error', text: `Status for ${state.resort.name} is out of date — its runs and lifts are shown grey until it refreshes.` });
+  else if (state.resort && f === 'stale' && !state.offline) banners.push({ level: 'warn', text: `Status is ${ago(s!.fetched_at).replace(' ago', '')} old — may be out of date.` });
   setBanners(banners);
 }
 
@@ -249,16 +310,17 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
   // GeoJSON properties come back from the worker with arrays serialized as JSON strings.
   const osm: string[] = typeof p.osm === 'string' ? JSON.parse(p.osm) : ((p.osm as string[]) ?? []);
   const isLift = f.layer.source === 'lifts' || f.layer.source === 'lift-stations';
-  const usable = freshness(state.status) === 'fresh' || freshness(state.status) === 'stale' ? state.status : undefined;
+  const resort = state.resorts.find((r) => r.id === p.resort);
+  const s = resort && state.statuses[resort.id];
+  const usable = freshness(s) === 'fresh' || freshness(s) === 'stale' ? s : undefined;
   const st = featureStatus(osm, usable);
   const items = itemsForFeature(osm, usable);
   const title = (p.label as string) || (isLift ? 'Unnamed lift' : 'Unnamed run');
   const kind = isLift ? String(p.liftType ?? 'lift').replace(/_/g, ' ') : String(p.difficulty ?? 'run');
-  const s = state.status;
   openSheet(
     title,
     el('p', { class: `status-chip ${st}` }, STATUS_TEXT[st]),
-    el('p', { class: 'muted' }, kind),
+    el('p', { class: 'muted' }, resort ? `${kind} · ${resort.name}` : kind),
     items.length
       ? el(
           'div',
@@ -305,11 +367,6 @@ function nearestResort(lon: number, lat: number): { resort: ResortIndexEntry; km
     .sort((a, b) => a.km - b.km)[0];
 }
 
-function inside(r: ResortIndexEntry, lon: number, lat: number, marginDeg = 0.05): boolean {
-  const [w, s, e, n] = r.bbox;
-  return lon >= w - marginDeg && lon <= e + marginDeg && lat >= s - marginDeg && lat <= n + marginDeg;
-}
-
 let lastFollowMove = 0;
 onFix((fix, error) => {
   if (error) {
@@ -322,13 +379,13 @@ onFix((fix, error) => {
   if (!fix) return;
   if (!state.autoPicked) {
     state.autoPicked = true;
-    // Once per launch: switch to the resort you're standing in (or the nearest one on first use).
-    const here = state.resorts.find((r) => inside(r, fix.lon, fix.lat));
+    // Once per launch: show the resort you're standing in (or the nearest one on first use).
+    const here = resortAt(fix.lon, fix.lat, 0);
     const firstUse = !localStorage.getItem(LS_RESORT + '.manual');
     const target = here ?? (firstUse ? nearestResort(fix.lon, fix.lat)?.resort : undefined);
     if (target && target.id !== state.resort?.id) {
-      void selectResort(target);
-      toast(`Switched to ${target.name}`);
+      goToResort(target);
+      toast(`Showing ${target.name}`);
     }
   }
   if (state.follow && Date.now() - lastFollowMove > 1500) {
@@ -360,7 +417,7 @@ function showResorts(): void {
               onclick: () => {
                 localStorage.setItem(LS_RESORT + '.manual', '1');
                 closeSheet();
-                void selectResort(r);
+                goToResort(r);
               },
             },
             el('span', { class: 'resort-title' }, r.name),
@@ -423,6 +480,8 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('online', () => {
   state.offline = false;
+  if (usingFallback) void applyStyle();
+  if (state.dataError) void loadData();
   void refreshStatus(false);
 });
 window.addEventListener('offline', () => {
@@ -443,7 +502,11 @@ async function boot(): Promise<void> {
     return;
   }
   const saved = state.resorts.find((r) => r.id === localStorage.getItem(LS_RESORT));
-  await selectResort(saved ?? state.resorts[0]);
+  for (const r of state.resorts) state.statuses[r.id] = cachedStatus(r.id);
+  goToResort(saved ?? state.resorts[0], false);
+  updateFocus();
+  void applyStyle();
+  await Promise.all([loadData(), refreshStatus(false)]);
   startGps();
   if (isIOS() && !isStandalone() && !localStorage.getItem(LS_IOS_HINT)) {
     localStorage.setItem(LS_IOS_HINT, '1');

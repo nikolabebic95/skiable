@@ -44,6 +44,19 @@ export function difficultyColour(convention: 'europe' | 'north_america' | 'japan
   ] as unknown as ExpressionSpecification;
 }
 
+/** Difficulty colour from each feature's own `conv` (its resort's run convention), so resorts can differ on one map. */
+export function featureDifficultyColour(): ExpressionSpecification {
+  return [
+    'match',
+    ['get', 'conv'],
+    'north_america',
+    difficultyColour('north_america'),
+    'japan',
+    difficultyColour('japan'),
+    difficultyColour('europe'),
+  ] as unknown as ExpressionSpecification;
+}
+
 /** Scale a line width by zoom: half at z12, full at z15, 1.6x at z17. */
 const w = (base: number): ExpressionSpecification => ['interpolate', ['linear'], ['zoom'], 12, base * 0.5, 15, base, 17, base * 1.6];
 const ST = ['get', 'st'] as ExpressionSpecification;
@@ -78,8 +91,8 @@ export const TAP_LAYERS = {
   areas: ['run-area'],
 };
 
-export function skiLayers(convention: 'europe' | 'north_america' | 'japan'): LayerSpecification[] {
-  const colour = difficultyColour(convention);
+export function skiLayers(): LayerSpecification[] {
+  const colour = featureDifficultyColour();
   // The fonts OpenFreeMap serves: Noto Sans Regular, Bold and Italic.
   const fontRegular = ['Noto Sans Regular'];
   const fontMedium = ['Noto Sans Bold'];
@@ -232,7 +245,6 @@ export function positionLayers(): LayerSpecification[] {
 }
 
 export interface StyleOptions {
-  convention: 'europe' | 'north_america' | 'japan';
   /** maplibre-contour tile URL template, if contours are available. */
   contourTiles?: string;
 }
@@ -295,13 +307,13 @@ function terrainLayers(contourTiles: string | undefined): LayerSpecification[] {
  * contours go above land cover but below water, roads and labels; runs and lifts go above everything
  * except labels.
  */
-export function buildStyle(base: StyleSpecification, { convention, contourTiles }: StyleOptions): StyleSpecification {
+export function buildStyle(base: StyleSpecification, { contourTiles }: StyleOptions = {}): StyleSpecification {
   const baseLayers = base.layers;
   const below = baseLayers.filter((l) => l.type !== 'symbol');
   const labels = baseLayers.filter((l) => l.type === 'symbol');
   const waterAt = below.findIndex((l) => l.id === 'waterway_tunnel' || l.id === 'water');
   const insertAt = waterAt >= 0 ? waterAt : below.length;
-  const ski = skiLayers(convention);
+  const ski = skiLayers();
   return {
     ...base,
     sources: {

@@ -88,6 +88,32 @@ export function annotate(fc: SkiCollection, status: ResortStatus | undefined, no
 
 export type Freshness = 'fresh' | 'stale' | 'expired' | 'unavailable' | 'none';
 
+/**
+ * Joins annotated collections from several resorts into one. Neighbouring resorts' extracts overlap, so the same
+ * OSM feature can appear in more than one; each is kept from the one resort that knows most about it (best status,
+ * then the resort it belongs to), along with every copy that resort has of it. Features get `resort` set.
+ */
+export function mergeResorts(parts: { resort: string; fc: SkiCollection }[]): SkiCollection {
+  const key = (f: SkiFeature) => (f.properties.osm ?? []).join(',');
+  const score = (f: SkiFeature) => RANK[(f.properties.st as ItemStatus) ?? 'unknown'] * 2 + (f.properties.in_resort ? 1 : 0);
+  const best = new Map<string, { resort: string; score: number }>();
+  for (const { resort, fc } of parts) {
+    for (const f of fc.features) {
+      const k = key(f);
+      const s = score(f);
+      const cur = best.get(k);
+      if (!cur || s > cur.score) best.set(k, { resort, score: s });
+    }
+  }
+  const features: SkiFeature[] = [];
+  for (const { resort, fc } of parts) {
+    for (const f of fc.features) {
+      if (!key(f) || best.get(key(f))?.resort === resort) features.push({ ...f, properties: { ...f.properties, resort } });
+    }
+  }
+  return { type: 'FeatureCollection', features };
+}
+
 export function freshness(status: ResortStatus | undefined, now = Date.now()): Freshness {
   if (!status) return 'none';
   if (!status.ok) return 'unavailable';

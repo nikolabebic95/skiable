@@ -47,10 +47,18 @@ function syntheticStatus(opts: { minutesOld?: number; closedEvery?: number; ok?:
   };
 }
 
-/** Serves status/<resort>.json from `next()` and counts how often the app asked for it. */
+/**
+ * Serves status/<resort>.json from `next()` and counts how often the app asked for it. Every other resort is
+ * on the map too; they get an "unavailable" status so their real status can't change what the tests see.
+ */
 async function serveStatus(context: BrowserContext, next: () => ResortStatus): Promise<{ count: () => number }> {
   let n = 0;
-  await context.route(`**/status/${RESORT}.json*`, (route) => {
+  await context.route('**/status/*.json*', (route) => {
+    const id = new URL(route.request().url()).pathname.split('/').pop()!.replace(/\.json$/, '');
+    if (id !== RESORT) {
+      const other = { ...syntheticStatus({ ok: false }), resort: id };
+      return route.fulfill({ json: other, headers: { 'Cache-Control': 'no-cache' } });
+    }
     n++;
     return route.fulfill({ json: next(), headers: { 'Cache-Control': 'no-cache' } });
   });
@@ -130,6 +138,29 @@ test.describe('map', () => {
     await expect.poll(() => page.evaluate(() => (window as any).skiable.map.getCenter().lng)).toBeCloseTo(139.7, 1);
     await expect.poll(() => renderedBase(page)).toBeGreaterThan(0);
     await snap(page, info, 'world');
+  });
+
+  test('every resort is on the map at once; the resort picker only moves the map', async ({ page, context }, info) => {
+    await skipIOSHint(page);
+    await serveStatus(context, () => syntheticStatus());
+    await page.goto('./');
+    await mapReady(page);
+    await expect.poll(() => rendered(page, ['me-dot'])).toBe(1);
+
+    // Panning to another resort by hand: its runs are already there, and the header follows.
+    await page.evaluate(() => (window as any).skiable.map.jumpTo({ center: [20.81, 43.285], zoom: 13 }));
+    await expect(page.locator('#resort-name')).toHaveText('Kopaonik');
+    await expect.poll(() => rendered(page, ['run-line', 'run-area'])).toBeGreaterThan(0);
+    await snap(page, info, 'kopaonik');
+
+    // Zoomed out, no single resort is in view.
+    await page.evaluate(() => (window as any).skiable.map.jumpTo({ center: [16, 46], zoom: 5 }));
+    await expect(page.locator('#resort-name')).toHaveText('All resorts');
+
+    await page.locator('#resort-btn').click();
+    await page.locator('.resort-list li', { hasText: 'Schmittenhöhe' }).getByRole('button').click();
+    await expect(page.locator('#resort-name')).toHaveText('Schmittenhöhe');
+    await expect.poll(() => page.evaluate(() => (window as any).skiable.map.getZoom())).toBeCloseTo(13, 1);
   });
 
   test('tapping a lift shows its name and status', async ({ page, context }, info) => {
