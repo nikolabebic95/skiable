@@ -1,0 +1,21 @@
+id: stubai
+name: Stubai Glacier (Stubaier Gletscher)
+country: AT
+website: https://www.stubaier-gletscher.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.08, 46.96, 11.175, 47.023]
+center: [11.125, 46.99]
+zoom: 13
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Only the glacier area. OpenSkiData also has a valley-wide "Stubai" area (relation/7768194) that adds
+# Schlick 2000, Elfer, Serles etc.; the glacier's status feed doesn't cover those, so it isn't used.
+ski_areas:
+  - way/539209006
+# The Intermaps JSON behind the interactive map linked from the glacier's "open facilities" page
+# (https://www.stubaier-gletscher.com/en/stubai-live/open-facilities/): every lift, piste and ski route in one response.
+status_sources:
+  - key: intermaps
+    name: Intermaps (Stubai Glacier)
+    url: https://winter.intermaps.com/stubaier_gletscher/data?lang=en
+matching_last_verified: 2026-12-09

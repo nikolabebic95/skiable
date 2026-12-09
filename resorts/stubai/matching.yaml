@@ -1,0 +1,34 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- stubai <text>).
+# Where several items share a way, the app shows it open if any of them is open.
+# Verified against OpenSkiData 2026-12-09.
+match:
+  # By number these took mis-numbered ways far from the piste:
+  # ref 1 "Eisjochferner" (way/476080429) is a 20 m stub at the Eisjoch chair top, nowhere near 1 Seeblick (Eisgrat -> Gamsgarten).
+  "run:1": [way/29188443, way/1285776190, way/1285776191, way/1285776189, way/862760019]
+  # ref 12 "Grubenschuss" (way/407293018) is at Gamsgarten, ~2.5 km from the Gaiskarferner.
+  "run:12": [way/1173386655, way/200813089, way/1335037975, way/572154993]
+  # 14 Fernauferner isn't an OpenSkiData area member, so the number matched only ref 14 "Wilde Grub'n" (way/904819831),
+  # a short way on ski route 35 near Mutterberg.
+  "run:14": [way/28621001]
+  # 13 Sonnenhang continues in two non-member ways (ref 13, same name) down to the Fernau chair's valley station.
+  "run:13": [way/407273251, way/476063675, way/476063679]
+  # Two unnumbered "Skiroute Fernau" ways at Gamsgarten middle station, where route 34 ends.
+  "run:34": [way/448339720, way/448339717, way/448339722, way/466354531, way/237438618, way/1041796047, way/1363955136]
+  # OSM names lifts with their type ("6er Sesselbahn Eisjoch"); the feed uses the bare name.
+  "lift:Schaufeljoch": [way/26531292] # Schaufeljochbahn
+  "lift:Eisjoch": [way/27174768] # 6er Sesselbahn Eisjoch
+  "lift:Fernau": [way/27174764] # 6er Sesselbahn Fernau (not an OpenSkiData area member)
+  "lift:Murmele": [way/27174766] # 6er Sessellift Murmelebahn
+  "lift:Pfaffengrat": [way/27174763] # Doppelsesselbahn Pfaffengrat
+  "lift:Wildspitz": [way/28825688] # Doppelsesselbahn Wildspitz
+  "lift:Tellerlift Kitzlift": [way/29380801] # Kitzlift, platter
+  "lift:Rotadl": [way/27174767] # 8er Sesselbahn Rotadl
+  "lift:Daunjoch": [way/200813092] # 4er Sesselbahn Daunjoch
+  # Rope tow "ZOO-Shuttle" (~280 m) at the Stubai Zoo snow park; the feed's Snowpark-Lift is 299 m long.
+  "lift:Snowpark-Lift": [way/1554224659]
+ignore:
+  "lift:Schlepplift Windachferner": no Windachferner T-bar in OpenStreetMap (the only unmatched T-bar, "Schlepplift Eisjoch", is tagged abandoned and ~1.2 km vs 378 m)
+  "lift:Schneekarussell": no lift of this name or a matching unnamed one in OpenStreetMap
+  "lift:Zauberteppich 1": OSM has four unnamed magic carpets at the Big Family Ski Camp and doesn't say which is which
+  "lift:Zauberteppich 3, 4": OSM has four unnamed magic carpets at the Big Family Ski Camp and doesn't say which is which

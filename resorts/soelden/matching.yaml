@@ -1,0 +1,31 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- soelden <text>).
+# Where several items share a way, the app shows it open if any of them is open.
+# Verified against OpenSkiData 2026-12-09.
+match:
+  # A way with ref 1 but name 2 (way/432852850) lies on piste 2 at Gaislachkogl middle station, well away from piste 1,
+  # and is easy like 2 (1 is intermediate); it stays with 2 only.
+  "run:1": [way/315877910, way/316560713, way/1576735064, way/440156821, way/315878276]
+  # Ways tagged with the family ref but a more specific name (ref 21 / name 21a, ref 22 / name 22a, ref 1b / name 1a,
+  # ref 3a / name 3b) go only to the more specific piste the source lists separately. way/1576733791 and
+  # way/1241398890 (ref 21, name 22) are where 21 and 22 join and stay with both.
+  "run:21": [way/1576733791, way/1241398890, way/1241398895, way/1241398892, way/1584456755, way/441777515, way/1241398894, way/1241398893]
+  "run:22": [way/1421304463, way/1241398891, way/1241398896, way/1421304464, way/1576733791, way/1241398890, way/1584456756, way/1421304462]
+  # way/317826051 (ref 1b, name 1a) is beside piste 1b, ~1 km from piste 1a (Rotes Kar): 1b only.
+  "run:1a": [way/317892368, way/1179785877]
+  # way/879277527 (ref 3a, name 3b) is at the bottom of 3b, far from 3a: 3b only.
+  "run:3a": [way/432852838, way/432852853]
+  # Shared segments OSM names "4 / 5", "8 / 10" and "6 / 3b" belong to both pistes.
+  "run:4": [way/317805758, way/440291568, way/440156826, way/46760230, way/440291566, way/46760231, way/1583678481, way/440291567]
+  "run:5": [way/315892003, way/317826055, way/316668321, way/317822132, way/30247816, way/30247818, way/440291567]
+  "run:8": [way/584358539, way/1099407959, way/316788724]
+  "run:10": [way/1324327341, way/316788724]
+  "run:6": [way/432769132, way/316400955, way/316400954, way/148203307, way/317835911]
+  "run:3b": [way/1225950543, way/879277527, way/317835911]
+  # "Private Skirouten zu Skihütten Gaislachalm": the unnumbered intermediate ways OSM names "Gaislachalm", around the
+  # Gaislachalm huts below the Gaislachkogl middle station (several tagged grooming=backcountry).
+  "run:Skirouten Gaislachalm": [way/49730416, way/317837036, way/317891880, way/317891881, way/432852849]
+ignore:
+  "run:5a": piste 5a isn't in OpenStreetMap (no run with ref or name 5a)
+  "run:60": ski route 60 isn't in OpenStreetMap (no run with ref or name 60)
+  "run:63": ski route 63 isn't in OpenStreetMap (no run with ref or name 63)

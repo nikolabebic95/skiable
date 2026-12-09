@@ -1,0 +1,22 @@
+id: hintertux
+name: Hintertux Glacier
+country: AT
+website: https://www.hintertuxergletscher.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.635, 47.043, 11.70, 47.131]
+center: [11.667, 47.087]
+zoom: 13
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Only the glacier (Sommerberg, Tuxer Fernerhaus, Gefrorene Wand, Olperer, Kaserer, Tuxerjoch, Lärmstange).
+# Rastkogel, Eggalm and Penken are part of Ski- & Gletscherwelt Zillertal 3000, which the resort publishes
+# as a separate interactive map; they are not in this feed.
+ski_areas:
+  - way/539199305
+# The Intermaps JSON behind the Hintertux Glacier interactive map
+# (https://www.hintertuxergletscher.at/en/skiing/skiing-region-current-information/interactive-ski-map/).
+status_sources:
+  - key: intermaps
+    name: Intermaps (Hintertux Glacier)
+    url: https://winter.intermaps.com/hintertuxer_gletscher/data?lang=en
+matching_last_verified: 2026-12-09

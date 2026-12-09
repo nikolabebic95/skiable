@@ -1,0 +1,19 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- kaunertal <text>).
+# Where several items share a way, the app shows it open if any of them is open.
+# Verified against OpenSkiData 2026-12-09.
+match:
+  # OSM has one way named "Express" but tagged ref 14 (way/60925595, beside the Karlesjochbahn valley station), which
+  # the ref matcher gave to 14 Südtirolerweg. The source's Express is 7, so it goes to 7 by name; 14 keeps its own ways.
+  "run:7": [way/202106027, way/1576708448, way/60925595]
+  "run:14": [way/60925603, way/60925605, way/1435081415]
+  # Plus the ways that carry the number only in the name ("16 Karles-Expert", "18 Wiesejaggl").
+  # way/1462054389 is "Steinbockwand" (advanced) with ref 16, next to Karles-Expert; kept with 16 by its ref.
+  "run:16": [way/60925596, way/324586388, way/324586389, way/1462054389]
+  "run:18": [way/324583682, way/1387387840]
+  "lift:Nörderjoch": [way/44800654] # OSM "Nörderjoch I", the only lift of that name
+  "lift:Zauberteppich": [way/1435081418] # the area's only magic carpet (unnamed in OSM), by the glacier restaurant
+ignore:
+  "lift:Dorflift in Feichten": village lift in Feichten, down the valley outside the glacier ski area and bbox
+  "run:x": section of the Kaunertal glacier road (toll station to Ochsenalm), not a piste; no run in OSM
+  "run:z": section of the Kaunertal glacier road (Ochsenalm to the glacier car park), not a piste; no run in OSM

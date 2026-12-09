@@ -1,0 +1,20 @@
+id: kaunertal
+name: Kaunertal Glacier (Kaunertaler Gletscher)
+country: AT
+website: https://www.kaunertaler-gletscher.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [10.68, 46.84, 10.735, 46.895]
+center: [10.707, 46.868]
+zoom: 13
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Only the glacier: Fendels (way/539387873) is a separate area of the same company with its own status page.
+ski_areas:
+  - way/601130440
+# The server-rendered "Nowbox" page of kaunertaler-gletscher.at: a lift table and a slope table (with piste numbers).
+# The site's panorama (maps.tiroler-oberland.com) is disallowed for robots, and no Intermaps feed was found.
+status_sources:
+  - key: nowbox
+    name: Kaunertal Glacier lift & slope status (kaunertaler-gletscher.at)
+    url: https://www.kaunertaler-gletscher.at/en/kaunertal-glacier/nowbox.html
+matching_last_verified: 2026-12-09

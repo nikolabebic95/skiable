@@ -1,0 +1,21 @@
+id: pitztal
+name: Pitztal Glacier & Rifflsee
+country: AT
+website: https://www.pitztaler-gletscher.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [10.825, 46.90, 10.92, 46.98]
+center: [10.865, 46.928]
+zoom: 12
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+# The official status page lists the Pitztal Glacier and Rifflsee ("2 ski areas - 1 ski resort"), which
+# OpenSkiData has as two areas. Hochzeiger (further down the valley) is run separately and not on the page.
+ski_areas:
+  - relation/5682591 # Pitztaler Gletscher
+  - way/539224644 # Rifflsee
+# The official status page (server-rendered HTML): lift and piste tables for the glacier (GLE) and Rifflsee (RIFF).
+status_sources:
+  - key: official
+    name: Pitztaler Gletscher lift & slope status (pitztaler-gletscher.at)
+    url: https://www.pitztaler-gletscher.at/en/status
+matching_last_verified: 2026-12-09

@@ -1,0 +1,31 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- hintertux <text>).
+# A key by number also catches every item with that number, so pairs that share a number are split by full name:
+# the named one gets an override, and the other keeps the rest of that number's ways automatically
+# (ids claimed by overrides are never handed out automatically).
+# Verified against OpenSkiData 2026-12-09.
+match:
+  # "2 Spannagelabfahrt" and "2 Unterm Eisbruch" share number 2; OSM names the two "Unterm Eisbruch" ways.
+  "run:2 Unterm Eisbruch": [way/796573639, way/796573640]
+  # "3 Tuxer Fernerhaus" is Intermediate and the bare "3" is Easy in the feed; OSM tags ref 3 ways of both
+  # difficulties, so the intermediate ones go to "3 Tuxer Fernerhaus" and the easy ones stay with "3".
+  "run:3 Tuxer Fernerhaus": [way/89838102, way/1482024019, way/97871928, way/1459379425, way/1459379419, way/1482024020, way/97871911, way/8143551, way/1459379426]
+  # Ski routes 13 Gletscherzunge and 13a Haxenbrecher: OSM mixes refs 13/13a between them, so match by OSM name.
+  # The easy ref 13 Gletscherzunge ways (down to the Kaserer valley station) stay with the bare easy piste "13".
+  "run:13 Gletscherzunge": [way/796573641, way/796573637, way/4388481]
+  "run:13a Haxenbrecher": [way/796573638, way/1136727114, way/1574928491, way/1574928492]
+  # The ref 1 ways plus OSM's unnumbered "1 Schwarze Pfanne" segment.
+  "run:1": [way/4388467, way/69221830, way/27069370, way/1254688878, way/1254688879, way/394469912]
+  # The ref 12 ways plus OSM's unnumbered "Höllscharte" segment at the Kaserer valley station.
+  "run:12": [way/97871932, way/1482024025, way/1459379394, way/1459379402, way/1459379388, way/28523427, way/1459379401, way/390185347]
+  # The feed prefixes seat counts ("6er", "3er"); OSM uses the bare names.
+  "lift:2er Gefrorene Wand 3b": [way/4388477]
+  "lift:3er Schlegeis": [way/4388472]
+  "lift:6er Sommerberg": [way/4388468]
+  "lift:4erTuxerjoch": [way/4388465]
+  "lift:6er Lärmstange 1": [way/1054061897]
+  "lift:6er Lärmstange 2": [way/390185349]
+  # 10-seat gondola from Tuxer Fernerhaus to Gefrorene Wand; OSM "Gefrorene Wand" gondola (pinned, was a fuzzy match).
+  "lift:10 EUB Gefrorene Wand": [way/4388476]
+ignore:
+  "lift:Flohpark Hintertux (Beginners Area)": the Flohpark beginners' T-bar isn't in OpenStreetMap (the only unnamed drag lift is at the glacier top)

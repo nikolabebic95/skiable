@@ -1,0 +1,16 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- pitztal <text>).
+# Where several items share a way, the app shows it open if any of them is open.
+# Verified against OpenSkiData 2026-12-09.
+#
+# Left to the automatic matcher on purpose:
+# - run 35 (Ibex Run) takes both OSM ways with ref 35, one of which OSM names "Family Cross"; the official "Family Cross"
+#   (no number) matches that way by name. OSM puts the Family Cross on piste 35, so sharing that way is intended.
+# - run 5 (Steinbock) takes OSM ref 5 "Steinbock" and ref 5 "Seekogel" (way/156106344); run 8 (Seekogel) matches that
+#   same way by name. OSM's ref and name disagree there and there's no other Seekogel way, so both keep it.
+match:
+  # The status page and OSM name these lifts differently; each is the only lift of its type at that spot.
+  "lift:Gletscherseebahn": [way/23511348] # OSM "Gletschersee", chairlift at the glacier
+  "lift:Schlepplift Brunnenkogel": [way/23511343] # OSM "Brunnenkogellift", T-bar
+  "lift:Hirschtal": [way/29006420] # OSM "Hirschtallift", Rifflsee
+  "lift:Dorflift Mandarfen": [way/133135170] # OSM "Übungslift Mandarfen", beside the Rifflseebahn valley station

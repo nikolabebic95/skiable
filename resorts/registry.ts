@@ -12,4 +12,9 @@ export const registry: Record<string, () => Promise<{ default: StatusAdapter }>>
   arabba: () => import('./arabba/adapter.ts'),
   valdifassa: () => import('./valdifassa/adapter.ts'),
   kitzbuehel: () => import('./kitzbuehel/adapter.ts'),
+  hintertux: () => import('./hintertux/adapter.ts'),
+  stubai: () => import('./stubai/adapter.ts'),
+  pitztal: () => import('./pitztal/adapter.ts'),
+  kaunertal: () => import('./kaunertal/adapter.ts'),
+  soelden: () => import('./soelden/adapter.ts'),
 };
