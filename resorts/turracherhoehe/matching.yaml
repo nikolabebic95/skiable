@@ -1,0 +1,40 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- turracherhoehe <text>).
+# Runs 6 (two runs share it in the feed) are keyed by full name. Ids claimed by overrides are never handed out automatically.
+# Verified against OpenSkiData 2026-12-09.
+match:
+  # OSM puts the number in the name ("1 - Kornock") on some ways and in ref on others; collect both.
+  "run:1": [way/49807062, way/50492661]
+  "run:2": [way/49807063]
+  # Pauli only; the unnamed ref-3 way (way/144787702) lies in the Zirbenwald/Märchenwald sector, not on Pauli.
+  "run:3": [way/55284250, way/55284238]
+  "run:5": [way/232099284]
+  # OSM numbers the Übungswiese pistes the other way round (6 = rechts, 7 = links) but its names agree with the
+  # feed's, so match by side (links = along the Übungswiesenlift, rechts = the short piece at its valley station).
+  "run:6 Übungswiesenabfahrt links": [way/232099223]
+  "run:7": [way/232099222]
+  # Only "8 - Alibi"; the name matcher also pulled in the "Alibi" ways numbered 33 and 36.
+  "run:8": [way/49807067]
+  "run:9": [way/49807065, way/50489276]
+  "run:12": [way/49807066, way/50489304]
+  "run:23": [way/232097276, way/232098058, way/55284210, way/232098060]
+  "run:25": [way/49807143, way/55284219]
+  # "26 - Wildkopf" along the Wildkopfbahn; the easy ref-26 "Kids slope" (way/144787701) is the separate kids'
+  # slope (the feed lists "Kidsslope" as a fun-park route), so it is left out.
+  "run:26": [way/49807072]
+  "run:31": [way/49807134, way/103580438]
+  # The two short unnamed easy ways from the Kornockbahn valley station to the Wildkopfbahn valley station
+  # (alongside the Maulwurf rope tow).
+  "run:Verbindungspiste Kornock-Wildkopf": [way/232099510, way/232099511]
+  # Feed "Wildkopflift" is the 6-person chairlift; OSM calls it Wildkopfbahn.
+  "lift:Wildkopflift": [way/31766475]
+  # The resort's only magic carpet ("Nocky" is the kids' mascot); OSM's only magic carpet is "Nocky's Schneezeit"
+  # at the Panoramabahn / Übungswiese area.
+  "lift:Nocky-Blitz": [way/1473377629]
+ignore:
+  "run:6 Schafkopfabfahrt": no Schafkopf piste in OpenStreetMap; the Schafalm sector only has 14 Schafalm, 15 Schafnase and 17 Lampl
+  "run:28": no OSM piste leads to the Zirbenwaldbahn valley station other than 18 Märchenwald and 19 Zirbenwald
+  "run:33": OSM's only ref 33 is named "33 - Alibi" in the village (not a ski/toboggan path), so it is not trusted
+  "run:37": no Alibi/link piste next to the FIS run in OpenStreetMap
+  "run:Verbindungspiste Engländer-Kornock": a short link at the Kornockbahn valley station with no distinct OSM piste
+  "lift:Ottifantenlift": the Ottifanten kids' lift isn't in OpenStreetMap

@@ -1,0 +1,25 @@
+# Hand matching for items the automatic matcher (piste/lift number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- nassfeld <text>).
+# Ids claimed by overrides are never handed out automatically.
+# Verified against OpenSkiData 2026-12-09.
+match:
+  # The status page splits the Carnia valley run (OSM ref 80) at the Millennium-Express middle station:
+  # section 1 (5.4 km) from Zweikofel down to the middle station keeps the rest of ref 80 automatically,
+  # section 2 (2.2 km, numbered 81 on the page) is the lower part from the middle station to Tröpolach.
+  "run:81": [way/335584165, way/335584164]
+  # OSM tags both baby lifts at the Nassfeld pass ref 14; the page numbers them 13 (I) and 14 (II).
+  "lift:13": [way/29385195]
+  "lift:14": [way/29385193]
+  # OSM's "6KSB Tressdorfer Alm" (ref 28) is the six-seat chair the page lists without a number; the page's 28 is a
+  # practice lift at Sonnleitn (ignored below).
+  "lift:6er-SB Tressdorfer Almbahn": [way/31364584]
+  # OSM tags the Tressdorfer Alm conveyor and both Tröpolach conveyors ref 36; the page numbers Tröpolach 37/38.
+  "lift:36": [way/1257445106]
+  "lift:37": [way/335577193]
+  "lift:38": [way/899946975]
+ignore:
+  "run:52": Kuhalm-Abfahrt isn't in OpenStreetMap (no run with ref 52 or name Kuhalm)
+  "run:67": the Trainingsstrecke isn't identifiable in OpenStreetMap (no ref 67 or name; "Slalom 1" and "Speed-test" are unconfirmed candidates)
+  "run:Übungsgelände Tröpolach (81)": the Tröpolach practice area isn't mapped as a named or numbered piste (only unnamed short ways near the valley station)
+  "lift:28": Übungslift Sonnleitn (240 m drag lift) isn't in OpenStreetMap; the only lift at Sonnleitn/Schlanitzer Alm is the 49 m "Schlanitzer Babylift" conveyor, tagged ref 29 (= Skischullift Sonnleitn)
+  "lift:16": Skischullift Nassfeld (80 m) isn't identifiable in OpenStreetMap (only an unnamed 21 m conveyor near the pass)

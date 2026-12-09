@@ -1,0 +1,24 @@
+id: nassfeld
+name: Nassfeld
+country: AT
+website: https://www.nassfeld.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [13.215, 46.55, 13.325, 46.62]
+center: [13.268, 46.572]
+zoom: 12
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Nassfeld-Pramollo is one area across the border: Tröpolach (Millennium-Express), Sonnenalpe, Tressdorfer Alm,
+# Madritsche, Gartnerkofel and the Italian Pramollo/Carnia side. The status pages also list the Weissensee
+# Bergbahn (a separate small area ~25 km away), which the adapter skips.
+ski_areas:
+  - way/29463355 # Nassfeld, Mokrine
+# The official lift and slope status pages on nassfeld.at (server-rendered HTML, "All lifts" / "All slopes" tabs).
+status_sources:
+  - key: lifts
+    name: Nassfeld lift status (nassfeld.at)
+    url: https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Anlagen
+  - key: slopes
+    name: Nassfeld slope status (nassfeld.at)
+    url: https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Pisten
+matching_last_verified: 2026-12-09

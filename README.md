@@ -14,6 +14,11 @@ Resorts in v1:
 | Pitztal Glacier & Rifflsee | pitztaler-gletscher.at [status](https://www.pitztaler-gletscher.at/en/status) |
 | Kaunertal Glacier | kaunertaler-gletscher.at [lift status](https://www.kaunertaler-gletscher.at/en/kaunertal-glacier/nowbox.html) |
 | Sölden (incl. Rettenbach & Tiefenbach glaciers) | [Intermaps](https://winter.intermaps.com/soelden/data?lang=en) |
+| Nassfeld (incl. the Italian Pramollo side) | nassfeld.at [lifts](https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Anlagen) and [slopes](https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Pisten) |
+| Bad Kleinkirchheim & St. Oswald | [Intermaps](https://winter.intermaps.com/bad_kleinkirchheim/data?lang=en) |
+| Turracher Höhe | [Intermaps](https://winter.intermaps.com/turracher_hoehe/data?lang=en) |
+| Gerlitzen Alpe | [Intermaps](https://winter.intermaps.com/gerlitzen/data?lang=en) |
+| Mölltaler Gletscher | moelltaler-gletscher.at [open lifts & slopes](https://www.moelltaler-gletscher.at/en/gletscher/open-lifts-slopes) |
 | Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | [Intermaps](https://winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data?lang=en) |
 | Kopaonik | [Skijališta Srbije](https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-kopaonik) |
 | Val Gardena & Alpe di Siusi (Dolomiti Superski, Sella Ronda) | valgardena.it [open slopes](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-slopes/) and [open lifts](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/) |
@@ -60,7 +65,7 @@ npm ci
 npm start
 ```
 
-`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 14 resorts (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
+`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 19 resorts (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
 
 | Command | What it does |
 |---|---|

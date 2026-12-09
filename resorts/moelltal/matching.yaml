@@ -1,0 +1,36 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- moelltal <text>).
+# An override replaces the automatic match for that key, so each list is the full set of ways.
+# Verified against OpenSkiData 2026-12-09.
+match:
+  # OSM names the 5 line "5 Wurtenboden 2" (the official 6 is Wurtenboden 2, with its own OSM way "6"); the number,
+  # and the polygon "5 Wurtenboden", say 5, so it goes to 5 Wurtenboden 1.
+  "run:5": [way/440307756, way/54657192]
+  # Plus OSM's "10 Eissee FIS Abfahrt" area along the line.
+  "run:10": [way/461368757, way/461368758, way/460822407, way/54657198]
+  # Plus OSM's "11 Stübelesee Abfahrt" area at the end of the line.
+  "run:11": [way/1433349206, way/1433349208, way/1433349207, way/54657194]
+  # Source spells it "Weissee", OSM "Weißsee"; the unnumbered "Weißsee Abfahrt" way is its lower part down to
+  # the Schwarzkopf valley station.
+  "run:12": [way/1433348170, way/440300998, way/54657196, way/54657185]
+  # Alteck: the official list (and the numbers on OSM's ways) has 14 Alteck 1 and 15 Alteck 2. OSM names a way of
+  # each chain "Alteck 2" and Intermaps swaps the names, so match by number: each number is a chain of two ways
+  # from the Alteck top down to the Wurtenboden.
+  "run:14": [way/1433350611, way/143449338]
+  "run:15": [way/1433350612, way/440300999]
+  # Beginners' area at the Mittelstation; OSM "Anfängergelände Mittelstation" (5 ways).
+  "run:16": [way/1433348166, way/1433348165, way/1433348168, way/1433348169, way/1433348167]
+  # Lift letters are the OSM refs but the matcher only compares numeric refs, and the official names differ
+  # from OSM's ("Gondelbahn Eissee" vs "Eisseebahn").
+  "lift:B": [way/29320176]
+  "lift:C": [way/29320174]
+  "lift:E": [way/29320175]
+  "lift:F": [way/29320177]
+  "lift:H": [way/54657187]
+  "lift:I": [way/143449335]
+# Left unmatched on purpose (map features without status):
+# - "8 Wurtenboden Trainingspiste" (way/54657200) and "9 Familienabfahrt" (way/54657188): areas at the Wurtenboden
+#   whose numbers and names don't fit the official list (7 is the training slope, 9 the Eissee family run down to
+#   the Mittelstation).
+# - Unnamed connectors near the Gletscher Jet and Panoramabahn stations shared by several runs.
+# - "Sesselbahn 3000" (way/440291528): an old chairlift beside the Gletscher Jet that the official list doesn't have.

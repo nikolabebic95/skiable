@@ -1,0 +1,21 @@
+id: badkleinkirchheim
+name: Bad Kleinkirchheim
+country: AT
+website: https://www.badkleinkirchheim.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [13.725, 46.77, 13.85, 46.865]
+center: [13.787, 46.817]
+zoom: 12
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# One area: Bad Kleinkirchheim (Kaiserburg, Maibrunn, Nock IN) and St. Oswald (Brunnach), joined on the mountain.
+# OpenSkiData also has a skimap.org point "Bad Kleinkirchheim" (586) with no runs or lifts of its own.
+ski_areas:
+  - way/341904633
+# The Intermaps JSON behind the interactive ski map embedded on badkleinkirchheim.com's
+# "Slopes & lifts" page (https://www.badkleinkirchheim.com/en/skiing-area/slopes-lifts/).
+status_sources:
+  - key: intermaps
+    name: Intermaps (Bad Kleinkirchheim)
+    url: https://winter.intermaps.com/bad_kleinkirchheim/data?lang=en
+matching_last_verified: 2026-12-09

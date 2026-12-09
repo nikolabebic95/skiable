@@ -1,0 +1,41 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- gerlitzen <text>).
+# Ids claimed by overrides are never handed out automatically, so a way shared by two pistes is listed under both.
+# Verified against OpenSkiData 2026-12-09.
+match:
+  # The feed has 11 = "Neugarten Hobbyrennstrecke" and 12 = "Neugarten Speed Abfahrt"; OSM has the numbers the other
+  # way round (ref 11 "Neugarten Speed Abfahrt 11", ref 12 "Neugarten Hobbyrennstrecke 12"). Matched by name.
+  "run:11": [way/31915561]
+  "run:12": [way/32006661]
+  # OSM's merged "20, 26" feature hands both ways to both pistes; split them.
+  "run:20": [way/31915594]
+  "run:26": [way/31915595]
+  # "28 Alpenroseabfahrt" (1.2 km, easy): OSM's "28a" from the Pöllingerbahn top, "Alpenroseabfahrt 28b" and the short
+  # ref 28 end segment at Kanzelhöhe.
+  "run:28": [way/1587205536, way/674550227, way/1426375598]
+  # "32 Skiweg Pöllingerbahn - Pacheinerlift" (500 m): OSM's "Skiroute 32 Skiweg Pöllingerbahn-Pacheinerlift" plus the
+  # "9;32" segment shared with piste 9 down to the Pacheinerlift. OSM's other ref-32 route "zur Kammerhütte" (and its
+  # "8;32" segment) isn't in the feed and stays with piste 8 / unmatched.
+  "run:32": [way/1426390166, way/1587205537]
+  "run:9": [way/31915577, way/1587205537]
+  # Ski route 30: OSM names it "Skiroute 30 Rock'n'Roll" without a ref.
+  "run:30": [way/1426390169]
+  # Ski route 31: pinned (was a fuzzy match on "31 Skiroute Stifterboden").
+  "run:31": [way/1426390168]
+  # Ski route 33 "Verbindungsweg Wörthersee 6er-Family-Jet - Pöllingersiedlung - Mittelstation": OSM's two
+  # "Skiroute 33 Verbindungsweg" ways (Family-Jet valley station -> Pöllingerbahn top, and on to the Kanzelbahn
+  # middle station).
+  "run:33": [way/1426374371, way/1426374372]
+  # OSM has the lift letters as refs, but the names differ ("A Kanzelbahn I" / "Kanzelbahn", "Birkenhof" / "Birkenhoflift").
+  "lift:A": [way/28798882]
+  "lift:B": [way/28798883]
+  "lift:J": [way/29422108]
+ignore:
+  # Magic carpets: OSM has several unlettered carpets at Klösterle ("Zauberteppiche Kinderland Klösterle", "... B") and
+  # Kanzelhöhe ("Skischullift Lodron I/II", one unnamed), but nothing ties them to these feed names.
+  "lift:P": Zauberteppich Kinderland Klösterle C has no OSM counterpart labelled C; can't tell which Klösterle carpet it is
+  "lift:Q": Kanzelbahn Gallery Xpress carpet isn't identifiable in OpenStreetMap
+  "lift:R": Zauberteppich Sonnenlift isn't in OpenStreetMap (no carpet near the Sonnenlift)
+  "lift:Schneebärenland Klösterle": kids' area carpet; can't tell which Klösterle carpet in OpenStreetMap it is
+  "lift:Schneebärenland Kanzelhöhe": kids' area carpet; can't tell which Kanzelhöhe carpet in OpenStreetMap it is
+  "lift:Schneebärenland Feuerberg": kids' area carpet at Feuerberg isn't in OpenStreetMap

@@ -1,0 +1,21 @@
+id: gerlitzen
+name: Gerlitzen Alpe
+country: AT
+website: https://www.gerlitzen.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+# (down to the Kanzelbahn valley station in Annenheim on the Ossiacher See).
+bbox: [13.89, 46.655, 13.94, 46.735]
+center: [13.915, 46.697]
+zoom: 13
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Gerlitzen Alpe is one area (Kanzelhöhe, Klösterle, Neugarten, Pöllinger, Feuerberg, Lodron).
+ski_areas:
+  - way/340484713
+# The Intermaps JSON behind the interactive resort map embedded on gerlitzen.com
+# (https://www.gerlitzen.com/en/interactive-resort-map and https://www.gerlitzen.com/en/lifts-and-slopes).
+status_sources:
+  - key: intermaps
+    name: Intermaps (Gerlitzen Alpe)
+    url: https://winter.intermaps.com/gerlitzen/data?lang=en
+matching_last_verified: 2026-12-09

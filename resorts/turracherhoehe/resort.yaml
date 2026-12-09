@@ -1,0 +1,22 @@
+id: turracherhoehe
+name: Turracher Höhe
+country: AT
+website: https://www.turracherhoehe.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [13.845, 46.909, 13.901, 46.947]
+center: [13.872, 46.928]
+zoom: 13
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# One area covers the whole resort (Kornock, Schafalm, Wildkopf, Hirschkogel, Panoramabahn, Übungswiese),
+# which is also exactly what the status feed covers.
+ski_areas:
+  - way/341903564
+# The Intermaps JSON behind the resort's interactive map, linked from the official site as
+# https://winter.intermaps.com/turracher_hoehe?show=lifts,slopes,719,746,3461
+# (https://www.turracherhoehe.at/en/winter/cable-cars-and-pistes).
+status_sources:
+  - key: intermaps
+    name: Intermaps (Turracher Höhe)
+    url: https://winter.intermaps.com/turracher_hoehe/data?lang=en
+matching_last_verified: 2026-12-09

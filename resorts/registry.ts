@@ -17,4 +17,9 @@ export const registry: Record<string, () => Promise<{ default: StatusAdapter }>>
   pitztal: () => import('./pitztal/adapter.ts'),
   kaunertal: () => import('./kaunertal/adapter.ts'),
   soelden: () => import('./soelden/adapter.ts'),
+  nassfeld: () => import('./nassfeld/adapter.ts'),
+  badkleinkirchheim: () => import('./badkleinkirchheim/adapter.ts'),
+  turracherhoehe: () => import('./turracherhoehe/adapter.ts'),
+  gerlitzen: () => import('./gerlitzen/adapter.ts'),
+  moelltal: () => import('./moelltal/adapter.ts'),
 };
