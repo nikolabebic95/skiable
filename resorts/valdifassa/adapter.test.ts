@@ -1,0 +1,33 @@
+import { describe, expect, it } from 'vitest';
+import adapter from './adapter.ts';
+import { loadFixtures } from '../../scripts/lib/fixtures.ts';
+import { loadResortConfig } from '../../scripts/lib/resorts.ts';
+
+const config = loadResortConfig('valdifassa');
+const raw = loadFixtures('valdifassa');
+const items = adapter.parse(raw, config);
+const runs = items.filter((i) => i.kind === 'run');
+const lifts = items.filter((i) => i.kind === 'lift');
+
+describe('valdifassa adapter', () => {
+  it('parses lifts and their de-duplicated slopes from all four area pages', () => {
+    expect(lifts).toHaveLength(54);
+    expect(runs).toHaveLength(91);
+    // Belvedere's page: "20 / 33 Open slopes, 20 / 23 Open ski lifts".
+    const belvedere = items.filter((i) => i.sector === 'belvedere');
+    expect(belvedere.filter((i) => i.kind === 'run').map((r) => r.status).filter((s) => s === 'open')).toHaveLength(20);
+    expect(belvedere.filter((i) => i.kind === 'run')).toHaveLength(33);
+    expect(belvedere.filter((i) => i.kind === 'lift')).toHaveLength(23);
+    expect(items.every((i) => i.status !== 'unknown' && !i.source_id)).toBe(true);
+  });
+
+  it('maps known items', () => {
+    expect(lifts[0]).toMatchObject({ source_name: 'Canazei - Pecol', status: 'open', raw_status: 'Open; no. 101', sector: 'belvedere' });
+    expect(runs.find((r) => r.source_name === 'Col dei Rossi')).toMatchObject({ status: 'open', raw_status: 'Open; LBL_RED; 1673 m' });
+  });
+
+  it('throws on unrecognised input', () => {
+    expect(() => adapter.parse({ ...raw, carezza: undefined as unknown as string }, config)).toThrow(/missing "carezza"/);
+    expect(() => adapter.parse({ ...raw, buffaure: '<table><tr><th>Queue</th></tr></table>' }, config)).toThrow(/no lift table on the "buffaure" page/);
+  });
+});

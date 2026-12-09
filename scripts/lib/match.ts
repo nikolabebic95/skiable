@@ -76,11 +76,26 @@ export function canonicalName(s: string): string {
     .join(' ');
 }
 
-/** OSM names are often bilingual ("Дубока 2, Duboka 2") or carry alternatives ("A / B"). */
+const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', Ä: 'Ae', Ö: 'Oe', Ü: 'Ue' };
+
+/**
+ * OSM names are often bilingual ("Дубока 2, Duboka 2"), carry alternatives ("A / B", "Saletei (Maria)") or lead
+ * with the piste number ("54 Pra di Tori", "[4] Gardeccia"); sources may spell umlauts out ("Thoeni" for "Thöni").
+ */
 export function nameVariants(s: string | undefined): string[] {
   if (!s) return [];
-  const parts = [s, ...s.split(/\s*[,;/]\s*|\s+-\s+/)];
-  return [...new Set(parts.map(canonicalName).filter(Boolean))];
+  const parts = [s, ...s.split(/\s*[,;/()]\s*|\s+-\s+/)];
+  const out = new Set<string>();
+  for (const p of parts) {
+    for (const v of [p, p.replace(/[äöüÄÖÜ]/g, (c) => UMLAUTS[c])]) {
+      const c = canonicalName(v);
+      if (!c) continue;
+      out.add(c);
+      const unnumbered = c.replace(/^[a-z]?\d+[a-z]?\s+(?=[a-z])/, '');
+      if (unnumbered !== c) out.add(unnumbered);
+    }
+  }
+  return [...out];
 }
 
 function numbers(s: string): string {
@@ -168,10 +183,15 @@ export function matchItems(
 
   // Names shared by several source items of the same kind (e.g. Kopaonik lists each run
   // under its lift-area name) must not be name-matched: they'd all land on the same feature.
-  const nameCount = new Map<string, number>();
+  // Unless they all report the same status (Val Gardena lists two pistes called "Sef"): then
+  // every map feature of that name has that status, whichever item it really belongs to.
+  const nameGroups = new Map<string, { count: number; statuses: Set<string> }>();
   for (const it of items) {
     const k = `${it.kind}:${canonicalName(it.source_name)}`;
-    nameCount.set(k, (nameCount.get(k) ?? 0) + 1);
+    const g = nameGroups.get(k) ?? { count: 0, statuses: new Set<string>() };
+    g.count++;
+    g.statuses.add(it.status);
+    nameGroups.set(k, g);
   }
 
   /**
@@ -195,7 +215,7 @@ export function matchItems(
   const unmatched: UnmatchedInfo[] = [];
 
   for (const it of items) {
-    const base = { kind: it.kind, source_name: it.source_name, source_id: it.source_id, status: it.status, sector: it.sector };
+    const base = { kind: it.kind, source_name: it.source_name, source_id: it.source_id, status: it.status, sector: it.sector, ...(it.basis ? { basis: it.basis } : {}) };
     const keys = itemKeys(it);
 
     const ignoreKey = keys.find((k) => overrides.ignore && k in overrides.ignore);
@@ -223,10 +243,14 @@ export function matchItems(
       }
     }
 
-    const ambiguous = (nameCount.get(`${it.kind}:${canonicalName(it.source_name)}`) ?? 0) > 1;
+    const group = nameGroups.get(`${it.kind}:${canonicalName(it.source_name)}`);
+    const ambiguous = !!group && group.count > 1 && group.statuses.size > 1;
     const srcNames = nameVariants(it.source_name);
     if (!ambiguous) {
-      const hits = candidates.filter((f) => nameVariants(f.name).some((n) => srcNames.includes(n)));
+      // A feature carrying the whole name beats one sharing only a part ("Furnes - Seceda" is not "Ortisei - Furnes").
+      const full = canonicalName(it.source_name);
+      let hits = candidates.filter((f) => nameVariants(f.name).includes(full));
+      if (!hits.length) hits = candidates.filter((f) => nameVariants(f.name).some((n) => srcNames.includes(n)));
       const ids = pick(hits);
       if (ids.length) {
         entries.push({ ...base, osm_ids: ids, match: 'name' });
@@ -259,8 +283,8 @@ export function matchItems(
     entries.push({ ...base, osm_ids: [], match: 'none' });
     let reason: string;
     if (ref && !candidates.some((f) => refVariants(f).length)) reason = `no ${it.kind} on the map has a ref/number; name did not match`;
-    else if (ref) reason = `no ${it.kind} on the map has ref "${it.source_id}"${ambiguous ? ' (name shared by several source items, not name-matched)' : ''}`;
-    else if (ambiguous) reason = 'name shared by several source items';
+    else if (ref) reason = `no ${it.kind} on the map has ref "${it.source_id}"${ambiguous ? ' (name shared by several source items with different statuses, not name-matched)' : ''}`;
+    else if (ambiguous) reason = 'name shared by several source items with different statuses';
     else if (best && best[1].score >= FUZZY_MIN) reason = `ambiguous fuzzy match ("${best[0]}" vs "${second?.[0]}")`;
     else reason = 'no map feature with a similar name (missing in OpenStreetMap, or named differently)';
     unmatched.push({

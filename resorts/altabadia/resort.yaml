@@ -1,0 +1,34 @@
+id: altabadia
+name: Alta Badia
+country: IT
+website: https://www.altabadia.org
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.79, 46.50, 12.03, 46.64]
+center: [11.89, 46.56]
+zoom: 12
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - relation/12342024
+# The page shows the first 12 lifts and 12 slopes; the rest load 12 at a time ("load more" POSTs), so a full
+# fetch is 15 requests. Hence min_interval_minutes: fetched at most every 30 min instead of every run.
+status_sources:
+  - key: page
+    name: Alta Badia – open lifts & snow report (altabadia.org)
+    url: https://www.altabadia.org/en/open-lifts-snow-report-dolomites
+  - key: lifts_more
+    name: Alta Badia – open lifts, further pages (altabadia.org)
+    url: https://www.altabadia.org/en/open-lifts-snow-report-dolomites?tx_zeppelinlistdetailplugin_listdetailplugin%5Baction%5D=ajaxlist&tx_zeppelinlistdetailplugin_listdetailplugin%5Bcontroller%5D=ListDetailPlugin&cHash=6f25592f9d1b3c2976cd045183a27edf
+    method: POST
+    headers: { Content-Type: application/x-www-form-urlencoded }
+    body: tx_zeppelinlistdetailplugin_listdetailplugin%5Bcontent_uid%5D=2518&tx_zeppelinlistdetailplugin_listdetailplugin%5Bp%5D={page}
+    paginate: { from: 2, more_marker: f_hasLoadMore, max_pages: 8 }
+  - key: slopes_more
+    name: Alta Badia – open slopes, further pages (altabadia.org)
+    url: https://www.altabadia.org/en/open-lifts-snow-report-dolomites?tx_zeppelinlistdetailplugin_listdetailplugin%5Baction%5D=ajaxlist&tx_zeppelinlistdetailplugin_listdetailplugin%5Bcontroller%5D=ListDetailPlugin&cHash=6f25592f9d1b3c2976cd045183a27edf
+    method: POST
+    headers: { Content-Type: application/x-www-form-urlencoded }
+    body: tx_zeppelinlistdetailplugin_listdetailplugin%5Bcontent_uid%5D=2520&tx_zeppelinlistdetailplugin_listdetailplugin%5Bp%5D={page}
+    paginate: { from: 2, more_marker: f_hasLoadMore, max_pages: 15 }
+min_interval_minutes: 30
+matching_last_verified: 2026-12-09

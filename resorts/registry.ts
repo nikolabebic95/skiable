@@ -7,4 +7,8 @@ export const registry: Record<string, () => Promise<{ default: StatusAdapter }>>
   kitzsteinhorn: () => import('./kitzsteinhorn/adapter.ts'),
   saalbach: () => import('./saalbach/adapter.ts'),
   kopaonik: () => import('./kopaonik/adapter.ts'),
+  valgardena: () => import('./valgardena/adapter.ts'),
+  altabadia: () => import('./altabadia/adapter.ts'),
+  arabba: () => import('./arabba/adapter.ts'),
+  valdifassa: () => import('./valdifassa/adapter.ts'),
 };

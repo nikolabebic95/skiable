@@ -1,0 +1,16 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- valdifassa <text>).
+# The source's lift numbers are the official Dolomiti Superski ones, which OSM carries as ref: each lift below is
+# checked number = ref.
+# Verified against OpenSkiData 2026-12-09.
+match:
+  "lift:Buffaure di sotto": [way/29428779] # no. 202, OSM "Buffaure"
+  "lift:Pian Pecei - Pra Martin": [way/30792355] # no. 223, OSM "Pian Peccei - Pramartin"
+  "lift:Tires": [way/998112601] # no. 400, OSM "Tiers am Rosengarten - Frommeralm"
+  "run:Gherdecia": [way/52085632] # Ladin spelling; OSM "Gardeccia"
+
+# Not placed:
+#   Carezza lists several different pistes under one name (two "King Laurin", two "Masarè - Rosengarten", ...);
+#   when their statuses differ they can't be told apart, so they stay grey until the statuses agree again.
+#   Lifts 204 Baby Buffaure, 401 Nova Levante – Malga Frommer, 405 Nani: OSM refs don't line up (OSM has two 401s).
+#   Variants, connections, kids' and fun slopes with no clear OSM counterpart.

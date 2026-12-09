@@ -1,0 +1,15 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- arabba <text>).
+# Verified against OpenSkiData 2026-12-09.
+match:
+  "lift:Burz": [way/24310345] # no. 5, OSM "Arabba - Monte Burz" (ref 05)
+  # Runs from schedule.yaml (Dolomiti Superski numbers = OSM ref):
+  "run:Le Pale": [way/263014395, way/48800394] # no. 27, OSM "Bec de Roces" (ref 27), from the top of the Le Pale lift to its bottom
+  "run:Variante Le Pale": [way/32126482] # no. 28, OSM "Variante Bec" (ref 28), branches off Bec de Roces
+  "run:Finau": [way/696532896, way/696532897, way/568751054] # no. 65, OSM "Sass del Mul" (ref 65) at the Marmolada; same number and area, name differs
+  # By name these also took piste 14 (Raccordo) and Alta Badia's "Boe - Campolongo" (22); only the ref 46 / 29 ways:
+  "run:Alpenrose": [way/476057389, way/32547910, way/32547911, way/135176815, way/331117757, way/1224058391]
+  "run:Raccordo Salere - Alpenrose": [way/1021622339, way/331964379] # ref 14, and the ref 46 way OSM names after this link
+  "run:Campolongo": [way/24310357] # no. 29 (ref 29)
+ignore:
+  "run:Variante Sole": no. 35 isn't in OpenStreetMap (no run with ref 35 or this name near Arabba)

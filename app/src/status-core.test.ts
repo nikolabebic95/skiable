@@ -74,6 +74,12 @@ describe('freshness', () => {
     expect(freshness(statusOf([], minutesAgo(12 * 60)), NOW)).toBe('expired');
   });
 
+  it('allows a throttled resort its refresh interval before calling it stale', () => {
+    const throttled = { ...statusOf([], minutesAgo(45)), refresh_minutes: 30 };
+    expect(freshness(throttled, NOW)).toBe('fresh');
+    expect(freshness({ ...throttled, fetched_at: minutesAgo(75) }, NOW)).toBe('stale');
+  });
+
   it('refreshes only when older than 15 min and not checked in the last 2 min', () => {
     expect(needsRefresh(undefined, NOW, NOW)).toBe(true);
     expect(needsRefresh(statusOf([], minutesAgo(10)), 0, NOW)).toBe(false);

@@ -1,0 +1,9 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- altabadia <text>).
+# Verified against OpenSkiData 2026-12-09.
+match:
+  "lift:La Vizza": [way/20812391] # no. 25, OSM "Vizza" (ref 25); Arabba's status lists it too
+  "run:Raccordo La Brancia - n.15": [way/1453542304] # OSM "La Brancia 15" (ref 15A)
+
+# Not placed: lift 10 Codes and the Codes run (not in OSM); the La Crusc beginner slopes, which the source names after
+# their lifts ("Baby La Crusc - La Crusc 1") and OSM doesn't split the same way.

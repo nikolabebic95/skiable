@@ -326,7 +326,7 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
           'div',
           {},
           el('h3', {}, items.length > 1 ? 'Resort reports' : 'Resort reports it as'),
-          el('ul', { class: 'items' }, ...items.map((it) => el('li', {}, el('strong', {}, it.source_name), ` — ${STATUS_TEXT[it.status]}${it.sector ? ` (${it.sector})` : ''}`))),
+          el('ul', { class: 'items' }, ...items.map((it) => el('li', {}, el('strong', {}, it.source_name), ` — ${STATUS_TEXT[it.status]}${it.sector ? ` (${it.sector})` : ''}`, it.basis ? el('span', { class: 'muted small' }, ` · ${it.basis}`) : null))),
         )
       : el('p', {}, s?.ok ? "The resort's status page doesn't list this one (or it couldn't be matched), so its status is unknown." : 'No live status available.'),
     s && el('p', { class: 'muted' }, `Last update: ${new Date(s.fetched_at).toLocaleString()} (${ago(s.fetched_at)})`),

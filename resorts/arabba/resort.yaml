@@ -1,0 +1,22 @@
+id: arabba
+name: Arabba / Marmolada
+country: IT
+website: https://www.arabba.it
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.80, 46.41, 11.97, 46.53]
+center: [11.87, 46.48]
+zoom: 12
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - relation/10732925 # Arabba
+  - relation/13798381 # Marmolada
+# Arabba's own site only embeds the Dolomiti Superski widget, which answers our honest user agent with a Cloudflare
+# challenge. The Val Gardena tourism board's lift page lists Arabba's and the Marmolada's lifts too; it is the same
+# URL as valgardena's lifts source, so the status job fetches it once for both. No fetchable source has Arabba's
+# slopes, so its runs come from the hand-transcribed schedule.yaml.
+status_sources:
+  - key: lifts
+    name: Arabba & Marmolada – open lifts (valgardena.it, all Sella Ronda valleys)
+    url: https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/
+matching_last_verified: 2026-12-09

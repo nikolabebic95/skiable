@@ -1,0 +1,17 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- valgardena <text>).
+# The source's lift numbers are the official Dolomiti Superski ones, which OSM carries as ref: each lift below is
+# checked number = ref. Names differ between the English source and OSM's Italian/German/Ladin names.
+# Verified against OpenSkiData 2026-12-09.
+match:
+  "lift:Ortisei-Furnes": [way/26480774] # no. 2, OSM "Ortisei - Furnes, St. Ulrich - Furnes"
+  "lift:Resciesa": [way/84032997, way/84032989, way/386837388, way/84033001, way/84032991, way/84032975, way/386837390, way/361573963, way/84032999, way/84032994, way/84032972, way/84032968, way/361573970, way/84032970, way/84032983, way/25514987, way/361573967, way/84032996, way/386837391, way/386837389, way/84032985, way/84032978, way/84032976, way/84032987, way/84032992, way/84032973] # no. 4, OSM "Funicolare Rasciesa", mapped in 26 segments
+  "lift:Gherdeina Ronda": [way/30213571] # no. 11, OSM "Gherdënia Ronda Express"
+  "lift:Eurotel 1": [way/102698942] # no. 76, OSM "Eurotel"
+  "lift:Catores Martin": [way/52330701] # no. 81, OSM "Catores"
+  "lift:Village lift Kastelruth": [way/1254612706] # no. 82, OSM "Dorflift Kastelruth"
+  "run:Mount Fermeda - Seceda topstation": [way/1483654069] # OSM "Monte Fermeda"
+  "run:Plan Da Tieja": [way/444742003] # OSM "Plan de Tieja" (not "Col Raiser - Plan de Tieja")
+
+# Not placed: lift 47 Plan de Gralba (no lift of that name or ref in OSM), and connection pistes, beginner slopes
+# and run names with no clear OSM counterpart (Bear Slope, Daniela, Euro 1/2, Panorama 1/2, Speedtrap Goldknopf, ...).

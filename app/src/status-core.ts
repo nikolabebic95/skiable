@@ -119,7 +119,7 @@ export function freshness(status: ResortStatus | undefined, now = Date.now()): F
   if (!status.ok) return 'unavailable';
   const age = now - Date.parse(status.fetched_at);
   if (age >= EXPIRED_AFTER_MS) return 'expired';
-  return age >= STALE_AFTER_MS ? 'stale' : 'fresh';
+  return age >= STALE_AFTER_MS + (status.refresh_minutes ?? 0) * 60_000 ? 'stale' : 'fresh';
 }
 
 export function needsRefresh(status: ResortStatus | undefined, lastCheck: number, now = Date.now()): boolean {

@@ -15,6 +15,8 @@ export interface SourceItem {
   raw_status?: string;
   /** Sub-area / sector heading from the source, if any (helps disambiguate names). */
   sector?: string;
+  /** Why this status, when it isn't live (e.g. "by season dates, …"); shown in the app. */
+  basis?: string;
 }
 
 /** A status source declared in resort.yaml. */
@@ -27,6 +29,9 @@ export interface StatusSourceConfig {
   method?: 'GET' | 'POST';
   headers?: Record<string, string>;
   body?: string;
+  /** For "load more" lists: `{page}` in url/body is replaced by from, from+1, ... while each response contains
+   *  more_marker, up to max_pages requests. The pages are joined into one raw response. */
+  paginate?: { from: number; more_marker: string; max_pages: number };
 }
 
 /** Raw responses keyed by StatusSourceConfig.key. */
@@ -49,6 +54,8 @@ export interface ResortConfig {
   /** OpenStreetMap source ids of the OpenSkiData ski areas, e.g. "way/319914086". */
   ski_areas: string[];
   status_sources: StatusSourceConfig[];
+  /** Fetch at most this often (for sources that cost many requests); in between, the last good status is republished. */
+  min_interval_minutes?: number;
   /** Run colour convention for the map. */
   run_convention: 'europe' | 'north_america' | 'japan';
   matching_last_verified: string;
@@ -70,6 +77,7 @@ export interface StatusEntry {
   source_id?: string;
   status: ItemStatus;
   sector?: string;
+  basis?: string;
   /** OSM ids this item was joined to (empty when unmatched). */
   osm_ids: string[];
   match: 'override' | 'ref' | 'name' | 'fuzzy' | 'ignored' | 'none';
@@ -83,6 +91,8 @@ export interface ResortStatus {
   error?: string;
   /** Set when the latest fetch failed and this is the last good status, republished; `error` says why. */
   failed_at?: string;
+  /** The resort's min_interval_minutes, so the app doesn't call a deliberately slower refresh stale. */
+  refresh_minutes?: number;
   counts: {
     runs: { total: number; matched: number; open: number; closed: number };
     lifts: { total: number; matched: number; open: number; closed: number };

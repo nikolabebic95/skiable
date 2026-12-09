@@ -45,10 +45,27 @@ describe('matchItems', () => {
     expect(entries.map((e) => [e.match, e.osm_ids[0]])).toEqual([['name', 'way/1'], ['fuzzy', 'way/2']]);
   });
 
-  it('does not name-match items whose name the source repeats', () => {
+  it('does not name-match items whose name the source repeats with different statuses', () => {
     const features = [run(['way/1'], undefined, 'Karaman greben')];
-    const items = [item('run', 'Karaman greben', '7'), item('run', 'Karaman greben', '7z')];
+    const items = [item('run', 'Karaman greben', '7', 'open'), item('run', 'Karaman greben', '7z', 'closed')];
     expect(matchItems('t', items, features, {}).entries.every((e) => e.match === 'none')).toBe(true);
+  });
+
+  it('name-matches a repeated name when every item reports the same status', () => {
+    const features = [run(['way/1'], undefined, 'Sef'), run(['way/2'], undefined, 'Sef')];
+    const { entries } = matchItems('t', [item('run', 'Sef'), item('run', 'Sef')], features, {});
+    expect(entries.map((e) => e.osm_ids)).toEqual([['way/1', 'way/2'], ['way/1', 'way/2']]);
+  });
+
+  it('prefers the full name over a feature sharing only a part of it', () => {
+    const features = [lift(['way/2'], 'Ortisei - Furnes'), lift(['way/3'], 'Furnes - Seceda')];
+    expect(matchItems('t', [item('lift', 'Furnes - Seceda')], features, {}).entries[0].osm_ids).toEqual(['way/3']);
+  });
+
+  it('reads past leading piste numbers, parentheses and spelled-out umlauts in OSM names', () => {
+    const features = [run(['way/1'], undefined, '54 Pra di Tori'), run(['way/2'], undefined, '[1] Thöni'), lift(['way/3'], 'Saletei (Maria)')];
+    const { entries } = matchItems('t', [item('run', 'Pra di Tori'), item('run', 'Thoeni'), item('lift', 'Maria')], features, {});
+    expect(entries.map((e) => [e.match, e.osm_ids[0]])).toEqual([['name', 'way/1'], ['name', 'way/2'], ['name', 'way/3']]);
   });
 
   it('lets overrides win and keeps their OSM ids away from automatic matches', () => {

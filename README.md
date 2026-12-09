@@ -10,6 +10,12 @@ Resorts in v1:
 | Kitzsteinhorn & Maiskogel (Kaprun) | [Intermaps](https://winter.intermaps.com/kitzsteinhorn/data?lang=en) |
 | Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | [Intermaps](https://winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data?lang=en) |
 | Kopaonik | [Skijališta Srbije](https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-kopaonik) |
+| Val Gardena & Alpe di Siusi (Dolomiti Superski, Sella Ronda) | valgardena.it [open slopes](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-slopes/) and [open lifts](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/) |
+| Alta Badia (Sella Ronda) | [altabadia.org](https://www.altabadia.org/en/open-lifts-snow-report-dolomites), every "load more" page, so it's checked at most every 30 min instead of 10 |
+| Arabba & Marmolada (Sella Ronda) | Lifts only, from the valgardena.it [open lifts](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/) page, which lists every Sella Ronda valley. Runs come from a hand-transcribed [schedule](resorts/arabba/schedule.yaml) of the Dolomiti Superski slope list (whose site is Cloudflare-blocked): open within each run's season dates, overridden for a single day by a hand capture of the live list |
+| Val di Fassa & Carezza (Sella Ronda) | fassa.com area pages: [Belvedere](https://www.fassa.com/en/ski-lifts-slopes/ski-areas/belvedere-col-rodella), [Buffaure](https://www.fassa.com/en/ski-lifts-slopes/ski-areas/buffaure-ciampac), [Catinaccio](https://www.fassa.com/en/ski-lifts-slopes/ski-areas/catinaccio), [Carezza](https://www.fassa.com/en/ski-lifts-slopes/ski-areas/carezza) |
+
+The Dolomiti Superski site itself is behind bot protection, so the Dolomites resorts read each valley's own page instead.
 
 ## What you see
 
@@ -48,7 +54,7 @@ npm ci
 npm start
 ```
 
-`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 4 resorts (one request per source) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
+`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 8 resorts (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
 
 | Command | What it does |
 |---|---|
@@ -86,12 +92,13 @@ Every run writes a match report per resort: matched / unmatched counts, which me
 ## Add a resort
 
 1. **Find its ski area in OpenSkiData**: search for it on [openskimap.org](https://openskimap.org), open the ski area and note its OpenStreetMap id (e.g. `relation/14346576`). OpenSkiData's own ids change daily, so always use the OSM id.
-2. **Find a status source**: the resort's "open lifts & slopes" page, or the JSON behind its interactive map (many Alpine resorts use Intermaps: `https://winter.intermaps.com/<resort>/data?lang=en`). Check the site's terms and keep it to one request per run.
+2. **Find a status source**: the resort's "open lifts & slopes" page, or the JSON behind its interactive map (many Alpine resorts use Intermaps: `https://winter.intermaps.com/<resort>/data?lang=en`). Check the site's terms and keep it to one request per run. If the list is paged, set `paginate` on the source and `min_interval_minutes` on the resort so the many requests don't happen on every run (see Alta Badia).
 3. **Create `resorts/<id>/resort.yaml`** (copy an existing one): `id`, `name`, `country`, `bbox` `[west, south, east, north]`, `center`, `zoom`, `run_convention` (`europe` / `north_america` / `japan`), `ski_areas`, `status_sources` and `matching_last_verified`.
 4. **Save a fixture**: `npx tsx scripts/capture-fixtures.ts <id>` writes `resorts/<id>/fixtures/<key>.<ext>`.
 5. **Write the adapter** `resorts/<id>/adapter.ts` (`export default { parse(raw, config) { … } } satisfies StatusAdapter`, see the Intermaps ones for JSON or Schmitten/Kopaonik for HTML parsing with cheerio) and an `adapter.test.ts` against the fixture. Register it in [resorts/registry.ts](resorts/registry.ts).
 6. **Extract and match**: `npm start -- <id>`, then read `app/public/data/<id>/match-report.md`. For anything unmatched, find the OSM feature with `npm run find -- <id> <text> [run|lift]` and add it to `resorts/<id>/matching.yaml` (`match:` to map an item to one or more OSM ids, `ignore:` with a reason for items that aren't on the map). Re-run `npm run status -- <id> --match-report` until the report is clean.
-7. After merging, run the **Weekly extract** workflow once by hand so the new resort's map is published.
+7. **No fetchable source?** Transcribe the official list by hand into `resorts/<id>/schedule.yaml` (see Arabba): each item gets its number, name, kind and `season: YYYY-MM-DD..YYYY-MM-DD`. To record what was actually open on a day, add a `captures` entry with that `date` and the `open`/`closed` numbers. On that day (in the schedule's `timezone`) the capture wins; on other days an item is open inside its season and closed outside it. Live items from the adapter always win over scheduled ones with the same name, and the popup says which basis each status came from. To update it from a phone, open a **Slope capture** issue with the screenshots and assign it to Copilot. Its coding agent follows [.github/copilot-instructions.md](.github/copilot-instructions.md) and opens a PR; once you merge it, the status job republishes the map.
+8. After merging, run the **Weekly extract** workflow once by hand so the new resort's map is published.
 
 ## Deploying
 

@@ -30,6 +30,26 @@ export async function politeFetch(src: Pick<StatusSourceConfig, 'url' | 'method'
   };
 }
 
+export const PAGE_SEPARATOR = '\n<!-- skiable:page -->\n';
+
+/** Fetches a source; a paginated one page by page, one at a time with a pause, joined with PAGE_SEPARATOR.
+ *  Stops at the first page without the "more" marker, an error status, or max_pages. */
+export async function fetchSource(src: StatusSourceConfig, pauseMs = 1000): Promise<FetchResult> {
+  const p = src.paginate;
+  if (!p) return politeFetch(src);
+  const bodies: string[] = [];
+  let last: FetchResult | undefined;
+  for (let page = p.from; page < p.from + p.max_pages; page++) {
+    if (last) await new Promise((r) => setTimeout(r, pauseMs));
+    const fill = (s?: string) => s?.replaceAll('{page}', String(page));
+    last = await politeFetch({ ...src, url: fill(src.url)!, body: fill(src.body) });
+    if (last.status >= 400) return last;
+    bodies.push(last.body);
+    if (!last.body.includes(p.more_marker)) return { ...last, url: src.url, body: bodies.join(PAGE_SEPARATOR) };
+  }
+  throw new Error(`${src.name}: still more pages after ${p.max_pages}; raise paginate.max_pages`);
+}
+
 export function extensionFor(contentType: string, body: string): string {
   if (contentType.includes('json') || /^\s*[[{]/.test(body)) return 'json';
   if (contentType.includes('xml') && !contentType.includes('html')) return 'xml';

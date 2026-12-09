@@ -1,0 +1,34 @@
+name: Slope capture
+description: Screenshots of a resort's official slope list, for resorts whose runs come from a hand-transcribed schedule.
+title: "Slope capture: arabba"
+labels: [slope-capture]
+body:
+  - type: dropdown
+    id: resort
+    attributes:
+      label: Resort
+      options:
+        - arabba
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date the screenshots show (YYYY-MM-DD)
+      description: Leave empty for the day this issue is opened (Europe/Rome).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What the screenshots show
+      options:
+        - Today's open/closed slopes
+        - Season dates
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Attach every screenshot of the list, top to bottom.
+    validations:
+      required: true

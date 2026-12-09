@@ -7,15 +7,17 @@
 // Usage: npm run status [-- resort-id ...] [--match-report] [--fixtures]
 //   --fixtures parses resorts/<id>/fixtures/* instead of fetching (offline matching work).
 // Env SKIABLE_PREVIOUS_URL=https://<site> compares match reports against the deployed site, and is where a
-// resort's last good status is taken from when its website fails (so the map keeps showing it, marked as failed).
+// resort's last good status is taken from when its website fails (so the map keeps showing it, marked as failed)
+// or when its min_interval_minutes hasn't passed yet (so it is republished without fetching).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cliResorts, loadResort, PUBLIC_DIR, resortIds, RUNS_DIR } from './lib/resorts.ts';
-import { extensionFor, politeFetch, type FetchResult } from './lib/http.ts';
+import { extensionFor, fetchSource, type FetchResult } from './lib/http.ts';
 import { indexByOsm, matchItems, reportToMarkdown, type MapFeature, type MatchReport } from './lib/match.ts';
 import type { ResortStatus, StatusEntry } from './lib/types.ts';
 import { isMain } from './lib/cli.ts';
 import { loadFixtures } from './lib/fixtures.ts';
+import { loadSchedule, scheduledItems, withSchedule } from './lib/schedule.ts';
 
 export function loadMapFeatures(id: string): MapFeature[] {
   const out: MapFeature[] = [];
@@ -64,6 +66,13 @@ export function carryForward(prev: ResortStatus | null, error: string, failedAt:
   return prev?.ok ? { ...prev, error, failed_at: failedAt } : null;
 }
 
+/** Whether a resort with min_interval_minutes can skip fetching this run because its last good status is recent enough.
+ *  Five minutes of slack so a fetch that took a moment longer last time doesn't push the next one a whole run later. */
+export function withinInterval(prev: ResortStatus | null, minutes: number | undefined, now: number): boolean {
+  if (!minutes || !prev?.ok || prev.failed_at) return false;
+  return now - Date.parse(prev.fetched_at) < (minutes - 5) * 60_000;
+}
+
 function emptyCounts(): ResortStatus['counts'] {
   return { runs: { total: 0, matched: 0, open: 0, closed: 0 }, lifts: { total: 0, matched: 0, open: 0, closed: 0 } };
 }
@@ -97,17 +106,27 @@ export async function fetchStatus(ids: string[], opts: { matchReport?: boolean; 
     let ok = true;
     try {
       const { config, adapter, overrides } = await loadResort(id);
+      if (!opts.fixtures && !opts.matchReport && config.min_interval_minutes) {
+        const prev = await previousStatus(id);
+        if (withinInterval(prev, config.min_interval_minutes, Date.parse(fetchedAt))) {
+          console.log(`${id}: last fetched ${prev!.fetched_at}, under ${config.min_interval_minutes} min ago; republishing it`);
+          writeFileSync(join(statusDir, `${id}.json`), JSON.stringify(prev));
+          summary.push({ resort: id, ok: true, fetched_at: prev!.fetched_at, counts: prev!.counts });
+          continue;
+        }
+      }
       const raw: Record<string, string> = opts.fixtures ? loadFixtures(id) : {};
       for (const src of opts.fixtures ? [] : config.status_sources) {
         const key = `${src.method ?? 'GET'} ${src.url} ${src.body ?? ''}`;
-        if (!fetched.has(key)) fetched.set(key, politeFetch(src));
+        if (!fetched.has(key)) fetched.set(key, fetchSource(src));
         const res = await fetched.get(key)!;
         writeFileSync(join(dir, `${src.key}.${extensionFor(res.contentType, res.body)}`), res.body);
         if (res.status >= 400) throw new Error(`${src.name}: HTTP ${res.status}`);
         raw[src.key] = res.body;
       }
       if (!config.status_sources.length) throw new Error('no status_sources configured');
-      const items = adapter.parse(raw, config);
+      const schedule = loadSchedule(id);
+      const items = schedule ? withSchedule(adapter.parse(raw, config), scheduledItems(schedule, new Date(fetchedAt))) : adapter.parse(raw, config);
       writeFileSync(join(dir, 'normalized.json'), JSON.stringify(items, null, 1));
 
       const prev = await previousReport(id);
@@ -124,7 +143,8 @@ export async function fetchStatus(ids: string[], opts: { matchReport?: boolean; 
         resort: id,
         ok: true,
         fetched_at: fetchedAt,
-        source: config.status_sources.map((s) => ({ name: s.name, url: s.url })),
+        ...(config.min_interval_minutes ? { refresh_minutes: config.min_interval_minutes } : {}),
+        source: [...config.status_sources.map((s) => ({ name: s.name, url: s.url })), ...(schedule ? [schedule.source] : [])],
         counts: countEntries(entries),
         items: entries,
         by_osm: indexByOsm(entries),

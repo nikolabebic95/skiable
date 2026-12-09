@@ -1,0 +1,28 @@
+id: valdifassa
+name: Val di Fassa / Carezza
+country: IT
+website: https://www.fassa.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.55, 46.39, 11.84, 46.52]
+center: [11.74, 46.46]
+zoom: 12
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - relation/6989110 # Val di Fassa = Belvedere-Col Rodella-Pordoi + Buffaure-Ciampac + Vigo-Ciampedie
+  - way/334817747 # Carezza
+# One fassa.com page per ski area: lifts, each followed by the slopes it serves, all with Open/Closed.
+status_sources:
+  - key: belvedere
+    name: Val di Fassa – Belvedere, Col Rodella, Pordoi (fassa.com)
+    url: https://www.fassa.com/en/ski-lifts-slopes/ski-areas/belvedere-col-rodella
+  - key: buffaure
+    name: Val di Fassa – Buffaure, Ciampac (fassa.com)
+    url: https://www.fassa.com/en/ski-lifts-slopes/ski-areas/buffaure-ciampac
+  - key: catinaccio
+    name: Val di Fassa – Catinaccio, Ciampedie (fassa.com)
+    url: https://www.fassa.com/en/ski-lifts-slopes/ski-areas/catinaccio
+  - key: carezza
+    name: Val di Fassa – Carezza (fassa.com)
+    url: https://www.fassa.com/en/ski-lifts-slopes/ski-areas/carezza
+matching_last_verified: 2026-12-09
