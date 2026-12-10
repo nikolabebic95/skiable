@@ -1,0 +1,24 @@
+id: skiwelt
+name: SkiWelt Wilder Kaiser - Brixental
+country: AT
+timezone: Europe/Vienna
+website: https://www.skiwelt.at/en/
+# [west, south, east, north] incl. a small margin around the runs and lifts: Hochfeld/Schwoich (west) to Going (east).
+bbox: [12.09, 47.375, 12.35, 47.55]
+center: [12.23, 47.46]
+zoom: 12
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/4643831 # SkiWelt Wilder Kaiser - Brixental
+# The Intermaps JSON behind SkiWelt's interactive ski map. It also lists every KitzSki lift and slope (the two areas
+# connect at Pengelstein), always with status "unknown". The KitzSki feed is read only to tell those apart; KitzSki's
+# own status comes from the kitzbuehel resort.
+status_sources:
+  - key: intermaps
+    name: Intermaps (SkiWelt)
+    url: https://winter.intermaps.com/skiwelt/data?lang=en
+  - key: kitzski
+    name: Intermaps (KitzSki, to filter it out)
+    url: https://winter.intermaps.com/kitzski/data?lang=en
+matching_last_verified: 2026-12-10

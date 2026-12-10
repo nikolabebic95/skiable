@@ -29,4 +29,5 @@ export const registry: Record<string, () => Promise<{ default: StatusAdapter }>>
   livigno: () => import('./livigno/adapter.ts'),
   kronplatz: () => import('./kronplatz/adapter.ts'),
   cortina: () => import('./cortina/adapter.ts'),
+  skiwelt: () => import('./skiwelt/adapter.ts'),
 };

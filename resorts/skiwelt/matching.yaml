@@ -1,0 +1,36 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- skiwelt <text>).
+# Verified against OpenSkiData / OSM 2026-12-10.
+match:
+  "lift:Eiberg I+II": [way/20458234] # mapped as "Eibergbahn" (ref 67)
+  "lift:Osthang": [way/23443724] # mapped as "Osthangbahn"
+  "lift:Hochfeld": [way/339838577] # Schwoich: mapped as "Hochfeldlift"
+  "lift:8EUB Brandstadl I": [way/23443723] # mapped as "Brandstadl I" (ref 61)
+  "lift:8EUB Brandstadl II": [way/50593052] # mapped as "Brandstadl II" (ref 62)
+  "lift:33": [way/1238600132] # Itter: mapped as "Tellerlift Salvista"
+  "run:25b": [way/30681165] # mapped as "25b - Foischingabfahrt b" but with ref 25c
+  "run:25c": [way/1446219282, way/1468576080] # "Foischingabfahrt c", without the 25b way that shares its ref
+  "run:27a": [way/441572866] # the run along Zauberteppich Högerfeld; ref 27a is KitzSki's Brunn
+  "run:80c/d nach Ellmau": [way/196812687, way/196812688, way/155182814, way/127000123, way/400070716] # Skirouten 80c and 80d
+ignore:
+  "run:61 Talsen": KitzSki (Pass Thurn), listed in SkiWelt's feed under a title KitzSki's own feed spells differently
+  "run:70a Resterhöhe/ Resterkogel": KitzSki (Pass Thurn), listed in SkiWelt's feed under a title KitzSki's own feed spells differently
+  "run:18": Direttissima is not on the map; ref 18 nearby is KitzSki's Sonnenrast
+  "run:33": the practice slope at the Salvista T-bar is not mapped as a run; ref 33 nearby is KitzSki's Giggling
+  "run:34": Kelchsau has no runs on the map (not part of the OSM ski area); ref 34 nearby is KitzSki's Pengelstein Süd
+  "run:36": Kelchsau has no runs on the map; ref 36 nearby is KitzSki's Hahnenkamm
+  "run:36a": Kelchsau has no runs on the map
+  "run:36b": Kelchsau has no runs on the map
+  "run:37": Kelchsau has no runs on the map; ref 37 nearby is KitzSki's Melkalm
+  "run:38": Kelchsau has no runs on the map; ref 38 nearby is KitzSki's Direttissima
+  "lift:34": Kelchsau has no lifts on the map
+  "lift:36": Kelchsau has no lifts on the map
+  "lift:36a": Kelchsau has no lifts on the map
+  "lift:37": Kelchsau has no lifts on the map
+  "lift:38": Kelchsau has no lifts on the map
+  "lift:68": Eiberg II is not mapped separately from the Eibergbahn
+  "lift:87": the Ranhart T-bar is not on the map (its runs are)
+  "lift:Hochalm": not on the map
+  "run:Verbindung Dorf": not on the map
+  "run:100c": the Steilhang bypass is not on the map
+  "run:Red Viper Skimovie Strecke": no separate run on the map; the mapped "Skimovie Strecke" is run 66

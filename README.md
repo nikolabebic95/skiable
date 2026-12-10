@@ -32,6 +32,7 @@ Resorts in v1:
 | Livigno (Mottolino, Carosello 3000, Sitas) | Lifts from livigno.eu [Infolive impianti](https://www.livigno.eu/impianti-di-risalita) (the Italian page; the English one lists only a few lifts). No source publishes slope status, so each run takes it from the lifts that serve it, per Skipass Livigno's [lift and slope table](https://www.skipasslivigno.com/en/lifts-and-slopes/): open when any of them is open |
 | Kronplatz / Plan de Corones (with Terenten, Riepen, Antermoia, Gsieser Tal) | [Intermaps](https://winter.intermaps.com/kronplatz/data?lang=en) |
 | Cortina d'Ampezzo | No fetchable source: Cortina's own pages only embed the Cloudflare-blocked Dolomiti Superski widget. Runs and lifts come from a hand-transcribed [schedule](resorts/cortina/schedule.yaml) of the Dolomiti Superski lists, like Arabba's runs |
+| SkiWelt Wilder Kaiser - Brixental | [Intermaps](https://winter.intermaps.com/skiwelt/data?lang=en); it also lists KitzSki without status, which is dropped by checking [KitzSki's feed](https://winter.intermaps.com/kitzski/data?lang=en). Kelchsau isn't on the map |
 
 The Dolomiti Superski site itself is behind bot protection, so the Dolomites resorts read each valley's own page instead.
 
@@ -73,7 +74,7 @@ npm ci
 npm start
 ```
 
-`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 26 resorts (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
+`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 27 resorts (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
 
 | Command | What it does |
 |---|---|
