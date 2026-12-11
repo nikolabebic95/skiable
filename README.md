@@ -92,7 +92,7 @@ Extracted map data and status are generated into `app/public/{data,status}/` and
 
 ```
 OpenSkiData (weekly) ──► runs/lifts GeoJSON per resort ─┐
-resort websites (10 min) ─► adapter ─► matcher ─────────┴──► GitHub Pages ──► app (MapLibre)
+resort websites (hourly) ─► adapter ─► matcher ─────────┴──► GitHub Pages ──► app (MapLibre)
                                                               status/<id>.json     ▲
 OpenFreeMap (base map) + Mapterhorn (terrain), live ───────────────────────────────┘
 ```
@@ -125,7 +125,7 @@ Every run writes a match report per resort: matched / unmatched counts, which me
 
 Everything is hosted together on GitHub Pages with `actions/deploy-pages` (artifact deploy, nothing generated is committed):
 
-- [.github/workflows/status.yml](.github/workflows/status.yml) — every 10 minutes from 04:00 to 16:59 UTC (covers ~06:30–17:30 Vienna/Belgrade time in both winter and summer time), on every push to `main`, and on demand. Restores the latest extracts from the Actions cache (it never downloads the worldwide dump), fetches status, builds and deploys. Raw responses, normalized status and match reports of every run are kept as a `status-run-*` artifact for 14 days, and a status table is in the job summary.
+- [.github/workflows/status.yml](.github/workflows/status.yml) — hourly at :47 from 04:00 to 16:59 UTC (covers ~06:30–17:30 Vienna/Belgrade time in both winter and summer time), on every push to `main`, and on demand. Restores the latest extracts from the Actions cache (it never downloads the worldwide dump), fetches status, builds and deploys. Raw responses, normalized status and match reports of every run are kept as a `status-run-*` artifact for 14 days, and a status table is in the job summary.
 - [.github/workflows/weekly-extract.yml](.github/workflows/weekly-extract.yml) — Mondays 02:00 UTC and on demand. Downloads OpenSkiData, extracts runs and lifts, regenerates the automatic matching and compares it with what's deployed, saves the extracts to the Actions cache for the status job, and deploys. Extracts and match reports are kept as a `weekly-extract-*` artifact for 90 days.
 
 Both share one concurrency group, so deploys never overlap. Actions are pinned to commit SHAs.
