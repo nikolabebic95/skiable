@@ -4,10 +4,10 @@ name: Status
 # weekly extracts, builds the app and deploys everything to GitHub Pages.
 on:
   schedule:
-    # Hourly during ski hours: ~06:30-17:30 Europe/Vienna is 05:30-16:30 UTC in winter and
+    # Every half hour during ski hours: ~06:30-17:30 Europe/Vienna is 05:30-16:30 UTC in winter and
     # 04:30-15:30 UTC in summer, so 04:00-16:59 UTC covers both. Off the top of the hour, where
     # GitHub delays or drops scheduled runs the most.
-    - cron: '47 4-16 * * *'
+    - cron: '17,47 4-16 * * *'
   push:
     branches: [main]
   workflow_dispatch:
