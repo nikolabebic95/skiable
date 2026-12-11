@@ -4,7 +4,6 @@ import {
   featureHours,
   featureStatus,
   freshness,
-  hoursKey,
   hoursText,
   hoursUsable,
   lookupOrder,
@@ -136,34 +135,21 @@ describe('operating hours', () => {
     expect(featureHours(['way/9'], s)).toBeUndefined();
   });
 
-  it('marks open features closing in the last 45 minutes, never after closing or closed ones', () => {
-    const s = withHours([lift('way/1'), { ...lift('way/2'), status: 'closed' }]);
-    const hp = (now: number) => annotate(fc(['way/1']), s, now).features[0].properties.hp;
-    expect(hp(at('11:00'))).toBeUndefined();
-    expect(hp(at('15:20'))).toBe('closing');
-    expect(hp(at('16:00'))).toBeUndefined();
-    expect(annotate(fc(['way/2']), s, at('15:30')).features[0].properties.hp).toBeUndefined();
-    // Without `now` (or with yesterday's hours) nothing is marked.
-    expect(annotate(fc(['way/1']), s).features[0].properties.hp).toBeUndefined();
-    expect(annotate(fc(['way/1']), withHours(s.items, '2025-01-14T12:00:00Z'), at('16:30')).features[0].properties.hp).toBeUndefined();
+  it('never changes how a feature is drawn by the time of day', () => {
+    const s = withHours([lift('way/1')]);
+    expect(annotate(fc(['way/1']), s).features[0].properties).toEqual({ osm: ['way/1'], st: 'open' });
   });
 
   it('words the chip, the hours line and the resort closing time', () => {
     const h = { opens: '08:30', closes: '16:00', last_ascent: '15:45' };
     expect(openChipText(h, 7 * 60)).toBe('Opens 08:30');
     expect(openChipText(h, 11 * 60)).toBe('Open until 16:00');
-    expect(openChipText(h, 15 * 60 + 35)).toBe('Open · closes in 25 min');
+    expect(openChipText(h, 15 * 60 + 35)).toBe('Open until 16:00');
     expect(openChipText(h, 16 * 60)).toBe('Open today · until 16:00');
     expect(hoursText(h)).toBe('08:30–16:00 · last ascent 15:45');
     expect(hoursText({ ...h, last_ascent: '16:00' })).toBe('08:30–16:00');
     expect(resortClosing(withHours([]), at('15:20'))).toEqual({ opens: '08:00', closes: '16:30', minutesLeft: 70, phase: 'open' });
     expect(resortClosing(withHours([]), at('16:05'))?.phase).toBe('closing');
     expect(resortClosing({ ...withHours([]), hours: undefined }, NOW)).toBeUndefined();
-  });
-
-  it('changes its redraw key only when some item crosses a boundary', () => {
-    const s = withHours([lift('way/1')]);
-    expect(hoursKey(s, at('11:00'))).toBe(hoursKey(s, at('11:30')));
-    expect(hoursKey(s, at('11:00'))).not.toBe(hoursKey(s, at('15:20')));
   });
 });

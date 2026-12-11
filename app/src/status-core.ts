@@ -79,29 +79,19 @@ export function featureStatus(osm: string[], status: ResortStatus | undefined): 
 
 /**
  * Copy of the collection with `st` (open | closed | unknown) set on every feature, from the last good status however
- * old. Given `now`, open features in the last minutes of today's operating hours also get `hp: 'closing'`.
+ * old. The time of day never changes how a feature is drawn; only the header and banners track closing time.
  */
-export function annotate(fc: SkiCollection, status: ResortStatus | undefined, now?: number): SkiCollection {
+export function annotate(fc: SkiCollection, status: ResortStatus | undefined): SkiCollection {
   const usable = status?.ok ? status : undefined;
-  const clock = now !== undefined && usable && hoursUsable(usable, now) ? localClock(now, usable.timezone!) : undefined;
   return {
     type: 'FeatureCollection',
-    features: fc.features.map((f) => {
-      const osm = f.properties.osm ?? [];
-      const st = featureStatus(osm, usable);
-      const props: SkiProps = { ...f.properties, st };
-      if (clock && st === 'open') {
-        const h = featureHours(osm, usable)?.hours;
-        if (h && hoursPhase(h, clock.minutes) === 'closing') props.hp = 'closing';
-      }
-      return { ...f, properties: props };
-    }),
+    features: fc.features.map((f) => ({ ...f, properties: { ...f.properties, st: featureStatus(f.properties.osm ?? [], usable) } })),
   };
 }
 
 // ---------------------------------------------------------------- operating hours
 
-/** Within this many minutes of closing a lift or run counts as "closing". */
+/** Within this many minutes of closing the resort counts as "closing" (the header's hours line). */
 export const CLOSING_SOON_MIN = 45;
 /** The "last lifts close" banner shows in the last this-many minutes. */
 export const LAST_LIFTS_BANNER_MIN = 30;
@@ -181,7 +171,7 @@ export function hoursText(h: Hours): string {
   return `${h.opens}–${h.closes}${h.last_ascent && h.last_ascent !== h.closes ? ` · last ascent ${h.last_ascent}` : ''}`;
 }
 
-/** Status chip text for an open feature with today's hours: "Open until 16:00", "Open · closes in 25 min", "Opens 08:30". */
+/** Status chip text for an open feature with today's hours: "Open until 16:00", "Opens 08:30". */
 export function openChipText(h: Hours, minutes: number): string {
   switch (hoursPhase(h, minutes)) {
     case 'before':
@@ -189,8 +179,6 @@ export function openChipText(h: Hours, minutes: number): string {
     case 'after':
       // Still reported open today: useful for planning, so it isn't presented as closed.
       return `Open today · until ${h.closes}`;
-    case 'closing':
-      return `Open · closes in ${duration(toMin(h.closes) - minutes)}`;
     default:
       return `Open until ${h.closes}`;
   }
@@ -203,14 +191,6 @@ export function resortClosing(status: ResortStatus | undefined, now: number): { 
   const opens = status.hours.reduce((a, h) => (toMin(h.opens) < toMin(a) ? h.opens : a), status.hours[0].opens);
   const closes = status.hours.reduce((a, h) => (toMin(h.closes) > toMin(a) ? h.closes : a), status.hours[0].closes);
   return { opens, closes, minutesLeft: toMin(closes) - minutes, phase: hoursPhase({ opens, closes }, minutes) };
-}
-
-/** Changes only when some item's (or the resort's) hours phase changes, so the map is redrawn only then. */
-export function hoursKey(status: ResortStatus | undefined, now: number): string {
-  if (!status || !hoursUsable(status, now)) return '';
-  const { minutes } = localClock(now, status.timezone!);
-  const all = [...(status.hours ?? []), ...status.items.flatMap((it) => (it.hours ? [it.hours] : []))];
-  return all.map((h) => hoursPhase(h, minutes)[0]).join('');
 }
 
 export type Freshness = 'fresh' | 'stale' | 'expired' | 'unavailable' | 'none';

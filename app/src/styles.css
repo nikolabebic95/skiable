@@ -276,9 +276,6 @@ button {
 .status-chip.closed {
   background: var(--bad);
 }
-.status-chip.open.closing {
-  background: var(--warn);
-}
 .fresh.with-hours {
   flex-direction: column;
   gap: 1px;
