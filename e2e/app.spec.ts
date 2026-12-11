@@ -182,7 +182,7 @@ test.describe('map', () => {
     await snap(page, info, 'details');
   });
 
-  test('shows when the lifts close, warns in the last half hour and marks what closes soon', async ({ page, context }, info) => {
+  test('shows when the lifts close and warns in the last half hour, without restyling the map', async ({ page, context }, info) => {
     // 15:40 in Schmitten, 20 minutes before its lifts close.
     const now = Date.parse('2027-01-15T15:40:00+01:00');
     await page.clock.setFixedTime(now);
@@ -198,7 +198,6 @@ test.describe('map', () => {
     const pill = (await page.locator('#fresh').boundingBox())!;
     expect(pill.y + pill.height).toBeLessThanOrEqual((await page.locator('#banners').boundingBox())!.y);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await expect.poll(() => rendered(page, ['lift-closing'])).toBeGreaterThan(0);
     await snap(page, info, 'closing-soon');
 
     const point = await page.evaluate(() => {
@@ -206,7 +205,7 @@ test.describe('map', () => {
       // Clear of the header, banners and buttons that sit over the map.
       const { width, height } = map.getCanvas().getBoundingClientRect();
       const inside = (p: any) => p.x > 40 && p.x < width - 120 && p.y > 220 && p.y < height - 160;
-      for (const f of map.queryRenderedFeatures({ layers: ['lift-closing'] })) {
+      for (const f of map.queryRenderedFeatures({ layers: ['lift-line'] })) {
         if (f.geometry.type !== 'LineString') continue;
         const p = f.geometry.coordinates.map((c: any) => map.project(c)).find(inside);
         if (p) return { x: p.x, y: p.y };
@@ -214,7 +213,8 @@ test.describe('map', () => {
     });
     expect(point).toBeTruthy();
     await page.mouse.click(point!.x, point!.y);
-    await expect(page.locator('#sheet .status-chip')).toHaveText('Open · closes in 20 min');
+    // Only the header and banners track the clock; the lift itself reads as any open lift.
+    await expect(page.locator('#sheet .status-chip')).toHaveText('Open until 16:00');
     await expect(page.locator('#sheet .hours')).toHaveText('Hours today: 08:30–16:00 (resort-wide)');
     await snap(page, info, 'closing-details');
 

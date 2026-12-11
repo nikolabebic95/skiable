@@ -12,8 +12,6 @@ import {
   duration,
   featureHours,
   freshness,
-  hoursKey,
-  hoursPhase,
   hoursText,
   hoursUsable,
   itemsForFeature,
@@ -146,12 +144,10 @@ function drawSki(): void {
   // Not map.isStyleLoaded(): that stays false while any tile source is still loading.
   const loaded = state.resorts.filter((r) => state.data[r.id]);
   if (!loaded.length) return;
-  const now = Date.now();
-  lastHoursKey = currentHoursKey(now);
   const merged = (kind: 'runs' | 'lifts') =>
     mergeResorts(
       loaded.map((r) => {
-        const fc = annotate(state.data[r.id][kind], state.statuses[r.id], now);
+        const fc = annotate(state.data[r.id][kind], state.statuses[r.id]);
         return { resort: r.id, fc: { ...fc, features: fc.features.map((f) => ({ ...f, properties: { ...f.properties, conv: r.run_convention } })) } };
       }),
     );
@@ -160,12 +156,6 @@ function drawSki(): void {
   source('runs')?.setData(state.runs as GeoJSON.FeatureCollection);
   source('lifts')?.setData(state.lifts as GeoJSON.FeatureCollection);
   source('lift-stations')?.setData(stations(state.lifts));
-}
-
-/** Operating-hours phases of every resort: the map only needs redrawing when this changes. */
-let lastHoursKey = '';
-function currentHoursKey(now: number): string {
-  return state.resorts.map((r) => hoursKey(state.statuses[r.id], now)).join('|');
 }
 
 function drawMe(fix: Fix | undefined): void {
@@ -364,13 +354,11 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
   const today = usable && hoursUsable(usable, now) ? usable : undefined;
   const fh = today && featureHours(osm, today);
   const minutes = today && localClock(now, today.timezone!).minutes;
-  const phase = fh && minutes !== undefined ? hoursPhase(fh.hours, minutes) : undefined;
-  const chipPhase = st === 'open' && phase === 'closing' ? phase : undefined;
   const chipText = st === 'open' && fh && minutes !== undefined ? openChipText(fh.hours, minutes) : STATUS_TEXT[st];
   const ownHours = (it: (typeof items)[number]) => (today && items.length > 1 && it.hours ? ` · ${hoursText(effectiveHours(it, today)!.hours)}` : '');
   openSheet(
     title,
-    el('p', { class: `status-chip ${st}${chipPhase ? ` ${chipPhase}` : ''}` }, chipText),
+    el('p', { class: `status-chip ${st}` }, chipText),
     el('p', { class: 'muted' }, resort ? `${kind} · ${resort.name}` : kind),
     fh
       ? el(
@@ -549,11 +537,9 @@ window.addEventListener('offline', () => {
   state.offline = true;
   renderStatusUI();
 });
-// Keeps "updated N min ago" and the closing-time line honest, and redraws the map when a lift's hours phase changes
-// (closing soon / after closing). Never touches the network.
+// Keeps "updated N min ago" and the closing-time line honest. Never touches the network.
 setInterval(() => {
   if (document.visibilityState !== 'visible') return;
-  if (currentHoursKey(Date.now()) !== lastHoursKey) drawSki();
   renderStatusUI();
 }, 30_000);
 
