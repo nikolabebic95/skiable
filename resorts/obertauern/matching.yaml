@@ -1,0 +1,16 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- obertauern <text>).
+# Every lift and nearly every run matches by its piste number. The runs below have no number on the map, and without
+# one the name fallback would join them to every segment of their lift's other runs ("3f Plattenkar" onto 3a-3e), so
+# they're left off the map instead. The exception is 8c and 8d: the only unnumbered Grünwaldkopf run on the map,
+# "Grünwaldkopf Osthang" (way/427775654), is one of them, but neither the map nor the official panorama says which, so
+# both are drawn on it (shown open if either is). Revisit once someone has checked on the slope.
+# Verified against OpenSkiData / OSM 2026-12-12.
+match:
+  "run:8c": [way/427775654]
+  "run:8d": [way/427775654]
+ignore:
+  "run:3f": map has Plattenkar runs 3a-3e only
+  "run:3g": map has Plattenkar runs 3a-3e only
+  "run:4c": map has Hundskogel runs 4a, 4b, 4d and 4e only
+  "run:13c": map has Achenrain runs 13a and 13b only

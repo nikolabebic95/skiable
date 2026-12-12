@@ -1,0 +1,37 @@
+id: obertauern
+name: Obertauern
+country: AT
+timezone: Europe/Vienna
+website: https://www.ski-obertauern.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [13.48, 47.23, 13.59, 47.28]
+center: [13.535, 47.253]
+zoom: 13
+run_convention: europe
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/3165847 # Obertauern
+# The Intermaps JSON behind Obertauern's interactive ski map: every lift and slope, with their official numbers, in one
+# response.
+status_sources:
+  - key: intermaps
+    name: Intermaps (Obertauern)
+    url: https://winter.intermaps.com/obertauern/data?lang=en
+matching_last_verified: 2026-12-12
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Ski Obertauern – operating hours & slope closure
+    url: https://www.ski-obertauern.at/en/lifts-pists/operating-hours-slope-closure
+  periods:
+    - opens: "09:00"
+      closes: "16:00"
+    - item: "13"
+      opens: "09:00"
+      closes: "16:30"
+      note: Achenrainbahn runs until approx. 16:30
+    - item: "25"
+      opens: "09:00"
+      closes: "16:30"
+      note: Kirchbühellift runs until approx. 16:30
