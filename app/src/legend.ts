@@ -1,5 +1,5 @@
 import { el, openSheet } from './ui.ts';
-import { CLOSED_COLOUR, CLOSED_OPACITY, LIFT_COLOUR, RUN_COLOURS, UNKNOWN_COLOUR } from './mapstyle.ts';
+import { CLOSED_COLOUR, CLOSED_OPACITY, LIFT_COLOUR, RUN_COLOURS, runArrow, UNKNOWN_COLOUR } from './mapstyle.ts';
 
 const dashes = (colour: string, on: number, off: number) => `repeating-linear-gradient(90deg,${colour} 0 ${on}px,transparent ${on}px ${on + off}px)`;
 
@@ -15,6 +15,15 @@ function swatch(colour: string, opts: { closed?: boolean; dashed?: boolean; thin
   );
 }
 
+function arrowSwatch(colour: string): HTMLElement {
+  const s = swatch(colour);
+  const arrow = runArrow(colour);
+  arrow.style.cssText = 'position:absolute;width:12px;height:14px';
+  s.style.position = 'relative';
+  s.append(arrow);
+  return s;
+}
+
 export function showLegend(): void {
   const row = (s: HTMLElement, text: string) => el('li', {}, s, el('span', {}, text));
   openSheet(
@@ -27,6 +36,7 @@ export function showLegend(): void {
       row(swatch(RUN_COLOURS.black), 'Advanced / expert (black)'),
       row(swatch(RUN_COLOURS.green), 'Novice (green)'),
       row(swatch(RUN_COLOURS.orange, { dashed: true }), 'Freeride / ungroomed'),
+      row(arrowSwatch(RUN_COLOURS.red), 'Arrows point downhill'),
       row(swatch(LIFT_COLOUR), 'Lift (open)'),
       row(swatch(RUN_COLOURS.red, { closed: true }), 'Closed run: faint thin dashes in its colour'),
       row(swatch(CLOSED_COLOUR, { closed: true }), 'Closed lift: faint thin grey dashes'),
