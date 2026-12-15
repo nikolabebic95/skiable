@@ -24,7 +24,7 @@ Resorts in v1:
 | Zlatibor (Tornik) | [Skijališta Srbije](https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-tornik) |
 | Stara Planina | [Skijališta Srbije](https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-stara-planina) |
 | Jahorina | [OC Jahorina ski info](https://www.oc-jahorina.com/ski-info/) |
-| Kolašin 1600 (Kolašin 1450 has no live status online) | [Skijališta Crne Gore ski info](https://skijalista.me/ski-info) |
+| Kolašin 1600 + Kolašin 1450 | [Skijališta Crne Gore ski info](https://skijalista.me/ski-info); Kolašin 1450's [lift-status feed](https://admin.kolasin1450.com/wp-json/ski_data/liftovi) (lifts only, so its runs show closed while all its lifts are) |
 | Val Gardena & Alpe di Siusi (Dolomiti Superski, Sella Ronda) | valgardena.it [open slopes](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-slopes/) and [open lifts](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/) |
 | Alta Badia (Sella Ronda) | [altabadia.org](https://www.altabadia.org/en/open-lifts-snow-report-dolomites), every "load more" page, so it's checked at most every 30 min instead of 10 |
 | Arabba & Marmolada (Sella Ronda) | Lifts only, from the valgardena.it [open lifts](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/) page, which lists every Sella Ronda valley. Runs come from a hand-transcribed [schedule](resorts/arabba/schedule.yaml) of the Dolomiti Superski slope list (whose site is Cloudflare-blocked): open within each run's season dates, overridden for a single day by a hand capture of the live list |
