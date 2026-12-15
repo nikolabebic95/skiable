@@ -26,7 +26,7 @@ import {
 } from './status-core.ts';
 import { cachedStatus, loadStatus } from './status.ts';
 import { currentFix, distanceKm, enableCompass, fixGeoJSON, needsCompassPermission, onFix, startGps, type Fix } from './gps.ts';
-import { closeSheet, el, onSheetClose, openSheet, setBanners, toast, type BannerLevel } from './ui.ts';
+import { closeSheet, el, onSheetClose, openPeekSheet, openSheet, setBanners, sheetOpen, toast, type BannerLevel } from './ui.ts';
 import { loadProfiles, pointAlong, renderProfile } from './profile.ts';
 import { showDebug } from './debug.ts';
 import { showLegend } from './legend.ts';
@@ -401,10 +401,9 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
   const minutes = today && localClock(now, today.timezone!).minutes;
   const chipText = st === 'open' && fh && minutes !== undefined ? openChipText(fh.hours, minutes) : STATUS_TEXT[st];
   const ownHours = (it: (typeof items)[number]) => (today && items.length > 1 && it.hours ? ` · ${hoursText(effectiveHours(it, today)!.hours)}` : '');
-  openSheet(
+  openPeekSheet(
     title,
-    el('p', { class: `status-chip ${st}` }, chipText),
-    el('p', { class: 'muted' }, resort ? `${kind} · ${resort.name}` : kind),
+    el('div', { class: 'feature-meta' }, el('span', { class: `status-chip ${st}` }, chipText), el('span', { class: 'muted' }, resort ? `${kind} · ${resort.name}` : kind)),
     fh
       ? el(
           'p',
@@ -434,6 +433,8 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
 map.on('click', (e) => {
   const f = featureAt(e.point);
   if (f) showFeature(f);
+  // Only a peek sheet lets taps through to the map; tapping empty map dismisses it like the backdrop does.
+  else if (sheetOpen()) closeSheet();
 });
 
 // ---------------------------------------------------------------- GPS / follow

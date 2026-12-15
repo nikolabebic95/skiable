@@ -179,6 +179,9 @@ test.describe('map', () => {
     await page.mouse.click(point.x, point.y);
     await expect(page.locator('#sheet')).toBeVisible();
     await expect(page.locator('#sheet .status-chip')).toHaveText(/Open|Closed/);
+    // Details leave the top half of the map visible, so a point scrubbed on a run's profile can be seen on it.
+    const card = (await page.locator('#sheet .sheet-card').boundingBox())!;
+    expect(card.y).toBeGreaterThanOrEqual(page.viewportSize()!.height / 2 - 1);
     await snap(page, info, 'details');
   });
 
