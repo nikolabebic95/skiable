@@ -10,3 +10,6 @@ app/public/status/
 test-results/
 playwright-report/
 *.tsbuildinfo
+# Cloudflare Worker local state and secrets
+.wrangler/
+.dev.vars
