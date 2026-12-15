@@ -182,7 +182,7 @@ test.describe('map', () => {
     await snap(page, info, 'details');
   });
 
-  test('shows when the lifts close and warns in the last half hour, without restyling the map', async ({ page, context }, info) => {
+  test('shows when the lifts close, without restyling the map', async ({ page, context }, info) => {
     // 15:40 in Schmitten, 20 minutes before its lifts close.
     const now = Date.parse('2027-01-15T15:40:00+01:00');
     await page.clock.setFixedTime(now);
@@ -192,7 +192,7 @@ test.describe('map', () => {
     await mapReady(page);
 
     await expect(page.locator('#fresh')).toContainText('Lifts close 16:00 · 20 min');
-    await expect(page.locator('#banners')).toContainText('Last lifts close at 16:00');
+    await expect(page.locator('#banners')).not.toContainText('Last lifts close');
     // The extra line still fits a phone: big enough for gloves, not pushed under the banners.
     expect(await page.locator('#fresh').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(16);
     const pill = (await page.locator('#fresh').boundingBox())!;
@@ -251,7 +251,7 @@ test.describe('map', () => {
     await mapReady(page);
 
     await expect(page.locator('#fresh')).toHaveClass(/\bwarn\b/);
-    await expect(page.locator('#banners')).toContainText('may be out of date');
+    await expect(page.locator('#banners')).toBeEmpty();
     expect(await rendered(page, ['run-closed', 'run-area-closed', 'lift-closed'])).toBeGreaterThan(0);
 
     const before = status.count();
@@ -286,7 +286,7 @@ test.describe('map', () => {
     await page.goto('./');
     await mapReady(page);
     await expect(page.locator('#fresh')).toHaveClass(/\bbad\b/);
-    await expect(page.locator('#banners')).toContainText('may be out of date');
+    await expect(page.locator('#banners')).toBeEmpty();
     expect(await rendered(page, ['run-closed', 'run-area-closed', 'lift-closed'])).toBeGreaterThan(0);
 
     current = syntheticStatus({ ok: false });
@@ -296,12 +296,14 @@ test.describe('map', () => {
     expect(await rendered(page, ['run-closed', 'run-area-closed', 'lift-closed'])).toBeGreaterThan(0);
   });
 
-  test("keeps the last good status when the resort's website fails, and says so", async ({ page, context }) => {
+  test("keeps the last good status when the resort's website fails, with its age in the pill", async ({ page, context }) => {
     await skipIOSHint(page);
     await serveStatus(context, () => ({ ...syntheticStatus({ minutesOld: 90 }), error: 'HTTP 503', failed_at: new Date().toISOString() }));
     await page.goto('./');
     await mapReady(page);
-    await expect(page.locator('#banners')).toContainText("Couldn't reach");
+    await expect(page.locator('#fresh')).toContainText('1 h');
+    await expect(page.locator('#fresh')).toHaveClass(/\bwarn\b/);
+    await expect(page.locator('#banners')).toBeEmpty();
     expect(await rendered(page, ['run-closed', 'run-area-closed', 'lift-closed'])).toBeGreaterThan(0);
   });
 

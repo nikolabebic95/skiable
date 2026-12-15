@@ -17,7 +17,6 @@ import {
   itemsForFeature,
   featureStatus,
   effectiveHours,
-  LAST_LIFTS_BANNER_MIN,
   localClock,
   mergeResorts,
   openChipText,
@@ -316,13 +315,8 @@ function renderStatusUI(): void {
 
   const banners: { level: BannerLevel; text: string; action?: { label: string; run: () => void } }[] = [];
   if (state.dataError) banners.push({ level: 'error', text: state.dataError });
-  if (state.offline) banners.push({ level: 'warn', text: s ? `Offline — status from ${ago(s.fetched_at)}` : 'Offline — no status available' });
+  // Banners only explain a map that's wrong or missing; an old status is told by the pill alone.
   if (state.resort && f === 'unavailable') banners.push({ level: 'error', text: `Live status for ${state.resort.name} is unavailable right now (the resort's website didn't answer). Its runs and lifts are shown grey.` });
-  else if (state.resort && s?.ok && s.failed_at && !state.offline) banners.push({ level: 'warn', text: `Couldn't reach ${state.resort.name}'s website ${ago(s.failed_at)} — showing the last known status, from ${ago(s.fetched_at)}.` });
-  else if (state.resort && (f === 'stale' || f === 'expired') && !state.offline) banners.push({ level: 'warn', text: `Status is ${ago(s!.fetched_at).replace(' ago', '')} old — may be out of date.` });
-  if (closing && closing.phase === 'closing' && closing.minutesLeft <= LAST_LIFTS_BANNER_MIN) {
-    banners.push({ level: 'warn', text: `Last lifts close at ${closing.closes} (in ${duration(closing.minutesLeft)}) — plan your way down.` });
-  }
   setBanners(banners);
 }
 

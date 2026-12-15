@@ -93,8 +93,6 @@ export function annotate(fc: SkiCollection, status: ResortStatus | undefined): S
 
 /** Within this many minutes of closing the resort counts as "closing" (the header's hours line). */
 export const CLOSING_SOON_MIN = 45;
-/** The "last lifts close" banner shows in the last this-many minutes. */
-export const LAST_LIFTS_BANNER_MIN = 30;
 
 export type HoursPhase = 'before' | 'open' | 'closing' | 'after';
 
