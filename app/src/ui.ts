@@ -38,8 +38,18 @@ function runSheetCleanup(): void {
 }
 
 export function openSheet(title: string, ...content: Child[]): void {
+  showSheet(false, title, content);
+}
+
+/** A shorter sheet that leaves the map above it visible and usable (pan, zoom, tap another feature). */
+export function openPeekSheet(title: string, ...content: Child[]): void {
+  showSheet(true, title, content);
+}
+
+function showSheet(peek: boolean, title: string, content: Child[]): void {
   runSheetCleanup();
   const s = sheet();
+  s.classList.toggle('peek', peek);
   s.replaceChildren(
     el(
       'div',
