@@ -12,6 +12,14 @@ import { parseTimeRange } from '../../scripts/lib/hours.ts';
 // banner "Podaci za danas još nisu uneseni, prikazano je stanje zabilježeno <date>." That date becomes the basis.
 //
 // Hours: the status tile's "Radno vrijeme 09:00 – 16:00" (resort-wide).
+//
+// Second, optional source: Kolašin 1450, the separately operated area on the same mountain. Its site
+// (kolasin1450.com/liftovi.php) reads https://admin.kolasin1450.com/wp-json/ski_data/liftovi:
+//   [{"id":"0","k7":"0","k8":"0","vilina_voda":"0","cupovi":"0","carev_do":"0","jezerine":"0","kljuc":"0",...}]
+// "1" = running. It is undated and has no run flags, so 1450's runs are closed while all its lifts are closed and
+// unknown otherwise. k7/k8 are Kolašin 1600's lifts, already reported above. Its OSM runs reuse the numbers 1..5, so
+// they are matched by hand in matching.yaml under "run:1450-<number>". When this feed is missing or unreadable,
+// Kolašin 1450 is simply left without status rather than failing Kolašin 1600.
 
 interface Trail {
   id: string;
@@ -66,6 +74,47 @@ function parseLifts(html: string): Lift[] {
   return lifts;
 }
 
+const SECTOR_1450 = 'Kolašin 1450';
+const LIFTS_1450: [key: string, name: string][] = [
+  ['vilina_voda', 'Vilina voda'],
+  ['cupovi', 'Ćupovi'],
+  ['carev_do', 'Carev Do'],
+  ['jezerine', 'Jezerine'],
+  ['kljuc', 'Ključ'],
+  ['baby_lift', 'Baby lift'],
+];
+/** Run numbers on Kolašin 1450's OpenStreetMap ways; "other" covers its unnumbered ways. */
+const RUNS_1450 = ['1', '2', '3', '3a', '3b', '4', '5', '5c', 'other'];
+
+function parse1450(json: string | undefined): SourceItem[] {
+  if (!json) return [];
+  let row: Record<string, unknown> | undefined;
+  try {
+    row = (JSON.parse(json) as Record<string, unknown>[])[0];
+  } catch {
+    return [];
+  }
+  if (!row || typeof row !== 'object' || !LIFTS_1450.some(([k]) => k in row!)) return [];
+
+  const lifts: SourceItem[] = LIFTS_1450.map(([k, name]) => ({
+    kind: 'lift',
+    source_name: name,
+    status: row![k] === '1' ? 'open' : row![k] === '0' ? 'closed' : 'unknown',
+    raw_status: String(row![k]),
+    sector: SECTOR_1450,
+  }));
+  const allClosed = lifts.every((l) => l.status === 'closed');
+  const runs: SourceItem[] = RUNS_1450.map((n) => ({
+    kind: 'run',
+    source_name: n === 'other' ? 'Unnumbered runs' : `Run ${n}`,
+    source_id: `1450-${n}`,
+    status: allClosed ? 'closed' : 'unknown',
+    sector: SECTOR_1450,
+    basis: allClosed ? 'no run status published; closed because all Kolašin 1450 lifts are closed' : 'no run status published by Kolašin 1450',
+  }));
+  return [...lifts, ...runs];
+}
+
 const adapter: StatusAdapter = {
   hours(raw) {
     // "Radno vrijeme 09:00 – 16:00" in the status tile; the contact block's "Radno vrijeme (administracija)" is office hours.
@@ -107,7 +156,7 @@ const adapter: StatusAdapter = {
     if (items.length === runs.size || runs.size === 0) {
       throw new Error(`kolasin: unrecognised page structure (parsed ${items.length - runs.size} lifts, ${runs.size} runs)`);
     }
-    return items;
+    return [...items, ...parse1450(raw.lifts1450)];
   },
 };
 
