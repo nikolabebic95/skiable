@@ -20,8 +20,25 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 const sheet = () => document.getElementById('sheet')!;
+let sheetCleanup: (() => void) | undefined;
+
+/** Runs `fn` once when the current sheet closes or is replaced. */
+export function onSheetClose(fn: () => void): void {
+  const prev = sheetCleanup;
+  sheetCleanup = () => {
+    prev?.();
+    fn();
+  };
+}
+
+function runSheetCleanup(): void {
+  const fn = sheetCleanup;
+  sheetCleanup = undefined;
+  fn?.();
+}
 
 export function openSheet(title: string, ...content: Child[]): void {
+  runSheetCleanup();
   const s = sheet();
   s.replaceChildren(
     el(
@@ -35,6 +52,7 @@ export function openSheet(title: string, ...content: Child[]): void {
 }
 
 export function closeSheet(): void {
+  runSheetCleanup();
   sheet().hidden = true;
   sheet().replaceChildren();
 }

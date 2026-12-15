@@ -24,24 +24,21 @@ export const CLOSED_OPACITY = 0.35;
 /** Unmatched or unknown status: plain light grey, so it never reads as an open (coloured) run or lift. */
 export const UNKNOWN_COLOUR = 'hsl(0, 0%, 60%)';
 
-/** Difficulty -> colour per regional convention (OpenSkiMap's mapping). */
-export function difficultyColour(convention: 'europe' | 'north_america' | 'japan'): ExpressionSpecification {
+export type RunConvention = 'europe' | 'north_america' | 'japan';
+
+/** Difficulty -> colour per regional convention (OpenSkiMap's mapping); anything else is RUN_COLOURS.grey. */
+export function difficultyColours(convention: RunConvention): Record<string, string> {
   const byDifficulty: Record<string, string> =
     convention === 'europe'
       ? { novice: RUN_COLOURS.green, easy: RUN_COLOURS.blue, intermediate: RUN_COLOURS.red, advanced: RUN_COLOURS.black, expert: RUN_COLOURS.black }
       : convention === 'japan'
         ? { novice: RUN_COLOURS.green, easy: RUN_COLOURS.green, intermediate: RUN_COLOURS.red, advanced: RUN_COLOURS.black, expert: RUN_COLOURS.black }
         : { novice: RUN_COLOURS.green, easy: RUN_COLOURS.green, intermediate: RUN_COLOURS.blue, advanced: RUN_COLOURS.black, expert: RUN_COLOURS.black };
-  return [
-    'match',
-    ['get', 'difficulty'],
-    ...Object.entries(byDifficulty).flat(),
-    'freeride',
-    RUN_COLOURS.orange,
-    'extreme',
-    RUN_COLOURS.orange,
-    RUN_COLOURS.grey,
-  ] as unknown as ExpressionSpecification;
+  return { ...byDifficulty, freeride: RUN_COLOURS.orange, extreme: RUN_COLOURS.orange };
+}
+
+export function difficultyColour(convention: RunConvention): ExpressionSpecification {
+  return ['match', ['get', 'difficulty'], ...Object.entries(difficultyColours(convention)).flat(), RUN_COLOURS.grey] as unknown as ExpressionSpecification;
 }
 
 /** Difficulty colour from each feature's own `conv` (its resort's run convention), so resorts can differ on one map. */

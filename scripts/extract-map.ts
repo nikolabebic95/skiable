@@ -1,5 +1,5 @@
 // Downloads OpenSkiData (at most once per daily build) and writes per-resort extracts:
-//   app/public/data/<id>/runs.geojson, lifts.geojson, extract.json
+//   app/public/data/<id>/runs.geojson, lifts.geojson, profiles.json, extract.json
 // Usage: npm run extract [-- resort-id ...] [--force-download]
 // Env SKIABLE_PREVIOUS_URL=https://<site> compares against the currently deployed extracts.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { cliResorts, loadResortConfig, PUBLIC_DIR, resortIds } from './lib/resorts.ts';
 import { datasetPath, ensureOpenSkiData, osmIds, readFeatures, type OsdFeature } from './lib/openskidata.ts';
 import { expandBBox, intersectsBBox, stripCoords, type BBox } from './lib/geo.ts';
-import type { ResortConfig } from './lib/types.ts';
+import type { ProfilesFile, ResortConfig, RunProfile } from './lib/types.ts';
 import { writeSiteIndex } from './lib/site-index.ts';
 import { isMain } from './lib/cli.ts';
 
@@ -45,6 +45,17 @@ function slim(f: OsdFeature, keys: readonly string[], inResort: boolean, id: num
   if (f.properties.wikidataID) p.wikidata = f.properties.wikidataID;
   p.in_resort = inResort;
   return { type: 'Feature', id, geometry: { type: f.geometry.type, coordinates: stripCoords(f.geometry.coordinates) }, properties: p } as OsdFeature;
+}
+
+/**
+ * OpenSkiData's elevation profile of a run line (heights sampled every ~25 m along it), kept out of runs.geojson
+ * so the map doesn't carry it; the app loads it when a run is tapped.
+ */
+export function runProfile(f: OsdFeature): RunProfile | undefined {
+  const ep = f.properties.elevationProfile as { heights?: unknown[]; resolution?: number } | null | undefined;
+  if (f.geometry.type !== 'LineString' || !ep?.heights || ep.heights.length < 2 || !(Number(ep.resolution) > 0)) return undefined;
+  if (!ep.heights.every((h) => typeof h === 'number' && Number.isFinite(h))) return undefined;
+  return { r: Math.round(ep.resolution! * 1000) / 1000, h: (ep.heights as number[]).map((h) => Math.round(h * 10) / 10) };
 }
 
 const COORD_RE = /"coordinates":\[+(-?[\d.]+),(-?[\d.]+)/;
@@ -133,7 +144,12 @@ export async function extractMap(ids: string[], forceDownload = false): Promise<
     if (missing.length) console.warn(`  ${id}: ski area(s) not found in OpenSkiData: ${missing.map((m) => m.osm).join(', ')}`);
 
     let n = 0;
-    const runs = t.runs.map((f) => slim(f, RUN_PROPS, !f.properties.__context, n++));
+    const profiles: ProfilesFile = {};
+    const runs = t.runs.map((f) => {
+      const profile = runProfile(f);
+      if (profile) profiles[n] = profile;
+      return slim(f, RUN_PROPS, !f.properties.__context, n++);
+    });
     const lifts = t.lifts.map((f) => slim(f, LIFT_PROPS, !f.properties.__context, n++));
     const index: Record<string, string> = {};
     for (const [kind, list] of [['run', runs], ['lift', lifts]] as const) {
@@ -163,6 +179,7 @@ export async function extractMap(ids: string[], forceDownload = false): Promise<
     };
     writeFileSync(join(dir, 'runs.geojson'), JSON.stringify({ type: 'FeatureCollection', features: runs }));
     writeFileSync(join(dir, 'lifts.geojson'), JSON.stringify({ type: 'FeatureCollection', features: lifts }));
+    writeFileSync(join(dir, 'profiles.json'), JSON.stringify(profiles));
     writeFileSync(join(dir, 'extract.json'), JSON.stringify(info, null, 1));
     console.log(
       `  ${id}: ${info.counts.runs_in_resort}/${runs.length} runs, ${info.counts.lifts_in_resort}/${lifts.length} lifts (resort/in bbox)` +

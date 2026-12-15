@@ -158,3 +158,12 @@ export interface ResortIndexEntry {
   website?: string;
   extracted_at?: string;
 }
+
+/** A run's elevation profile from OpenSkiData: heights `h` (m) every `r` metres along its line, first to last point. */
+export interface RunProfile {
+  r: number;
+  h: number[];
+}
+
+/** data/<id>/profiles.json: run feature id (as in runs.geojson) -> its elevation profile. */
+export type ProfilesFile = Record<string, RunProfile>;

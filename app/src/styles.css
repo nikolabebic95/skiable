@@ -296,6 +296,83 @@ button {
 .items {
   padding-left: 20px;
 }
+/* ---------- run elevation profile ---------- */
+.profile {
+  margin: 12px 0;
+}
+.profile-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0 0 6px;
+}
+.profile-stats dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.profile-stats dd {
+  margin: 0;
+  font-weight: 700;
+}
+.profile-chart {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.profile-chart text {
+  font-size: 10px;
+  fill: var(--muted);
+}
+.profile-chart .grid {
+  stroke: #e3e3e3;
+  stroke-width: 1;
+}
+.profile-chart .outline {
+  fill: none;
+  stroke: #222;
+  stroke-width: 1;
+}
+.profile-chart .cursor line {
+  stroke: #1a73e8;
+  stroke-width: 1.5;
+}
+.profile-chart .cursor circle {
+  fill: #1a73e8;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.profile-chart .cursor text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+}
+.profile-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 10px;
+}
+.profile-key i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.scrub-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1a73e8;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
+}
 .items li {
   margin: 4px 0;
 }

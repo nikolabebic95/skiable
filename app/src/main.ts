@@ -27,7 +27,8 @@ import {
 } from './status-core.ts';
 import { cachedStatus, loadStatus } from './status.ts';
 import { currentFix, distanceKm, enableCompass, fixGeoJSON, needsCompassPermission, onFix, startGps, type Fix } from './gps.ts';
-import { closeSheet, el, openSheet, setBanners, toast, type BannerLevel } from './ui.ts';
+import { closeSheet, el, onSheetClose, openSheet, setBanners, toast, type BannerLevel } from './ui.ts';
+import { loadProfiles, pointAlong, renderProfile } from './profile.ts';
 import { showDebug } from './debug.ts';
 import { showLegend } from './legend.ts';
 
@@ -342,6 +343,51 @@ function featureAt(point: maplibregl.Point): maplibregl.MapGeoJSONFeature | unde
 
 const STATUS_TEXT = { open: 'Open', closed: 'Closed', unknown: 'Status unknown' } as const;
 
+// ---------------------------------------------------------------- run profile
+
+let scrubMarker: maplibregl.Marker | undefined;
+
+function clearScrub(): void {
+  scrubMarker?.remove();
+  scrubMarker = undefined;
+}
+
+/** Marks the point the profile chart is scrubbed to, and pans it into the strip of map between the top bar and the sheet if it's hidden. */
+function showScrub(coords: [number, number][], fraction: number | undefined): void {
+  if (fraction === undefined) return clearScrub();
+  const at = pointAlong(coords, fraction);
+  scrubMarker ??= new maplibregl.Marker({ element: el('div', { class: 'scrub-dot' }) });
+  scrubMarker.setLngLat(at).addTo(map);
+  if (map.isMoving()) return;
+  const bottom = (id: string) => document.getElementById(id)?.getBoundingClientRect().bottom ?? 0;
+  const top = Math.max(bottom('top'), bottom('banners'));
+  const cardTop = document.querySelector('.sheet-card')?.getBoundingClientRect().top ?? window.innerHeight;
+  const box = map.getContainer().getBoundingClientRect();
+  const p = map.project(at);
+  const y = box.top + p.y;
+  const margin = 16;
+  if (p.x < margin || p.x > box.width - margin || y < top + margin || y > cardTop - margin) {
+    map.easeTo({ center: at, offset: [0, (top + cardTop) / 2 - box.top - box.height / 2], duration: 300 });
+  }
+}
+
+/** The run's elevation profile, filled in once its resort's profiles have loaded; nothing when there's none. */
+function profileSlot(f: maplibregl.MapGeoJSONFeature, resort: ResortIndexEntry | undefined): HTMLElement | null {
+  if (!resort || f.id === undefined) return null;
+  const run = state.data[resort.id]?.runs.features.find((x) => x.id === f.id);
+  if (!run || run.geometry.type !== 'LineString') return null;
+  const coords = run.geometry.coordinates as [number, number][];
+  const slot = el('div', {});
+  loadProfiles(new URL(`data/${resort.id}/profiles.json`, ROOT).href)
+    .then((profiles) => {
+      const p = profiles[String(f.id)];
+      if (!p || !slot.isConnected) return;
+      slot.replaceWith(renderProfile(p, { convention: resort.run_convention, uses: run.properties.uses, onScrub: (fr) => showScrub(coords, fr) }));
+    })
+    .catch(() => slot.isConnected && slot.replaceWith(el('p', { class: 'muted small' }, 'Couldn’t load the elevation profile.')));
+  return slot;
+}
+
 function showFeature(f: maplibregl.MapGeoJSONFeature): void {
   const p = f.properties as Record<string, unknown>;
   // GeoJSON properties come back from the worker with arrays serialized as JSON strings.
@@ -375,6 +421,7 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
           fh.hours.note ? el('span', { class: 'muted small' }, ` — ${fh.hours.note}`) : null,
         )
       : null,
+    isLift ? null : profileSlot(f, resort),
     items.length
       ? el(
           'div',
@@ -387,6 +434,7 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
     s?.source.length ? el('p', { class: 'muted' }, 'Source: ', ...s.source.flatMap((src, i) => [i ? ', ' : '', el('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.name)])) : null,
     el('p', { class: 'muted small' }, `OpenStreetMap: ${osm.join(', ')}`),
   );
+  onSheetClose(clearScrub);
 }
 
 map.on('click', (e) => {
