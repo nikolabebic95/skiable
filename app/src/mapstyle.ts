@@ -84,6 +84,41 @@ const skiRun: ExpressionSpecification = [
   ['in', 'connection', ['get', 'uses']],
 ];
 
+/** Run arrow icons are named by this prefix + their colour, and drawn on demand (see runArrow). */
+export const RUN_ARROW_PREFIX = 'run-arrow:';
+const ARROW_PIXEL_RATIO = 2;
+
+/**
+ * A chevron in `colour` with a white outline, pointing along +x (the line's direction once placed on it), so it
+ * shows up on top of a run line of the same colour. Drawn at ARROW_PIXEL_RATIO.
+ */
+export function runArrow(colour: string): HTMLCanvasElement {
+  const [wd, ht] = [12, 14];
+  const canvas = document.createElement('canvas');
+  canvas.width = wd * ARROW_PIXEL_RATIO;
+  canvas.height = ht * ARROW_PIXEL_RATIO;
+  const ctx = canvas.getContext('2d')!;
+  ctx.scale(ARROW_PIXEL_RATIO, ARROW_PIXEL_RATIO);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(4, 2.5);
+  ctx.lineTo(8.5, 7);
+  ctx.lineTo(4, 11.5);
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 4.5;
+  ctx.stroke();
+  ctx.strokeStyle = colour;
+  ctx.lineWidth = 2.2;
+  ctx.stroke();
+  return canvas;
+}
+
+export function runArrowImage(id: string): { image: ImageData; pixelRatio: number } {
+  const canvas = runArrow(id.slice(RUN_ARROW_PREFIX.length));
+  return { image: canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height), pixelRatio: ARROW_PIXEL_RATIO };
+}
+
 /** Layers that respond to taps, in priority order (lifts over run lines over run areas). */
 export const TAP_LAYERS = {
   lifts: ['lift-casing', 'lift-station'],
@@ -214,6 +249,23 @@ export function skiLayers(): LayerSpecification[] {
         'text-max-angle': 30,
       },
       paint: { 'text-color': byStatus(LIFT_COLOUR, CLOSED_COLOUR, 'hsl(0, 0%, 45%)') as never, 'text-opacity': byStatus(1, 0.5, 1) as never, 'text-halo-color': '#ffffff', 'text-halo-width': 2 },
+    },
+    {
+      // Downhill arrows on one-way runs, like OpenSkiMap.org (OSM draws those ways downhill). Last, so labels win.
+      id: 'run-arrow',
+      type: 'symbol',
+      source: 'runs',
+      minzoom: 13,
+      filter: ['all', isLine, skiRun, ['==', ['get', 'oneway'], true]],
+      layout: {
+        'symbol-placement': 'line',
+        'symbol-spacing': 100,
+        'icon-image': ['concat', RUN_ARROW_PREFIX, byStatus(colour, colour, UNKNOWN_COLOUR)] as never,
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 13, 0.8, 17, 1.3],
+        'icon-rotation-alignment': 'map',
+        'icon-padding': 1,
+      },
+      paint: { 'icon-opacity': byStatus(1, CLOSED_OPACITY, 1) as never },
     },
   ];
 }

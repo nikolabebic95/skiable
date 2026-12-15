@@ -5,7 +5,7 @@ import mlcontour from 'maplibre-contour';
 import type { StyleSpecification } from 'maplibre-gl';
 import type { ResortIndexEntry } from '../../scripts/lib/types.ts';
 import './styles.css';
-import { BASE_STYLE_URL, buildStyle, FALLBACK_BASE, TAP_LAYERS, TERRAIN_MAXZOOM, TERRAIN_TILES } from './mapstyle.ts';
+import { BASE_STYLE_URL, buildStyle, FALLBACK_BASE, RUN_ARROW_PREFIX, runArrowImage, TAP_LAYERS, TERRAIN_MAXZOOM, TERRAIN_TILES } from './mapstyle.ts';
 import {
   ago,
   annotate,
@@ -78,6 +78,11 @@ function collapseAttribution(): void {
   });
 }
 map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 90 }), 'bottom-left');
+map.setMissingStyleImageResolver((id) => {
+  if (!id.startsWith(RUN_ARROW_PREFIX)) return;
+  const { image, pixelRatio } = runArrowImage(id);
+  map.addImage(id, image, { pixelRatio });
+});
 // Expose for tests and debugging in the browser console.
 (window as unknown as { skiable: unknown }).skiable = { map, state };
 
