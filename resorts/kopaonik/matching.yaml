@@ -1,7 +1,7 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- kopaonik <text>).
 # The source has no lift numbers; OSM lifts carry the official numbers as ref.
-# Verified against OpenSkiData 2026-12-08.
+# Verified against OpenSkiData 2026-12-18.
 match:
   "lift:Gobelja": [way/44225644] # lift 13, OSM "Gobelja greben" ("Gobelja relej" is listed separately)
   "lift:Krčmar BMW": [way/44225634] # lift 21, OSM "Krčmar"
@@ -9,4 +9,36 @@ match:
   "lift:Marine vode A": [way/727150342] # lift 9a
   "run:Snow park": [way/753197140]
 
-# Not yet in OpenStreetMap: lift "Brzeće-Mali karaman", lift "Ski vrtić" (kids' area conveyor).
+  # Ski roads ("Ski putevi"). OSM tags many connectors ("Vezna staza ...") with the ref of the run they
+  # feed, so without these pins the ref matcher gives them that run's status. Several roads share a way.
+  "run:Krst izlaz – Sunčana dolina": [way/992480291] # start of run 3 to the top of lift 1
+  "run:Sunčana dolina - Malo jezero": [way/727138467, way/148899645] # top of lift 1 to the top of lift 2
+  "run:Malo jezero – Krst": [way/100376420] # run 2 to the bottom of lift 3
+  "run:Krst 3 – Krst 3a": [way/100376429] # OSM "Krst" 3a, the link from run 3 to run 3a
+  "run:Krst izlaz – 4c": [way/148899651, way/958974763] # VS Krst - Pančićev vrh
+  "run:Crvena Duboka-Mašinac": [way/47876565, way/1036996992, way/808543057] # Krčmarski put, then the ref-22 ways to the top of lift 22
+  "run:Kneževske bare – Duboka 1": [way/44225718] # VS Kneževske bare - Duboka 1
+  "run:Krčmar BMW – Duboka 1": [way/1161685059] # VS Krčmar - Duboka 1
+  "run:Duboka 1 – Krčmar BMW (Duboka 2)": [way/1161685058] # VS Duboka 1 - Krčmar
+  "run:Pajino Preslo – Crvena Duboka": [way/727138472] # OSM "Duboka 1", from the Pajino junction east to run 6a
+  "run:Karaman greben – Pajino preslo": [way/930775259, way/100376466, way/808543057] # VS Karaman greben - Pajino preslo, then the ref-22 ways
+  "run:Mašinac – Karaman greben": [way/44225678] # bottom of lift 22 to the end of run 7
+  "run:Mali karaman - Karaman greben": [way/44225703] # VS Mali karaman - Karaman greben
+  "run:Pajino preslo – Karaman greben": [way/727157710] # Pajino junction to the end of runs 7 / 7a
+  "run:Karaman greben – Mali karaman": [way/471126291] # VS Karaman greben - Mali karaman
+  "run:Marine vode – Karaman": [way/992480285, way/44225694, way/50891344] # summit traverse from the top of lift 9 past the top of lift 10
+  "run:Marine Vode - Mali Karaman": [way/44329729, way/992480274] # VS Marine vode - Mali karaman
+  "run:Karaman - Mali Karaman": [way/44329729, way/992480274] # same way, reached from the top of lift 10
+  "run:Mali Karaman - Marine vode": [way/727150340, way/727150341] # top of lift 8, then VS Mali karaman - Marine vode
+  "run:Gobelja relej – Jaram": [way/148898361, way/1122812571, way/1122812570, way/1122812572] # VS Gobelja - Jaram
+  "run:Jaram – Gobelja relej": [way/44225708] # VS Jaram - Gobelja
+  "run:Gobelja relej – Gobelja": [way/44225710, way/1340317937, way/1340317938] # bottom of lift 12 to the bottom of lift 13
+  "run:Bela reka 2 – Kneževe bare": [way/727157697, way/727157698] # VS Bela reka - Kneževske bare
+  "run:Duboka 2 – Kneževe bare": [way/44225720] # VS Karaman greben - Kneževske bare (top of lift 20 = top of lift 7)
+  "run:Gvozdac – Bela reka 2": [way/727157699, way/727157697] # from the 19c traverse to the start of Bela reka 2
+  "run:Karaman – Gvozdac": [way/727150343] # VS Jaram - Gvozdac, from the bottom of lift 10
+  "run:Bela reka 2 – Gvozdac": [way/727150344] # VS Bela reka - Gvozdac
+  "run:Mali karaman-Gvozdac": [way/727157700] # OSM 19c, top of lift 8 to the start of Ledenica
+
+# Not yet in OpenStreetMap: lift "Brzeće-Mali karaman", lift "Ski vrtić" (kids' area conveyor),
+# ski roads "Putnik – Sunčana dolina" and "Vučak 2-Gvozdac".

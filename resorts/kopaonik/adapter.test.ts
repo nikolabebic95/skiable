@@ -13,7 +13,7 @@ const lift = (name: string) => lifts.find((l) => l.source_name === name);
 describe('kopaonik adapter', () => {
   it('parses all lifts and runs, excluding attractions and nordic', () => {
     expect(lifts).toHaveLength(24);
-    expect(runs).toHaveLength(50);
+    expect(runs).toHaveLength(80);
     expect(runs.filter((r) => r.source_id)).toHaveLength(49);
     for (const name of ['Bob na šinama', 'Zipline', 'Tjubing', 'Dečji park', 'Avantura park', 'Staza za nordijsko skijanje']) {
       expect(items.find((i) => i.source_name === name)).toBeUndefined();
@@ -22,7 +22,7 @@ describe('kopaonik adapter', () => {
 
   it('reports a partially open resort (early December)', () => {
     expect(lifts.filter((l) => l.status === 'open')).toHaveLength(7);
-    expect(runs.filter((r) => r.status === 'open')).toHaveLength(11);
+    expect(runs.filter((r) => r.status === 'open')).toHaveLength(17);
     expect(items.every((i) => i.status !== 'unknown')).toBe(true);
   });
 
@@ -36,6 +36,14 @@ describe('kopaonik adapter', () => {
     expect(run('13f')).toMatchObject({ source_name: 'Gobelja', status: 'closed' }); // "13f f.ride"
     expect(run('5a')?.source_name).toBe('Treska'); // source writes "5а" with a Cyrillic а
     expect(run('5')?.source_name).toBe('Треска');
+  });
+
+  it('parses ski roads without a source_id, since their numbers repeat run numbers', () => {
+    const roads = runs.filter((r) => r.sector === 'Ski putevi');
+    expect(roads).toHaveLength(30);
+    expect(roads.every((r) => r.source_id === undefined)).toBe(true);
+    expect(roads.find((r) => r.source_name === 'Malo jezero – Krst')).toMatchObject({ status: 'open', raw_status: 'Da' });
+    expect(roads.find((r) => r.source_name === 'Crvena Duboka-Mašinac')?.status).toBe('closed');
   });
 
   it('throws on unrecognised input', () => {
