@@ -5,7 +5,8 @@ import { parseTimeRange } from '../../scripts/lib/hours.ts';
 // Source: https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-kopaonik (UTF-8).
 // The page has Drupal view tables headed by <h3>: "Instalacije" (lifts and attractions),
 // "Ski staze" (runs, with piste number in "Oznaka"), "Ski putevi" (connecting ski roads, whose
-// numbers repeat run numbers) and "Biciklističke staze" (bike trails). Only the first two are used.
+// "Oznaka" lists the runs they feed, so they get no source_id and are pinned in matching.yaml)
+// and "Biciklističke staze" (bike trails, ignored).
 //
 // Status mapping (column "U funkciji" for lifts, "Prohodno" for runs):
 //   "Da" (yes) -> open
@@ -77,6 +78,16 @@ const adapter: StatusAdapter = {
       const hours = parseTimeRange(cell(row, 'field-radni-sati'));
       if (hours) item.hours = hours;
       items.push(item);
+    }
+
+    // The ski roads section is optional so a page without it still parses.
+    if ($('h3').filter((_, el) => clean($(el).text()).toLowerCase() === 'ski putevi').length) {
+      for (const row of findTable($, 'Ski putevi').find('tbody tr').toArray().map((el) => $(el))) {
+        const name = cell(row, 'title');
+        if (!name) continue;
+        const rawStatus = cell(row, 'field-prohodna');
+        items.push({ kind: 'run', source_name: name, status: mapStatus(rawStatus), raw_status: rawStatus, sector: 'Ski putevi' });
+      }
     }
 
     const lifts = items.filter((i) => i.kind === 'lift').length;
