@@ -5,7 +5,7 @@ import mlcontour from 'maplibre-contour';
 import type { StyleSpecification } from 'maplibre-gl';
 import type { ResortIndexEntry } from '../../scripts/lib/types.ts';
 import './styles.css';
-import { BASE_STYLE_URL, buildStyle, FALLBACK_BASE, RUN_ARROW_PREFIX, runArrowImage, TAP_LAYERS, TERRAIN_MAXZOOM, TERRAIN_TILES } from './mapstyle.ts';
+import { BASE_STYLE_URL, buildStyle, FALLBACK_BASE, RUN_ARROW_PREFIX, runArrowImage, SELECTED_LAYERS, selectedFilters, TAP_LAYERS, TERRAIN_MAXZOOM, TERRAIN_TILES } from './mapstyle.ts';
 import {
   ago,
   annotate,
@@ -128,14 +128,14 @@ function labelled(fc: SkiCollection): SkiCollection {
   };
 }
 
-/** Station dots at both ends of each lift, carrying the lift's properties (so they're tappable). */
+/** Station dots at both ends of each lift, carrying the lift's properties and its id as `fid` (so they're tappable and highlightable). */
 function stations(fc: SkiCollection): GeoJSON.FeatureCollection {
   const features: GeoJSON.Feature[] = [];
   for (const f of fc.features) {
     if (f.geometry.type !== 'LineString') continue;
     const coords = f.geometry.coordinates as [number, number][];
     for (const c of [coords[0], coords[coords.length - 1]]) {
-      features.push({ type: 'Feature', properties: f.properties, geometry: { type: 'Point', coordinates: c } });
+      features.push({ type: 'Feature', properties: { ...f.properties, fid: f.id }, geometry: { type: 'Point', coordinates: c } });
     }
   }
   return { type: 'FeatureCollection', features };
@@ -337,6 +337,18 @@ function featureAt(point: maplibregl.Point): maplibregl.MapGeoJSONFeature | unde
 
 const STATUS_TEXT = { open: 'Open', closed: 'Closed', unknown: 'Status unknown' } as const;
 
+/** Outlines the tapped run or lift (a station tap outlines its whole lift); undefined clears it. */
+function highlight(f: maplibregl.MapGeoJSONFeature | undefined): void {
+  const p = f?.properties as Record<string, unknown> | undefined;
+  const lift = f?.layer.source === 'lifts' || f?.layer.source === 'lift-stations';
+  const id = Number(f?.layer.source === 'lift-stations' ? p?.fid : f?.id);
+  const sel = p && typeof p.resort === 'string' && Number.isFinite(id) ? { resort: p.resort, id, lift } : undefined;
+  const filters = selectedFilters(sel);
+  for (const k of Object.keys(SELECTED_LAYERS) as (keyof typeof SELECTED_LAYERS)[]) {
+    if (map.getLayer(SELECTED_LAYERS[k])) map.setFilter(SELECTED_LAYERS[k], filters[k]);
+  }
+}
+
 // ---------------------------------------------------------------- run profile
 
 let scrubMarker: maplibregl.Marker | undefined;
@@ -428,6 +440,9 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
     el('p', { class: 'muted small' }, `OpenStreetMap: ${osm.join(', ')}`),
   );
   onSheetClose(clearScrub);
+  // After openPeekSheet: opening it runs the previous sheet's cleanup, which clears the old outline.
+  highlight(f);
+  onSheetClose(() => highlight(undefined));
 }
 
 map.on('click', (e) => {

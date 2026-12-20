@@ -179,10 +179,37 @@ test.describe('map', () => {
     await page.mouse.click(point.x, point.y);
     await expect(page.locator('#sheet')).toBeVisible();
     await expect(page.locator('#sheet .status-chip')).toHaveText(/Open|Closed/);
+    // The tapped lift (and its stations) is outlined, and only that lift.
+    await expect.poll(() => rendered(page, ['lift-selected'])).toBeGreaterThan(0);
+    expect(await rendered(page, ['run-selected'])).toBe(0);
     // Details leave the top half of the map visible, so a point scrubbed on a run's profile can be seen on it.
     const card = (await page.locator('#sheet .sheet-card').boundingBox())!;
     expect(card.y).toBeGreaterThanOrEqual(page.viewportSize()!.height / 2 - 1);
     await snap(page, info, 'details');
+
+    // Tapping a run moves the outline to it.
+    const run = await page.evaluate(() => {
+      const { map } = (window as any).skiable;
+      const { width } = map.getCanvas().getBoundingClientRect();
+      const inside = (p: any) => p.x > 40 && p.x < width - 120 && p.y > 220 && p.y < window.innerHeight / 2 - 20;
+      for (const f of map.queryRenderedFeatures({ layers: ['run-line'] })) {
+        if (f.geometry.type !== 'LineString') continue;
+        const p = f.geometry.coordinates.map((c: any) => map.project(c)).find(inside);
+        if (!p) continue;
+        // Not where a lift would win the tap.
+        const box = [[p.x - 30, p.y - 30], [p.x + 30, p.y + 30]];
+        if (map.queryRenderedFeatures(box, { layers: ['lift-casing', 'lift-station'] }).length) continue;
+        return { x: p.x, y: p.y };
+      }
+    });
+    expect(run).toBeTruthy();
+    await page.mouse.click(run!.x, run!.y);
+    await expect.poll(() => rendered(page, ['run-selected'])).toBeGreaterThan(0);
+    expect(await rendered(page, ['lift-selected'])).toBe(0);
+
+    // Closing the sheet clears it.
+    await page.locator('#sheet .close').click();
+    await expect.poll(() => rendered(page, ['run-selected', 'lift-selected', 'lift-station-selected'])).toBe(0);
   });
 
   test('shows when the lifts close, without restyling the map', async ({ page, context }, info) => {
