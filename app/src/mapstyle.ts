@@ -23,6 +23,8 @@ export const CLOSED_COLOUR = 'hsl(0, 0%, 40%)';
 export const CLOSED_OPACITY = 0.35;
 /** Unmatched or unknown status: plain light grey, so it never reads as an open (coloured) run or lift. */
 export const UNKNOWN_COLOUR = 'hsl(0, 0%, 60%)';
+/** Outline of the tapped run or lift: magenta, a colour no run, lift or the GPS dot uses. */
+export const SELECTED_COLOUR = 'hsl(300, 100%, 45%)';
 
 export type RunConvention = 'europe' | 'north_america' | 'japan';
 
@@ -123,6 +125,21 @@ export const TAP_LAYERS = {
   areas: ['run-area'],
 };
 
+/** The layers that outline the tapped feature; their filters are swapped by selectedFilters(). */
+export const SELECTED_LAYERS = { runs: 'run-selected', lifts: 'lift-selected', stations: 'lift-station-selected' } as const;
+
+/** A feature is picked out by its resort plus its id (ids are only unique within a resort). Stations carry their lift's id as `fid`. */
+export function selectedFilters(sel: { resort: string; id: number; lift: boolean } | undefined): Record<keyof typeof SELECTED_LAYERS, ExpressionSpecification> {
+  const none: ExpressionSpecification = ['boolean', false];
+  const match = (id: ExpressionSpecification): ExpressionSpecification =>
+    sel ? ['all', ['==', ['get', 'resort'], sel.resort], ['==', id, sel.id]] : none;
+  return {
+    runs: sel && !sel.lift ? match(['id']) : none,
+    lifts: sel?.lift ? match(['id']) : none,
+    stations: sel?.lift ? match(['get', 'fid']) : none,
+  };
+}
+
 export function skiLayers(): LayerSpecification[] {
   const colour = featureDifficultyColour();
   // The fonts OpenFreeMap serves: Noto Sans Regular, Bold and Italic.
@@ -142,6 +159,20 @@ export function skiLayers(): LayerSpecification[] {
       source: 'runs',
       filter: ['all', isArea, skiRun, ['==', ST, 'closed']],
       paint: { 'line-color': CLOSED_COLOUR, 'line-width': w(1.2), 'line-opacity': CLOSED_OPACITY, 'line-dasharray': [2, 2] },
+    },
+    {
+      // The tapped run: a magenta band wider than the white casing, so it reads as an outline whatever the run's status.
+      id: SELECTED_LAYERS.runs,
+      type: 'line',
+      source: 'runs',
+      filter: ['boolean', false],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': SELECTED_COLOUR,
+        // A hollow ring hugging the white casing (run lines) or the area's edge, so the run's own style, closed or not, shows through.
+        'line-width': w(3.5),
+        'line-gap-width': ['interpolate', ['linear'], ['zoom'], ...[[12, 0.5], [15, 1], [17, 1.6]].flatMap(([z, k]) => [z, ['match', ['geometry-type'], 'Polygon', 0, 8 * k]])] as never,
+      },
     },
     {
       // White halo that makes open runs pop. Closed runs get none (opacity 0) but the layer still takes their taps.
@@ -178,6 +209,14 @@ export function skiLayers(): LayerSpecification[] {
       paint: { 'line-color': byStatus(colour, colour, UNKNOWN_COLOUR) as never, 'line-width': wBy(3.2, 0, 2.4) as never, 'line-dasharray': [2, 3] },
     },
     {
+      id: SELECTED_LAYERS.lifts,
+      type: 'line',
+      source: 'lifts',
+      filter: ['boolean', false],
+      layout: { 'line-cap': 'round' },
+      paint: { 'line-color': SELECTED_COLOUR, 'line-width': w(3.5), 'line-gap-width': w(7) },
+    },
+    {
       id: 'lift-casing',
       type: 'line',
       source: 'lifts',
@@ -201,6 +240,15 @@ export function skiLayers(): LayerSpecification[] {
         'line-color': byStatus(LIFT_COLOUR, LIFT_COLOUR, UNKNOWN_COLOUR) as never,
         'line-width': wBy(4, 0, 2.8) as never,
       },
+    },
+    {
+      // A magenta ring behind the tapped lift's two station dots.
+      id: SELECTED_LAYERS.stations,
+      type: 'circle',
+      source: 'lift-stations',
+      minzoom: 13,
+      filter: ['boolean', false],
+      paint: { 'circle-opacity': 0, 'circle-radius': w(7), 'circle-stroke-color': SELECTED_COLOUR, 'circle-stroke-width': w(3.5) },
     },
     {
       id: 'lift-station',
