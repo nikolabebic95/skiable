@@ -49,7 +49,7 @@ function syntheticStatus(opts: { minutesOld?: number; closedEvery?: number; ok?:
 }
 
 /**
- * Serves status/<resort>.json from `next()` and counts how often the app asked for it. Every other resort is
+ * Serves status/<resort>.json from `next()` and counts how often the app asked for it. Neighbouring resorts are
  * on the map too; they get an "unavailable" status so their real status can't change what the tests see.
  */
 async function serveStatus(context: BrowserContext, next: () => ResortStatus): Promise<{ count: () => number }> {
@@ -141,27 +141,70 @@ test.describe('map', () => {
     await snap(page, info, 'world');
   });
 
-  test('every resort is on the map at once; the resort picker only moves the map', async ({ page, context }, info) => {
+  test('loads only the resorts in view, and shows a tappable dot per resort when zoomed out', async ({ page, context }, info) => {
+    const asked = new Set<string>();
+    page.on('request', (r) => {
+      const id = /\/(?:data|status)\/([a-z0-9-]+)(?:\.json|\/(?:runs|lifts)\.geojson)$/.exec(new URL(r.url()).pathname)?.[1];
+      if (id && id !== 'resorts') asked.add(id);
+    });
     await skipIOSHint(page);
     await serveStatus(context, () => syntheticStatus());
     await page.goto('./');
     await mapReady(page);
     await expect.poll(() => rendered(page, ['me-dot'])).toBe(1);
+    expect(asked).toContain(RESORT);
+    expect(asked).not.toContain('kopaonik');
+    expect(asked).not.toContain('whistler');
 
-    // Panning to another resort by hand: its runs are already there, and the header follows.
+    // Panning to another resort by hand loads it, and the header follows.
     await page.evaluate(() => (window as any).skiable.map.jumpTo({ center: [20.81, 43.285], zoom: 13 }));
     await expect(page.locator('#resort-name')).toHaveText('Kopaonik');
     await expect.poll(() => rendered(page, ['run-line', 'run-area'])).toBeGreaterThan(0);
+    expect(asked).toContain('kopaonik');
     await snap(page, info, 'kopaonik');
 
-    // Zoomed out, no single resort is in view.
-    await page.evaluate(() => (window as any).skiable.map.jumpTo({ center: [16, 46], zoom: 5 }));
+    // Zoomed out, no single resort is in view: dots instead of runs, and nothing more is loaded.
+    const before = asked.size;
+    await page.evaluate(() => (window as any).skiable.map.jumpTo({ center: [18, 45], zoom: 5 }));
     await expect(page.locator('#resort-name')).toHaveText('All resorts');
+    await expect(page.locator('#fresh')).toHaveText('Zoom in for status');
+    await expect.poll(() => rendered(page, ['resort-dot'])).toBeGreaterThan(3);
+    expect(await rendered(page, ['run-line', 'run-area', 'lift-line'])).toBe(0);
+    await page.locator('#refresh-btn').click();
+    expect(asked.size).toBe(before);
+    await snap(page, info, 'zoomed-out');
+
+    // Tapping a dot goes there.
+    const dot = await page.evaluate(() => {
+      const p = (window as any).skiable.map.project([20.81, 43.285]);
+      return { x: p.x, y: p.y };
+    });
+    await page.mouse.click(dot.x, dot.y);
+    await expect(page.locator('#resort-name')).toHaveText('Kopaonik');
+    await expect.poll(() => rendered(page, ['run-line', 'run-area'])).toBeGreaterThan(0);
 
     await page.locator('#resort-btn').click();
     await page.locator('.resort-list li', { hasText: 'Schmittenhöhe' }).getByRole('button').click();
     await expect(page.locator('#resort-name')).toHaveText('Schmittenhöhe');
     await expect.poll(() => page.evaluate(() => (window as any).skiable.map.getZoom())).toBeCloseTo(13, 1);
+  });
+
+  test('says which resort in view failed to load, and loads it when the connection is back', async ({ page, context }) => {
+    await skipIOSHint(page);
+    await serveStatus(context, () => syntheticStatus());
+    let broken = true;
+    await context.route('**/data/kopaonik/runs.geojson', (route) => (broken ? route.abort() : route.continue()));
+    await page.goto('./');
+    await mapReady(page);
+    await expect.poll(() => rendered(page, ['me-dot'])).toBe(1);
+    await expect(page.locator('#banners')).toBeEmpty();
+
+    await page.evaluate(() => (window as any).skiable.map.jumpTo({ center: [20.81, 43.285], zoom: 13 }));
+    await expect(page.locator('#banners')).toContainText('map data for Kopaonik');
+    broken = false;
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await expect.poll(() => rendered(page, ['run-line', 'run-area'])).toBeGreaterThan(0);
+    await expect(page.locator('#banners')).not.toContainText('map data');
   });
 
   test('tapping a lift shows its name and status', async ({ page, context }, info) => {
@@ -171,12 +214,16 @@ test.describe('map', () => {
     await mapReady(page);
     const point = await page.evaluate(() => {
       const { map } = (window as any).skiable;
-      const lift = map.queryRenderedFeatures({ layers: ['lift-line'] }).find((f: any) => f.geometry.type === 'LineString');
-      const c = lift.geometry.coordinates;
-      const p = map.project(c[Math.floor(c.length / 2)]);
-      return { x: p.x, y: p.y };
+      for (const f of map.queryRenderedFeatures({ layers: ['lift-line'] })) {
+        if (f.geometry.type !== 'LineString') continue;
+        const c = f.geometry.coordinates;
+        const p = map.project(c[Math.floor(c.length / 2)]);
+        // Not under the header or a button, which would take the tap.
+        if (document.elementFromPoint(p.x, p.y) === map.getCanvas()) return { x: p.x, y: p.y };
+      }
     });
-    await page.mouse.click(point.x, point.y);
+    expect(point).toBeTruthy();
+    await page.mouse.click(point!.x, point!.y);
     await expect(page.locator('#sheet')).toBeVisible();
     await expect(page.locator('#sheet .status-chip')).toHaveText(/Open|Closed/);
     // The tapped lift (and its stations) is outlined, and only that lift.
@@ -190,16 +237,15 @@ test.describe('map', () => {
     // Tapping a run moves the outline to it.
     const run = await page.evaluate(() => {
       const { map } = (window as any).skiable;
-      const { width } = map.getCanvas().getBoundingClientRect();
-      const inside = (p: any) => p.x > 40 && p.x < width - 120 && p.y > 220 && p.y < window.innerHeight / 2 - 20;
       for (const f of map.queryRenderedFeatures({ layers: ['run-line'] })) {
         if (f.geometry.type !== 'LineString') continue;
-        const p = f.geometry.coordinates.map((c: any) => map.project(c)).find(inside);
-        if (!p) continue;
-        // Not where a lift would win the tap.
-        const box = [[p.x - 30, p.y - 30], [p.x + 30, p.y + 30]];
-        if (map.queryRenderedFeatures(box, { layers: ['lift-casing', 'lift-station'] }).length) continue;
-        return { x: p.x, y: p.y };
+        for (const c of f.geometry.coordinates) {
+          const p = map.project(c);
+          // Not under the header, a button or the sheet, and not where a lift would win the tap.
+          if (document.elementFromPoint(p.x, p.y) !== map.getCanvas()) continue;
+          const box = [[p.x - 30, p.y - 30], [p.x + 30, p.y + 30]];
+          if (!map.queryRenderedFeatures(box, { layers: ['lift-casing', 'lift-station'] }).length) return { x: p.x, y: p.y };
+        }
       }
     });
     expect(run).toBeTruthy();

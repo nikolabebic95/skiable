@@ -10,6 +10,9 @@ export const BASE_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 export const TERRAIN_TILES = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp';
 export const TERRAIN_MAXZOOM = 12;
 
+/** Runs and lifts are loaded and drawn from this zoom; below it each resort is a dot. */
+export const SKI_MINZOOM = 9;
+
 export const RUN_COLOURS = {
   green: 'hsl(125, 100%, 33%)',
   blue: 'hsl(208, 100%, 33%)',
@@ -26,6 +29,8 @@ export const CLOSED_OPACITY = 0.35;
 export const UNKNOWN_COLOUR = 'hsl(0, 0%, 60%)';
 /** Outline of the tapped run or lift: magenta, a colour no run, lift or the GPS dot uses. */
 export const SELECTED_COLOUR = 'hsl(300, 100%, 45%)';
+/** Resort dots: the app's navy. */
+export const RESORT_COLOUR = '#0b3d91';
 
 /** Difficulty -> colour per regional convention (OpenSkiMap's mapping); anything else is RUN_COLOURS.grey. */
 export function difficultyColours(convention: RunConvention): Record<string, string> {
@@ -373,6 +378,42 @@ export function skiLayers(): LayerSpecification[] {
   ];
 }
 
+export const RESORT_LAYERS = ['resort-dot', 'resort-label'];
+
+/** A dot and name per resort while zoomed out; tapping one goes there. */
+export function resortLayers(): LayerSpecification[] {
+  return [
+    {
+      id: 'resort-dot',
+      type: 'circle',
+      source: 'resorts',
+      maxzoom: SKI_MINZOOM,
+      paint: {
+        'circle-color': RESORT_COLOUR,
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 2, 4, 8, 8],
+        'circle-stroke-color': '#ffffff',
+        'circle-stroke-width': 2,
+      },
+    },
+    {
+      id: 'resort-label',
+      type: 'symbol',
+      source: 'resorts',
+      minzoom: 5,
+      maxzoom: SKI_MINZOOM,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-font': ['Noto Sans Bold'],
+        'text-size': 13,
+        'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
+        'text-radial-offset': 0.8,
+        'text-justify': 'auto',
+      },
+      paint: { 'text-color': RESORT_COLOUR, 'text-halo-color': '#ffffff', 'text-halo-width': 2 },
+    },
+  ];
+}
+
 export function positionLayers(): LayerSpecification[] {
   return [
     {
@@ -468,7 +509,7 @@ export function buildStyle(base: StyleSpecification, { contourTiles }: StyleOpti
   const labels = baseLayers.filter((l) => l.type === 'symbol');
   const waterAt = below.findIndex((l) => l.id === 'waterway_tunnel' || l.id === 'water');
   const insertAt = waterAt >= 0 ? waterAt : below.length;
-  const ski = skiLayers();
+  const ski = skiLayers().map((l) => ({ ...l, minzoom: Math.max(l.minzoom ?? 0, SKI_MINZOOM) }));
   return {
     ...base,
     sources: {
@@ -482,6 +523,7 @@ export function buildStyle(base: StyleSpecification, { contourTiles }: StyleOpti
       },
       lifts: { type: 'geojson', data: EMPTY as never },
       'lift-stations': { type: 'geojson', data: EMPTY as never },
+      resorts: { type: 'geojson', data: EMPTY as never },
       me: { type: 'geojson', data: EMPTY as never },
     },
     layers: [
@@ -491,6 +533,7 @@ export function buildStyle(base: StyleSpecification, { contourTiles }: StyleOpti
       ...ski.filter((l) => l.type !== 'symbol'),
       ...labels,
       ...ski.filter((l) => l.type === 'symbol'),
+      ...resortLayers(),
       ...positionLayers(),
     ],
   };
