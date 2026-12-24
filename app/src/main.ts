@@ -60,6 +60,8 @@ const loadingStatus = new Set<string>();
 /** When each resort was last asked for, so moving the map doesn't hammer one that keeps failing. */
 const lastTried = new Map<string, number>();
 const RETRY_AFTER_MS = 30_000;
+/** Where the very first launch opens, until GPS says otherwise. */
+const FIRST_RESORT = 'schmitten';
 
 // ---------------------------------------------------------------- map
 
@@ -593,7 +595,7 @@ function showResorts(): void {
   const fix = currentFix();
   const rows = [...state.resorts]
     .map((r) => ({ r, km: fix ? distanceKm([fix.lon, fix.lat], r.center) : undefined }))
-    .sort((a, b) => (a.km ?? 0) - (b.km ?? 0));
+    .sort((a, b) => (a.km ?? 0) - (b.km ?? 0) || a.r.name.localeCompare(b.r.name));
   openSheet(
     'Resorts',
     el(
@@ -691,7 +693,7 @@ async function boot(): Promise<void> {
     return;
   }
   const saved = state.resorts.find((r) => r.id === localStorage.getItem(LS_RESORT));
-  const loaded = goToResort(saved ?? state.resorts[0], false);
+  const loaded = goToResort(saved ?? state.resorts.find((r) => r.id === FIRST_RESORT) ?? state.resorts[0], false);
   void applyStyle();
   await loaded;
   startGps();

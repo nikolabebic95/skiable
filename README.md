@@ -2,41 +2,7 @@
 
 A ski map for your phone that shows **which runs and lifts are open right now**. It's an installable web app (PWA) for Android and iPhone: an OpenSkiMap-style piste map with your live GPS position and live open/closed status for each run and lift. It needs a connection: the base map loads live, worldwide.
 
-Resorts in v1:
-
-| Resort | Status source |
-|---|---|
-| Schmittenhöhe (Zell am See) | [schmitten.at open slopes & facilities](https://www.schmitten.at/en/Winter-on-the-mountain/Skiing/Open-slopes-facilities) |
-| Kitzsteinhorn & Maiskogel (Kaprun) | [Intermaps](https://winter.intermaps.com/kitzsteinhorn/data?lang=en) |
-| KitzSki (Kitzbühel, incl. Kitzbüheler Horn and Pass Thurn) | The JSON behind kitzski.at's [lift status](https://www.kitzski.at/en/current-info/kitz-lift-status.html) page |
-| Hintertux Glacier (glacier only; Rastkogel/Eggalm/Penken are not included) | [Intermaps](https://winter.intermaps.com/hintertuxer_gletscher/data?lang=en) |
-| Stubai Glacier | [Intermaps](https://winter.intermaps.com/stubaier_gletscher/data?lang=en) |
-| Pitztal Glacier & Rifflsee | pitztaler-gletscher.at [status](https://www.pitztaler-gletscher.at/en/status) |
-| Kaunertal Glacier | kaunertaler-gletscher.at [lift status](https://www.kaunertaler-gletscher.at/en/kaunertal-glacier/nowbox.html) |
-| Sölden (incl. Rettenbach & Tiefenbach glaciers) | [Intermaps](https://winter.intermaps.com/soelden/data?lang=en) |
-| Nassfeld (incl. the Italian Pramollo side) | nassfeld.at [lifts](https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Anlagen) and [slopes](https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Pisten) |
-| Bad Kleinkirchheim & St. Oswald | [Intermaps](https://winter.intermaps.com/bad_kleinkirchheim/data?lang=en) |
-| Turracher Höhe | [Intermaps](https://winter.intermaps.com/turracher_hoehe/data?lang=en) |
-| Gerlitzen Alpe | [Intermaps](https://winter.intermaps.com/gerlitzen/data?lang=en) |
-| Mölltaler Gletscher | moelltaler-gletscher.at [open lifts & slopes](https://www.moelltaler-gletscher.at/en/gletscher/open-lifts-slopes) |
-| Skicircus Saalbach Hinterglemm Leogang Fieberbrunn | [Intermaps](https://winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data?lang=en) |
-| Kopaonik | [Skijališta Srbije](https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-kopaonik) |
-| Zlatibor (Tornik) | [Skijališta Srbije](https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-tornik) |
-| Stara Planina | [Skijališta Srbije](https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-stara-planina) |
-| Jahorina | [OC Jahorina ski info](https://www.oc-jahorina.com/ski-info/) |
-| Kolašin 1600 + Kolašin 1450 | [Skijališta Crne Gore ski info](https://skijalista.me/ski-info); Kolašin 1450's [lift-status feed](https://admin.kolasin1450.com/wp-json/ski_data/liftovi) (lifts only, so its runs show closed while all its lifts are) |
-| Val Gardena & Alpe di Siusi (Dolomiti Superski, Sella Ronda) | valgardena.it [open slopes](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-slopes/) and [open lifts](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/) |
-| Alta Badia (Sella Ronda) | [altabadia.org](https://www.altabadia.org/en/open-lifts-snow-report-dolomites), every "load more" page, so it's checked at most every 30 min instead of 10 |
-| Arabba & Marmolada (Sella Ronda) | Lifts only, from the valgardena.it [open lifts](https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/) page, which lists every Sella Ronda valley. Runs come from a hand-transcribed [schedule](resorts/arabba/schedule.yaml) of the Dolomiti Superski slope list (whose site is Cloudflare-blocked): open within each run's season dates, overridden for a single day by a hand capture of the live list |
-| Val di Fassa & Carezza (Sella Ronda) | fassa.com area pages: [Belvedere](https://www.fassa.com/en/ski-lifts-slopes/ski-areas/belvedere-col-rodella), [Buffaure](https://www.fassa.com/en/ski-lifts-slopes/ski-areas/buffaure-ciampac), [Catinaccio](https://www.fassa.com/en/ski-lifts-slopes/ski-areas/catinaccio), [Carezza](https://www.fassa.com/en/ski-lifts-slopes/ski-areas/carezza) |
-| Livigno (Mottolino, Carosello 3000, Sitas) | Lifts from livigno.eu [Infolive impianti](https://www.livigno.eu/impianti-di-risalita) (the Italian page; the English one lists only a few lifts). No source publishes slope status, so each run takes it from the lifts that serve it, per Skipass Livigno's [lift and slope table](https://www.skipasslivigno.com/en/lifts-and-slopes/): open when any of them is open |
-| Kronplatz / Plan de Corones (with Terenten, Riepen, Antermoia, Gsieser Tal) | [Intermaps](https://winter.intermaps.com/kronplatz/data?lang=en) |
-| Cortina d'Ampezzo | No fetchable source: Cortina's own pages only embed the Cloudflare-blocked Dolomiti Superski widget. Runs and lifts come from a hand-transcribed [schedule](resorts/cortina/schedule.yaml) of the Dolomiti Superski lists, like Arabba's runs |
-| SkiWelt Wilder Kaiser - Brixental | [Intermaps](https://winter.intermaps.com/skiwelt/data?lang=en); it also lists KitzSki without status, which is dropped by checking [KitzSki's feed](https://winter.intermaps.com/kitzski/data?lang=en). Kelchsau isn't on the map |
-| Obertauern | [Intermaps](https://winter.intermaps.com/obertauern/data?lang=en) |
-| Whistler Blackcomb | whistlerblackcomb.com [terrain and lift status](https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx). Before opening time, lifts scheduled to run that day count as open |
-
-The Dolomiti Superski site itself is behind bot protection, so the Dolomites resorts read each valley's own page instead.
+Every folder in [resorts/](resorts/) is a resort on the map. Its `resort.yaml` says where the status comes from, what the source covers and what it leaves out.
 
 ## What you see
 
@@ -76,7 +42,7 @@ npm ci
 npm start
 ```
 
-`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for all 29 resorts (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
+`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for every resort (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
 
 | Command | What it does |
 |---|---|
@@ -118,7 +84,7 @@ Every run writes a match report per resort: matched / unmatched counts, which me
 2. **Find a status source**: the resort's "open lifts & slopes" page, or the JSON behind its interactive map (many Alpine resorts use Intermaps: `https://winter.intermaps.com/<resort>/data?lang=en`). Check the site's terms and keep it to one request per run. If the list is paged, set `paginate` on the source and `min_interval_minutes` on the resort so the many requests don't happen on every run (see Alta Badia). If robots.txt sets a `Crawl-delay`, put it on the source as `crawl_delay_seconds`; requests to that host are then spaced out, even across resorts (see the Serbian resorts).
 3. **Create `resorts/<id>/resort.yaml`** (copy an existing one): `id`, `name`, `country`, `timezone` (IANA, e.g. `Europe/Vienna`), `bbox` `[west, south, east, north]`, `center`, `zoom`, `ski_areas`, `status_sources` and `matching_last_verified`. Run colours follow the difficulty convention OpenSkiData gives each run; set `run_convention` (`europe` / `north_america` / `japan`) only if that is wrong for the resort. If the status source doesn't publish operating hours but the resort's website does, add an `hours:` block with its `source` (`name`, `url`) and `periods`, each with `opens`, `closes` (`"HH:MM"`), and optionally `from`/`to` (`"YYYY-MM-DD"`, open-ended when absent), `last_ascent`, `sector` and `note` (see Sölden). Re-check the dates each season.
 4. **Save a fixture**: `npx tsx scripts/capture-fixtures.ts <id>` writes `resorts/<id>/fixtures/<key>.<ext>`.
-5. **Write the adapter** `resorts/<id>/adapter.ts` (`export default { parse(raw, config) { … } } satisfies StatusAdapter`, see the Intermaps ones for JSON or Schmitten/Kopaonik for HTML parsing with cheerio) and an `adapter.test.ts` against the fixture. Register it in [resorts/registry.ts](resorts/registry.ts).
+5. **Write the adapter** `resorts/<id>/adapter.ts` (`export default { parse(raw, config) { … } } satisfies StatusAdapter`, see the Intermaps ones for JSON or Schmitten/Kopaonik for HTML parsing with cheerio) and an `adapter.test.ts` against the fixture. There is nothing to register: a folder with a `resort.yaml` is a resort, so adding one touches no file outside its folder. Note anything unusual about the source as comments in `resort.yaml`.
 6. **Extract and match**: `npm start -- <id>`, then read `app/public/data/<id>/match-report.md`. For anything unmatched, find the OSM feature with `npm run find -- <id> <text> [run|lift]` and add it to `resorts/<id>/matching.yaml` (`match:` to map an item to one or more OSM ids, `ignore:` with a reason for items that aren't on the map). Re-run `npm run status -- <id> --match-report` until the report is clean.
 7. **No fetchable source?** Transcribe the official list by hand into `resorts/<id>/schedule.yaml` (see Arabba): each item gets its number, name, kind and `season: YYYY-MM-DD..YYYY-MM-DD`. To record what was actually open on a day, add a `captures` entry with that `date` and the `open`/`closed` numbers. On that day (in the schedule's `timezone`) the capture wins; on other days an item is open inside its season and closed outside it. Live items from the adapter always win over scheduled ones with the same name, and the popup says which basis each status came from. A resort with no live source at all (see Cortina) sets `status_sources: []` with an adapter that returns nothing, and lists its lifts in the schedule too (`kind: lift`, captured as `L<no>`). Where the official list repeats a number or has none, give the row a `ref` and capture it by that; `match_by_number: true` matches numbered items to the map's piste refs before their names. To update it from a phone, open a **Slope capture** issue with the screenshots and assign it to Copilot. Its coding agent follows [.github/copilot-instructions.md](.github/copilot-instructions.md) and opens a PR; once you merge it, the status job republishes the map.
 8. After merging, run the **Weekly extract** workflow once by hand so the new resort's map is published.

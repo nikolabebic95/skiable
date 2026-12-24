@@ -3,7 +3,6 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { RUN_CONVENTIONS, type MatchingOverrides, type ResortConfig, type StatusAdapter } from './types.ts';
-import { registry } from '../../resorts/registry.ts';
 import { validateHoursConfig } from './hours.ts';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -40,23 +39,19 @@ export interface LoadedResort {
   overrides: MatchingOverrides;
 }
 
-/** Registered resort ids, optionally filtered (e.g. from CLI args). */
+/** Every folder in resorts/ with a resort.yaml, optionally filtered (e.g. from CLI args). */
 export function resortIds(filter?: string[]): string[] {
-  const ids = Object.keys(registry);
-  for (const dir of readdirSync(RESORTS_DIR, { withFileTypes: true })) {
-    if (dir.isDirectory() && !dir.name.startsWith('_') && !(dir.name in registry)) {
-      console.warn(`resorts/${dir.name} exists but is not registered in resorts/registry.ts`);
-    }
-  }
+  const ids = readdirSync(RESORTS_DIR)
+    .filter((name) => existsSync(join(RESORTS_DIR, name, 'resort.yaml')))
+    .sort();
   const unknown = (filter ?? []).filter((f) => !ids.includes(f));
   if (unknown.length) throw new Error(`Unknown resort(s): ${unknown.join(', ')}`);
   return filter && filter.length ? ids.filter((id) => filter.includes(id)) : ids;
 }
 
 export async function loadResort(id: string): Promise<LoadedResort> {
-  const load = registry[id];
-  if (!load) throw new Error(`Unknown resort ${id}`);
-  const adapter = (await load()).default;
+  // Imported per resort, so that one broken adapter module only fails its own resort.
+  const { default: adapter } = (await import(`../../resorts/${id}/adapter.ts`)) as { default: StatusAdapter };
   return { config: loadResortConfig(id), adapter, overrides: loadOverrides(id) };
 }
 
