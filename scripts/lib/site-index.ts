@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { loadResortConfig, PUBLIC_DIR, resortIds } from './resorts.ts';
 import type { ResortIndexEntry } from './types.ts';
 
-/** Writes app/public/data/resorts.json from the registry. */
+/** Writes app/public/data/resorts.json from the resort folders. */
 export function writeSiteIndex(): ResortIndexEntry[] {
   const entries: ResortIndexEntry[] = resortIds().map((id) => {
     const cfg = loadResortConfig(id);
