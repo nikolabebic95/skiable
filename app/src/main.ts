@@ -3,9 +3,9 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import mlcontour from 'maplibre-contour';
 import type { StyleSpecification } from 'maplibre-gl';
-import type { ResortIndexEntry } from '../../scripts/lib/types.ts';
+import type { ResortIndexEntry, RunConvention } from '../../scripts/lib/types.ts';
 import './styles.css';
-import { BASE_STYLE_URL, buildStyle, FALLBACK_BASE, RUN_ARROW_PREFIX, runArrowImage, SELECTED_LAYERS, selectedFilters, TAP_LAYERS, TERRAIN_MAXZOOM, TERRAIN_TILES } from './mapstyle.ts';
+import { BASE_STYLE_URL, buildStyle, FALLBACK_BASE, runIcon, SELECTED_LAYERS, selectedFilters, TAP_LAYERS, TERRAIN_MAXZOOM, TERRAIN_TILES } from './mapstyle.ts';
 import {
   ago,
   annotate,
@@ -30,6 +30,7 @@ import { closeSheet, el, onSheetClose, openPeekSheet, openSheet, setBanners, she
 import { loadProfiles, pointAlong, renderProfile } from './profile.ts';
 import { showDebug } from './debug.ts';
 import { showLegend } from './legend.ts';
+import { conventionsOf, difficultyName, withConvention } from './difficulty.ts';
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -79,9 +80,8 @@ function collapseAttribution(): void {
 }
 map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 90 }), 'bottom-left');
 map.setMissingStyleImageResolver((id) => {
-  if (!id.startsWith(RUN_ARROW_PREFIX)) return;
-  const { image, pixelRatio } = runArrowImage(id);
-  map.addImage(id, image, { pixelRatio });
+  const icon = runIcon(id);
+  if (icon) map.addImage(id, icon.image, { pixelRatio: icon.pixelRatio });
 });
 // Expose for tests and debugging in the browser console.
 (window as unknown as { skiable: unknown }).skiable = { map, state };
@@ -151,10 +151,7 @@ function drawSki(): void {
   if (!loaded.length) return;
   const merged = (kind: 'runs' | 'lifts') =>
     mergeResorts(
-      loaded.map((r) => {
-        const fc = annotate(state.data[r.id][kind], state.statuses[r.id]);
-        return { resort: r.id, fc: { ...fc, features: fc.features.map((f) => ({ ...f, properties: { ...f.properties, conv: r.run_convention } })) } };
-      }),
+      loaded.map((r) => ({ resort: r.id, fc: annotate(state.data[r.id][kind], state.statuses[r.id]) })),
     );
   state.runs = merged('runs');
   state.lifts = merged('lifts');
@@ -197,7 +194,7 @@ async function loadData(): Promise<void> {
             fetchJSON<SkiCollection>(`data/${r.id}/runs.geojson`),
             fetchJSON<SkiCollection>(`data/${r.id}/lifts.geojson`),
           ]);
-          state.data[r.id] = { runs: labelled(runs), lifts: labelled(lifts) };
+          state.data[r.id] = { runs: withConvention(labelled(runs), r.run_convention), lifts: labelled(lifts) };
         } catch {
           failed.push(r.name);
         }
@@ -243,6 +240,12 @@ function updateFocus(): void {
   renderStatusUI();
 }
 map.on('moveend', updateFocus);
+
+/** The run conventions the legend should explain: the resort in view's, or, zoomed out, every one on the map. */
+function conventionsInView(): RunConvention[] {
+  const inView = state.resort && state.data[state.resort.id];
+  return conventionsOf(inView ? [inView.runs] : Object.values(state.data).map((d) => d.runs));
+}
 
 function goToResort(r: ResortIndexEntry, animate = true): void {
   const view = { center: r.center, zoom: r.zoom };
@@ -388,7 +391,7 @@ function profileSlot(f: maplibregl.MapGeoJSONFeature, resort: ResortIndexEntry |
     .then((profiles) => {
       const p = profiles[String(f.id)];
       if (!p || !slot.isConnected) return;
-      slot.replaceWith(renderProfile(p, { convention: resort.run_convention, uses: run.properties.uses, onScrub: (fr) => showScrub(coords, fr) }));
+      slot.replaceWith(renderProfile(p, { convention: run.properties.conv!, uses: run.properties.uses, onScrub: (fr) => showScrub(coords, fr) }));
     })
     .catch(() => slot.isConnected && slot.replaceWith(el('p', { class: 'muted small' }, 'Couldn’t load the elevation profile.')));
   return slot;
@@ -405,7 +408,7 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
   const st = featureStatus(osm, usable);
   const items = itemsForFeature(osm, usable);
   const title = (p.label as string) || (isLift ? 'Unnamed lift' : 'Unnamed run');
-  const kind = isLift ? String(p.liftType ?? 'lift').replace(/_/g, ' ') : String(p.difficulty ?? 'run');
+  const kind = isLift ? String(p.liftType ?? 'lift').replace(/_/g, ' ') : difficultyName(p.difficulty, p.conv as RunConvention);
   // Today's hours (only when the status is from today, in the resort's timezone).
   const now = Date.now();
   const today = usable && hoursUsable(usable, now) ? usable : undefined;
@@ -569,7 +572,7 @@ document.getElementById('menu-btn')!.addEventListener('click', () => {
     'Skiable',
     el('div', { class: 'menu' },
       el('button', { class: 'menu-item', onclick: showResorts }, 'Resorts'),
-      el('button', { class: 'menu-item', onclick: showLegend }, 'Map legend'),
+      el('button', { class: 'menu-item', onclick: () => showLegend(conventionsInView()) }, 'Map legend'),
       !isStandalone() && (installPrompt || isIOS())
         ? el('button', { class: 'menu-item', onclick: () => (installPrompt ? void installPrompt.prompt() : showIOSInstall()) }, 'Install app')
         : null,

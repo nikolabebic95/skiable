@@ -7,7 +7,6 @@ website: https://www.turracherhoehe.at
 bbox: [13.845, 46.909, 13.901, 46.947]
 center: [13.872, 46.928]
 zoom: 13
-run_convention: europe
 # OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
 # One area covers the whole resort (Kornock, Schafalm, Wildkopf, Hirschkogel, Panoramabahn, Übungswiese),
 # which is also exactly what the status feed covers.

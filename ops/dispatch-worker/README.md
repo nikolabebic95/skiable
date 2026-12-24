@@ -1,6 +1,6 @@
 # Status dispatch Worker
 
-GitHub's `schedule` trigger is best-effort: it runs hours late and drops runs under load, which in December 2026 left the Status workflow with one or two runs a day instead of 26. This Cloudflare Worker replaces it. Its cron trigger (in [wrangler.jsonc](wrangler.jsonc), UTC) calls the workflow's `workflow_dispatch` endpoint every half hour during ski hours. It has no URL; the cron is the only way it runs. A failed call is retried twice (5 s, then 20 s later) unless GitHub rejected it outright, for example a bad or expired token.
+GitHub's `schedule` trigger is best-effort: it runs hours late and drops runs under load, which in December 2026 left the Status workflow with one or two runs a day instead of the 26 scheduled then. This Cloudflare Worker replaces it. Its cron trigger (in [wrangler.jsonc](wrangler.jsonc), UTC) calls the workflow's `workflow_dispatch` endpoint every half hour, day and night, because the resorts span time zones from Europe to western Canada. It has no URL; the cron is the only way it runs. A failed call is retried twice (5 s, then 20 s later) unless GitHub rejected it outright, for example a bad or expired token.
 
 ## First deploy
 

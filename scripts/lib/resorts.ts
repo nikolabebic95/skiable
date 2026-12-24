@@ -2,7 +2,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
-import type { MatchingOverrides, ResortConfig, StatusAdapter } from './types.ts';
+import { RUN_CONVENTIONS, type MatchingOverrides, type ResortConfig, type StatusAdapter } from './types.ts';
 import { registry } from '../../resorts/registry.ts';
 import { validateHoursConfig } from './hours.ts';
 
@@ -18,8 +18,14 @@ export function loadResortConfig(id: string): ResortConfig {
   if (cfg.id !== id) throw new Error(`${file}: id "${cfg.id}" does not match folder "${id}"`);
   cfg.matching_last_verified = String(cfg.matching_last_verified);
   if (!cfg.timezone) throw new Error(`${file}: needs a timezone (IANA, e.g. Europe/Vienna)`);
+  validateRunConvention(cfg.run_convention, file);
   if (cfg.hours) validateHoursConfig(cfg.hours, file);
   return cfg;
+}
+
+export function validateRunConvention(value: unknown, file: string): void {
+  if (value === undefined || RUN_CONVENTIONS.some((c) => c === value)) return;
+  throw new Error(`${file}: run_convention "${value}" must be one of ${RUN_CONVENTIONS.join(', ')} (or left out)`);
 }
 
 export function loadOverrides(id: string): MatchingOverrides {

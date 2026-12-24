@@ -36,7 +36,7 @@ interface Target {
   lifts: OsdFeature[];
 }
 
-const RUN_PROPS = ['name', 'ref', 'difficulty', 'uses', 'grooming', 'gladed', 'lit', 'oneway', 'status'] as const;
+const RUN_PROPS = ['name', 'ref', 'difficulty', 'difficultyConvention', 'uses', 'grooming', 'gladed', 'lit', 'oneway', 'status'] as const;
 const LIFT_PROPS = ['name', 'ref', 'liftType', 'status', 'access', 'oneway'] as const;
 
 function slim(f: OsdFeature, keys: readonly string[], inResort: boolean, id: number): OsdFeature {

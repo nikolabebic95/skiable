@@ -1,5 +1,5 @@
 // Pure status logic shared by the app and its tests: joining status to map features and freshness.
-import type { Hours, ItemStatus, ResortStatus, StatusEntry } from '../../scripts/lib/types.ts';
+import type { Hours, ItemStatus, ResortStatus, RunConvention, StatusEntry } from '../../scripts/lib/types.ts';
 
 export type { Hours, ItemStatus, ResortStatus, StatusEntry };
 
@@ -15,6 +15,9 @@ export interface SkiProps {
   name?: string;
   ref?: string;
   difficulty?: string;
+  difficultyConvention?: RunConvention;
+  /** The convention the app uses for this run (see withConvention). */
+  conv?: RunConvention;
   uses?: string[];
   grooming?: string;
   gladed?: boolean;

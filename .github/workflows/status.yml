@@ -3,7 +3,7 @@ name: Status
 # Fetches live run/lift status for every resort (one request per source), joins it to the latest
 # weekly extracts, builds the app and deploys everything to GitHub Pages.
 on:
-  # Every half hour during ski hours this is triggered through workflow_dispatch by a Cloudflare
+  # Every half hour, all day, this is triggered through workflow_dispatch by a Cloudflare
   # Worker cron (ops/dispatch-worker), not by `schedule`: GitHub delays scheduled runs by hours and
   # drops most of them. The dispatch token is a fine-grained PAT; it expires, see the Worker's README.
   push:

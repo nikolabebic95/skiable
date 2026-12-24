@@ -7,7 +7,6 @@ website: https://www.livigno.eu
 bbox: [10.06, 46.50, 10.19, 46.56]
 center: [10.12, 46.53]
 zoom: 12
-run_convention: europe
 # OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
 ski_areas:
   - way/540676705 # Livigno

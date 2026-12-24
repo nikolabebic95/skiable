@@ -7,9 +7,8 @@
   "workers_dev": false,
   "preview_urls": false,
   "triggers": {
-    // UTC. Every half hour during ski hours: ~06:30-17:30 Europe/Vienna is 05:30-16:30 UTC in winter
-    // and 04:30-15:30 UTC in summer, so 04:00-16:59 UTC covers both.
-    "crons": ["17,47 4-16 * * *"]
+    // Every half hour, all day: the resorts span time zones from Europe to western Canada.
+    "crons": ["17,47 * * * *"]
   },
   "vars": {
     "GITHUB_REPO": "nikolabebic95/skiable",

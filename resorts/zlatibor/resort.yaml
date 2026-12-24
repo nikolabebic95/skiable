@@ -7,7 +7,6 @@ website: https://www.skijalistasrbije.rs
 bbox: [19.632, 43.649, 19.652, 43.676]
 center: [19.642, 43.6625]
 zoom: 13
-run_convention: europe
 # OpenStreetMap id of the OpenSkiData ski area; OpenSkiData's own ids change daily.
 # Only Tornik: the Zlatibor gondola (relation/13472638 "Avantura park") and the Obudovica slope in town
 # (relation/13472628) are separate ski areas that the status page below doesn't cover.

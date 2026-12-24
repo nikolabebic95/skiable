@@ -3,6 +3,10 @@
 export type ItemKind = 'run' | 'lift';
 export type ItemStatus = 'open' | 'closed' | 'unknown';
 
+/** How a region marks run difficulty; OpenSkiData sets one on every run from where it is. */
+export const RUN_CONVENTIONS = ['europe', 'north_america', 'japan'] as const;
+export type RunConvention = (typeof RUN_CONVENTIONS)[number];
+
 /** One run or lift as reported by a resort's status source, before matching. */
 export interface SourceItem {
   kind: ItemKind;
@@ -90,8 +94,8 @@ export interface ResortConfig {
   status_sources: StatusSourceConfig[];
   /** Fetch at most this often (for sources that cost many requests); in between, the last good status is republished. */
   min_interval_minutes?: number;
-  /** Run colour convention for the map. */
-  run_convention: 'europe' | 'north_america' | 'japan';
+  /** Overrides the run colour convention OpenSkiData gives each run, for a resort that marks its runs differently from its region. */
+  run_convention?: RunConvention;
   matching_last_verified: string;
   website?: string;
   /** IANA timezone the resort's hours are in, e.g. "Europe/Vienna". */
@@ -154,7 +158,7 @@ export interface ResortIndexEntry {
   bbox: [number, number, number, number];
   center: [number, number];
   zoom: number;
-  run_convention: ResortConfig['run_convention'];
+  run_convention?: RunConvention;
   website?: string;
   extracted_at?: string;
 }

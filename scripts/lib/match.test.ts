@@ -62,6 +62,12 @@ describe('matchItems', () => {
     expect(matchItems('t', [item('lift', 'Furnes - Seceda')], features, {}).entries[0].osm_ids).toEqual(['way/3']);
   });
 
+  it('does not match runs that only share the stretch they name', () => {
+    const features = [run(['way/1'], undefined, 'Adagio - Lower'), run(['way/2'], undefined, 'Olympic - Lower'), run(['way/3'], undefined, 'Ratfink')];
+    const { entries } = matchItems('t', [item('run', 'GS - Lower'), item('run', 'Adagio Lower'), item('run', 'Ratfink - Lower')], features, {});
+    expect(entries.map((e) => e.osm_ids)).toEqual([[], ['way/1'], ['way/3']]);
+  });
+
   it('reads past leading piste numbers, parentheses and spelled-out umlauts in OSM names', () => {
     const features = [run(['way/1'], undefined, '54 Pra di Tori'), run(['way/2'], undefined, '[1] Thöni'), lift(['way/3'], 'Saletei (Maria)')];
     const { entries } = matchItems('t', [item('run', 'Pra di Tori'), item('run', 'Thoeni'), item('lift', 'Maria')], features, {});

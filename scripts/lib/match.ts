@@ -76,6 +76,9 @@ export function canonicalName(s: string): string {
     .join(' ');
 }
 
+/** Name parts that only say which stretch of a run or lift is meant: "GS - Lower" isn't every other "... - Lower". */
+const STRETCH = new Set(['upper', 'middle', 'mid', 'lower']);
+
 const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', Ä: 'Ae', Ö: 'Oe', Ü: 'Ue' };
 
 /**
@@ -89,7 +92,7 @@ export function nameVariants(s: string | undefined): string[] {
   for (const p of parts) {
     for (const v of [p, p.replace(/[äöüÄÖÜ]/g, (c) => UMLAUTS[c])]) {
       const c = canonicalName(v);
-      if (!c) continue;
+      if (!c || (p !== s && STRETCH.has(c))) continue;
       out.add(c);
       const unnumbered = c.replace(/^[a-z]?\d+[a-z]?\s+(?=[a-z])/, '');
       if (unnumbered !== c) out.add(unnumbered);

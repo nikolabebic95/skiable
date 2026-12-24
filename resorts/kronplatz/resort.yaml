@@ -8,7 +8,6 @@ website: https://www.kronplatz.com
 bbox: [11.77, 46.68, 12.26, 46.86]
 center: [11.955, 46.745]
 zoom: 12
-run_convention: europe
 # OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
 ski_areas:
   - way/474258174 # Kronplatz - Plan de Corones

@@ -1,0 +1,100 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- whistler <text>).
+# Verified against OpenSkiData 2026-12-24.
+#
+# The resort reports many runs in stretches (Upper/Mid/Lower). Where OSM splits the run too, each stretch gets its own
+# ways (told apart by name, elevation and difficulty). Where OSM has one line for all of it, the stretches share that
+# line: the app shows it open if any of them is open, and lists the stretches in the run's sheet.
+#
+# Left unmatched on purpose, because OSM has nothing that is clearly the same thing: the terrain parks, Cruiser
+# Grub/Bypass/Rolls/Snoozer, Stoker Rolls, Slingshot Connector, Zig Zag Foon Alley, Sea to Sky Railway, Green Acres
+# Right, Bean Bowl, Pony Trail Bypass/Cat Track, Dave Murray Downhill Weasel/Fallaway (short stretches inside the Upper
+# and Lower ones), T-Bar Bowl, Glissando, Secret Bassin, the entrances to Blackcomb Glacier and Grey Zone, and the
+# Admin, CLC Mini, Bronze, Silver and Gold carpets.
+match:
+  # Stretches that OSM splits
+  "run:Crabapple Mid": [way/48269895]
+  "run:Pony Trail Mid": [way/1372804630]
+  "run:Pony Trail Upper": [way/48083145] # not way/48083117, the Peak Traverse it shares a few metres with
+  "run:Adagio Mid": [way/1311390151]
+  "run:Peak to Creek Upper": [way/33202693]
+  "run:Bear Cub Lower": [way/48083141, way/1171896984] # not way/1175040271, Dave Murray Downhill
+  "run:Bear Cub Upper": [way/1309042163, way/1311369658]
+  "run:Ratfink": [way/48109128]
+  "run:Ratfink - Lower": [way/48109130]
+  "run:Seppo's": [way/48083129] # the black upper part
+  "run:Seppo's Lower": [way/1309042164]
+  "run:McConkey's - Lower": [way/258340143, way/1173568025, way/258340146]
+  "run:McKonkey's - Upper": [way/258340161]
+  "run:Glacier Road Upper": [way/33199484] # black on both; the rest is blue on both
+  "run:Glacier Road Mid": [way/1309517056]
+  "run:Glacier Road Lower": [way/1309517056]
+  "run:Cruiser Upper": [way/359277942, way/89773871, way/1169100341]
+  "run:Emerald Forest Upper Entrance": [way/48269901] # starts at 1664 m
+  "run:Emerald Forest Lower Entrance": [way/48269904] # starts at 1635 m
+
+  # Stretches that share a line in OSM, plus the short ways that belong to only one of them
+  "run:Greenline Upper": [way/33205314, way/1284678666] # not "Upper Green Line" (way/1285937717), up at 7th Heaven
+  "run:Greenline Mid": [way/33205314]
+  "run:Greenline Lower": [way/33205314]
+  "run:Honeycomb Upper": [way/89527921, way/1168308426, way/1169324290, way/1313843113]
+  "run:Honeycomb Lower": [way/89527921]
+  "run:Zig Zag Upper": [way/89527913, way/89527919, way/1284678667]
+  "run:Zig Zag Lower": [way/89527913, way/1284678667]
+  "run:Jersey Cream Upper": [way/33198969, way/39994997, way/1168288223, way/1311085660]
+  "run:Jersey Cream Lower": [way/33198969, way/39994997, way/1168288223, way/1311085660]
+  "run:Ridge Runner Upper": [way/62252090]
+  "run:Ridge Runner Lower": [way/62252090]
+  "run:Trapline Upper": [way/89867179]
+  "run:Trapline Lower": [way/89867179]
+  "run:White Light Upper": [way/89867181]
+  "run:White Light Lower": [way/89867181]
+  "run:Cloud Nine Upper": [way/49423143]
+  "run:Cloud Nine Lower": [way/49423143]
+  "run:Panorama Upper": [way/49618443]
+  "run:Panorama Mid": [way/49618443]
+  "run:Panorama Lower": [way/49618443]
+  "run:Glacier Drive Upper": [way/33204975, way/1327736526]
+  "run:Glacier Drive Lower": [way/33204975]
+  "run:Ego Bowl Upper": [way/29166969]
+  "run:Ego Bowl Lower": [way/29166969]
+  "run:Ptarmigan": [way/48269893, way/1321635038, way/1321635039]
+  "run:Ptarmigan Upper": [way/48269893]
+  "run:Fisheye Upper": [way/48083083]
+  "run:Fisheye Lower": [way/48083083]
+  "run:Franz's Upper": [way/47941294]
+  "run:Franz's Mid": [way/47941294]
+  "run:Franz's Lower": [way/47941294]
+  "run:GS - Upper": [way/33209961] # OSM "GS Run"
+  "run:GS - Lower": [way/33209961]
+  "run:Highway 86 Upper": [way/1315989204]
+  "run:Highway 86 Mid": [way/1315989204]
+  "run:Highway 86 Lower": [way/1315989204]
+  "run:Burnt Stew Trail Upper": [way/88149162, way/382203223]
+  "run:Burnt Stew Trail Lower": [way/88149162]
+  "run:Jeff's Ode to Joy Upper": [way/88149175]
+  "run:Jeff's Ode to Joy Lower": [way/88149175, way/88149181, way/1173700830, way/1173700831]
+
+  # Two runs with the same name
+  "run:Expressway (7th Heaven)": [way/1134582534, way/1134582538, way/75366960]
+  "run:Expressway (Big Red)": [way/475428199]
+
+  # Named differently in OSM
+  "run:Magic Castle": [way/1170437174] # "Blackcomb Merlin's Magic Castle"
+  "run:Magic Castle Green": [way/1131098056, way/1174567319] # "Castle Green"
+  "run:Magic Castle Blue": [way/1170437175] # "Castle Blue"
+  "run:Blackcomb Race Centre": [way/1167979546, way/1167979545] # "Jersey Cream Race Center", "Race Center"
+  "run:Spankys Ladder": [way/461517641]
+  "run:Scampland Whistler Kids Only": [way/1251510655] # "Scampland"
+  "run:Super Carpet": [way/1250600112] # "Adult Supercarpet"
+  "run:Tree Fort": [way/1173053290] # "Whistler Tree Fort"
+  "run:Kadenwood Trail": [way/1026135203, way/48270134] # "Upper" and "Lower Kadenwood Trail"
+  "run:Camel Humps": [way/257662678, way/257662675, way/48109147] # "Camel Hump West/Center/East"
+  "run:Harmony Horseshoes": [way/258340156, way/258340160, way/258340138, way/258340159, way/258340148, way/258340141, way/258340155] # "Horseshoe 1", 3-8
+  "run:Flute Bowl": [way/1173817567, way/1323298991] # "Main Flute Bowl"
+  "run:Piccolo Face": [way/1173683953] # "Piccolo North Face"
+  "lift:Fitzsimmons 8 Express": [way/47941929]
+  "lift:Harmony 6 Express": [way/32775428]
+  "lift:Super Carpet - Whistler - Olympic Zone": [way/258646026] # "Adult Supercarpet"
+ignore:
+  "run:Flute Road": black at the resort; the only similar name in OpenStreetMap, "Old Flute Road", is an easy run

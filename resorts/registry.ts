@@ -31,4 +31,5 @@ export const registry: Record<string, () => Promise<{ default: StatusAdapter }>>
   cortina: () => import('./cortina/adapter.ts'),
   skiwelt: () => import('./skiwelt/adapter.ts'),
   obertauern: () => import('./obertauern/adapter.ts'),
+  whistler: () => import('./whistler/adapter.ts'),
 };

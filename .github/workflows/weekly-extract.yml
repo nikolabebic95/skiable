@@ -6,7 +6,7 @@ name: Weekly extract
 # Mapterhorn, so nothing else needs building.)
 on:
   schedule:
-    # Mondays 02:00 UTC, outside the status job's hours.
+    # Mondays 02:00 UTC, between two half-hourly status runs (:17 and :47).
     - cron: '0 2 * * 1'
   workflow_dispatch:
 

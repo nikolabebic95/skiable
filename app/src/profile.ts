@@ -2,7 +2,8 @@
 // as on OpenSkiMap.org (thresholds from openskidata-format's SlopeGradingScale.ts, Apache-2.0). Heights come from
 // OpenSkiData (data/<id>/profiles.json), sampled every ~25 m along the run line.
 import type { ProfilesFile, RunProfile } from '../../scripts/lib/types.ts';
-import { difficultyColours, RUN_COLOURS, type RunConvention } from './mapstyle.ts';
+import type { RunConvention } from '../../scripts/lib/types.ts';
+import { difficultyColours, RUN_COLOURS } from './mapstyle.ts';
 
 export type SlopeBand = 'easy' | 'intermediate' | 'advanced' | 'expert' | 'freeride' | 'extreme';
 /** Ascending by `max` (slope as a fraction, 0.25 = 25%); a stretch takes the first stop it is under. */

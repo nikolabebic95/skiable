@@ -2,6 +2,7 @@
 // OpenSkiMap-like runs and lifts. These are the base-map sources OpenSkiMap.org itself uses.
 // Run/lift colours and widths are adapted from OpenSkiMap.org (Apache-2.0, src/components/Legend.tsx).
 import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from 'maplibre-gl';
+import type { RunConvention } from '../../scripts/lib/types.ts';
 
 /** OpenFreeMap's public instance: free, no key, no request limits (https://openfreemap.org). */
 export const BASE_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
@@ -26,8 +27,6 @@ export const UNKNOWN_COLOUR = 'hsl(0, 0%, 60%)';
 /** Outline of the tapped run or lift: magenta, a colour no run, lift or the GPS dot uses. */
 export const SELECTED_COLOUR = 'hsl(300, 100%, 45%)';
 
-export type RunConvention = 'europe' | 'north_america' | 'japan';
-
 /** Difficulty -> colour per regional convention (OpenSkiMap's mapping); anything else is RUN_COLOURS.grey. */
 export function difficultyColours(convention: RunConvention): Record<string, string> {
   const byDifficulty: Record<string, string> =
@@ -43,7 +42,7 @@ export function difficultyColour(convention: RunConvention): ExpressionSpecifica
   return ['match', ['get', 'difficulty'], ...Object.entries(difficultyColours(convention)).flat(), RUN_COLOURS.grey] as unknown as ExpressionSpecification;
 }
 
-/** Difficulty colour from each feature's own `conv` (its resort's run convention), so resorts can differ on one map. */
+/** Difficulty colour from each feature's own `conv` (see withConvention), so regions can differ on one map. */
 export function featureDifficultyColour(): ExpressionSpecification {
   return [
     'match',
@@ -67,12 +66,18 @@ const wBy = (open: number, closed: number, unknown: number): ExpressionSpecifica
 
 const isLine: ExpressionSpecification = ['==', ['geometry-type'], 'LineString'];
 const isArea: ExpressionSpecification = ['==', ['geometry-type'], 'Polygon'];
-const dashedRun: ExpressionSpecification = [
+const NORTH_AMERICAN: ExpressionSpecification = ['==', ['get', 'conv'], 'north_america'];
+/**
+ * Dashed: freeride everywhere; elsewhere than in North America also ungroomed and gladed runs. There most black
+ * runs are ungroomed yet marked, patrolled runs like any other, so dashes would wrongly set them apart.
+ */
+export const dashedRun: ExpressionSpecification = [
   'any',
-  ['in', ['get', 'grooming'], ['literal', ['backcountry', 'no']]],
   ['==', ['get', 'difficulty'], 'freeride'],
-  ['==', ['get', 'gladed'], true],
+  ['all', ['!', NORTH_AMERICAN], ['any', ['in', ['get', 'grooming'], ['literal', ['backcountry', 'no']]], ['==', ['get', 'gladed'], true]]],
 ];
+/** Expert runs are double black diamonds in North America; elsewhere they're marked like any other black run. */
+export const doubleBlackRun: ExpressionSpecification = ['all', NORTH_AMERICAN, ['==', ['get', 'difficulty'], 'expert']];
 /** Downhill-ish runs only: no nordic trails, hiking or sled routes on the ski map. */
 const skiRun: ExpressionSpecification = [
   'any',
@@ -83,23 +88,28 @@ const skiRun: ExpressionSpecification = [
   ['in', 'connection', ['get', 'uses']],
 ];
 
-/** Run arrow icons are named by this prefix + their colour, and drawn on demand (see runArrow). */
-export const RUN_ARROW_PREFIX = 'run-arrow:';
-const ARROW_PIXEL_RATIO = 2;
+/** Run icons are named by one of these prefixes + their colour, and drawn on demand (see runIcon). */
+const RUN_ARROW_PREFIX = 'run-arrow:';
+const DOUBLE_BLACK_PREFIX = 'double-black:';
+const ICON_PIXEL_RATIO = 2;
+
+function iconCanvas(wd: number, ht: number): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } {
+  const canvas = document.createElement('canvas');
+  canvas.width = wd * ICON_PIXEL_RATIO;
+  canvas.height = ht * ICON_PIXEL_RATIO;
+  const ctx = canvas.getContext('2d')!;
+  ctx.scale(ICON_PIXEL_RATIO, ICON_PIXEL_RATIO);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  return { canvas, ctx };
+}
 
 /**
  * A chevron in `colour` with a white outline, pointing along +x (the line's direction once placed on it), so it
- * shows up on top of a run line of the same colour. Drawn at ARROW_PIXEL_RATIO.
+ * shows up on top of a run line of the same colour.
  */
 export function runArrow(colour: string): HTMLCanvasElement {
-  const [wd, ht] = [12, 14];
-  const canvas = document.createElement('canvas');
-  canvas.width = wd * ARROW_PIXEL_RATIO;
-  canvas.height = ht * ARROW_PIXEL_RATIO;
-  const ctx = canvas.getContext('2d')!;
-  ctx.scale(ARROW_PIXEL_RATIO, ARROW_PIXEL_RATIO);
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
+  const { canvas, ctx } = iconCanvas(12, 14);
   ctx.beginPath();
   ctx.moveTo(4, 2.5);
   ctx.lineTo(8.5, 7);
@@ -113,9 +123,33 @@ export function runArrow(colour: string): HTMLCanvasElement {
   return canvas;
 }
 
-export function runArrowImage(id: string): { image: ImageData; pixelRatio: number } {
-  const canvas = runArrow(id.slice(RUN_ARROW_PREFIX.length));
-  return { image: canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height), pixelRatio: ARROW_PIXEL_RATIO };
+/** Two diamonds side by side in `colour` with a white outline: North America's double black diamond. */
+export function doubleBlack(colour: string): HTMLCanvasElement {
+  const { canvas, ctx } = iconCanvas(26, 16);
+  ctx.beginPath();
+  for (const x of [7.5, 18.5]) {
+    ctx.moveTo(x, 2.5);
+    ctx.lineTo(x + 5, 8);
+    ctx.lineTo(x, 13.5);
+    ctx.lineTo(x - 5, 8);
+    ctx.closePath();
+  }
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.fillStyle = colour;
+  ctx.fill();
+  return canvas;
+}
+
+/** The image for a run icon id used by skiLayers(); undefined for any other id. */
+export function runIcon(id: string): { image: ImageData; pixelRatio: number } | undefined {
+  const canvas = id.startsWith(RUN_ARROW_PREFIX)
+    ? runArrow(id.slice(RUN_ARROW_PREFIX.length))
+    : id.startsWith(DOUBLE_BLACK_PREFIX)
+      ? doubleBlack(id.slice(DOUBLE_BLACK_PREFIX.length))
+      : undefined;
+  return canvas && { image: canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height), pixelRatio: ICON_PIXEL_RATIO };
 }
 
 /** Layers that respond to taps, in priority order (lifts over run lines over run areas). */
@@ -145,6 +179,7 @@ export function skiLayers(): LayerSpecification[] {
   // The fonts OpenFreeMap serves: Noto Sans Regular, Bold and Italic.
   const fontRegular = ['Noto Sans Regular'];
   const fontMedium = ['Noto Sans Bold'];
+  const doubleBlackIcon = ['concat', DOUBLE_BLACK_PREFIX, byStatus(colour, colour, UNKNOWN_COLOUR)];
   return [
     {
       id: 'run-area',
@@ -265,6 +300,41 @@ export function skiLayers(): LayerSpecification[] {
       },
     },
     {
+      // Downhill arrows on one-way runs, like OpenSkiMap.org (OSM draws those ways downhill). MapLibre places the
+      // topmost symbol layer first, so of the symbols that would overlap, names win, then double diamonds, then arrows.
+      id: 'run-arrow',
+      type: 'symbol',
+      source: 'runs',
+      minzoom: 13,
+      filter: ['all', isLine, skiRun, ['==', ['get', 'oneway'], true]],
+      layout: {
+        'symbol-placement': 'line',
+        'symbol-spacing': 100,
+        'icon-image': ['concat', RUN_ARROW_PREFIX, byStatus(colour, colour, UNKNOWN_COLOUR)] as never,
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 13, 0.8, 17, 1.3],
+        'icon-rotation-alignment': 'map',
+        'icon-padding': 1,
+      },
+      paint: { 'icon-opacity': byStatus(1, CLOSED_OPACITY, 1) as never },
+    },
+    {
+      // For the double black runs whose name (which carries the diamonds too) doesn't fit or that have none.
+      id: 'run-double-black',
+      type: 'symbol',
+      source: 'runs',
+      minzoom: 13,
+      filter: ['all', isLine, skiRun, doubleBlackRun],
+      layout: {
+        'symbol-placement': 'line',
+        'symbol-spacing': 250,
+        'icon-image': doubleBlackIcon as never,
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 13, 0.7, 17, 1.1],
+        'icon-rotation-alignment': 'viewport',
+        'icon-padding': 1,
+      },
+      paint: { 'icon-opacity': byStatus(1, CLOSED_OPACITY, 1) as never },
+    },
+    {
       id: 'run-label',
       type: 'symbol',
       source: 'runs',
@@ -272,7 +342,12 @@ export function skiLayers(): LayerSpecification[] {
       filter: ['all', isLine, skiRun],
       layout: {
         'symbol-placement': 'line',
-        'text-field': ['coalesce', ['get', 'label'], ''],
+        'text-field': [
+          'case',
+          ['all', doubleBlackRun, ['has', 'label']],
+          ['format', ['image', doubleBlackIcon], {}, ' ', {}, ['get', 'label'], {}],
+          ['format', ['coalesce', ['get', 'label'], ''], {}],
+        ] as never,
         'text-font': fontMedium,
         'text-size': ['interpolate', ['linear'], ['zoom'], 13.5, 11, 17, 15],
         'symbol-spacing': 300,
@@ -294,23 +369,6 @@ export function skiLayers(): LayerSpecification[] {
         'text-max-angle': 30,
       },
       paint: { 'text-color': byStatus(LIFT_COLOUR, CLOSED_COLOUR, 'hsl(0, 0%, 45%)') as never, 'text-opacity': byStatus(1, 0.5, 1) as never, 'text-halo-color': '#ffffff', 'text-halo-width': 2 },
-    },
-    {
-      // Downhill arrows on one-way runs, like OpenSkiMap.org (OSM draws those ways downhill). Last, so labels win.
-      id: 'run-arrow',
-      type: 'symbol',
-      source: 'runs',
-      minzoom: 13,
-      filter: ['all', isLine, skiRun, ['==', ['get', 'oneway'], true]],
-      layout: {
-        'symbol-placement': 'line',
-        'symbol-spacing': 100,
-        'icon-image': ['concat', RUN_ARROW_PREFIX, byStatus(colour, colour, UNKNOWN_COLOUR)] as never,
-        'icon-size': ['interpolate', ['linear'], ['zoom'], 13, 0.8, 17, 1.3],
-        'icon-rotation-alignment': 'map',
-        'icon-padding': 1,
-      },
-      paint: { 'icon-opacity': byStatus(1, CLOSED_OPACITY, 1) as never },
     },
   ];
 }
