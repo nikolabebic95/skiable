@@ -277,6 +277,19 @@ function updateView(): void {
 }
 map.on('moveend', updateView);
 
+/** While you're still zooming in, loads the resorts one zoom level closer would show, so they're there sooner. */
+let lastPreload = 0;
+map.on('zoom', (e) => {
+  // Only your own zooming: a flight to a resort already loads the one it's going to.
+  if (!(e as { originalEvent?: Event }).originalEvent || map.getZoom() < SKI_MINZOOM - 1 || Date.now() - lastPreload < 100) return;
+  lastPreload = Date.now();
+  const b = map.getBounds();
+  const { lng, lat } = b.getCenter();
+  const dx = (b.getEast() - b.getWest()) / 4;
+  const dy = (b.getNorth() - b.getSouth()) / 4;
+  void loadResorts(resortsInView(state.resorts, [lng - dx, lat - dy, lng + dx, lat + dy]));
+});
+
 /** The run conventions the legend should explain: the resort in view's, or, zoomed out, every one loaded so far. */
 function conventionsInView(): RunConvention[] {
   const inView = state.resort && state.data[state.resort.id];

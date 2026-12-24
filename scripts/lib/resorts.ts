@@ -1,5 +1,5 @@
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { RUN_CONVENTIONS, type MatchingOverrides, type ResortConfig, type StatusAdapter } from './types.ts';
@@ -8,8 +8,19 @@ import { validateHoursConfig } from './hours.ts';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const RESORTS_DIR = join(ROOT, 'resorts');
 export const PUBLIC_DIR = join(ROOT, 'app', 'public');
-export const CACHE_DIR = join(ROOT, '.cache');
+/** The main checkout when running in a git worktree, otherwise undefined. */
+export const MAIN_CHECKOUT = mainCheckout(ROOT);
+/** Worktrees share the main checkout's cache: the OpenSkiData download is about 1 GB. */
+export const CACHE_DIR = join(MAIN_CHECKOUT ?? ROOT, '.cache');
 export const RUNS_DIR = join(ROOT, '.runs');
+
+/** In a worktree, .git is a file: "gitdir: <main checkout>/.git/worktrees/<name>". */
+export function mainCheckout(root: string): string | undefined {
+  const git = join(root, '.git');
+  if (!statSync(git, { throwIfNoEntry: false })?.isFile()) return undefined;
+  const main = /^gitdir: (.+)[\\/]\.git[\\/]worktrees[\\/][^\\/]+$/.exec(readFileSync(git, 'utf8').trim())?.[1];
+  return main && resolve(root, main);
+}
 
 export function loadResortConfig(id: string): ResortConfig {
   const file = join(RESORTS_DIR, id, 'resort.yaml');

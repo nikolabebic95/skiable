@@ -42,7 +42,7 @@ npm ci
 npm start
 ```
 
-`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged), extracts each resort's runs and lifts, fetches live status for every resort (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
+`npm start` is the one command that does everything: it downloads [OpenSkiData](https://openskimap.org) once (≈ 1 GB, cached in `.cache/`, re-used while the OpenSkiData build is unchanged; git worktrees use the main checkout's copy), extracts each resort's runs and lifts, fetches live status for every resort (one request per source, except Alta Badia's paged list) and starts the dev server on http://localhost:5173/ (also on your LAN, so you can open it on your phone; geolocation needs HTTPS on a phone, so for GPS on a real device use the deployed site).
 
 | Command | What it does |
 |---|---|
@@ -90,6 +90,8 @@ Every run writes a match report per resort: matched / unmatched counts, which me
 8. After merging, run the **Weekly extract** workflow once by hand so the new resort's map is published.
 
 ## Deploying
+
+Every pull request is type-checked, unit-tested and built by [.github/workflows/test.yml](.github/workflows/test.yml). The browser tests need map data, so they only run locally.
 
 Everything is hosted together on GitHub Pages with `actions/deploy-pages` (artifact deploy, nothing generated is committed):
 
