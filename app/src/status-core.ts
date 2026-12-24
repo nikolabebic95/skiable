@@ -222,6 +222,16 @@ export function mergeResorts(parts: { resort: string; fc: SkiCollection }[]): Sk
   return { type: 'FeatureCollection', features };
 }
 
+/**
+ * The resorts whose area ([west, south, east, north]) is in the map's view or within a quarter of a screen of it,
+ * so that short pans find them loaded. Views may lie past ±180° longitude, where the map repeats.
+ */
+export function resortsInView<T extends { bbox: [number, number, number, number] }>(resorts: T[], [west, south, east, north]: [number, number, number, number]): T[] {
+  const dx = (east - west) / 4;
+  const dy = (north - south) / 4;
+  return resorts.filter(({ bbox: [w, s, e, n] }) => n >= south - dy && s <= north + dy && [-360, 0, 360].some((k) => e + k >= west - dx && w + k <= east + dx));
+}
+
 export function freshness(status: ResortStatus | undefined, now = Date.now()): Freshness {
   if (!status) return 'none';
   if (!status.ok) return 'unavailable';

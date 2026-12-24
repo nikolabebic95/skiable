@@ -1,4 +1,4 @@
-// Loads live status for a resort: network when needed, otherwise the last-known copy kept in
+// Loads live status for a resort: from the network, falling back to the last-known copy kept in
 // localStorage (so the map still shows something, clearly labelled, with no signal).
 import { needsRefresh, type ResortStatus } from './status-core.ts';
 
@@ -24,9 +24,13 @@ export interface StatusResult {
   offline: boolean;
 }
 
-export async function loadStatus(id: string, opts: { force?: boolean } = {}): Promise<StatusResult> {
+/** Whether a resort's status is old enough (or missing) to ask for it again. */
+export function statusDue(id: string, status: ResortStatus | undefined): boolean {
+  return needsRefresh(status, lastCheck(id));
+}
+
+export async function loadStatus(id: string): Promise<StatusResult> {
   const cached = cachedStatus(id);
-  if (!opts.force && !needsRefresh(cached, lastCheck(id))) return { status: cached, offline: false };
   localStorage.setItem(checkKey(id), String(Date.now()));
   try {
     // no-cache: revalidate with the server (cheap 304 when unchanged), never a stale CDN copy.

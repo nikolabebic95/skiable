@@ -11,6 +11,7 @@ import {
   needsRefresh,
   openChipText,
   resortClosing,
+  resortsInView,
   type ResortStatus,
   type SkiCollection,
   type StatusEntry,
@@ -77,6 +78,25 @@ describe('merging resorts', () => {
       { resort: 'b', fc: col(feature(['way/1'], 'unknown', true), feature(['way/1'], 'unknown', true)) },
     ]);
     expect(merged.features.map((f) => f.properties.resort)).toEqual(['b', 'b']);
+  });
+});
+
+describe('resorts in view', () => {
+  const at = (id: string, bbox: [number, number, number, number]) => ({ id, bbox });
+  const alps = at('alps', [12, 47, 12.4, 47.4]);
+  const whistler = at('whistler', [-123, 50, -122.8, 50.2]);
+  const ids = (view: [number, number, number, number]) => resortsInView([alps, whistler], view).map((r) => r.id);
+
+  it('takes resorts partly on screen, around the whole screen, or just off it, and no others', () => {
+    expect(ids([12.3, 47.3, 12.7, 47.7])).toEqual(['alps']);
+    expect(ids([12.1, 47.1, 12.2, 47.2])).toEqual(['alps']);
+    expect(ids([12.45, 47, 12.85, 47.4])).toEqual(['alps']);
+    expect(ids([12.6, 47, 13, 47.4])).toEqual([]);
+    expect(ids([12, 47.6, 12.4, 48])).toEqual([]);
+  });
+
+  it('finds resorts on a repeated copy of the world', () => {
+    expect(ids([236.9, 50, 237.3, 50.4])).toEqual(['whistler']);
   });
 });
 

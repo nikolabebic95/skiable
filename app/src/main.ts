@@ -5,7 +5,7 @@ import mlcontour from 'maplibre-contour';
 import type { StyleSpecification } from 'maplibre-gl';
 import type { ResortIndexEntry, RunConvention } from '../../scripts/lib/types.ts';
 import './styles.css';
-import { BASE_STYLE_URL, buildStyle, FALLBACK_BASE, runIcon, SELECTED_LAYERS, selectedFilters, TAP_LAYERS, TERRAIN_MAXZOOM, TERRAIN_TILES } from './mapstyle.ts';
+import { BASE_STYLE_URL, buildStyle, FALLBACK_BASE, runIcon, RESORT_LAYERS, SELECTED_LAYERS, selectedFilters, SKI_MINZOOM, TAP_LAYERS, TERRAIN_MAXZOOM, TERRAIN_TILES } from './mapstyle.ts';
 import {
   ago,
   annotate,
@@ -21,10 +21,11 @@ import {
   mergeResorts,
   openChipText,
   resortClosing,
+  resortsInView,
   type ResortStatus,
   type SkiCollection,
 } from './status-core.ts';
-import { cachedStatus, loadStatus } from './status.ts';
+import { cachedStatus, loadStatus, statusDue } from './status.ts';
 import { currentFix, distanceKm, enableCompass, fixGeoJSON, needsCompassPermission, onFix, startGps, type Fix } from './gps.ts';
 import { closeSheet, el, onSheetClose, openPeekSheet, openSheet, setBanners, sheetOpen, toast, type BannerLevel } from './ui.ts';
 import { loadProfiles, pointAlong, renderProfile } from './profile.ts';
@@ -42,17 +43,23 @@ const state = {
   resorts: [] as ResortIndexEntry[],
   /** The resort in view (drives the header, the status pill and banners); undefined when zoomed out or elsewhere. */
   resort: undefined as ResortIndexEntry | undefined,
+  /** Map data and statuses of the resorts loaded so far: those that have been in view since launch. */
   data: {} as Record<string, { runs: SkiCollection; lifts: SkiCollection }>,
   statuses: {} as Record<string, ResortStatus | undefined>,
-  /** Every resort's runs and lifts merged, as drawn. */
+  /** The loaded resorts' runs and lifts merged, as drawn. */
   runs: undefined as SkiCollection | undefined,
   lifts: undefined as SkiCollection | undefined,
   offline: !navigator.onLine,
-  refreshing: false,
   follow: false,
   autoPicked: false,
-  dataError: undefined as string | undefined,
 };
+/** Resorts whose map data couldn't be loaded; tried again while they're in view. */
+const failedData = new Set<string>();
+const loadingData = new Set<string>();
+const loadingStatus = new Set<string>();
+/** When each resort was last asked for, so moving the map doesn't hammer one that keeps failing. */
+const lastTried = new Map<string, number>();
+const RETRY_AFTER_MS = 30_000;
 
 // ---------------------------------------------------------------- map
 
@@ -158,6 +165,15 @@ function drawSki(): void {
   source('runs')?.setData(state.runs as GeoJSON.FeatureCollection);
   source('lifts')?.setData(state.lifts as GeoJSON.FeatureCollection);
   source('lift-stations')?.setData(stations(state.lifts));
+  reselect();
+}
+
+/** One dot per resort, for when the map is zoomed out too far for runs and lifts. */
+function drawResorts(): void {
+  source('resorts')?.setData({
+    type: 'FeatureCollection',
+    features: state.resorts.map((r) => ({ type: 'Feature', properties: { id: r.id, name: r.name }, geometry: { type: 'Point', coordinates: r.center } })),
+  });
 }
 
 function drawMe(fix: Fix | undefined): void {
@@ -176,44 +192,40 @@ async function applyStyle(): Promise<void> {
   usingFallback = base === FALLBACK_BASE;
   map.setStyle(buildStyle(base, { contourTiles: usingFallback ? undefined : contourTilesUrl() }), { diff: false });
   map.once('style.load', () => {
+    drawResorts();
     drawSki();
     drawMe(currentFix());
     collapseAttribution();
   });
 }
 
-/** Every resort's runs and lifts, loaded once; they're all on the map at the same time. */
-async function loadData(): Promise<void> {
-  const failed: string[] = [];
+/** The runs and lifts of any of these resorts that aren't loaded yet, each drawn as it arrives. */
+async function loadData(resorts: ResortIndexEntry[]): Promise<void> {
   await Promise.all(
-    state.resorts
-      .filter((r) => !state.data[r.id])
+    resorts
+      .filter((r) => !state.data[r.id] && !loadingData.has(r.id))
       .map(async (r) => {
+        loadingData.add(r.id);
         try {
           const [runs, lifts] = await Promise.all([
             fetchJSON<SkiCollection>(`data/${r.id}/runs.geojson`),
             fetchJSON<SkiCollection>(`data/${r.id}/lifts.geojson`),
           ]);
           state.data[r.id] = { runs: withConvention(labelled(runs), r.run_convention), lifts: labelled(lifts) };
+          failedData.delete(r.id);
+          drawSki();
         } catch {
-          failed.push(r.name);
+          failedData.add(r.id);
+        } finally {
+          loadingData.delete(r.id);
+          renderStatusUI();
         }
       }),
   );
-  const names = failed.join(', ');
-  state.dataError = !failed.length
-    ? undefined
-    : state.offline
-      ? `The map needs a connection — couldn't load ${names}.`
-      : `Couldn't load the map data for ${names}.`;
-  drawSki();
-  renderStatusUI();
 }
 
 // ---------------------------------------------------------------- resort in view
 
-/** Below this zoom no single resort is "in view": the header shows all resorts. */
-const FOCUS_MIN_ZOOM = 9;
 /** A resort counts as in view when the map centre is inside it or within this distance of its centre. */
 const FOCUS_RADIUS_KM = 25;
 
@@ -230,45 +242,64 @@ function resortAt(lon: number, lat: number, radiusKm: number): ResortIndexEntry 
     .sort((a, b) => Number(b.in) - Number(a.in) || a.km - b.km)[0]?.r;
 }
 
-function updateFocus(): void {
+/** The resorts to have loaded: every one on screen (or just off it), plus the one the header describes. */
+function neededResorts(): ResortIndexEntry[] {
+  if (map.getZoom() < SKI_MINZOOM) return [];
+  const b = map.getBounds();
+  const inView = resortsInView(state.resorts, [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]);
+  return state.resort && !inView.includes(state.resort) ? [...inView, state.resort] : inView;
+}
+
+/** Loads the map data and status of resorts that lack them or have an old status. */
+async function loadResorts(resorts: ResortIndexEntry[], retryNow = false): Promise<void> {
+  for (const r of resorts) {
+    if (!(r.id in state.statuses)) state.statuses[r.id] = cachedStatus(r.id);
+  }
+  const now = Date.now();
+  const due = resorts.filter(
+    (r) => (!state.data[r.id] || statusDue(r.id, state.statuses[r.id])) && (retryNow || now - (lastTried.get(r.id) ?? 0) > RETRY_AFTER_MS),
+  );
+  for (const r of due) lastTried.set(r.id, now);
+  await Promise.all([loadData(due), refreshStatus(due, false)]);
+}
+
+function updateView(): void {
   const c = map.getCenter();
-  const r = map.getZoom() >= FOCUS_MIN_ZOOM ? resortAt(c.lng, c.lat, FOCUS_RADIUS_KM) : undefined;
-  if (r?.id === state.resort?.id && state.resort) return;
+  const r = map.getZoom() >= SKI_MINZOOM ? resortAt(c.lng, c.lat, FOCUS_RADIUS_KM) : undefined;
+  if (r && r.id !== state.resort?.id) localStorage.setItem(LS_RESORT, r.id);
   state.resort = r;
-  if (r) localStorage.setItem(LS_RESORT, r.id);
-  document.getElementById('resort-name')!.textContent = r?.name ?? 'All resorts';
+  const name = document.getElementById('resort-name')!;
+  if (name.textContent !== (r?.name ?? 'All resorts')) name.textContent = r?.name ?? 'All resorts';
+  void loadResorts(neededResorts());
   renderStatusUI();
 }
-map.on('moveend', updateFocus);
+map.on('moveend', updateView);
 
-/** The run conventions the legend should explain: the resort in view's, or, zoomed out, every one on the map. */
+/** The run conventions the legend should explain: the resort in view's, or, zoomed out, every one loaded so far. */
 function conventionsInView(): RunConvention[] {
   const inView = state.resort && state.data[state.resort.id];
   return conventionsOf(inView ? [inView.runs] : Object.values(state.data).map((d) => d.runs));
 }
 
-function goToResort(r: ResortIndexEntry, animate = true): void {
+/** Moves the map to a resort. It starts loading right away rather than when the flight ends; resolves once loaded. */
+function goToResort(r: ResortIndexEntry, animate = true): Promise<void> {
+  const loaded = loadResorts([r]);
   const view = { center: r.center, zoom: r.zoom };
   if (animate) map.flyTo({ ...view, essential: true });
   else map.jumpTo(view);
+  return loaded;
 }
 
 // ---------------------------------------------------------------- status
 
-/** The status the pill describes: the resort in view, or, zoomed out, the oldest one (so it never overstates freshness). */
-function shownStatus(): ResortStatus | undefined {
-  if (state.resort) return state.statuses[state.resort.id];
-  const all = state.resorts.map((r) => state.statuses[r.id]).filter((s): s is ResortStatus => !!s);
-  const ok = all.filter((s) => s.ok).sort((a, b) => Date.parse(a.fetched_at) - Date.parse(b.fetched_at));
-  return ok[0] ?? all[0];
-}
-
-async function refreshStatus(force: boolean): Promise<void> {
-  if (!state.resorts.length || state.refreshing) return;
-  state.refreshing = true;
+/** Fetches these resorts' statuses: all of them when forced, otherwise only those that are due. */
+async function refreshStatus(resorts: ResortIndexEntry[], force: boolean): Promise<void> {
+  const due = resorts.filter((r) => !loadingStatus.has(r.id) && (force || statusDue(r.id, state.statuses[r.id])));
+  if (!due.length) return;
+  for (const r of due) loadingStatus.add(r.id);
   renderStatusUI();
   try {
-    const results = await Promise.all(state.resorts.map(async (r) => ({ id: r.id, ...(await loadStatus(r.id, { force })) })));
+    const results = await Promise.all(due.map(async (r) => ({ id: r.id, ...(await loadStatus(r.id)) })));
     let offline = false;
     for (const res of results) {
       state.statuses[res.id] = res.status;
@@ -278,28 +309,39 @@ async function refreshStatus(force: boolean): Promise<void> {
     drawSki();
     if (force && offline) toast('No connection — showing the last known status');
   } finally {
-    state.refreshing = false;
+    for (const r of due) loadingStatus.delete(r.id);
     renderStatusUI();
   }
+}
+
+/** What the pill says when there's no resort in view whose status it could describe. */
+const noResortText = () => (map.getZoom() < SKI_MINZOOM ? 'Zoom in for status' : 'Pan to a resort for status');
+
+function refreshNow(): void {
+  const resorts = neededResorts();
+  if (resorts.length) void refreshStatus(resorts, true);
+  else toast(noResortText());
 }
 
 function renderStatusUI(): void {
   const label = document.getElementById('fresh')!;
   const refresh = document.getElementById('refresh-btn')!;
-  refresh.classList.toggle('spinning', state.refreshing);
-  refresh.setAttribute('aria-busy', String(state.refreshing));
-  const s = shownStatus();
+  const refreshing = loadingStatus.size > 0;
+  refresh.classList.toggle('spinning', refreshing);
+  refresh.setAttribute('aria-busy', String(refreshing));
+  const s = state.resort && state.statuses[state.resort.id];
   const f = freshness(s);
-  const text =
-    f === 'none'
-      ? state.refreshing
+  const text = !state.resort
+    ? noResortText()
+    : f === 'none'
+      ? loadingStatus.has(state.resort.id)
         ? 'Loading status…'
         : 'No status yet'
       : f === 'unavailable'
         ? 'Status unavailable'
         : `Status updated ${ago(s!.fetched_at)}`;
   // Today's closing time of the resort in view, as a second line (the first then drops "Status" to fit a phone).
-  const closing = state.resort && s?.ok ? resortClosing(s, Date.now()) : undefined;
+  const closing = s?.ok ? resortClosing(s, Date.now()) : undefined;
   label.replaceChildren(el('span', {}, closing ? text.replace(/^Status updated/, 'Updated') : text));
   if (closing) {
     const line =
@@ -310,14 +352,15 @@ function renderStatusUI(): void {
           : `Lifts close ${closing.closes} · ${duration(closing.minutesLeft)}`;
     label.append(el('span', { class: `hours-line${closing.phase === 'closing' ? ' closing' : ''}` }, line));
   }
-  label.className = `pill fresh ${f === 'fresh' && !state.offline ? 'ok' : f === 'stale' || state.offline ? 'warn' : 'bad'}${closing ? ' with-hours' : ''}`;
+  label.className = `pill fresh ${!state.resort ? '' : f === 'fresh' && !state.offline ? 'ok' : f === 'stale' || state.offline ? 'warn' : 'bad'}${closing ? ' with-hours' : ''}`;
   if (s && s.ok) {
     const r = s.counts.runs, l = s.counts.lifts;
     label.title = `${r.open}/${r.total} runs and ${l.open}/${l.total} lifts open`;
-  }
+  } else label.removeAttribute('title');
 
   const banners: { level: BannerLevel; text: string; action?: { label: string; run: () => void } }[] = [];
-  if (state.dataError) banners.push({ level: 'error', text: state.dataError });
+  const missing = failedData.size ? neededResorts().filter((r) => failedData.has(r.id)).map((r) => r.name).join(', ') : '';
+  if (missing) banners.push({ level: 'error', text: state.offline ? `The map needs a connection — couldn't load ${missing}.` : `Couldn't load the map data for ${missing}.` });
   // Banners only explain a map that's wrong or missing; an old status is told by the pill alone.
   if (state.resort && f === 'unavailable') banners.push({ level: 'error', text: `Live status for ${state.resort.name} is unavailable right now (the resort's website didn't answer). Its runs and lifts are shown grey.` });
   setBanners(banners);
@@ -340,16 +383,33 @@ function featureAt(point: maplibregl.Point): maplibregl.MapGeoJSONFeature | unde
 
 const STATUS_TEXT = { open: 'Open', closed: 'Closed', unknown: 'Status unknown' } as const;
 
-/** Outlines the tapped run or lift (a station tap outlines its whole lift); undefined clears it. */
-function highlight(f: maplibregl.MapGeoJSONFeature | undefined): void {
-  const p = f?.properties as Record<string, unknown> | undefined;
-  const lift = f?.layer.source === 'lifts' || f?.layer.source === 'lift-stations';
-  const id = Number(f?.layer.source === 'lift-stations' ? p?.fid : f?.id);
-  const sel = p && typeof p.resort === 'string' && Number.isFinite(id) ? { resort: p.resort, id, lift } : undefined;
-  const filters = selectedFilters(sel);
+/** The outlined run or lift. `osm` finds it again when a neighbouring resort's copy of it is drawn instead. */
+let selected: { resort: string; id: number; lift: boolean; osm: string } | undefined;
+
+function applySelection(): void {
+  const filters = selectedFilters(selected);
   for (const k of Object.keys(SELECTED_LAYERS) as (keyof typeof SELECTED_LAYERS)[]) {
     if (map.getLayer(SELECTED_LAYERS[k])) map.setFilter(SELECTED_LAYERS[k], filters[k]);
   }
+}
+
+/** Outlines the tapped run or lift (a station tap outlines its whole lift); undefined clears it. */
+function highlight(f: maplibregl.MapGeoJSONFeature | undefined, osm: string[] = []): void {
+  const p = f?.properties as Record<string, unknown> | undefined;
+  const lift = f?.layer.source === 'lifts' || f?.layer.source === 'lift-stations';
+  const id = Number(f?.layer.source === 'lift-stations' ? p?.fid : f?.id);
+  selected = p && typeof p.resort === 'string' && Number.isFinite(id) ? { resort: p.resort, id, lift, osm: osm.join(',') } : undefined;
+  applySelection();
+}
+
+/** Keeps the outline when a resort that loaded later took over drawing the selected run or lift. */
+function reselect(): void {
+  const sel = selected;
+  if (!sel) return;
+  const copies = (sel.lift ? state.lifts : state.runs)?.features.filter((f) => f.properties.osm.join(',') === sel.osm) ?? [];
+  if (!copies.length || copies.some((f) => f.properties.resort === sel.resort)) return;
+  selected = { ...sel, resort: String(copies[0].properties.resort), id: Number(copies[0].id) };
+  applySelection();
 }
 
 // ---------------------------------------------------------------- run profile
@@ -444,11 +504,29 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
   );
   onSheetClose(clearScrub);
   // After openPeekSheet: opening it runs the previous sheet's cleanup, which clears the old outline.
-  highlight(f);
+  highlight(f, osm);
   onSheetClose(() => highlight(undefined));
 }
 
+/** The resort dot at (or nearest to) a tap; there are none once zoomed in to runs and lifts. */
+function resortDotAt(point: maplibregl.Point): ResortIndexEntry | undefined {
+  const pad = 22;
+  const layers = RESORT_LAYERS.filter((l) => map.getLayer(l));
+  const ids = new Set(map.queryRenderedFeatures([[point.x - pad, point.y - pad], [point.x + pad, point.y + pad]], { layers }).map((f) => f.properties.id));
+  const away = (r: ResortIndexEntry) => map.project(r.center).dist(point);
+  return state.resorts.filter((r) => ids.has(r.id)).sort((a, b) => away(a) - away(b))[0];
+}
+
+/** The user chose this resort, so the first GPS fix no longer moves the map to the nearest one. */
+function pickResort(r: ResortIndexEntry): void {
+  localStorage.setItem(LS_RESORT + '.manual', '1');
+  closeSheet();
+  void goToResort(r);
+}
+
 map.on('click', (e) => {
+  const dot = resortDotAt(e.point);
+  if (dot) return pickResort(dot);
   const f = featureAt(e.point);
   if (f) showFeature(f);
   // Only a peek sheet lets taps through to the map; tapping empty map dismisses it like the backdrop does.
@@ -499,7 +577,7 @@ onFix((fix, error) => {
     const firstUse = !localStorage.getItem(LS_RESORT + '.manual');
     const target = here ?? (firstUse ? nearestResort(fix.lon, fix.lat)?.resort : undefined);
     if (target && target.id !== state.resort?.id) {
-      goToResort(target);
+      void goToResort(target);
       toast(`Showing ${target.name}`);
     }
   }
@@ -529,11 +607,7 @@ function showResorts(): void {
             'button',
             {
               class: 'resort-pick',
-              onclick: () => {
-                localStorage.setItem(LS_RESORT + '.manual', '1');
-                closeSheet();
-                goToResort(r);
-              },
+              onclick: () => pickResort(r),
             },
             el('span', { class: 'resort-title' }, r.name),
             el('span', { class: 'muted' }, `${r.country}${km !== undefined ? ` · ${km < 10 ? km.toFixed(1) : Math.round(km)} km away` : ''}`),
@@ -545,8 +619,8 @@ function showResorts(): void {
 }
 
 document.getElementById('resort-btn')!.addEventListener('click', showResorts);
-document.getElementById('refresh-btn')!.addEventListener('click', () => void refreshStatus(true));
-document.getElementById('fresh')!.addEventListener('click', () => void refreshStatus(true));
+document.getElementById('refresh-btn')!.addEventListener('click', refreshNow);
+document.getElementById('fresh')!.addEventListener('click', refreshNow);
 
 // ---------------------------------------------------------------- menu / install
 
@@ -591,13 +665,12 @@ document.getElementById('sheet')!.addEventListener('click', (e) => {
 // ---------------------------------------------------------------- lifecycle
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') void refreshStatus(false);
+  if (document.visibilityState === 'visible') void loadResorts(neededResorts(), true);
 });
 window.addEventListener('online', () => {
   state.offline = false;
   if (usingFallback) void applyStyle();
-  if (state.dataError) void loadData();
-  void refreshStatus(false);
+  void loadResorts(neededResorts(), true);
 });
 window.addEventListener('offline', () => {
   state.offline = true;
@@ -618,11 +691,9 @@ async function boot(): Promise<void> {
     return;
   }
   const saved = state.resorts.find((r) => r.id === localStorage.getItem(LS_RESORT));
-  for (const r of state.resorts) state.statuses[r.id] = cachedStatus(r.id);
-  goToResort(saved ?? state.resorts[0], false);
-  updateFocus();
+  const loaded = goToResort(saved ?? state.resorts[0], false);
   void applyStyle();
-  await Promise.all([loadData(), refreshStatus(false)]);
+  await loaded;
   startGps();
   if (isIOS() && !isStandalone() && !localStorage.getItem(LS_IOS_HINT)) {
     localStorage.setItem(LS_IOS_HINT, '1');
