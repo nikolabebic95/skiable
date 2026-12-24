@@ -4,7 +4,7 @@ import { createInterface } from 'node:readline';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { USER_AGENT } from './http.ts';
-import { CACHE_DIR } from './resorts.ts';
+import { CACHE_DIR, MAIN_CHECKOUT } from './resorts.ts';
 
 export const OSD_BASE = 'https://tiles.openskimap.org';
 export const OSD_DIR = join(CACHE_DIR, 'openskidata');
@@ -23,17 +23,22 @@ export function datasetPath(ds: Dataset): string {
 
 /**
  * Downloads the worldwide GeoJSON datasets unless the cached copy is from the same
- * daily build (OpenSkiData allows automated downloads at most once per day).
+ * daily build (OpenSkiData allows automated downloads at most once per day). A git worktree uses the main
+ * checkout's copy whatever its age, so parallel worktrees don't replace files another one is reading.
  */
 export async function ensureOpenSkiData(force = false): Promise<OsdMetadata> {
   mkdirSync(OSD_DIR, { recursive: true });
+  const cachedMetaFile = join(OSD_DIR, 'metadata.json');
+  const cached = existsSync(cachedMetaFile) ? (JSON.parse(readFileSync(cachedMetaFile, 'utf8')) as OsdMetadata) : null;
+  const haveAll = DATASETS.every((ds) => existsSync(datasetPath(ds)));
+  if (MAIN_CHECKOUT && !force && haveAll && cached) {
+    console.log(`OpenSkiData: using build ${cached.run?.finishedAt} from ${OSD_DIR}`);
+    return cached;
+  }
   const metaRes = await fetch(`${OSD_BASE}/metadata.json`, { headers: { 'User-Agent': USER_AGENT } });
   if (!metaRes.ok) throw new Error(`metadata.json: HTTP ${metaRes.status}`);
   const metaText = await metaRes.text();
   const meta = JSON.parse(metaText) as OsdMetadata;
-  const cachedMetaFile = join(OSD_DIR, 'metadata.json');
-  const cached = existsSync(cachedMetaFile) ? (JSON.parse(readFileSync(cachedMetaFile, 'utf8')) as OsdMetadata) : null;
-  const haveAll = DATASETS.every((ds) => existsSync(datasetPath(ds)));
   if (!force && haveAll && cached?.run?.finishedAt === meta.run?.finishedAt) {
     console.log(`OpenSkiData: cached build ${meta.run?.finishedAt} is current, not downloading`);
     return meta;
@@ -44,7 +49,7 @@ export async function ensureOpenSkiData(force = false): Promise<OsdMetadata> {
     const t0 = Date.now();
     const res = await fetch(url, { headers: { 'User-Agent': USER_AGENT, 'Accept-Encoding': 'gzip' } });
     if (!res.ok || !res.body) throw new Error(`${url}: HTTP ${res.status}`);
-    const tmp = `${datasetPath(ds)}.part`;
+    const tmp = `${datasetPath(ds)}.${process.pid}.part`;
     await pipeline(Readable.fromWeb(res.body as import('node:stream/web').ReadableStream), createWriteStream(tmp));
     renameSync(tmp, datasetPath(ds));
     console.log(`  done in ${Math.round((Date.now() - t0) / 1000)} s`);
