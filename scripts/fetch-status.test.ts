@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { attention, carryForward, resortHours, sourceTime, withinInterval } from './fetch-status.ts';
+import { attention, carryForward, resortHours, withinInterval } from './fetch-status.ts';
+import { sourceTime } from './lib/hours.ts';
 import type { Hours, HoursPeriod, ResortConfig, ResortStatus, SourceItem, StatusAdapter } from './lib/types.ts';
 
 const zero = { total: 0, matched: 0, open: 0, closed: 0 };
