@@ -411,14 +411,14 @@ resorts:
     country: Switzerland
     run_km: 105
     lifts: 31
-    osm: [way/665163885, way/665161040, way/665161895]
+    osm: [way/665163885, way/665161040, way/665161895, relation/14362068, way/1227291469, way/1227307628]
     website: https://www.gstaad.ch/
     platform: intermaps
     tier: A
     status_url: https://winter.intermaps.com/gstaad/data?lang=en
     names_matched: {lifts: 24/31, runs: 15/39}
     checked: 2026-12-25
-    note: Few OSM run names matched.
+    note: Several run numbers in OpenStreetMap are old, so check them against the official piste map. The feed also has Glacier 3000, a separate area.
     batch: intermaps-6
 
   - id: gastein
@@ -589,7 +589,7 @@ resorts:
     status_url: https://winter.intermaps.com/obergurgl_hochgurgl/data?lang=en
     names_matched: {lifts: 14/24, runs: 19/36}
     checked: 2026-12-25
-    note: Dated today, but every lift and run was closed. gurgl.com said the same. Check that states change before building on it.
+    note: "Everything was closed on 2026-12-25, for avalanche danger and wind. gurgl.com said the same, so the feed isn't frozen."
     batch: intermaps-6
 
   - id: mountsnow

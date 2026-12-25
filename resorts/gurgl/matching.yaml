@@ -1,0 +1,34 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- gurgl <text>).
+# "6 R_84684" is one of two runs numbered 6, with its Intermaps id (see adapter.ts).
+# Verified against OpenSkiData 2026-12-24.
+match:
+  "run:1a": [way/95137705]
+  "run:2": [way/30752569]
+  "run:6a": [way/95137697]
+  "run:9": [way/445868191]
+  # Two runs numbered 6: beside the Wiesenlift, and the long family run from the Plattachbahn. The stretches of 6 lower in
+  # the village are left out: it isn't clear which of the two they belong to.
+  "run:6 R_84684": [way/148758619, way/148758620]
+  "run:6 R_84752": [way/30752572, way/872204836, way/542783114, way/542783108, way/508236937, way/871957819, way/30752574, way/92022506, way/542783112, way/1578282560, way/1583685951, way/872204837]
+  # 12 above and below the Festkoglbahn's lower half: the valley run and the slope at the top.
+  "run:12 R_84728": [way/30752577, way/1582513997, way/871957817]
+  "run:12 R_84760": [way/566215466, way/1582513995]
+  # The difficult 35 and "35 blau".
+  "run:35 R_84740": [way/508236927]
+  "run:35 R_84741": [way/508236926]
+  # Two sections with one name in OpenStreetMap.
+  "lift:Rosskarbahn I": [way/23431389]
+  "lift:Rosskarbahn II": [way/91758763]
+  "lift:Hochgurgl I": [way/30752537]
+  "lift:Hochgurgl II": [way/30752538]
+  # Section I. The feed doesn't have Plattachbahn II (way/91758762).
+  "lift:Plattachbahn": [way/23431390]
+  "lift:Bruggenbodenbahn": [way/23431392]
+  "lift:Topexpress Gurgl": [way/23431381]
+  # The only carpet at Hochgurgl.
+  "lift:Förderband Hochgurgl": [way/1578280273]
+
+ignore:
+  "lift:Kinderland Obergurgl": OpenStreetMap has one unnamed children's lift at Obergurgl, and it isn't clear which this is
+  "lift:Kinderclub Obergurgl": OpenStreetMap has one unnamed children's lift at Obergurgl, and it isn't clear which this is

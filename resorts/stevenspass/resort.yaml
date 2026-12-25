@@ -1,0 +1,18 @@
+id: stevenspass
+name: Stevens Pass
+country: US
+timezone: America/Los_Angeles
+website: https://www.stevenspass.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-121.113, 47.72, -121.064, 47.749]
+center: [-121.088, 47.734]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1564558952 # Stevens Pass
+# The official status page. The lift and trail list is JSON inside the HTML (FR.TerrainStatusFeed).
+status_sources:
+  - key: official
+    name: Stevens Pass lift & terrain status (stevenspass.com)
+    url: https://www.stevenspass.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx
+matching_last_verified: 2026-12-25
