@@ -32,7 +32,7 @@ import { loadProfiles, pointAlong, renderProfile } from './profile.ts';
 import { showDebug } from './debug.ts';
 import { showLegend } from './legend.ts';
 import { conventionsOf, difficultyName, withConvention } from './difficulty.ts';
-import { parseLink, viewLink, type LinkTarget } from './permalink.ts';
+import { addressUpdater, parseLink, viewLink, type LinkTarget } from './permalink.ts';
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -673,11 +673,26 @@ document.getElementById('resort-btn')!.addEventListener('click', showResorts);
 document.getElementById('refresh-btn')!.addEventListener('click', refreshNow);
 document.getElementById('fresh')!.addEventListener('click', refreshNow);
 
-// ---------------------------------------------------------------- share
+// ---------------------------------------------------------------- address / share
+
+function currentViewLink(): string {
+  const { lat, lng } = map.getCenter().wrap();
+  return viewLink(ROOT, lat, lng, map.getZoom());
+}
+
+// Replaced, not pushed, so Back leaves the app.
+const updateAddress = addressUpdater((url) => {
+  if (url !== location.href) history.replaceState(history.state, '', url);
+});
+
+/** From here on the address follows the map. Call it only once the link in the address has been read. */
+function keepAddressCurrent(): void {
+  updateAddress(currentViewLink());
+  map.on('moveend', () => updateAddress(currentViewLink()));
+}
 
 async function shareView(): Promise<void> {
-  const { lat, lng } = map.getCenter().wrap();
-  const url = viewLink(ROOT, lat, lng, map.getZoom());
+  const url = currentViewLink();
   closeSheet();
   // Desktop browsers may have a share dialog too, but there a copied link is quicker to use.
   if ('share' in navigator && matchMedia('(pointer: coarse)').matches) {
@@ -758,6 +773,15 @@ setInterval(() => {
   renderStatusUI();
 }, 30_000);
 
+/**
+ * An iPhone may start the installed app at the address it was installed from, which isn't a link someone opened: links
+ * open in Safari there, never in the installed app. Reloading it still keeps the view.
+ */
+function launchedFromIOSIcon(): boolean {
+  const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  return isIOS() && isStandalone() && nav?.type === 'navigate';
+}
+
 async function boot(): Promise<void> {
   try {
     const index = await fetchJSON<{ resorts: ResortIndexEntry[] }>('data/resorts.json');
@@ -766,13 +790,14 @@ async function boot(): Promise<void> {
     setBanners([{ level: 'error', text: 'Couldn’t load the resort list. Check your connection and reopen the app.', action: { label: 'Retry', run: () => location.reload() } }]);
     return;
   }
-  const link = parseLink(location.search, state.resorts);
+  const link = launchedFromIOSIcon() ? undefined : parseLink(location.search, state.resorts);
   state.brokenLink = link === 'broken';
   const saved = state.resorts.find((r) => r.id === localStorage.getItem(LS_RESORT));
   const loaded =
     link && link !== 'broken'
       ? openLink(link)
       : goToResort(saved ?? state.resorts.find((r) => r.id === FIRST_RESORT) ?? state.resorts[0], false);
+  keepAddressCurrent();
   void applyStyle();
   await loaded;
   startGps();

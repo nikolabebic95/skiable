@@ -42,7 +42,7 @@ totals:
 platforms:
   vail: Vail Resorts sites. Adapter: resorts/_shared/vail-resorts.ts.
   opendatahub-dss: "South Tyrol's Open Data Hub, CC0, no key. Adapter: resorts/_shared/opendatahub-dss.ts. It has 12 Dolomiti Superski regions and no more. Its other source, lts, lists 426 lifts and 732 slopes elsewhere in South Tyrol, of which only Ahrntal looks like 50 km or more. Not confirmed that its IsOpen follows the day's state."
-  mtnpowder: "Keyless JSON feed per resort id, with English states and a last-update time. Ids: see status_url."
+  mtnpowder: "Keyless JSON feed per resort id, with English states and a last-update time. Ids: see status_url. Adapter: resorts/_shared/mtnpowder.ts."
   infosnow: Swiss piste maps. Each lift and run is in the page's script with "offen" or "geschlossen". Pages are 0.7 to 14 MB.
   lumiplan-bulletin: Server-rendered French bulletins. The state is in the image's name and alt text.
   powdr: Plain tables at api.<site>/api/v1/dor/agent-friendly/, no key.

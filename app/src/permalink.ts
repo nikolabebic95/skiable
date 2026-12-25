@@ -32,3 +32,29 @@ export function viewLink(root: string, lat: number, lon: number, zoom: number): 
   const round = (n: number, digits: number) => String(Number(n.toFixed(digits)));
   return `${root}?at=${round(lat, 5)},${round(lon, 5)},${round(Math.max(zoom, 0), 2)}`;
 }
+
+/** Safari allows 100 address changes per 30 seconds (newer versions per 10) and throws beyond that. */
+const ADDRESS_INTERVAL_MS = 500;
+const ADDRESS_RETRY_MS = 10_000;
+
+/** Passes addresses on to `replace`, at most one per interval. The latest one always gets there, retried if `replace` throws. */
+export function addressUpdater(replace: (url: string) => void): (url: string) => void {
+  let pending: string | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const flush = () => {
+    timer = undefined;
+    if (pending === undefined) return;
+    let wait = ADDRESS_INTERVAL_MS;
+    try {
+      replace(pending);
+      pending = undefined;
+    } catch {
+      wait = ADDRESS_RETRY_MS;
+    }
+    timer = setTimeout(flush, wait);
+  };
+  return (url) => {
+    pending = url;
+    if (timer === undefined) flush();
+  };
+}

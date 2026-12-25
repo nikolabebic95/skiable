@@ -1,0 +1,137 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+# The two mountains reuse names, which the matcher can't tell apart. The adapter adds the area to names the feed itself
+# repeats, and the pins keep each run on its own mountain: an id pinned here is never also matched automatically.
+match:
+  # Names on both mountains
+  "run:Sun Bowl (Palisades Peak)": [way/249144508]
+  "run:Sun Bowl (Summit Peak)": [way/452731565]
+  "run:Yellow Trail (Palisades Peak)": [way/553033654]
+  "run:Yellow Trail (Summit Peak)": [way/909851402]
+  "run:Rock Garden (KT Peak)": [way/248622082]
+  "run:Rock Garden (Summit Peak)": [way/452735765]
+  "run:Summer Road (High Camp)": [way/1572074649]
+  "run:Summer Road (Scott/Lakeview Peak)": [way/452731670, way/452731669]
+  "run:Shooting Star": [way/553033616] # Alpine's run of that name isn't in the feed
+  # Named a little differently on the map
+  "run:Main": [way/1103347933] # Main Chute
+  "run:National": [way/1103347935] # National Chute
+  "run:Extra": [way/1103347934] # Extra Chute
+  "run:Slot": [way/248622377] # The Slot
+  "run:Attic": [way/553033582] # The Attic
+  "run:Montezuma's": [way/249144511] # Montezuma's Revenge
+  "run:Saddle": [way/553033665] # The Saddle, below KT-22
+  "run:The Keyhole": [way/452731582]
+  "run:Lower 40 Gully": [way/452731634, way/1579948257] # its south and north lines
+  "run:Meadow Beginner Area": [way/1579458381] # Meadow, by the Meadow lift
+  "run:Subway Beginner Area": [way/452731648] # Subway, by the Subway lift
+  # The map calls both Wolverine; the upper line is the black one
+  "run:Wolverine Bowl": [way/909851417]
+  "run:Wolverine": [way/452735618]
+  # Lifts
+  "lift:Funitel": [way/30423428]
+  "lift:Red Dog": [way/1088247632]
+  "lift:Alpine Bowl Chair": [way/10481195]
+  "lift:Summit Express": [way/10481191] # the map still has its old name, Summit Six
+  # One gondola, listed once per direction
+  "lift:Base to Base Gondola to Alpine": [way/847810336]
+  "lift:Base to Base Gondola to Palisades": [way/847810336]
+
+ignore:
+  # Would otherwise land on another run
+  "run:3rd": "a chute off KT-22, not in OpenStreetMap; Atkinson's - 3rd is a run on Granite Chief"
+  "run:4th": "a chute off KT-22, not in OpenStreetMap; Standteiner's - 4th is a run on Granite Chief"
+  "run:5th": "a chute off KT-22, not in OpenStreetMap; Marillac's - 5th is a run on Granite Chief"
+  "run:Top Alpine Bowl": "not drawn separately; Alpine Bowl is another run in the feed"
+  "run:To Mountain Run": "not drawn separately; Mountain Run is another run in the feed"
+  "run:Easy Return Road": "not drawn separately; Return Road is another run in the feed"
+  # Unclear which one it is
+  "lift:Ahsoka": "the map has several beginner carpets at the Palisades base, none with this name"
+  "lift:Big Carpet": "the map has two beginner carpets at the Alpine base, neither with this name"
+  # Nothing on the map with that name
+  "run:Chicken Bowl": "not in OpenStreetMap"
+  "run:CII Ridge": "not in OpenStreetMap"
+  "run:Garbage Chutes": "not in OpenStreetMap"
+  "run:Groove Tube": "not in OpenStreetMap"
+  "run:Jagged Edge": "not in OpenStreetMap"
+  "run:Norm's": "not in OpenStreetMap"
+  "run:Siberia Ridge": "not in OpenStreetMap"
+  "run:Jimmy Heuga Raceway": "not in OpenStreetMap"
+  "run:Mainline Pocket": "not in OpenStreetMap"
+  "run:The Mora": "not in OpenStreetMap"
+  "run:Akja Cache Pockets": "not in OpenStreetMap"
+  "run:Bailey's Cirque": "not in OpenStreetMap"
+  "run:Billy's": "not in OpenStreetMap"
+  "run:Broken Arrow": "not in OpenStreetMap"
+  "run:Fatal Attraction": "not in OpenStreetMap"
+  "run:Gate 1": "not in OpenStreetMap"
+  "run:Gate 2": "not in OpenStreetMap"
+  "run:Gate 3": "not in OpenStreetMap"
+  "run:Gate 4": "not in OpenStreetMap"
+  "run:Gate 5": "not in OpenStreetMap"
+  "run:Gate 6": "not in OpenStreetMap"
+  "run:Gate 7": "not in OpenStreetMap"
+  "run:Gate 8": "not in OpenStreetMap"
+  "run:Hanging Gardens": "not in OpenStreetMap"
+  "run:Jake's": "not in OpenStreetMap"
+  "run:Kathmandu": "not in OpenStreetMap"
+  "run:Kima's Paw": "not in OpenStreetMap"
+  "run:Little Yosemite": "not in OpenStreetMap"
+  "run:Lost Lake Loop": "not in OpenStreetMap"
+  "run:Lower Yellow": "not in OpenStreetMap"
+  "run:Medusa": "not in OpenStreetMap"
+  "run:Powerline Face": "not in OpenStreetMap"
+  "run:Stump Farm": "not in OpenStreetMap"
+  "run:Summer Road Pockets": "not in OpenStreetMap"
+  "run:Swale": "not in OpenStreetMap"
+  "run:The Far Side": "not in OpenStreetMap"
+  "run:Tower 12 Cliffs": "not in OpenStreetMap"
+  "run:Tram Bowl": "not in OpenStreetMap"
+  "run:Black Forest": "not in OpenStreetMap"
+  "run:High Traverse (Granite Peak)": "not in OpenStreetMap"
+  "run:Inside Ledge": "not in OpenStreetMap"
+  "run:Joe's Garage": "not in OpenStreetMap"
+  "run:Juniper Ledge": "not in OpenStreetMap"
+  "run:Little Rock Pile": "not in OpenStreetMap"
+  "run:Meadow Ledge": "not in OpenStreetMap"
+  "run:Mid Meadow": "not in OpenStreetMap"
+  "run:Punch Bowl": "not in OpenStreetMap"
+  "run:Rock Pile": "not in OpenStreetMap"
+  "run:Sam's Sun Runs": "not in OpenStreetMap"
+  "run:Snag Ledge": "not in OpenStreetMap"
+  "run:Teenage Wasteland": "not in OpenStreetMap"
+  "run:Upper Meadow": "not in OpenStreetMap"
+  "run:Voltage Ledge": "not in OpenStreetMap"
+  "run:White Pine Ledge": "not in OpenStreetMap"
+  "run:Costello's": "not in OpenStreetMap"
+  "run:Paris Glades": "not in OpenStreetMap"
+  "run:Alt 75": "not in OpenStreetMap"
+  "run:Downhill Cliffs": "not in OpenStreetMap"
+  "run:East Face Cliffs": "not in OpenStreetMap"
+  "run:Enchanted Forest": "not in OpenStreetMap"
+  "run:GS Cliffs": "not in OpenStreetMap"
+  "run:Heidi's Glades": "not in OpenStreetMap"
+  "run:Nose Chutes": "not in OpenStreetMap"
+  "run:Powder Horn": "not in OpenStreetMap"
+  "run:Red Trail": "not in OpenStreetMap"
+  "run:Belmont Park": "not in OpenStreetMap"
+  "run:Gold Coast Park": "not in OpenStreetMap"
+  "run:High Camp Start Park": "not in OpenStreetMap"
+  "run:Riviera Boardercross": "not in OpenStreetMap"
+  "run:SnoVentures Start Park": "not in OpenStreetMap"
+  "run:Big Bend Keyhole": "not in OpenStreetMap"
+  "run:CK Bench": "not in OpenStreetMap"
+  "run:Fall Line": "not in OpenStreetMap"
+  "run:Grouse Rock": "not in OpenStreetMap"
+  "run:Grouse Saddle": "not in OpenStreetMap"
+  "run:High Traverse (Summit Peak)": "not in OpenStreetMap"
+  "run:Keyhole Slopes": "not in OpenStreetMap"
+  "run:North Peril": "not in OpenStreetMap"
+  "run:Sandy's Corner": "not in OpenStreetMap"
+  "run:Sherwood Creek": "not in OpenStreetMap"
+  "run:Upper Saddle": "not in OpenStreetMap"
+  "run:Wolverine Saddle": "not in OpenStreetMap"
+  "run:Lakeview to Weasel": "not in OpenStreetMap"
+  "run:Scott Meadow": "not in OpenStreetMap"
+  "run:To Lakeview": "not in OpenStreetMap"
+  "run:Nottingham's Notch": "not in OpenStreetMap"
+  "run:South Face Access": "not in OpenStreetMap"

@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ResortIndexEntry } from '../../scripts/lib/types.ts';
-import { parseLink, viewLink } from './permalink.ts';
+import { addressUpdater, parseLink, viewLink } from './permalink.ts';
 
 const hintertux: ResortIndexEntry = { id: 'hintertux', name: 'Hintertuxer Gletscher', country: 'AT', bbox: [11.6, 47, 11.7, 47.1], center: [11.66, 47.07], zoom: 13 };
 const parse = (search: string) => parseLink(search, [hintertux]);
@@ -37,5 +37,35 @@ describe('viewLink', () => {
 
   it('never makes a broken link from a tiny number or a negative zoom', () => {
     expect(viewLink('/', 0.0000001, -0.0000001, -0.4)).toBe('/?at=0,0,0');
+  });
+});
+
+describe('addressUpdater', () => {
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
+
+  it('updates at once, then stays within Safari’s limit and ends on the last address', () => {
+    const replace = vi.fn();
+    const update = addressUpdater(replace);
+    update('first');
+    expect(replace.mock.calls).toEqual([['first']]);
+    for (let i = 0; i < 1000; i++) {
+      update(`move ${i}`);
+      vi.advanceTimersByTime(10);
+    }
+    expect(replace.mock.calls.length).toBeLessThan(30);
+    vi.runAllTimers();
+    expect(replace).toHaveBeenLastCalledWith('move 999');
+  });
+
+  it('survives a refused update and tries again with the latest address', () => {
+    const replace = vi.fn().mockImplementationOnce(() => {
+      throw new Error('SecurityError');
+    });
+    const update = addressUpdater(replace);
+    update('refused');
+    update('latest');
+    vi.runAllTimers();
+    expect(replace.mock.calls).toEqual([['refused'], ['latest']]);
   });
 });
