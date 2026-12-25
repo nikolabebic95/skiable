@@ -1,0 +1,49 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or would misplace.
+# Keys: "<run|lift>:<source number, or name without one>". Values: OpenStreetMap ids (npm run find -- campiglio <text>).
+# Verified against OpenSkiData / OSM 2026-12-25.
+match:
+  "lift:ccm": [way/1595276917] # Carlo Magno: the unnamed drag lift at 1645-1668 m fits the page's 1642-1667 m
+  # The page gives both carpets number 63.
+  "lift:Tapis Roulant Biancaneve": [way/1131524050]
+  "lift:Tapis Roulant - Fiocco di neve": [way/327012345]
+
+  # These runs share a stretch, which OSM tags with both numbers. By number each would also get the whole of the other
+  # run, and a closed one would show as open. The shared stretch still shows as open when either is.
+  "run:11": [way/42689120, way/1494325810]
+  "run:20": [way/107041751]
+  "run:46": [way/395885488]
+  "run:48": [way/42690042]
+  "run:49": [way/47296788]
+  "run:64": [way/260621236]
+  "run:65": [way/329122981]
+  "run:73": [way/662349293, way/107042562, way/47405274, way/1595274693]
+  "run:74": [way/329650902]
+  "run:88": [way/462723807, way/462723809]
+  "run:89": [way/462723812, way/662335512, way/662335513]
+
+  "run:1": [way/50843266, way/908011734, way/908011721] # the top has no number in OSM
+  "run:101": [way/27242909, way/462110482] # one piece has no number in OSM
+  # The page gives both parts of Tulot number 100. OSM has 100a (456 m of drop) and 100b (386 m). The page has 384 m for
+  # "Tulot B 205", so that is 100b, and the other one (530 m on the page) is 100a.
+  "run:Tulot": [way/243640142]
+  "run:Tulot B 205": [way/1353356436, way/1595283686]
+  "run:118": [way/243640148] # not way/1390568909, which has this number but is named Tulot
+  "run:35": [way/107041757] # not the snowpark, which has the same number in OSM
+  "run:62": [way/395878127]
+  "run:Mini Ursus Snowpark": [way/395885482]
+  "run:Snowpark Marilleva": [way/329654544]
+
+ignore:
+  "lift:9ZL": a zip line, not a ski lift
+  "run:SL": a toboggan run, not in OpenStreetMap
+  "run:Dolomitica Star": a route over other runs, which have their own state
+  "run:DoloMitica Tour": a route over other runs, which have their own state
+  "run:A": a route over other runs, which have their own state
+  "run:B": a route over other runs, which have their own state
+  "run:C": a route over other runs, which have their own state
+  "run:D": a route over other runs, which have their own state
+  "run:FPD": a family park, not in OpenStreetMap
+  "run:FPF": a family park, not in OpenStreetMap
+  "run:FPM": a family park, not in OpenStreetMap
+  "run:FUN": not in OpenStreetMap by this name; way/907693542 "Snowpark Marilleva Val Panciana" may be it, but that isn't certain
+  "run:116": not in OpenStreetMap by this name; the unnamed area relation/3794167 may be it, but that isn't certain
