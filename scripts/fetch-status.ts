@@ -13,9 +13,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { inspect } from 'node:util';
 import { cliResorts, loadResort, PUBLIC_DIR, resortIds, RUNS_DIR } from './lib/resorts.ts';
-import { extensionFor, fetchSource, requestBudget, whenSiteIsFree, type FetchResult } from './lib/http.ts';
+import { extensionFor, fetchSource, politeFetch, requestBudget, type FetchResult, type RequestBudget } from './lib/http.ts';
 import { indexByOsm, matchItems, reportToMarkdown, type MapFeature, type MatchReport } from './lib/match.ts';
-import type { HoursPeriod, RawResponses, ResortConfig, ResortStatus, SourceItem, StatusAdapter, StatusEntry } from './lib/types.ts';
+import type { HoursPeriod, RawResponses, ResortConfig, ResortStatus, SourceItem, StatusAdapter, StatusEntry, StatusSummary } from './lib/types.ts';
 import { isMain } from './lib/cli.ts';
 import { loadFixtures } from './lib/fixtures.ts';
 import { loadSchedule, localDate, scheduledItems, withSchedule } from './lib/schedule.ts';
@@ -36,29 +36,26 @@ export function loadMapFeatures(id: string): MapFeature[] {
 }
 
 /** A file from the deployed site (SKIABLE_PREVIOUS_URL), or null when there is none or it can't be read. */
-async function fromDeployedSite<T>(path: string): Promise<T | null> {
+async function fromDeployedSite<T>(path: string, budget: RequestBudget): Promise<T | null> {
   const base = process.env.SKIABLE_PREVIOUS_URL;
   if (!base) return null;
-  const url = `${base.replace(/\/$/, '')}/${path}`;
   try {
-    return await whenSiteIsFree(url, async () => {
-      const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
-      return res.ok ? ((await res.json()) as T) : (await res.body?.cancel(), null);
-    });
+    const res = await politeFetch({ url: `${base.replace(/\/$/, '')}/${path}` }, undefined, budget);
+    return res.status < 400 ? (JSON.parse(res.body) as T) : null;
   } catch {
     return null;
   }
 }
 
-async function previousReport(id: string): Promise<MatchReport | null> {
-  const deployed = await fromDeployedSite<MatchReport>(`data/${id}/match-report.json`);
+async function previousReport(id: string, budget: RequestBudget): Promise<MatchReport | null> {
+  const deployed = await fromDeployedSite<MatchReport>(`data/${id}/match-report.json`, budget);
   if (deployed) return deployed;
   const local = join(PUBLIC_DIR, 'data', id, 'match-report.json');
   return existsSync(local) ? (JSON.parse(readFileSync(local, 'utf8')) as MatchReport) : null;
 }
 
-async function previousStatus(id: string): Promise<ResortStatus | null> {
-  const deployed = await fromDeployedSite<ResortStatus>(`status/${id}.json`);
+async function previousStatus(id: string, budget: RequestBudget): Promise<ResortStatus | null> {
+  const deployed = await fromDeployedSite<ResortStatus>(`status/${id}.json`, budget);
   if (deployed) return deployed;
   const local = join(PUBLIC_DIR, 'status', `${id}.json`);
   return existsSync(local) ? (JSON.parse(readFileSync(local, 'utf8')) as ResortStatus) : null;
@@ -121,23 +118,38 @@ export function sourceTime(time: string, timeZone: string): number {
   return asUtc - offset;
 }
 
-/** Why someone should look at this resort, if they should: its status is old, or its source seems frozen. */
-export function attention(status: ResortStatus, sourceUpdatedAt: number | undefined, now: number): string | undefined {
-  if (!status.ok) return 'has no good status';
-  const age = now - Date.parse(status.fetched_at);
-  if (age > OLD_STATUS_MS) return `last good status is ${Math.floor(age / HOUR_MS)} h old`;
-  const sourceAge = now - (sourceUpdatedAt ?? NaN);
-  if (sourceAge > FROZEN_SOURCE_MS) return `source last updated ${Math.floor(sourceAge / HOUR_MS)} h ago, may be frozen`;
-  return undefined;
+/** Why someone should look at this resort and since when, if they should: its status is old, or its source seems frozen. */
+export function attention(status: ResortStatus, now: number): Pick<StatusSummary, 'attention' | 'attention_since'> {
+  if (!status.ok) return { attention: 'no status to show: the website keeps failing', attention_since: status.failing_since ?? status.fetched_at };
+  if (now - Date.parse(status.fetched_at) > OLD_STATUS_MS) {
+    const why = status.failed_at ? 'the website keeps failing, so the map shows an old status' : 'the website answers, but with old data';
+    return { attention: why, attention_since: status.fetched_at };
+  }
+  if (now - Date.parse(status.source_updated_at ?? '') > FROZEN_SOURCE_MS) {
+    return { attention: "the website answers, but hasn't updated its data; it may be frozen", attention_since: status.source_updated_at };
+  }
+  return {};
 }
 
-function readSourceTime(config: ResortConfig, adapter: StatusAdapter, raw: RawResponses, log: Pick<Console, 'warn'>): number | undefined {
+/** Why a frozen source would go unnoticed, if it would. */
+export function undated(adapter: StatusAdapter, status: ResortStatus): string | undefined {
+  if (status.source_updated_at) return adapter.undatedPart && `no update time for ${adapter.undatedPart}`;
+  return adapter.sourceChangedAt ? "couldn't read the website's update time" : "the website doesn't say when it was updated";
+}
+
+function readSourceTime(
+  config: ResortConfig,
+  adapter: StatusAdapter,
+  raw: RawResponses,
+  lastModified: Record<string, string>,
+  log: Pick<Console, 'warn'>,
+): string | undefined {
   try {
-    const time = adapter.sourceChangedAt?.(raw, config);
+    const time = adapter.sourceChangedAt?.(raw, config, lastModified);
     if (!time) return undefined;
     const ms = sourceTime(time, config.timezone);
     if (Number.isNaN(ms)) throw new Error(`"${time}" is not a time`);
-    return ms;
+    return new Date(ms).toISOString();
   } catch (e) {
     log.warn(`${config.id}: could not read the source's update time: ${(e as Error).message}`);
     return undefined;
@@ -160,16 +172,6 @@ function countEntries(entries: StatusEntry[]): ResortStatus['counts'] {
   return c;
 }
 
-interface SummaryEntry {
-  resort: string;
-  ok: boolean;
-  fetched_at: string;
-  error?: string;
-  /** Why someone should look at this resort. */
-  attention?: string;
-  counts: ResortStatus['counts'];
-}
-
 type ResortLog = ReturnType<typeof resortLog>;
 
 /** Collects one resort's log lines and prints them together, so resorts running at the same time don't mix theirs. */
@@ -190,6 +192,8 @@ export async function fetchStatus(
   // Past maxFetchMs, resorts that are still queued keep their last good status, so that a website with many resorts
   // that has stopped answering can't push the job past its time limit and block everyone's update.
   const budget = requestBudget(opts.requestsAtOnce ?? 8, opts.maxFetchMs ?? 8 * 60_000, opts.retryPausesMs);
+  // Not limited by maxFetchMs: this is how a resort that wasn't fetched keeps its status.
+  const deployedSite = requestBudget(8, Infinity, opts.retryPausesMs);
   const runId = new Date().toISOString().replace(/[:.]/g, '-');
   const runDir = join(RUNS_DIR, runId);
   const statusDir = join(PUBLIC_DIR, 'status');
@@ -197,25 +201,26 @@ export async function fetchStatus(
   // One request per distinct source per run, even if several resorts share it.
   const fetched = new Map<string, Promise<FetchResult>>();
 
-  async function processResort(id: string, log: ResortLog): Promise<SummaryEntry> {
+  async function processResort(id: string, log: ResortLog): Promise<StatusSummary> {
     const dir = join(runDir, id);
     mkdirSync(dir, { recursive: true });
     let fetchedAt = new Date().toISOString();
     let status: ResortStatus;
     let ok = true;
-    let sourceUpdatedAt: number | undefined;
+    let cannotTell: string | undefined;
     try {
       const { config, adapter, overrides } = await loadResort(id);
       if (!opts.fixtures && !opts.matchReport && config.min_interval_minutes) {
-        const prev = await previousStatus(id);
+        const prev = await previousStatus(id, deployedSite);
         if (withinInterval(prev, config.min_interval_minutes, Date.parse(fetchedAt))) {
           log.log(`${id}: last fetched ${prev!.fetched_at}, under ${config.min_interval_minutes} min ago; republishing it`);
           writeFileSync(join(statusDir, `${id}.json`), JSON.stringify(prev));
-          return { resort: id, ok: true, fetched_at: prev!.fetched_at, counts: prev!.counts };
+          return { resort: id, ok: true, fetched_at: prev!.fetched_at, ...attention(prev!, Date.now()), undated: undated(adapter, prev!), counts: prev!.counts };
         }
       }
       const raw: Record<string, string> = opts.fixtures && config.status_sources.length ? loadFixtures(id) : {};
       const requestTimes: string[] = [];
+      const lastModified: Record<string, string> = {};
       for (const src of opts.fixtures ? [] : config.status_sources) {
         const key = `${src.method ?? 'GET'} ${src.url} ${src.body ?? ''}`;
         if (!fetched.has(key)) fetched.set(key, fetchSource(src, undefined, budget));
@@ -224,6 +229,7 @@ export async function fetchStatus(
           writeFileSync(join(dir, `${src.key}.${extensionFor(res.contentType, res.body)}`), res.body);
           if (res.status >= 400) throw new Error(`${src.name}: HTTP ${res.status}`);
           raw[src.key] = res.body;
+          if (res.lastModified) lastModified[src.key] = res.lastModified;
           requestTimes.push(res.fetchedAt);
         } catch (e) {
           if (!src.optional) throw e;
@@ -241,9 +247,9 @@ export async function fetchStatus(
       writeFileSync(join(dir, 'normalized.json'), JSON.stringify(items, null, 1));
       const hours = resortHours(config, adapter, raw, items, new Date(fetchedAt), log);
 
-      if (!opts.fixtures) sourceUpdatedAt = readSourceTime(config, adapter, raw, log);
+      const sourceUpdatedAt = opts.fixtures ? undefined : (updatedAt ?? readSourceTime(config, adapter, raw, lastModified, log));
 
-      const prev = await previousReport(id);
+      const prev = await previousReport(id, deployedSite);
       const { entries, report } = matchItems(id, items, loadMapFeatures(id), overrides, prev);
       writeFileSync(join(dir, 'match-report.json'), JSON.stringify(report, null, 1));
       writeFileSync(join(dir, 'match-report.md'), reportToMarkdown(report));
@@ -257,6 +263,7 @@ export async function fetchStatus(
         resort: id,
         ok: true,
         fetched_at: fetchedAt,
+        ...(sourceUpdatedAt ? { source_updated_at: sourceUpdatedAt } : {}),
         ...(config.min_interval_minutes ? { refresh_minutes: config.min_interval_minutes } : {}),
         timezone: config.timezone,
         ...hours,
@@ -269,6 +276,7 @@ export async function fetchStatus(
         items: entries,
         by_osm: indexByOsm(entries),
       };
+      if (!opts.fixtures) cannotTell = undated(adapter, status);
       const c = status.counts;
       log.log(
         `${id}: runs ${c.runs.open} open/${c.runs.total} (matched ${c.runs.matched}), lifts ${c.lifts.open} open/${c.lifts.total} (matched ${c.lifts.matched})` +
@@ -280,13 +288,15 @@ export async function fetchStatus(
       log.error(`${id}: FAILED: ${msg}`);
       writeFileSync(join(dir, 'error.txt'), inspect(e));
       ok = false;
-      const kept = opts.fixtures ? null : carryForward(await previousStatus(id).catch(() => null), msg, fetchedAt);
+      const prev = opts.fixtures ? null : await previousStatus(id, deployedSite).catch(() => null);
+      const kept = carryForward(prev, msg, fetchedAt);
       if (kept) log.error(`${id}: keeping last good status from ${kept.fetched_at}`);
-      status = kept ?? { resort: id, ok: false, fetched_at: fetchedAt, source: [], error: msg, counts: emptyCounts(), items: [], by_osm: {} };
+      const failingSince = prev?.failing_since ?? prev?.fetched_at ?? fetchedAt;
+      status = kept ?? { resort: id, ok: false, fetched_at: fetchedAt, failing_since: failingSince, source: [], error: msg, counts: emptyCounts(), items: [], by_osm: {} };
     }
     writeFileSync(join(statusDir, `${id}.json`), JSON.stringify(status));
     // The summary reports this run's outcome, even when an older good status is republished.
-    return { resort: id, ok, fetched_at: fetchedAt, error: status.error, attention: attention(status, sourceUpdatedAt, Date.now()), counts: status.counts };
+    return { resort: id, ok, fetched_at: fetchedAt, error: status.error, ...attention(status, Date.now()), undated: cannotTell, counts: status.counts };
   }
   // Every resort starts right away and waits its turn per website; the budget limits the requests, not the resorts.
   const summary = await Promise.all(
@@ -302,7 +312,7 @@ export async function fetchStatus(
   writeFileSync(join(statusDir, 'index.json'), JSON.stringify({ generated_at: new Date().toISOString(), resorts: summary }, null, 1));
   writeFileSync(join(runDir, 'summary.json'), JSON.stringify(summary, null, 1));
   const flagged = summary.filter((s) => s.attention);
-  if (flagged.length) console.warn(`Needs attention:\n${flagged.map((s) => `  ${s.resort}: ${s.attention}`).join('\n')}`);
+  if (flagged.length) console.warn(`Needs attention:\n${flagged.map((s) => `  ${s.resort}: ${s.attention} (since ${s.attention_since})`).join('\n')}`);
   console.log(`Debug artifacts: ${runDir}`);
   return summary;
 }

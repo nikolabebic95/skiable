@@ -115,7 +115,21 @@ function parse1450(json: string | undefined): SourceItem[] {
   return [...lifts, ...runs];
 }
 
+const MONTHS = ['januar', 'februar', 'mart', 'april', 'maj', 'jun', 'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar'];
+
 const adapter: StatusAdapter = {
+  // The footer: "Posljednje ažuriranje: danas, 08:19", or "1. decembar 2026., 19:17" when the report is from another day.
+  sourceChangedAt(raw) {
+    const html = raw.skiinfo ?? '';
+    const updated = /Posljednje ažuriranje(?:<!-- -->|[:\s])*([^<]+)</.exec(html)?.[1] ?? '';
+    const time = /, (\d{2}:\d{2})$/.exec(updated)?.[1];
+    const today = /type="date" max="(\d{4}-\d{2}-\d{2})"/.exec(html)?.[1];
+    if (updated.startsWith('danas')) return time && today && `${today}T${time}`;
+    const [, day, month, year] = /^(\d+)\. (\S+) (\d{4})/.exec(updated) ?? [];
+    const m = MONTHS.indexOf(month) + 1;
+    return time && m ? `${year}-${String(m).padStart(2, '0')}-${day.padStart(2, '0')}T${time}` : undefined;
+  },
+  undatedPart: 'Kolašin 1450',
   hours(raw) {
     // "Radno vrijeme 09:00 – 16:00" in the status tile; the contact block's "Radno vrijeme (administracija)" is office hours.
     const m = /Radno vrijeme(?!\s*\(administracija)(?:<!-- -->|\s)*(\d{1,2}[:.]\d{2}\s*[–—-]\s*\d{1,2}[:.]\d{2})/.exec(raw.skiinfo ?? '');

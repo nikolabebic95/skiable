@@ -741,7 +741,7 @@ document.getElementById('menu-btn')!.addEventListener('click', () => {
       !isStandalone() && (installPrompt || isIOS())
         ? el('button', { class: 'menu-item', onclick: () => (installPrompt ? void installPrompt.prompt() : showIOSInstall()) }, 'Install app')
         : null,
-      el('button', { class: 'menu-item', onclick: () => void showDebug(state.resorts, ROOT) }, 'Debug: matching report'),
+      el('button', { class: 'menu-item', onclick: () => void showDebug(state.resorts, ROOT) }, 'Debug: status and matching'),
     ),
     el('p', { class: 'muted small' },
       'Runs & lifts: OpenSkiData / OpenSkiMap.org, © OpenStreetMap contributors (ODbL), Skimap.org, Who’s On First. Base map: OpenFreeMap, © OpenMapTiles, © OpenStreetMap. Terrain: © Mapterhorn. Style adapted from OpenSkiMap.org (Apache-2.0). Status from each resort’s website.',

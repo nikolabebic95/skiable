@@ -64,6 +64,13 @@ describe('kolasin adapter', () => {
     ]);
   });
 
+  it("reads when the report is from, today's or an older one", () => {
+    expect(adapter.sourceChangedAt!(loadFixtures('kolasin'), config)).toBe('2026-12-01T19:17');
+    const footer = (updated: string) => ({ skiinfo: `<input type="date" max="2026-12-25"/><span>Posljednje ažuriranje<!-- -->: <!-- -->${updated}</span>` });
+    expect(adapter.sourceChangedAt!(footer('danas, 08:19'), config)).toBe('2026-12-25T08:19');
+    expect(adapter.sourceChangedAt!(footer('nema podataka za ovaj dan'), config)).toBeUndefined();
+  });
+
   it('throws on unrecognised input', () => {
     expect(() => adapter.parse({ skiinfo: '<html><body>nope</body></html>' }, config)).toThrow(/kolasin/);
     expect(() => adapter.parse({ skiinfo: page([]) }, config)).toThrow(/kolasin/);

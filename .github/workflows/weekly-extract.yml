@@ -79,6 +79,7 @@ jobs:
             app/public/data/*/*.json
             app/public/data/*/match-report.md
             .runs/
+          include-hidden-files: true # .runs/ itself counts as hidden
           retention-days: 90
           if-no-files-found: warn
 
