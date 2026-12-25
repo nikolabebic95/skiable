@@ -89,6 +89,10 @@ Every run writes a match report per resort: matched / unmatched counts, which me
 7. **No fetchable source?** Transcribe the official list by hand into `resorts/<id>/schedule.yaml` (see Arabba): each item gets its number, name, kind and `season: YYYY-MM-DD..YYYY-MM-DD`. To record what was actually open on a day, add a `captures` entry with that `date` and the `open`/`closed` numbers. On that day (in the schedule's `timezone`) the capture wins; on other days an item is open inside its season and closed outside it. Live items from the adapter always win over scheduled ones with the same name, and the popup says which basis each status came from. A resort with no live source at all (see Cortina) sets `status_sources: []` with an adapter that returns nothing, and lists its lifts in the schedule too (`kind: lift`, captured as `L<no>`). Where the official list repeats a number or has none, give the row a `ref` and capture it by that; `match_by_number: true` matches numbered items to the map's piste refs before their names. To update it from a phone, open a **Slope capture** issue with the screenshots and assign it to Copilot. Its coding agent follows [.github/copilot-instructions.md](.github/copilot-instructions.md) and opens a PR; once you merge it, the status job republishes the map.
 8. After merging, run the **Weekly extract** workflow once by hand so the new resort's map is published.
 
+## Working with agents
+
+Most changes are built by AI agents, each in its own chat and git worktree, and land on `main` one PR at a time. To run that from a new machine or chat, tell the agent: "You're the orchestrator, read `factory/ORCHESTRATOR.md`". Developer agents follow [factory/DEVELOPER.md](factory/DEVELOPER.md).
+
 ## Deploying
 
 Every pull request is type-checked, unit-tested and built by [.github/workflows/test.yml](.github/workflows/test.yml). The browser tests need map data, so they only run locally.
