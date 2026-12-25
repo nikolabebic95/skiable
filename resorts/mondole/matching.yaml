@@ -1,0 +1,65 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or would misplace.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- mondole <text>).
+# The runs were placed by eye on the operators' piste map (https://www.artesina.it, "Skimap"), which has the same numbers and
+# names as the status pages. OpenStreetMap's numbers are from older maps: its A15 is today's A12, its A19 is A18, its A23 is
+# A22, its A25 is A24, and its f7 is a different run. Don't match by them.
+# Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
+# Verified against OpenSkiData / OSM 2026-12-25.
+match:
+  # Prato Nevoso
+  "lift:Traski 1": [way/1455542672] # Arlecchino, the carpet at the foot of Blu
+  "lift:Traski 2": [way/44366671] # Arlecchino 2, the next one up
+  "lift:Blu 8": [way/1445714808]
+  "lift:La Rossa Panoramica": [way/707872285]
+  "run:3b Tre bis": [way/44364386, way/1234240363]
+  "run:5 Azzurra": [way/44364344, way/44364346]
+  "run:6 Easy": [way/711058079, way/1234241198, way/697274753] # the last is named Artesinera but numbered 6
+  "run:6b Balma": [way/1234241197, way/44364934, way/697274754, way/1234240364]
+  "run:6t Ontano": [way/44364936]
+  "run:7 Seirasso": [way/44364932, way/44364938]
+  "run:7bis Variante Seirasso": [way/44364937]
+  # Frabosa Soprana
+  "lift:Mongrosso Burrino": [way/44373689]
+  "lift:Burrino Malanotte": [way/44373690]
+  "lift:Prel Malanotte": [way/44373687]
+  "lift:Moro": [way/44373693]
+  "run:f1 Baby Frabolandia": [way/44374285]
+  "run:f2 Malanotte Bassa": [way/44374298, way/697276187, way/44374283]
+  "run:f3 Malanotte Alta": [way/1234239796] # one line with f5
+  "run:f4 Muro Malanotte": [way/44374281]
+  "run:f5 Pian d le Pre": [way/44374300, way/44374282]
+  "run:f6 Muro Bauzano": [way/1234239794]
+  "run:f8 Monte Moro Plateau": [relation/21241661, way/1550501104, way/1550501105]
+  "run:f9 Lusera": [way/1550501106, way/44374291] # its lower end is named Lanza Villa, the older name
+  "run:f10 Passau": [way/697276190, way/143298563, way/143298564, way/143298565]
+  "run:f11 Paskireaux": [way/44374288]
+  "run:f12 Campetto": [way/44374290, way/44375981]
+  # Artesina
+  "lift:CASTELLINO": [way/44375983] # Trucca Turra
+  "lift:TURRA": [way/1445712290]
+  "lift:BELVEDERE": [way/1539477768] # the unnamed carpet on Cima Durand, not at the foot of the Turra lift
+  "run:A1 BOSCO DELLE FATE": [way/697273026] # Colletto delle Fate
+  "run:A2 PRIMAVERA": [way/44376928]
+  "run:A3 COLLETTO": [way/44376927]
+  "run:A5 COSTABELLA": [way/44376929] # the slope beside the Costabella carpet; named Primavera
+  "run:A6 QUARTI BASSA": [way/44376926] # from the foot of Colletto to the foot of Mirafiori; named Colletto
+  "run:A8 LIBERA": [way/697273022] # the line also has the steep stretch above, from Cima Durand
+  "run:A11 CIMA DURAND": [way/44376917]
+  "run:A12 CIMA DURAND RACCORDO": [way/1234241785]
+  "run:A15 TURRA DIRETTA": [way/1539479245, way/1539476977] # straight down along the lift
+  "run:A16 TURRA CENTRALE": [way/44376907] # Turra Standard
+  "run:A18 TURRA RACE": [way/1234241786]
+  "run:A21 SELLETTA": [way/44376909, way/1234241788]
+  "run:A22 RASTELLO PERCORSO MISTO": [way/697271961]
+  "run:A23 ROCCHE GIARDINA": [way/44376930, way/44365942]
+  "run:A24 COLLEGAMENTO MONDOLESKI": [way/697274751, way/936510627, way/44365941, way/711399628]
+  "run:A25 RIENTRO MIRAFIORI": [way/697273024]
+
+ignore:
+  "run:f7 Chiotti": the last stretch of a 2.4 km line from Monte Moro in OpenStreetMap, whose upper part isn't f7
+  "lift:TAPIS TURRA": the carpet at the foot of the Turra lift isn't in OpenStreetMap
+  "run:A9bis CANALONE MURO": a short steep variant at the top of A9, not in OpenStreetMap on its own
+  "run:A13 BELVEDERE": the slope at the top carpet on Cima Durand, not in OpenStreetMap on its own
+  "run:A19 TURRA CS": the learners' slope at TAPIS TURRA, not in OpenStreetMap
+  "run:A30 FUN SLOPE ALTAVIA": not in OpenStreetMap
+  "run:A31 ITINERARIO SKIALP": a ski touring route uphill, not a run

@@ -1,0 +1,49 @@
+id: loveland
+name: Loveland
+country: US
+timezone: America/Denver
+website: https://skiloveland.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-105.935, 39.655, -105.865, 39.7]
+center: [-105.9, 39.679]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/184326673 # Loveland Ski Area
+# The official trail and lift report. Lifts and trails are in its HTML.
+status_sources:
+  - key: official
+    name: Loveland trail & lift report (skiloveland.com)
+    url: https://skiloveland.com/trail-lift-report/
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the report has none). Update each season.
+hours:
+  source:
+    name: Loveland lift operating hours
+    url: https://skiloveland.com/the-mountain/hours-of-operation/
+  periods:
+    - { opens: "09:00", closes: "16:00" } # Monday to Friday
+    # Designated holidays
+    - { from: 2026-12-25, to: 2027-01-01, opens: "08:30", closes: "16:00" }
+    - { from: 2027-01-18, to: 2027-01-18, opens: "08:30", closes: "16:00" }
+    - { from: 2027-02-15, to: 2027-02-15, opens: "08:30", closes: "16:00" }
+    # Weekends
+    - { from: 2027-01-02, to: 2027-01-03, opens: "08:30", closes: "16:00" }
+    - { from: 2027-01-09, to: 2027-01-10, opens: "08:30", closes: "16:00" }
+    - { from: 2027-01-16, to: 2027-01-17, opens: "08:30", closes: "16:00" }
+    - { from: 2027-01-23, to: 2027-01-24, opens: "08:30", closes: "16:00" }
+    - { from: 2027-01-30, to: 2027-01-31, opens: "08:30", closes: "16:00" }
+    - { from: 2027-02-06, to: 2027-02-07, opens: "08:30", closes: "16:00" }
+    - { from: 2027-02-13, to: 2027-02-14, opens: "08:30", closes: "16:00" }
+    - { from: 2027-02-20, to: 2027-02-21, opens: "08:30", closes: "16:00" }
+    - { from: 2027-02-27, to: 2027-02-28, opens: "08:30", closes: "16:00" }
+    - { from: 2027-03-06, to: 2027-03-07, opens: "08:30", closes: "16:00" }
+    - { from: 2027-03-13, to: 2027-03-14, opens: "08:30", closes: "16:00" }
+    - { from: 2027-03-20, to: 2027-03-21, opens: "08:30", closes: "16:00" }
+    - { from: 2027-03-27, to: 2027-03-28, opens: "08:30", closes: "16:00" }
+    - { from: 2027-04-03, to: 2027-04-04, opens: "08:30", closes: "16:00" }
+    - { from: 2027-04-10, to: 2027-04-11, opens: "08:30", closes: "16:00" }
+    - { from: 2027-04-17, to: 2027-04-18, opens: "08:30", closes: "16:00" }
+    - { from: 2027-04-24, to: 2027-04-25, opens: "08:30", closes: "16:00" }
+    - { from: 2027-05-01, to: 2027-05-02, opens: "08:30", closes: "16:00" }
