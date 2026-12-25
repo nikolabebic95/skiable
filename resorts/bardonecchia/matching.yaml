@@ -1,7 +1,0 @@
-# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or would misplace.
-# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- bardonecchia <text>).
-# Placed with the lengths, altitudes and ski areas on the operator's page.
-# Verified against OpenSkiData / OSM 2026-12-25.
-match:
-  "lift:Jafferau Baby": [way/322144835] # Baby, the only one of that name on Jafferau
-  "lift:Baby 2 Scuola": [way/322145657] # Baby 2
