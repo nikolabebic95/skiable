@@ -1,5 +1,4 @@
-import type { StatusAdapter } from '../../scripts/lib/types.ts';
-import { parseDss } from '../_shared/opendatahub-dss.ts';
+import { dssAdapter } from '../_shared/opendatahub-dss.ts';
 
 // Without Gitschberg Jochtal (sector 70): see ../gitschberg. Feldthurns has two ids.
 const SECTORS = {
@@ -11,8 +10,4 @@ const SECTORS = {
   '1725629570': 'Feldthurns',
 };
 
-const adapter: StatusAdapter = {
-  parse: (raw) => parseDss(raw.dss, 'plose', { kinds: ['run', 'lift'], sectors: SECTORS, matchByNumber: true }),
-};
-
-export default adapter;
+export default dssAdapter({ where: (region, sector) => region === '10' && sector !== '70', sectors: SECTORS });

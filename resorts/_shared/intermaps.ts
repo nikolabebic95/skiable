@@ -34,6 +34,8 @@ export interface IntermapsItem {
 export interface IntermapsFeed {
   lifts: IntermapsItem[];
   slopes: IntermapsItem[];
+  /** Local time without an offset. */
+  lastUpdate?: string;
 }
 
 type ReadNumber = (title: string, item: IntermapsItem) => string | undefined;
@@ -184,5 +186,6 @@ export function intermapsAdapter(options: IntermapsOptions & { liftHours?: (html
       }
       return items;
     },
+    sourceChangedAt: (raw, config) => readFeed(raw, 'intermaps', config.id).lastUpdate,
   };
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { carryForward, resortHours, withinInterval } from './fetch-status.ts';
+import { attention, carryForward, resortHours, sourceTime, withinInterval } from './fetch-status.ts';
 import type { Hours, HoursPeriod, ResortConfig, ResortStatus, SourceItem, StatusAdapter } from './lib/types.ts';
 
 const zero = { total: 0, matched: 0, open: 0, closed: 0 };
@@ -23,6 +23,26 @@ describe('a failed status fetch', () => {
   it('has nothing to keep when there was no good status before', () => {
     expect(carryForward(null, 'x', 'y')).toBeNull();
     expect(carryForward(status(false), 'x', 'y')).toBeNull();
+  });
+});
+
+describe('attention', () => {
+  const hoursAfter = (h: number) => Date.parse('2025-01-15T08:00:00Z') + h * 3_600_000;
+
+  it('flags a status over 3 hours old, and a source that has not changed for 2 days', () => {
+    const now = hoursAfter(2);
+    expect(attention(status(true), undefined, now)).toBeUndefined();
+    expect(attention(status(true), undefined, hoursAfter(4))).toBe('last good status is 4 h old');
+    expect(attention(status(true), hoursAfter(-27), now)).toBeUndefined();
+    expect(attention(status(true), hoursAfter(-50), now)).toBe('source last updated 52 h ago, may be frozen');
+    expect(attention(status(false), undefined, now)).toBe('has no good status');
+  });
+
+  it("reads a source's time without an offset in the resort's timezone", () => {
+    const utc = Date.parse('2026-12-25T13:50:37Z');
+    expect(sourceTime('2026-12-25T14:50:37', 'Europe/Vienna')).toBe(utc);
+    expect(sourceTime('2026-12-25T13:50:37.000Z', 'Europe/Vienna')).toBe(utc);
+    expect(sourceTime('-', 'Europe/Vienna')).toBeNaN();
   });
 });
 

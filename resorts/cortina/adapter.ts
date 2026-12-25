@@ -1,5 +1,4 @@
-import type { StatusAdapter } from '../../scripts/lib/types.ts';
-import { parseDss } from '../_shared/opendatahub-dss.ts';
+import { dssAdapter } from '../_shared/opendatahub-dss.ts';
 
 // Runs and lifts from Open Data Hub's copy of Dolomiti Superski's lists (see ../_shared/opendatahub-dss.ts).
 // OpenStreetMap's refs here are the official numbers, so items are matched by number.
@@ -13,8 +12,4 @@ const SECTORS = {
   '8': 'Auronzo',
 };
 
-const adapter: StatusAdapter = {
-  parse: (raw) => parseDss(raw.dss, 'cortina', { kinds: ['run', 'lift'], sectors: SECTORS, matchByNumber: true }),
-};
-
-export default adapter;
+export default dssAdapter({ where: (region) => region === '1', sectors: SECTORS });

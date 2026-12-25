@@ -12,7 +12,8 @@ for (const id of resortIds(cliResorts())) {
   const cfg = loadResortConfig(id);
   const dir = join(RESORTS_DIR, id, 'fixtures');
   mkdirSync(dir, { recursive: true });
-  for (const src of cfg.status_sources) {
+  for (const { fixture_url, ...source } of cfg.status_sources) {
+    const src = { ...source, url: fixture_url ?? source.url };
     const cacheKey = `${src.method ?? 'GET'} ${src.url} ${src.body ?? ''}`;
     let res = fetched.get(cacheKey);
     if (!res) {

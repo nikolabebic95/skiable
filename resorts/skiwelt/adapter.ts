@@ -69,6 +69,9 @@ const adapter: StatusAdapter = {
       ...lifts.flatMap((l) => toItem('lift', l.number, l.title, l.state)),
     ];
   },
+  // The older of the two, as either list can freeze.
+  sourceChangedAt: (raw) =>
+    [raw.lifts!, raw.slopes!].flatMap((body) => (JSON.parse(body) as { meta?: { lastUpdate?: string } }).meta?.lastUpdate ?? []).sort()[0],
 };
 
 export default adapter;
