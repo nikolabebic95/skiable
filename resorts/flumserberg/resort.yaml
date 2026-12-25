@@ -1,0 +1,16 @@
+id: flumserberg
+name: Flumserberg
+country: CH
+timezone: Europe/Zurich
+website: https://www.flumserberg.ch
+bbox: [9.22, 47.05, 9.31, 47.12]
+center: [9.265, 47.085]
+zoom: 12
+ski_areas:
+  - relation/9053173
+status_sources:
+  - key: infosnow
+    name: Infosnow (Flumserberg)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=37&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-25

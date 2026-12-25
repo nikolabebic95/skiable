@@ -1,0 +1,24 @@
+id: zermatt
+name: Zermatt - Breuil-Cervinia - Valtournenche
+country: CH/IT
+timezone: Europe/Zurich
+website: https://www.matterhornparadise.ch
+bbox: [7.61, 45.87, 7.82, 46.05]
+center: [7.715, 45.960]
+zoom: 10.5
+ski_areas:
+  - way/540681046
+status_sources:
+  - key: lifts
+    name: Infosnow (Zermatt lifts)
+    url: https://www.infosnow.ch/~apgmontagne/?type=ajax-raw&id=174&lang=de&saison=1&mi=m1&tab=map-69/lifts
+    optional: true
+  - key: slopes
+    name: Infosnow (Zermatt pistes)
+    url: https://www.infosnow.ch/~apgmontagne/?type=ajax-raw&id=174&lang=de&saison=1&mi=m1&tab=map-69/slopes
+    optional: true
+  - key: cervinia
+    name: Cervino Ski Paradise
+    url: https://cervinia-data.devtherocks.it/piste
+    optional: true
+matching_last_verified: 2026-12-25

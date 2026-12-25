@@ -1,0 +1,16 @@
+id: grimentzzinal
+name: Grimentz-Zinal
+country: CH
+timezone: Europe/Zurich
+website: https://www.valdanniviers.ch
+bbox: [7.51, 46.12, 7.64, 46.21]
+center: [7.575, 46.165]
+zoom: 11.5
+ski_areas:
+  - way/1138703077
+status_sources:
+  - key: infosnow
+    name: Infosnow (Grimentz-Zinal)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=56&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-25

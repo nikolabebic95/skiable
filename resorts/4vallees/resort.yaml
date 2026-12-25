@@ -1,0 +1,16 @@
+id: 4vallees
+name: 4 Vallées
+country: CH
+timezone: Europe/Zurich
+website: https://verbier4vallees.ch
+bbox: [7.17, 46.03, 7.4, 46.21]
+center: [7.285, 46.120]
+zoom: 10.5
+ski_areas:
+  - way/660203241
+status_sources:
+  - key: infosnow
+    name: Infosnow (4 Vallées)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=45&tab=map-wi3
+    stop_at: <svg
+matching_last_verified: 2026-12-25

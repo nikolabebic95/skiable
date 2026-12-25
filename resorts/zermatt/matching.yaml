@@ -1,0 +1,81 @@
+# Compared with where every lift and piste is drawn on the Infosnow map, and with their numbers, colours and lift types.
+match:
+  # Zermatt lifts, by their id on Infosnow
+  "lift:613756": [way/22330086] # Zermatt - Sunnegga
+  "lift:613757": [way/903540909] # Zermatt - Furi, Matterhorn Express 1
+  "lift:614138": [way/46715051] # Furi - Schwarzsee, Matterhorn Express 2
+  "lift:614147": [way/333301451] # Schwarzsee - Furgg, Matterhorn Express 3
+  "lift:614148": [way/333301450] # Furgg - Trockener Steg, Matterhorn Express 4
+  "lift:614137": [way/22338264] # Zermatt - Furi, cable car
+  "lift:614139": [way/22337638] # Furi - Trockener Steg, cable car
+  "lift:614140": [way/22341540] # Trockener Steg - Matterhorn Glacier Paradise, cable car
+  "lift:614145": [way/519981791] # Matterhorn Glacier Ride I
+  "lift:614143": [way/22337636] # Furi - Riffelberg, Riffelberg-Express
+  "lift:614144": [way/22341538] # Furggsattel
+  "lift:614106": [way/22330669] # Blauherd - Rothorn
+  "lift:614111": [way/660153038] # Tuftern - Tufternkumme, lower half of the Kumme gondola
+  "lift:614112": [way/903540908] # Tufternkumme - Rothorn, upper half
+  "lift:824848": [way/57372030] # Gobba di Rollin, Plateau Breithorn
+  # Zermatt pistes, by their id on Infosnow
+  "run:614114": [way/22467267, way/1044431724, way/1044431726, way/991906979, way/1044568266] # 1 Untere National
+  "run:614131": [way/1044431731, way/1459564618] # 3 Howette, on our map as 3 Untere National
+  "run:614130": [way/399077978, way/1044431735, way/868337632, way/40091613] # 2 Ried
+  "run:614132": [way/1044431732, way/180243322] # 2a Riedweg
+  "run:614127": [way/22462841] # 11 Rotweng oben: one piste on our map
+  "run:996216": [way/22462841] # 11 Rotweng unten
+  "run:614123": [way/905018123, way/905018124, way/905018125] # 15 Tufternkumme
+  "run:1086329": [way/1461647517] # 15b Tufternkumme
+  "run:613991": [way/22941637, way/436291242] # 29 Kelle
+  "run:614006": [way/53764523] # 29 Kelle Schwarz, 29a on our map
+  "run:1018327": [way/1194648013] # 51 Weisse Perle Zufahrt Hirli, Weisse Perle Traverse
+  "run:614169": [way/45840254, way/28561377] # 83 Plateau Rosa
+  "run:614168": [way/1461645523] # 85.1 Matterhorn Glacier Paradise
+  "run:1242242": [way/1461646633] # 85A Matterhorn Glacier Paradise, black: Kilometro Lanciato
+  # Breuil-Cervinia lifts
+  "lift:FU Breuil-Plan Maison": [way/22341548] # the cable car, B
+  "lift:TC Breuil-Plan Maison": [way/114942017] # the gondola, A
+  "lift:Plan Maison": [way/22341545] # the chairlift, N
+  "lift:Tappeto Plan Maison": [way/322784409] # the carpet
+  "lift:Cretaz": [way/22341549] # the chairlift
+  "lift:Tappeto Cretaz": [way/49884628] # the carpet
+  "lift:Plateau Rosa": [way/22341544] # the cable car from Cime Bianche Laghi
+  "lift:Goillet": [way/102661014] # Lago Goillet
+  # Breuil-Cervinia pistes
+  "run:3.00 Pirovano-Cervinia": [way/29912834, way/54372298, way/54372355, way/1163317131]
+  "run:6 Plan Maison": [way/399074833, way/23399743] # 6.00 Plan Maison 1
+  "run:6.0 Fornet 1": [way/44333270, way/28531546]
+  "run:6Bis Teodulo-Plan Maison": [way/54379050, way/29917614]
+  "run:6 Teodulo-Bontadini": [way/1386965072, way/1034277842, way/751001447, way/28540389, way/440764607, way/1053284848, way/50243349] # 6 Plateau Rosa - Bontadini below the Theodul pass
+  "run:6A Plateau Rosà-Teodulo": [way/32119253, way/32202325, way/1127633371] # 6 Plateau Rosa - Bontadini above the Theodul pass
+  "run:7 Ventina-Cime Bianche Laghi": [way/23399485] # 7 Ventina Ghiacciaio
+  "run:7.0 Ventina Goillet": [way/102661030, way/32201529, way/32137063]
+  "run:7.00 Ventina Bardoney": [way/32207151]
+  "run:8Bis Baby La Vielle 2": [way/44333271]
+  "run:13 Ventina Cielo Alto": [way/23399488, way/29999209, way/1053282752, way/50249648, way/23399491, way/1100801638]
+  "run:16 Cielo Alto-Cervinia": [way/50249654, way/1100801641, way/50249653] # 16, not 17
+  "run:29Bis Alpe Giomein 1 Alta": [way/23399740] # one piste on our map
+  "run:29Bis Alpe Giomein 1 Bassa": [way/23399740]
+  # Valtournenche pistes
+  "run:1 Reine Blanche Alta": [way/30833746, way/263293800] # Reine Bianche
+  "run:1 Reine Blanche Bassa": [way/93486891, way/95750691, way/32151638, way/32151643, way/1590425069, way/32151652, way/1590425068, way/32151659] # Gran Pista di Valtournenche
+  "run:7 100 Fontaine": [way/50243327, way/93487600] # 7 Rientro 1, the only 7 there and also blue
+  "run:8Bis Salette": [way/95750696] # 8b
+ignore:
+  "lift:613725": "The Gornergrat railway, which is not on our map"
+  "lift:613982": "The Gornergrat railway, which is not on our map"
+  "lift:613983": "The Gornergrat railway, which is not on our map"
+  "lift:613984": "The Gornergrat railway, which is not on our map"
+  "lift:613981": "The Triftji lift is not in OpenStreetMap"
+  "lift:824849": "The Grenzlift is not in OpenStreetMap"
+  "run:613988": "31 Platte is not in OpenStreetMap"
+  "run:613989": "30 Mittelritz is not in OpenStreetMap"
+  "run:614119": "10 Paradise is a yellow ski route; our map has only 6a Easy Run via Paradies there, a red piste"
+  "run:1980588": "19a Moräne Umfahrung could be any of several short pistes without a name"
+  "lift:Desert": "It isn't clear which of the carpets at Salette this is"
+  "run:18 Parco Giochi": "This play area is not in OpenStreetMap"
+  "run:1 Reine Blanche Media": "Our map splits this piste in two, so its middle part has no line of its own"
+  "run:5": "The source gives no name"
+  "run:5A": "The source gives no name"
+  "run:6 Bassa": "6 Bassa is not in OpenStreetMap"
+  "run:3.0 Pre de Veau-Pirovano": "OpenStreetMap has no piste with this name; its 3.0 is Plan Torrette-Pre de Veau"
+  "run:16Bis Cielo Alto-Cervinia": "16Bis is not in OpenStreetMap; it may be its 17 Cieloalto-Cervinia"

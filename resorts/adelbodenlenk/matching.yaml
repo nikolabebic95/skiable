@@ -1,0 +1,25 @@
+# Compared with where every lift and piste is drawn on the Infosnow map.
+match:
+  "lift:B07": [way/148806182]
+  # Chummi - Geils is what OpenStreetMap has as 43 Schalmi; its 44 starts at Metschstand.
+  "run:44": [way/475945534, way/475945495, way/148806198]
+  # OpenStreetMap has 55 and 63 as one piste each, from top to bottom.
+  "run:55": [way/475945490]
+  "run:55a": [way/475945478]
+  "run:55b": [way/475945613, way/4389282, way/237303385, way/128629932]
+  "run:63": [way/475945482, way/237303383, way/475945491]
+  "run:63b": [way/475945475, way/475945473]
+  "run:64": [way/475945492, way/475945471] # Waxhüsi, 63a in OpenStreetMap
+  "run:65": [way/148806217] # Seelipiste
+  "run:65a": [way/148806205] # Rehbockpiste
+ignore:
+  "lift:B04": Guetfläck is not in OpenStreetMap
+  "lift:G01": Gody, a children's lift, is not in OpenStreetMap
+  "lift:G05": Übungslift Geils I; of the four practice lifts at Geils OpenStreetMap has one, without a name
+  "lift:G06": Schärmtanne, a children's lift, is not in OpenStreetMap
+  "lift:G07": Förderband Geils; see G05
+  "lift:G08": Übungslift Geils II; see G05
+  "run:41": Metschstand - Blatti is not in OpenStreetMap
+  "run:54": Wolfspiste is not in OpenStreetMap; its 54 is the Speedstrecke, elsewhere
+  "run:56a": Part of 56 in OpenStreetMap, or the blue 60a of the same name
+  "run:63a": The lower part of 63 in OpenStreetMap

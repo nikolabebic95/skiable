@@ -1,0 +1,15 @@
+# Compared with where every lift and piste is drawn on the Infosnow map.
+match:
+  "lift:Durand": [way/33475850] # Combe Durand
+  "lift:Grimentz - Espace Weisshorn": [way/252889164] # Grimentz - La Vouarda, the cable car
+  "lift:Minigliss Zinal (Swisspeak)": [way/1333245041] # Zinal Village
+  "lift:Sorebois": [way/111295499] # Ecole Sorebois; not the two gondolas called Sorebois
+  "lift:Tsarmettaz": [way/33475823] # Tzarmettaz
+  # Some ways have the name but not the number.
+  "run:02": [way/773068811, way/1226736295, way/1187931242, way/1369115415, way/1550415041, way/1550415045, way/1550415044, way/1550415043, way/1187931244] # Avoin
+  "run:06": [way/33205087, way/808216558, way/65776845, way/65774359] # Visivi
+  "run:16a": [way/33205620, way/911847160] # Lona supérieure
+  # OpenStreetMap also gives 30 to the Route de Tsirouc and the Route du Biolec.
+  "run:30": [way/381512774, way/565564489, way/1457842703, way/65795039] # Chamois
+ignore:
+  "run:39": Skiathlon is not in OpenStreetMap
