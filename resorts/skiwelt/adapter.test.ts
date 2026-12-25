@@ -8,35 +8,54 @@ const raw = loadFixtures('skiwelt');
 const items = adapter.parse(raw, config);
 const runs = items.filter((i) => i.kind === 'run');
 const lifts = items.filter((i) => i.kind === 'lift');
-const named = (name: string) => items.filter((i) => i.source_name === name);
+const count = (list: typeof items, status: string) => list.filter((i) => i.status === status).length;
+const lift = (id: string) => lifts.find((i) => i.source_id === id);
+const run = (name: string) => runs.find((i) => i.source_name === name);
 
 describe('skiwelt adapter', () => {
-  it('reads SkiWelt lifts and slopes, with the official number from the title as id', () => {
-    expect(lifts).toHaveLength(88);
-    expect(runs).toHaveLength(150);
-    expect(named('20 Salvenbahn I (8EUB)')[0]).toMatchObject({ kind: 'lift', source_id: '20', status: 'open' });
-    expect(named('16a Götschen - Abfahrt')[0]).toMatchObject({ kind: 'run', source_id: '16a', status: 'closed' });
-    expect(named('100 b Astbergbahn Talabfahrt')[0]?.source_id).toBe('100b');
-    expect(named('4EUB Brandstadl')[0]?.source_id).toBeUndefined();
+  it('counts lifts and slopes as open the way skiwelt.at does', () => {
+    expect([lifts.length, count(lifts, 'open'), count(lifts, 'closed')]).toEqual([83, 68, 15]);
+    expect([runs.length, count(runs, 'open'), count(runs, 'closed')]).toEqual([229, 159, 70]);
+    expect(count(lifts, 'open')).toBe(JSON.parse(raw.lifts).count.open);
+    expect(count(runs, 'open')).toBe(JSON.parse(raw.slopes).count.open);
   });
 
-  it('drops the KitzSki items the feed lists without status, but keeps Westendorf, which both feeds list', () => {
-    expect(items.some((i) => /^[A-H]\d/.test(i.source_name))).toBe(false);
-    expect(named('21 Streif-Rennstrecke')).toHaveLength(0);
-    expect(named('114 Talkaserbahn')[0]).toMatchObject({ kind: 'lift', status: 'open' });
-    expect(adapter.parse({ ...raw, kitzski: '{"lifts":[],"slopes":[]}' }, config).filter((i) => i.kind === 'run').length).toBeGreaterThan(runs.length);
+  it('reads number, name and status', () => {
+    expect(lift('1')).toMatchObject({ source_name: '6er Gondelbahn Hochbrixen', status: 'open' });
+    expect(lift('7')).toMatchObject({ source_name: 'Filzbodenbahn', status: 'closed' });
+    expect(run('Südhang Abfahrten')).toMatchObject({ source_id: '66', status: 'open' });
+    expect(run('Skimovie Strecke')).toMatchObject({ source_id: '66', status: 'closed' });
+    expect(run('Funslope')?.source_id).toBeUndefined();
   });
 
-  it('maps status codes', () => {
-    expect(runs.filter((r) => r.status === 'open')).toHaveLength(58);
-    expect(lifts.filter((l) => l.status === 'open')).toHaveLength(43);
+  it('counts "partly open" and "opens tomorrow" as closed, like the site', () => {
+    expect(lift('84')).toMatchObject({ raw_status: 'openedpartly', status: 'closed' });
+    expect(lift('73')).toMatchObject({ raw_status: 'openedtomorrow', status: 'closed' });
+    expect(run('Hochfeld I-Schwoich')).toMatchObject({ raw_status: '10', status: 'closed' });
+  });
+
+  it('keeps every item, as unknown, when the lists have no status', () => {
+    const blank = adapter.parse({
+      lifts: raw.lifts.replace(/"state":\s*"[^"]*"/g, '"state":"none"'),
+      slopes: raw.slopes.replace(/"status":\s*\d+/g, '"status":0'),
+    }, config);
+    expect(blank).toHaveLength(items.length);
+    expect(count(blank, 'unknown')).toBe(items.length);
+  });
+
+  it('lists only the SkiWelt villages, no KitzSki', () => {
+    const regions = new Set([
+      ...JSON.parse(raw.lifts).items.map((l: { region: { title: string } }) => l.region.title),
+      ...JSON.parse(raw.slopes).facilities.map((s: { region: string }) => s.region),
+    ]);
+    expect([...regions].filter((r) => !r.startsWith('SkiWelt '))).toEqual([]);
+    expect(items.some((i) => /Streif-Rennstrecke|Hahnenkamm|Pengelstein|Resterhöhe/.test(i.source_name))).toBe(false);
   });
 
   it('throws on unrecognised input', () => {
-    expect(() => adapter.parse({ kitzski: raw.kitzski }, config)).toThrow(/missing "intermaps"/);
-    expect(() => adapter.parse({ intermaps: raw.intermaps }, config)).toThrow(/missing "kitzski"/);
-    expect(() => adapter.parse({ ...raw, intermaps: '<html>' }, config)).toThrow(/not JSON/);
-    expect(() => adapter.parse({ ...raw, intermaps: '{"foo":1}' }, config)).toThrow(/lifts/);
-    expect(() => adapter.parse({ ...raw, intermaps: '{"lifts":[],"slopes":[]}' }, config)).toThrow(/expected both/);
+    expect(() => adapter.parse({ slopes: raw.slopes }, config)).toThrow(/missing "lifts"/);
+    expect(() => adapter.parse({ lifts: raw.lifts }, config)).toThrow(/missing "slopes"/);
+    expect(() => adapter.parse({ ...raw, lifts: '<html>' }, config)).toThrow(/not JSON/);
+    expect(() => adapter.parse({ ...raw, slopes: '{"facilities":[]}' }, config)).toThrow(/no "facilities"/);
   });
 });
