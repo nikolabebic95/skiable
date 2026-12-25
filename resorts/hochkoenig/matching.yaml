@@ -1,6 +1,6 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
-# Keys: "<run|lift>:<source_hochkoenig or source_name>". Values: OpenStreetMap hochkoenigs (npm run find -- hochkoenig <text>).
-# hochkoenigs claimed by overrhochkoeniges are never handed out automatically, so an overrhochkoenige lists every hochkoenig of its item.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- hochkoenig <text>).
+# Ids claimed by overrides are never handed out automatically, so an override lists every id of its item.
 # Verified against OpenSkiData 2026-12-25, by name, number, length, drop and which lift a run starts or ends at.
 match:
   # The status page writes "...bahn" for lifts OpenStreetMap names without it.

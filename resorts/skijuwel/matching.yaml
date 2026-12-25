@@ -1,6 +1,6 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
-# Keys: "<run|lift>:<source_skijuwel or source_name>". Values: OpenStreetMap skijuwels (npm run find -- skijuwel <text>).
-# skijuwels claimed by overrskijuweles are never handed out automatically, so an overrskijuwele lists every skijuwel of its item.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- skijuwel <text>).
+# Ids claimed by overrides are never handed out automatically, so an override lists every id of its item.
 # Verified against OpenSkiData 2026-12-25. Many runs have no number or name in OpenStreetMap. They were placed by the
 # lifts they start and end at on the resort's own piste map (sgm.skijuwel.com), their difficulty and their drop.
 match:
