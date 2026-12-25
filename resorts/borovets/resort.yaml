@@ -1,0 +1,18 @@
+id: borovets
+name: Borovets
+country: BG
+timezone: Europe/Sofia
+website: https://www.borovets-bg.com
+bbox: [23.56, 42.195, 23.63, 42.28]
+center: [23.597, 42.239]
+zoom: 12.3
+ski_areas:
+  - relation/10622878
+status_sources:
+  - key: lifts
+    name: Borovets – Lifts status
+    url: https://www.borovets-bg.com/en/information/lifts-status
+  - key: slopes
+    name: Borovets – Slopes status
+    url: https://www.borovets-bg.com/en/information/slopes-status
+matching_last_verified: 2026-12-25

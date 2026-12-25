@@ -1,0 +1,8 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- kranjskagora <text>).
+# Checked 2026-12-25.
+match:
+  "lift:Bedanc": [way/332883856] # lift 17, OSM "Bedanec"
+
+ignore:
+  "lift:Brincelj": "isn't in OpenStreetMap"

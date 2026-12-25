@@ -1,0 +1,15 @@
+id: bansko
+name: Bansko
+country: BG
+timezone: Europe/Sofia
+website: https://www.banskoski.com
+bbox: [23.40, 41.75, 23.49, 41.835]
+center: [23.456, 41.794]
+zoom: 12.2
+ski_areas:
+  - relation/6938879
+status_sources:
+  - key: status
+    name: Bansko – Lifts and ski slopes
+    url: https://www.banskoski.com/en/page/lifts-and-ski-slopes
+matching_last_verified: 2026-12-25

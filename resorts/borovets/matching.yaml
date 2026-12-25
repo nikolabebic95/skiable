@@ -1,0 +1,26 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- borovets <text>).
+# Checked 2026-12-25.
+match:
+  "lift:Gondola": [way/26563270, way/1526249375] # one lift in two sections
+  'lift:Drag lift "Rila"': [way/124262041]
+  'lift:Drag lift "Iglika"': [way/1024512872]
+  'lift:Drag lift "Rotata"': [way/1024524653]
+  'lift:Drag lift "Sitnyakovo"': [way/1024512876]
+  'lift:Drag lift "Markudjik 0"': [way/401287827]
+  'lift:Drag lift "Markudjik 1"': [way/90514079]
+  'lift:Drag lift "Markudjik 3"': [way/90514095]
+  # Yastrebets 1 is one way in OSM and two items here, so it shows open when either half is.
+  "run:14": [way/677995439] # top to the gondola's mid station
+  "run:15": [way/677995439] # mid station to the bottom
+  "run:16": [way/677996643] # Popangelov
+  "run:25": [relation/4035476] # unnamed in OSM; the only track from the bottom of Markudjik 2 down to Borovets
+
+ignore:
+  "run:5": "Borosport school area: a practice area that isn't in OpenStreetMap"
+  "run:26": "Borokids park: a children's area, not a piste"
+  "run:27": "sledging zone, not a ski run"
+  "run:28": "Sport center Bistritsa: a practice area away from the ski area"
+  "run:29": "fun park on Popangelov, not in OpenStreetMap; the run has its own status"
+  "run:30": "fun park on Sitnyakovo, not in OpenStreetMap; the run has its own status"
+  "run:31": "jump zone, not a ski run"

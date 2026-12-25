@@ -1,0 +1,15 @@
+id: mariborskopohorje
+name: Mariborsko Pohorje
+country: SI
+timezone: Europe/Ljubljana
+website: https://www.visitpohorje.si
+bbox: [15.48, 46.486, 15.615, 46.543]
+center: [15.55, 46.514]
+zoom: 12.5
+ski_areas:
+  - relation/4594932
+status_sources:
+  - key: status
+    name: Visit Pohorje – Obratovalni časi
+    url: https://www.visitpohorje.si/obratovalni-casi/
+matching_last_verified: 2026-12-25
