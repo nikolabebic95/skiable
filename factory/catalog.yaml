@@ -47,7 +47,7 @@ platforms:
   lumiplan-bulletin: Server-rendered French bulletins. The state is in the image's name and alt text.
   powdr: Plain tables at api.<site>/api/v1/dor/agent-friendly/, no key.
   ski-amade: One facilities page per area on skiamade.com. Only Hochkönig needs it; the other areas have Intermaps feeds.
-  skistar: HTML fragments per area. The main page lists them as data-url.
+  skistar: HTML fragments per area. The main page lists them as data-url. Adapter: resorts/_shared/skistar.ts.
   zillertal.at: One page for the whole valley. Only Mayrhofen needs it; the other two areas have Intermaps feeds.
   aramon: One page layout for the Aramon resorts in Spain.
   sun-valley-company: Sun Valley and Snowbasin share an owner and a page layout.
