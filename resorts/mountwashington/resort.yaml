@@ -1,0 +1,29 @@
+id: mountwashington
+name: Mount Washington Alpine Resort
+country: CA
+timezone: America/Vancouver
+website: https://www.mountwashington.ca
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-125.315, 49.733, -125.281, 49.768]
+center: [-125.298, 49.75]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/10664978 # Mount Washington Alpine Resort
+# The official snow report. Lifts and trails are in its HTML.
+status_sources:
+  - key: official
+    name: Mount Washington snow report (mountwashington.ca)
+    url: https://www.mountwashington.ca/the-mountain/snow-report/
+    crawl_delay_seconds: 10 # robots.txt
+matching_last_verified: 2026-12-25
+
+# Operating hours of the alpine lifts, hand-maintained (the report has none). From December 26 they include night skiing
+# (from 15:30). The page says "Hours after Jan 4 will be posted soon"; add them then.
+hours:
+  source:
+    name: Mount Washington hours of operation
+    url: https://www.mountwashington.ca/the-mountain/hours-of-operation/
+  periods:
+    - { from: 2026-12-11, to: 2026-12-25, opens: "09:30", closes: "16:00" }
+    - { from: 2026-12-26, to: 2027-01-04, opens: "09:30", closes: "20:00" }
