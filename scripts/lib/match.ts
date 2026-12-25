@@ -52,6 +52,9 @@ const CYRILLIC: Record<string, string> = {
   џ: 'dz', ш: 's', й: 'j', ы: 'y', э: 'e', ю: 'ju', я: 'ja', ё: 'e', ь: '', ъ: '',
 };
 
+/** Everything that isn't kept in a normalized name. Japanese is kept: without it "第1ゲレンデ" would be just "1". */
+const DROPPED = /[^a-z0-9\u3041-\u30fa\u30fc-\u30ff\u3400-\u9fff]+/g;
+
 export function normalizeName(s: string): string {
   return s
     .toLowerCase()
@@ -60,7 +63,8 @@ export function normalizeName(s: string): string {
     .replace(/đ/g, 'dj')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
+    .normalize('NFC')
+    .replace(DROPPED, ' ')
     .trim();
 }
 
