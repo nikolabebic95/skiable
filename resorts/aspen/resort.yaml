@@ -1,0 +1,43 @@
+id: aspen
+name: Aspen Snowmass
+country: US
+timezone: America/Denver
+website: https://www.aspensnowmass.com
+# [west, south, east, north] incl. a small margin around the runs and lifts of all four mountains
+bbox: [-107.0, 39.115, -106.795, 39.225]
+center: [-106.897, 39.172]
+zoom: 11.5
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1144096092 # Snowmass ("Aspen Snowmass" in OpenSkiData)
+  - way/530531925 # Aspen Mountain
+  - way/530531926 # Aspen Highlands
+  - way/530538581 # Buttermilk
+# The JSON feeds behind the official lift status and grooming report pages, one of each per mountain. The `mountain`
+# values are the pages' own; with a wrong or missing one the feed answers 200 with an empty list, not an error.
+status_sources:
+  - key: snowmass-lifts
+    name: Snowmass lift status (aspensnowmass.com)
+    url: https://www.aspensnowmass.com/AspenSnowmass/LiftStatus/Feed?mountain=Snowmass&areas=&isSummer=False
+  - key: snowmass-runs
+    name: Snowmass grooming report (aspensnowmass.com)
+    url: https://www.aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=Snowmass
+  - key: aspen-mountain-lifts
+    name: Aspen Mountain lift status (aspensnowmass.com)
+    url: https://www.aspensnowmass.com/AspenSnowmass/LiftStatus/Feed?mountain=AspenMountain&areas=&isSummer=False
+  - key: aspen-mountain-runs
+    name: Aspen Mountain grooming report (aspensnowmass.com)
+    url: https://www.aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=AspenMountain
+  - key: aspen-highlands-lifts
+    name: Aspen Highlands lift status (aspensnowmass.com)
+    url: https://www.aspensnowmass.com/AspenSnowmass/LiftStatus/Feed?mountain=AspenHighlands&areas=&isSummer=False
+  - key: aspen-highlands-runs
+    name: Aspen Highlands grooming report (aspensnowmass.com)
+    url: https://www.aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=AspenHighlands
+  - key: buttermilk-lifts
+    name: Buttermilk lift status (aspensnowmass.com)
+    url: https://www.aspensnowmass.com/AspenSnowmass/LiftStatus/Feed?mountain=Buttermilk&areas=&isSummer=False
+  - key: buttermilk-runs
+    name: Buttermilk grooming report (aspensnowmass.com)
+    url: https://www.aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=Buttermilk
+matching_last_verified: 2026-12-25

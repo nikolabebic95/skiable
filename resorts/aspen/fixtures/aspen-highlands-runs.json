@@ -1,0 +1,1355 @@
+{
+  "noonGroom": "",
+  "areas": [
+    {
+      "name": "Highland Bowl",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": true,
+      "hasOpenMessage": false,
+      "isGatedClass": "is-gated",
+      "trails": [
+        {
+          "name": "B-fore",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Ballroom",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Be One",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Bear Hollow Road",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Boxcar",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Child's Play",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Filip's Leap",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Full Curl",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "G-1",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "G-2",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "G-3",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "G-4",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "G-6",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "G-8",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "G-Zero",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Grahamster's",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Hines Sight",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Hot Y's",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Middle Fork",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Moshpit",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "North Fork",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Northwoods",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "OZone",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "South Fork",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Steep & Deep",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Whip's Veneration",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "White Kitchen",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Y-12",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        }
+      ]
+    },
+    {
+      "name": "Lower Mountain",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": false,
+      "hasOpenMessage": false,
+      "isGatedClass": "not-gated",
+      "trails": [
+        {
+          "name": "Audacious",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Finale",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Golden Barrel",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Jerome Bowl",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Jerome Park",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Limelight",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Lower Stein",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Mac 6",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "P-Chutes",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Park Avenue",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Upper Jerome",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        }
+      ]
+    },
+    {
+      "name": "Mid Mountain",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": false,
+      "hasOpenMessage": false,
+      "isGatedClass": "not-gated",
+      "trails": [
+        {
+          "name": "Apple Strudel",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Exhibition",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Memory Lane",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Moment Catwalk",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Moment Chutes",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Moment of Truth",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Nugget",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Prospector",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Prospector Gulch",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Red Onion",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Riverside Drive",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Robinson's Run",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Troyer's",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Willy's",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        }
+      ]
+    },
+    {
+      "name": "Olympic Side",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": false,
+      "hasOpenMessage": false,
+      "isGatedClass": "not-gated",
+      "trails": [
+        {
+          "name": "Ace's & 8\"s",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Aerobie",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Deception",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Face of Oly",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Hot Spot",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Lower Olympic",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "No Name Bowl",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Oly Bowl Catwalk",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Spring Time",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Why",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Why Not",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        }
+      ]
+    },
+    {
+      "name": "Steeplechase",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": true,
+      "hasOpenMessage": false,
+      "isGatedClass": "is-gated",
+      "trails": [
+        {
+          "name": "A+",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Boomerang",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Boomerang Woods",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Fran's Love",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Garmisch",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "GLE",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Grand Reverse",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Hot Ridge",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Kessler's",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Log Jam Gully",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Snyder's Ridge",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Soddbuster",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "St. Moritz",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        }
+      ]
+    },
+    {
+      "name": "Temerity",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": true,
+      "hasOpenMessage": false,
+      "isGatedClass": "is-gated",
+      "trails": [
+        {
+          "name": "Canopy Cruiser",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Hyde Park",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Lady Luck",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Lucky Find",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Mushroom",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Mystery Gully",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "South Castle",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Thermal",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        }
+      ]
+    },
+    {
+      "name": "Thunderbowl",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": false,
+      "hasOpenMessage": false,
+      "isGatedClass": "not-gated",
+      "trails": [
+        {
+          "name": "Bob's Glades",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Cakewalk",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Epicure",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Golden Horn",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Golden Horn Woods",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Lower Golden Horn",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Powder Bowl",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Sepperator",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Sherwood Forrest",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Shred It",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Smuggler",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Suzi Q",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "T-Lazy-7 Catwalk",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Thunderbowl",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Upper Stein",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        }
+      ]
+    },
+    {
+      "name": "Upper Mountain",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": false,
+      "hasOpenMessage": false,
+      "isGatedClass": "not-gated",
+      "trails": [
+        {
+          "name": "Alps",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Broadway",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Deane's",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Easy Street",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "El's Wood",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Grand Prix",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Gunbarrel",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Hayden",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Heatherbedlam",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "I-70",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Jug's Hill",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Kandahar",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Le Chamonix",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Meadows",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Midway",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Mousetrap",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Pyramid Park",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Sashay",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Scarlett's ",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "The Wall",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Turk's Delight",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "expert",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Upper Meadows",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Upper Robinson's",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Wine Ridge",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": true,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        }
+      ]
+    },
+    {
+      "name": "Uphill Routes",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": true,
+      "hasOpenMessage": false,
+      "isGatedClass": "is-gated",
+      "trails": [
+        {
+          "name": "Aspen Highlands (Lower)",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Aspen Highlands (Upper)",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        }
+      ]
+    }
+  ]
+}
