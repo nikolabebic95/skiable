@@ -1,0 +1,35 @@
+# Hand matching for items the automatic matcher (piste code > name > fuzzy name) can't place, or would misplace.
+# Keys: "<run|lift>:<piste code, or name without one>". Values: OpenStreetMap ids (npm run find -- monterosa <text>).
+# Verified against OpenSkiData / OSM 2026-12-25.
+match:
+  "lift:FRACHEY-ALPE CIARCERIO": [way/277264153, way/915000958, way/277264154, way/915000957, way/915000956, way/33053585, way/277264152, way/915000955] # funicular, in pieces
+  "lift:ALPE CIARCERIO": [way/322721709] # Baby Ciarcerio
+  "lift:SANTANNA-BETTAFORCA": [way/33120858] # Sant'Anna - Colle Betta; "Bettaforca" is the lift on the Champoluc side
+  "lift:PASSO DEI SALATI-INDREN": [way/68733921]
+  "lift:TAPIS ROULANT WOLD": [way/914671414] # Baby wold
+  "lift:TAPIS ROULANT PIANALUNGA": [way/913828374]
+
+  # The page gives both halves of Jolanda code G3, as OSM does.
+  "run:JOLANDA parte alta": [way/33202120]
+  "run:JOLANDA parte bassa": [way/33202040, way/33202159]
+  # One way in OSM for both halves. The adapter makes them unknown when they disagree.
+  "run:B8": [way/914671436]
+  "run:B9": [way/914671436]
+  "run:SB": [way/914671426] # a toboggan run
+
+ignore:
+  "run:C19": not in OpenStreetMap
+  "run:B10": OpenStreetMap has two runs "Sant Anna" without a code, and neither is clearly this one
+  "run:B11": the training part of Diretta Stafal, not separate in OpenStreetMap
+  "run:V4B": not in OpenStreetMap
+  "run:V4C": not in OpenStreetMap
+  "run:V9": not in OpenStreetMap
+  "run:V11": not in OpenStreetMap
+  "run:V11A": not in OpenStreetMap
+  "run:V11B": not in OpenStreetMap
+  "run:V12": not in OpenStreetMap
+  "run:V12A": not in OpenStreetMap
+  "run:V14": not in OpenStreetMap
+  "run:COLLE BETTAFORCA": a ski touring route
+  "run:COLLE BETTA": a ski touring route
+  "run:PASSO DEI SALATI": a ski touring route
