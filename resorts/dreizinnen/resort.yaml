@@ -1,0 +1,20 @@
+id: dreizinnen
+name: 3 Zinnen / Tre Cime
+country: IT
+timezone: Europe/Rome
+website: https://www.dreizinnen.com/en
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.15, 46.59, 12.49, 46.74]
+center: [12.35, 46.69]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - relation/7751878 # 3 Zinnen: Helm, Stiergarten, Rotwand, Kreuzberg, Haunold, Waldheim, Toblach, Prags and Padola
+# Open Data Hub republishes Dolomiti Superski's lifts and slopes (see ../_shared/opendatahub-dss.ts); this is region 7.
+# dreizinnen.com/en/panorama-map/data can be read too, but has only lifts and no hours; it agreed with Open Data Hub on
+# 2026-12-25. Whether it shows changes sooner wasn't measured.
+status_sources:
+  - key: dss
+    name: Open Data Hub – Dolomiti Superski lifts and slopes, 3 Zinnen / Tre Cime
+    url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?pagesize=500&source=dss&rawfilter=eq(Mapping.dss.regionId,%277%27)&fields=Id,IsOpen,Active,Number,Detail.en.Title,Detail.it.Title,Mapping.dss,OperationSchedule,_Meta.LastUpdate,SyncSourceInterface
+matching_last_verified: 2026-12-25

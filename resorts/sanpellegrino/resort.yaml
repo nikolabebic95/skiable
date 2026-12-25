@@ -1,0 +1,19 @@
+id: sanpellegrino
+name: San Pellegrino / Falcade
+country: IT
+timezone: Europe/Rome
+website: https://www.skiareasanpellegrino.it/en/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.77, 46.33, 11.87, 46.41]
+center: [11.81, 46.37]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - way/542227211 # San Pellegrino - Falcade
+# Open Data Hub republishes Dolomiti Superski's lifts and slopes (see ../_shared/opendatahub-dss.ts); region 11 without
+# sector 67, Alpe Lusia, which has no ski link to it and is in ../lusia.
+status_sources:
+  - key: dss
+    name: Open Data Hub – Dolomiti Superski lifts and slopes, Passo San Pellegrino / Falcade
+    url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?pagesize=500&source=dss&rawfilter=and(eq(Mapping.dss.regionId,%2711%27),ne(Mapping.dss.skiresort_rid,%2767%27))&fields=Id,IsOpen,Active,Number,Detail.en.Title,Detail.it.Title,Mapping.dss,OperationSchedule,_Meta.LastUpdate,SyncSourceInterface
+matching_last_verified: 2026-12-25

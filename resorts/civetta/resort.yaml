@@ -1,0 +1,18 @@
+id: civetta
+name: Civetta
+country: IT
+timezone: Europe/Rome
+website: https://skicivetta.com/en/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.01, 46.36, 12.125, 46.45]
+center: [12.07, 46.405]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - relation/9752774 # Ski Civetta: Alleghe, Selva di Cadore, Palafavera, Zoldo
+# Open Data Hub republishes Dolomiti Superski's lifts and slopes (see ../_shared/opendatahub-dss.ts); region 12 is Civetta.
+status_sources:
+  - key: dss
+    name: Open Data Hub – Dolomiti Superski lifts and slopes, Civetta
+    url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?pagesize=500&source=dss&rawfilter=eq(Mapping.dss.regionId,%2712%27)&fields=Id,IsOpen,Active,Number,Detail.en.Title,Detail.it.Title,Mapping.dss,OperationSchedule,_Meta.LastUpdate,SyncSourceInterface
+matching_last_verified: 2026-12-25

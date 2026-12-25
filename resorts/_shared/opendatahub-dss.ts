@@ -6,7 +6,8 @@ import { parseTime } from '../../scripts/lib/hours.ts';
 // dolomitisuperski.com itself is Cloudflare-blocked for our user agent.
 //
 // One request per region: /v1/ODHActivityPoi?source=dss&rawfilter=eq(Mapping.dss.regionId,'<n>')&fields=...
-// (1 = Cortina, 6 = Arabba / Marmolada). With `fields`, the keys of an item are flat ("Detail.en.Title").
+// (1 = Cortina, 6 = Arabba / Marmolada, 7-12 = the other valleys). Regions 8, 10 and 11 hold separate ski areas, so their
+// resorts also filter on the sector (skiresort_rid). With `fields`, the keys of an item are flat ("Detail.en.Title").
 //   SyncSourceInterface  dssliftbase (lift), dssslopebase (run), dsssnowparkbase (skipped)
 //   IsOpen               Dolomiti Superski's state for today, not a season flag: the importer copies its `state`
 //                        (github.com/noi-techpark/opendatahub-collectors, transformers/dss-*-data)
@@ -79,13 +80,19 @@ export function parseDss(json: string | undefined, resortId: string, { kinds, se
     const sameName = repeated(names);
     const sameNumber = repeated(numbers);
 
+    const ids = list.map((i, n) => {
+      const sector = sectors[i['Mapping.dss']?.skiresort_rid ?? ''];
+      if (matchByNumber && numbers[n]) return sameNumber(numbers[n]) ? `${numbers[n]} ${names[n]}` : numbers[n];
+      return sameName(names[n]) ? [numbers[n], names[n], sector && `(${sector})`].filter(Boolean).join(' ') : '';
+    });
+    const sameId = repeated(ids);
+
     return list.map((i, n): SourceItem => {
       const name = names[n];
       const number = numbers[n];
       const sector = sectors[i['Mapping.dss']?.skiresort_rid ?? ''];
-      let id: string | undefined;
-      if (matchByNumber && number) id = sameNumber(number) ? `${number} ${name}` : number;
-      else if (sameName(name)) id = [number, name, sector && `(${sector})`].filter(Boolean).join(' ');
+      // Two parts of one run can share number and name (San Martino's no. 22); Dolomiti Superski's own id tells them apart.
+      const id = ids[n] && sameId(ids[n]) ? `${ids[n]} (${i.Id.split('_').at(-1)})` : ids[n];
       const hours = kind === 'lift' ? hoursOn(i, date) : undefined;
       return {
         kind,

@@ -1,0 +1,29 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- plose <text>).
+# Numbered items match OSM's ref; a number listed twice is keyed "<number> <name>". Checked by length, altitude,
+# difficulty and position against OpenSkiData / OSM 2026-12-25.
+match:
+  "run:7A": [way/674402658] # Bärenloch
+  "run:8": [way/48468609] # only its own way
+  "run:2 Erler": [way/103429722] # only its own way
+  "run:2 Plose": [way/48468601] # easy, "Plose_3" in Italian: OSM "Plose 3"
+  "run:2 Plose Schoenboden": [way/678145049] # medium: OSM "Plose 2"
+  "run:2 Plose_1 Schoenboden": [way/103429371] # easy: OSM "Plose Schoenboden"
+  "run:9 Trainingspiste": [way/103429380] # OSM ref 9; no. 6 is Trainingspiste - CAI
+  "run:10 Rossalm 1": [way/103429375, way/103429373, way/48648578] # easy: OSM "Rossalm"
+  "run:11 Pfannspitz_1": [way/674402660, way/103429377] # OSM "Pfannspitz_1" and its lower part, "Pfannspitz"
+  "run:12": [way/674402661, way/678145046] # easy: OSM "Familienabfahrt", easy too
+  "run:15": [way/772989525] # Randötsch left: the unnamed run along lift 114
+  "run:Filler - Villnoess_1": [way/249373839] # the lower run along the Filler lift, 518 m
+  "run:Filler - Villnoess_2": [way/245614434] # the run from the top of the Filler lift
+  "lift:100": [way/1082102040] # OSM "Plosebahn I"
+  "lift:101": [way/1082102039] # OSM "Plosebahn II"
+  "lift:701": [way/261722245] # Lüsen: OSM "Rungg", same length
+ignore:
+  "run:11 Pfannspitz_2": "OpenStreetMap has one Pfannspitz run, no. 11's Pfannspitz_1"
+  "run:12 A": "the medium variant; OpenStreetMap only has the easy Familienabfahrt by name"
+  "run:18": "Crazy Horse isn't in OpenStreetMap"
+  "run:9 Luesen": "Lüsen's run isn't in OpenStreetMap"
+  "run:57": "Feldthurns isn't in OpenStreetMap"
+  "run:Maders - Feldthurns": "Feldthurns isn't in OpenStreetMap"
+  "lift:501 Terenten": "in Terenten, outside this map; Kronplatz has it"

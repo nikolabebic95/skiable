@@ -1,0 +1,20 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- fiemme <text>).
+# Numbered items match OSM's ref; a number listed twice is keyed "<number> <name>". Checked by length, altitude,
+# difficulty and position against OpenSkiData / OSM 2026-12-25.
+match:
+  "run:2a": [way/51553592] # Obereggen
+  "run:3": [way/51182019, way/51553597] # Ochsenweide
+  "run:82": [way/199513831] # only its own way; no. 83 shares a stretch with it
+  "run:83": [way/199513832] # only its own way
+  "run:8": [way/51646821] # Toler: only its own way; no. 9 shares 16 m with it
+  "run:9": [way/203462699, way/933363891] # OSM "Zanggen 1", without the Zanggen 2 that has the same ref
+  "run:9a": [way/1117632995] # OSM "Zanggen 2", tagged ref 9
+  "run:92": [way/318343404, way/769486001, way/769486002] # Corno Nero
+  "run:94": [way/1033549867] # Malga Varena
+  "run:95": [way/29388231, way/29388232, way/29388233] # Panorama: the unnamed runs along lift 38, one slope in the official list
+  "run:96": [way/305517450] # Deutschnofen: the unnamed run along lift 36; the source's position is at lift 38
+  "lift:14": [way/31261410] # Corno Nero I.
+  "lift:14a": [way/31261407] # Corno Nero II.
+  "lift:7": [way/933368870] # Campo Scuola Doss dei Laresi: the magic carpet beside run 72
+ignore: {}

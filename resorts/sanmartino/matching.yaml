@@ -1,0 +1,36 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- sanmartino <text>).
+# Numbered items match OSM's ref; a number listed twice is keyed "<number> <name>". Checked by length, altitude,
+# difficulty and position against OpenSkiData / OSM 2026-12-25.
+match:
+  "run:11": [way/905526233] # Campo Scuola Cimon: OSM "Cimon", along lift 6; ref 11 is also on Raccordo Paradiso
+  "run:6": [way/202673289] # Ferrari, 880 m: OSM "Ferrari I" (830 m), tagged ref 7
+  "run:7": [way/1024634309] # Ferrari II, 473 m: OSM "Ferrari II" (568 m), tagged ref 6
+  "run:14": [way/58230678] # Coston, without the Raccordo Direttissima that has the same ref
+  "run:22 Tognola 1 (216282)": [way/58178098] # the hard lower half, 1412-1727 m
+  "run:22 Tognola 1 (216283)": [way/58178116] # the medium upper half, 1727-2150 m
+  "run:24": [way/58178125, way/58178113] # OSM "Tognola Tre"
+  "run:27": [way/664684260, way/664684259] # Scandola: both runs from the lift
+  "run:31 Col Verde 1": [way/60638443] # medium, the top of the slope (1794-1955 m)
+  "run:31 Col Verde 2": [way/645631216, way/645631213] # easy, top to bottom
+  "lift:18 Coston andata": [way/103537053] # from Malga Ces up
+  "lift:18 Coston ritorno": [way/58178103] # the short side back up from Coston
+  "lift:19": [way/39275726] # OSM "Cabinovia Colverde"
+  "lift:20": [way/39275727] # Rosetta cable car
+  "lift:24 Prà delle Nasse 1": [way/60638450] # the western of the two parallel lifts
+  "lift:24 Prà delle Nasse 2": [way/325845143] # the eastern one
+ignore:
+  "run:collegamento Cimon-Ferrari": "a link that isn't in OpenStreetMap by name"
+  "run:Raccordo Ferrari": "a link that isn't in OpenStreetMap by name"
+  "run:36": "Fantasia2000, 5 km over several other runs; not in OpenStreetMap"
+  "run:37": "Larici: 20 km according to the source; not in OpenStreetMap"
+  "run:38": "Dolomia Fun Slope isn't in OpenStreetMap"
+  "run:32 Prà Nasse 1": "the slopes at lift 24 aren't in OpenStreetMap"
+  "run:32 Prà Nasse 2": "the slopes at lift 24 aren't in OpenStreetMap"
+  "run:Segantini": "not in OpenStreetMap"
+  "run:Variante Rekord-Coston": "not in OpenStreetMap"
+  "lift:Nasse Park": "not in OpenStreetMap; its two Prà Nasse lifts are no. 24"
+  "lift:13a": "a beginners' carpet that isn't in OpenStreetMap"
+  "lift:Tappeto primi passi Prà delle Nasse": "a beginners' carpet that isn't in OpenStreetMap"
+  "lift:Tappeto trasferimento segg. Castellazzo": "a carpet to lift 2 that isn't in OpenStreetMap"
+  "lift:Skibus San Martino-Passo Rolle": "a ski bus"

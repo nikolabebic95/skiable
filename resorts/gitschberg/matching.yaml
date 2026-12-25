@@ -1,0 +1,13 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- gitschberg <text>).
+# Numbered items match OSM's ref; a number listed twice is keyed "<number> <name>". Checked by length, altitude,
+# difficulty and position against OpenSkiData / OSM 2026-12-25.
+match:
+  "lift:301": [way/41383347] # Jochtal gondola
+  "lift:204": [way/27463455, way/1549430847] # Ski Express, both sections
+ignore:
+  "run:10 Skimovie": "a timed 200 m strip that isn't in OpenStreetMap"
+  "run:15": "Steinermandl II isn't in OpenStreetMap"
+  "run:16": "Kids Cross Jochtal isn't in OpenStreetMap"
+  "run:30": "Wastl Huber II isn't in OpenStreetMap"
+  "lift:206": "Mitterwiese isn't in OpenStreetMap"
