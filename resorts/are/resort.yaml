@@ -1,0 +1,28 @@
+id: are
+name: Åre
+country: SE
+timezone: Europe/Stockholm
+website: https://www.skistar.com/en/ski-destinations/are/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.847, 63.375, 13.197, 63.45]
+center: [13.022, 63.412]
+zoom: 10.7
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Åre By, Högzon, Björnen and Duved / Tegefjäll.
+ski_areas:
+  - relation/17228758
+# The lists on https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/, one per area.
+status_sources:
+  - key: are-by
+    name: SkiStar (Åre By)
+    url: https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/are-by/SimpleView/
+  - key: are-hogzon
+    name: SkiStar (Högzon)
+    url: https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/are-hogzon/SimpleView/
+  - key: are-bjornen
+    name: SkiStar (Björnen)
+    url: https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/are-bjornen/SimpleView/
+  - key: duved
+    name: SkiStar (Duved)
+    url: https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/duved/SimpleView/
+matching_last_verified: 2026-12-25
