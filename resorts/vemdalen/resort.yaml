@@ -1,0 +1,25 @@
+id: vemdalen
+name: Vemdalen
+country: SE
+timezone: Europe/Stockholm
+website: https://www.skistar.com/en/ski-destinations/vemdalen/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [13.92, 62.404, 14.194, 62.517]
+center: [14.057, 62.46]
+zoom: 10.7
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Vemdalsskalet, Björnrike and Klövsjö / Storhogna.
+ski_areas:
+  - relation/23138311
+# The lists on https://www.skistar.com/en/ski-destinations/vemdalen/winter-in-vemdalen/weather-and-slopes/, one per area.
+status_sources:
+  - key: vemdalsskalet
+    name: SkiStar (Vemdalsskalet)
+    url: https://www.skistar.com/en/ski-destinations/vemdalen/winter-in-vemdalen/weather-and-slopes/vemdalsskalet/SimpleView/
+  - key: bjornrike
+    name: SkiStar (Björnrike)
+    url: https://www.skistar.com/en/ski-destinations/vemdalen/winter-in-vemdalen/weather-and-slopes/bjornrike/SimpleView/
+  - key: klovsjo
+    name: SkiStar (Klövsjö)
+    url: https://www.skistar.com/en/ski-destinations/vemdalen/winter-in-vemdalen/weather-and-slopes/klovsjo/SimpleView/
+matching_last_verified: 2026-12-25
