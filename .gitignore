@@ -10,6 +10,8 @@ app/public/status/
 test-results/
 playwright-report/
 *.tsbuildinfo
+# This machine's factory tasks and settings (the instructions are in factory/)
+.factory/
 # Cloudflare Worker local state and secrets
 .wrangler/
 .dev.vars
