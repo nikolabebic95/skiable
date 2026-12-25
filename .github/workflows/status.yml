@@ -66,15 +66,17 @@ jobs:
           echo "Site data: ${{ steps.data.outputs.cache-matched-key }}" >> "$GITHUB_STEP_SUMMARY"
           jq -r '"| Resort | Status | Runs open | Lifts open | Matched runs / lifts |", "|---|---|---|---|---|", (.resorts[] | "| \(.resort) | \(if .ok then "ok" else "FAILED: " + (.error // "") end) | \(.counts.runs.open)/\(.counts.runs.total) | \(.counts.lifts.open)/\(.counts.lifts.total) | \(.counts.runs.matched) / \(.counts.lifts.matched) |")' app/public/status/index.json >> "$GITHUB_STEP_SUMMARY"
 
-      # Raw responses, normalized items and match report of this run, for debugging later.
+      # Raw responses, normalized items and match report of this run, for debugging later. Anyone can download
+      # this, and some websites echo request headers in their pages, so a status request must never carry a secret.
       - name: Upload run artifacts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: status-run-${{ github.run_id }}-${{ github.run_attempt }}
           path: .runs/
+          include-hidden-files: true # .runs/ itself counts as hidden
           retention-days: 14
-          if-no-files-found: ignore
+          if-no-files-found: warn
 
       - run: npm run build
 
