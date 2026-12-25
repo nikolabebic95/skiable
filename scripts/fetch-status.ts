@@ -19,7 +19,7 @@ import type { HoursPeriod, RawResponses, ResortConfig, ResortStatus, SourceItem,
 import { isMain } from './lib/cli.ts';
 import { loadFixtures } from './lib/fixtures.ts';
 import { loadSchedule, localDate, scheduledItems, withSchedule } from './lib/schedule.ts';
-import { applyItemHours, derivedHours, hoursOn } from './lib/hours.ts';
+import { applyItemHours, derivedHours, hoursOn, sourceTime } from './lib/hours.ts';
 
 export function loadMapFeatures(id: string): MapFeature[] {
   const out: MapFeature[] = [];
@@ -111,15 +111,6 @@ const HOUR_MS = 3_600_000;
 const OLD_STATUS_MS = 3 * HOUR_MS;
 /** Some sources only change their time when a run or lift does, which can take over a day (Kronplatz: 27 h). */
 const FROZEN_SOURCE_MS = 48 * HOUR_MS;
-
-/** A source's own update time in ms; one without an offset is in the resort's timezone. NaN when it isn't a time. */
-export function sourceTime(time: string, timeZone: string): number {
-  if (/(Z|[+-]\d{2}:\d{2})$/.test(time)) return Date.parse(time);
-  const asUtc = Date.parse(`${time}Z`);
-  if (Number.isNaN(asUtc)) return NaN;
-  const offset = Date.parse(`${new Date(asUtc).toLocaleString('sv-SE', { timeZone }).replace(' ', 'T')}Z`) - Math.floor(asUtc / 1000) * 1000;
-  return asUtc - offset;
-}
 
 /** Why someone should look at this resort, if they should: its status is old, or its source seems frozen. */
 export function attention(status: ResortStatus, sourceUpdatedAt: number | undefined, now: number): string | undefined {

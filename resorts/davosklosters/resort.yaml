@@ -1,0 +1,26 @@
+id: davosklosters
+name: Davos Klosters
+country: CH
+timezone: Europe/Zurich
+website: https://www.davosklostersmountains.ch
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [9.75, 46.72, 9.95, 46.94]
+center: [9.84, 46.82]
+zoom: 11
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily. Four mountains, one operator, one
+# status page: Parsenn, Jakobshorn, Rinerhorn, Madrisa.
+ski_areas:
+  - relation/5974629
+  - relation/9326272
+  - relation/9062014
+  - relation/9326271
+# "Current Operational Information": lifts and slopes are two tabs of one page, each rendered by the server on request.
+# The page has no time of update.
+status_sources:
+  - key: lifts
+    name: Davos Klosters Mountains – Lifts
+    url: https://www.davosklostersmountains.ch/en/mountains/winter/live-info/current-operating-infos?active=facilities
+  - key: slopes
+    name: Davos Klosters Mountains – Slopes
+    url: https://www.davosklostersmountains.ch/en/mountains/winter/live-info/current-operating-infos?active=slopes
+matching_last_verified: 2026-12-25

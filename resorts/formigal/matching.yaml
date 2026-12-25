@@ -1,0 +1,87 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly: Formigal and Panticosa are separate
+# mountains with some names in common. The sectors "Sabocos" and "Petrosos" are Panticosa, the rest is Formigal.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- formigal <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-25.
+match:
+  # Panticosa's Stadium; Formigal's is "Estadium".
+  "run:Stadium": [way/27264678, way/1581879071, way/397345995]
+  "run:Estadium": [way/27162394]
+  # One run each in the report, three numbered variants beside the lift of the same name in OpenStreetMap.
+  "run:O'fonil": [way/27263673, way/27263674, way/27263616]
+  "run:Ibón": [way/27263679, way/259234311, way/259234312]
+  "run:Peñablanca": [way/809244343]
+  "run:Bosque": [way/32681494]
+  "run:El Furco": [way/27162393]
+  "run:Las Fuentes": [way/99859128]
+  "run:Pista del Agua": [way/405475150]
+  "run:Tobogán Huegas": [way/196108846]
+  "run:Las Saleras": [way/809244345]
+  "run:La Mina": [way/28489239]
+  "run:Las Hayas": [way/809319706]
+  "run:Ministerio": [way/809244346] # "Ministirio"
+  "run:La Cueva": [way/809319708]
+  "run:Las Corbas": [way/809319710] # "Corvas"
+  # OpenStreetMap joins these where they share a stretch, so by name each would also take the other's ways, and a closed
+  # run would show open when the other is.
+  "run:El Solano": [way/27163135]
+  "run:El Garmet": [way/32515243]
+  "run:La Glera": [way/808515605, way/28458848]
+  "run:Culivillas": [way/539829743, way/539830544]
+  "run:Las Arroyetas": [way/807301773]
+  "run:Lanuza": [way/1032071286]
+  "run:Tubo Lanuza": [way/32693123]
+  "run:Las Masacuas": [way/809319699]
+  "lift:Panticosa": [way/23494302]
+  # The carpets at the top of the Panticosa gondola.
+  "lift:Yanel": [way/27264909]
+  "lift:Alimoche": [way/259656492]
+  "lift:Telecabina": [way/259234319]
+  "lift:Selva Verde": [way/259234317]
+  "lift:Chiquitines": [way/259234320]
+  "lift:Sextas": [way/32515160]
+  "lift:Cubilares": [way/32514271]
+  "lift:La Mina": [way/259924675]
+ignore:
+  "run:Peña Blanca": "Panticosa's red Peña Blanca is not in OpenStreetMap; the one there is Formigal's blue Peñablanca"
+  "run:El Bosque": "Panticosa's El Bosque itinerary is not in OpenStreetMap; the one there is Formigal's red Bosque"
+  "run:Funny Track (Petrosos)": "Not in OpenStreetMap by name"
+  "run:Funny track (Izas - Sarrios)": "Not in OpenStreetMap by name"
+  "run:Snow Park Cantal Azul": "OpenStreetMap has one terrain park at Cantal; it isn't clear whether it's the blue or the red"
+  "run:Snow Park Cantal Roja": "See Snow Park Cantal Azul"
+  "run:Crono Slalom": "OpenStreetMap has a Vídeo Slalom near Cantal; it isn't clear that it's the same run"
+  "run:Tubo Sarrios": "Not in OpenStreetMap by name; Sarrios is the blue run"
+  "run:Garmo Negro": "Not in OpenStreetMap; the Garmo Negro there is a ski tour"
+  "run:Argualas": "Not in OpenStreetMap; the Vuelta Argualas there is a ski tour"
+  "lift:Snowy": "The report has it at Anayet, OpenStreetMap has a Cinta Snowy at Portalet and a carpet Skity at Anayet; it isn't clear which it is"
+  "lift:Peña Blanca": "A rope tow that is not in OpenStreetMap"
+  "run:Faceras": "Not in OpenStreetMap by name"
+  "run:Napazal": "Not in OpenStreetMap by name"
+  "run:Pista del Bolo": "Not in OpenStreetMap by name"
+  "run:Sabocos": "Not in OpenStreetMap by name"
+  "run:La Ripera": "Not in OpenStreetMap by name"
+  "run:Tendeñera": "Not in OpenStreetMap by name"
+  "run:Surferos": "Not in OpenStreetMap by name"
+  "run:Chiquitines": "Not in OpenStreetMap by name"
+  "run:Debutantes": "Not in OpenStreetMap by name"
+  "run:Debutantes II": "Not in OpenStreetMap by name"
+  "run:Edelweiss": "Not in OpenStreetMap by name"
+  "run:Petrosos": "Not in OpenStreetMap by name"
+  "run:Pala del Pino": "Not in OpenStreetMap by name"
+  "run:Pala Fobas I": "Not in OpenStreetMap by name"
+  "run:Pala Fobas II": "Not in OpenStreetMap by name"
+  "run:Pala Petrosos": "Not in OpenStreetMap by name"
+  "run:Tozal": "Not in OpenStreetMap by name"
+  "run:Zorros": "Not in OpenStreetMap by name"
+  "run:La Travenosa": "Not in OpenStreetMap by name"
+  "run:Sextas": "Not in OpenStreetMap by name"
+  "run:Enlace Cantal": "Not in OpenStreetMap by name"
+  "run:Entrenamientos": "Not in OpenStreetMap by name"
+  "run:Pista de Enrique": "Not in OpenStreetMap by name"
+  "run:Las Lomas": "Not in OpenStreetMap by name"
+  "run:Tubo Crestas": "Not in OpenStreetMap by name"
+  "run:Debutantes Anayet": "Not in OpenStreetMap by name"
+  "run:El Enlace": "Not in OpenStreetMap by name"
+  "run:Snowy": "Not in OpenStreetMap by name"
+  "run:La Escollera": "Not in OpenStreetMap by name"
+  "run:Vacarizal": "Not in OpenStreetMap by name"
+  "run:El Ibon": "Not in OpenStreetMap by name"
