@@ -1,0 +1,33 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- ischgl <text>).
+# Where several items share a way, the app shows it open if any of them is open.
+# "41 R_32756" is one of several runs numbered 41, with its Intermaps id (see adapter.ts).
+# Verified against OpenSkiData 2026-12-24.
+match:
+  # Piste 1 is two items, above and below the Silvrettabahn middle station; OSM names its ways the same way. The toboggan
+  # run beside it ("Idalpe") shares some ways, which are left out here.
+  "run:1 R_32713": [way/1584727874, way/680975996, way/32346258, way/32346259, way/1382969327, way/1263508977, way/681566624, way/32346256, way/1461331136, way/681566635, way/1252993328]
+  "run:1 R_32714": [way/1263508971, way/748645545, way/1595517505, way/304252865, way/1250058559, way/1157589879, way/1162500297, way/1162500300, way/1263508967, way/681236934, way/680973779, way/1584727875, way/680766685, way/680973780, way/304252866, way/1250058558, way/1162500298, way/74350666, way/74350661, way/56001410]
+  # A piste and a ski route with the same number: the ski route is the one OSM tags freeride/backcountry.
+  "run:7a R_32791": [way/53186179, way/1250559969]
+  "run:7a R_32790": [way/142608374]
+  "run:40a R_32752": [way/31905228]
+  "run:40a R_32753": [way/1251985239]
+  "run:41 R_32756": [way/31905225, way/1382956342]
+  "run:41 R_32757": [way/441114767]
+  "run:42 R_32759": [way/259193846, way/681251367]
+  # Both ways with ref 34 are difficult, like this item; the other 34 is intermediate.
+  "run:34 R_32743": [way/32346674, way/32346675]
+  # way/30962244 has ref 72 but name 72a, and is intermediate like 72a (72 is difficult): 72a only.
+  "run:72": [way/1584865263, way/32345210]
+  "run:72a": [way/30962244]
+  # The practice slopes ("Übungspisten Mathon", "Übungspisten Samnaun Dorf - Musella" in German) run beside the lifts
+  # Übungslift Mathon and Musellalift.
+  "run:Mathon": [way/777171491]
+  "run:Musella": [way/480236698]
+ignore:
+  "run:13a": piste 13a ("Beginn Piste Eleven") isn't in OpenStreetMap; the ways at the top of 13 all have ref 13
+  "run:34 R_39464": the intermediate 34 from the Bodenalpbahn to Paznauner Thaya isn't in OpenStreetMap; both ways with ref 34 are difficult
+  "run:42 R_32758": the ski route 42 isn't in OpenStreetMap, only the piste 42
+  "run:62b": piste 62b isn't in OpenStreetMap (no run with ref or name 62b)
+  "lift:N7": the 30 m conveyor at Alp Trida isn't in OpenStreetMap
