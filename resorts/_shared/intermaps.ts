@@ -52,6 +52,11 @@ export interface IntermapsOptions {
   sector?: (kind: ItemKind, number: string | undefined, title: string) => string | undefined;
   /** For feeds that list a run once per segment: items with the same title become one, open when any of them is. */
   mergeSegments?: boolean;
+  /**
+   * For feeds where several runs share a number but not a status (a piste and a ski route both called 41): each gets its
+   * feed id added ("41 R_32756"), so none is matched by number and matching.yaml says which is which.
+   */
+  splitRepeats?: boolean;
 }
 
 export const NON_SKI = /toboggan|rodel|sledding|coaster|cross-country|ski trails|loipe|hiking|winterwander|touring|fun park|snow ?park/i;
@@ -119,8 +124,21 @@ function mergeSegments(items: SourceItem[]): SourceItem[] {
   return [...byTitle.values()];
 }
 
+/** The run numbers that more than one of these items has. */
+function repeatedNumbers(items: SourceItem[]): Set<string> {
+  const seen = new Set<string>();
+  const repeated = new Set<string>();
+  for (const { kind, source_id } of items) {
+    if (kind !== 'run' || !source_id) continue;
+    if (seen.has(source_id)) repeated.add(source_id);
+    seen.add(source_id);
+  }
+  return repeated;
+}
+
 export function parseFeed(feed: IntermapsFeed, resortId: string, options: IntermapsOptions = {}): SourceItem[] {
   const { runNumber = titleNumber, liftNumber, nonSki = NON_SKI, skip, cleanTitle = (t) => t, sector: sectorOf } = options;
+  const feedIds = new Map<SourceItem, string>();
   const items = collectItems(feed, resortId, (it, kind) => {
     const title = cleanTitle(collapseSpaces(it.popup?.title ?? '')).trim();
     if (!title || isNonSki(it, nonSki)) return undefined;
@@ -129,7 +147,7 @@ export function parseFeed(feed: IntermapsFeed, resortId: string, options: Interm
     if (skip?.(title, kind, status)) return undefined;
     const number = kind === 'run' ? runNumber(title, it) : liftNumber?.(title, it);
     const sector = sectorOf?.(kind, number, title);
-    return {
+    const item: SourceItem = {
       kind,
       source_name: title,
       ...(number ? { source_id: number } : {}),
@@ -137,7 +155,15 @@ export function parseFeed(feed: IntermapsFeed, resortId: string, options: Interm
       raw_status: raw,
       ...(sector ? { sector } : {}),
     };
+    if (it.id) feedIds.set(item, it.id);
+    return item;
   });
+  if (options.splitRepeats) {
+    const repeated = repeatedNumbers(items);
+    for (const item of items) {
+      if (item.kind === 'run' && item.source_id && repeated.has(item.source_id)) item.source_id += ` ${feedIds.get(item) ?? '?'}`;
+    }
+  }
   return options.mergeSegments ? mergeSegments(items) : items;
 }
 

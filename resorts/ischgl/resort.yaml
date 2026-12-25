@@ -1,0 +1,37 @@
+id: ischgl
+name: Silvretta Arena Ischgl/Samnaun
+country: AT
+timezone: Europe/Vienna
+website: https://www.ischgl.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [10.225, 46.91, 10.415, 47.025]
+center: [10.32, 46.975]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# One area across the border: Ischgl (Austria) and Samnaun with Alp Trida (Switzerland).
+ski_areas:
+  - relation/3508010
+# The Intermaps JSON behind the ski map on ischgl.com: every lift, piste and ski route on both sides of the border.
+# Same statuses as https://www.ischgl.com/en/winter/silvretta-arena/open-facilities, which leaves out L2, 21 and 80-41.
+status_sources:
+  - key: intermaps
+    name: Intermaps (Silvretta Arena)
+    url: https://winter.intermaps.com/silvretta_arena/data?lang=en
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Ischgl – Betriebszeiten Winter 2026/27
+    url: https://www.ischgl.com/de/winter/betriebszeiten-preise
+  periods:
+    - from: "2026-11-26"
+      to: "2027-03-27"
+      opens: "08:30"
+      closes: "16:00"
+      note: Silvretta-, Fimba- and Pardatschgratbahn, last ride down 17:00; most other lifts open 09:00, Samnaun's cable cars 08:15
+    - from: "2027-03-28"
+      to: "2027-05-02"
+      opens: "08:30"
+      closes: "16:30"
+      note: Silvretta-, Fimba- and Pardatschgratbahn, last ride down 17:30; most other lifts open 09:00, Samnaun's cable cars 08:15
