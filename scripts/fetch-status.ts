@@ -232,6 +232,9 @@ export async function fetchStatus(
       }
       // Resorts queue for their website, so the status is as old as its first request, not as the start of the run.
       fetchedAt = requestTimes.sort()[0] ?? fetchedAt;
+      // And no newer than the source itself says it is.
+      const updatedAt = adapter.updatedAt?.(raw, config).toISOString();
+      if (updatedAt && updatedAt < fetchedAt) fetchedAt = updatedAt;
       const schedule = loadSchedule(id);
       if (!config.status_sources.length && !schedule) throw new Error('no status_sources configured and no schedule.yaml');
       const items = schedule ? withSchedule(adapter.parse(raw, config), scheduledItems(schedule, new Date(fetchedAt))) : adapter.parse(raw, config);

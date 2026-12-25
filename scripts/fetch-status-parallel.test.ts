@@ -21,6 +21,8 @@ vi.mock('./lib/resorts.ts', async (original) => ({
         if (raw.main === 'garbage') throw new Error('cannot parse');
         return [{ kind: 'run', source_name: raw.main, status: 'open' }];
       },
+      // A page named after a time says it was updated then; the others are always up to date.
+      updatedAt: (raw: Record<string, string>) => new Date(Date.parse(raw.main.slice(1)) || Date.now() + 60_000),
     },
     overrides: {},
   }),
@@ -163,5 +165,12 @@ describe('fetching many resorts', () => {
     network();
     const [first, second] = await fetchStatus(resorts({ a: ['https://shared.test/a'], b: ['https://shared.test/b'] }));
     expect(Date.parse(second!.fetched_at)).toBeGreaterThan(Date.parse(first!.fetched_at));
+  });
+
+  it('dates a status by when its source was last updated, if that was before it was asked', async () => {
+    network();
+    const [stuck, ahead] = await fetchStatus(resorts({ a: ['https://a.test/2025-01-15T08:00:00Z'], b: ['https://b.test/now'] }));
+    expect(stuck!.fetched_at).toBe('2025-01-15T08:00:00.000Z');
+    expect(Date.parse(ahead!.fetched_at)).toBeLessThanOrEqual(Date.now());
   });
 });
