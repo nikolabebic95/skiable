@@ -1,0 +1,54 @@
+id: castle
+name: Castle Mountain
+country: CA
+timezone: America/Edmonton
+website: https://www.skicastle.ca
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-114.457, 49.283, -114.401, 49.335]
+center: [-114.429, 49.309]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/766056081 # Castle Mountain Resort
+# The official snow report. Lifts and trails are in its HTML.
+status_sources:
+  - key: official
+    name: Castle Mountain snow report (skicastle.ca)
+    url: https://www.skicastle.ca/snowreport/
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the snow report has them only as prose). Update each season.
+hours:
+  source:
+    name: Castle Mountain hours
+    url: https://www.skicastle.ca/hours/
+  periods:
+    - from: 2026-12-11
+      to: 2027-04-04
+      opens: "09:30"
+      closes: "16:00"
+    - from: 2026-12-25
+      to: 2026-12-25
+      opens: "11:00"
+      closes: "15:00"
+    # The two upper chairs; both closed on 25 December
+    - item: Tamarack (Red) Chair
+      from: 2026-12-11
+      to: 2026-12-24
+      opens: "10:00"
+      closes: "15:30"
+    - item: Tamarack (Red) Chair
+      from: 2026-12-26
+      to: 2027-04-04
+      opens: "10:00"
+      closes: "15:30"
+    - item: Stagecoach Express Chair
+      from: 2026-12-11
+      to: 2026-12-24
+      opens: "10:00"
+      closes: "15:30"
+    - item: Stagecoach Express Chair
+      from: 2026-12-26
+      to: 2027-04-04
+      opens: "10:00"
+      closes: "15:30"
