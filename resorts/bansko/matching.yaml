@@ -1,0 +1,26 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- bansko <text>).
+# The operator's map (banskoski.com/en/map, js/map.js) ties every drawn piste to a row of the status list. It agrees with
+# the piste numbers in OSM, but many OSM names are wrong ("Шилигарник 1" is on parts of runs 1, 4, 5 and 6), and that
+# list has two different 1s and 2s: a run and a ski road. Checked 2026-12-25.
+match:
+  "run:1": [way/28014350, way/28013485, way/945029794] # Kolarski: Kolarski lift to Shiligarnik, then to Banderishka Polyana
+  "run:2": [way/1357212485] # Banderitsa
+  "run:Ski road 1": [relation/12734496, way/1590029476, way/1149307771, way/28015241, way/28022048] # Banderishka Polyana to Bansko, with 1a
+  "run:Ski road 2": [way/28007931] # bottom of Mosta to Chalin Valog
+  "run:4": [way/28013767, way/28013760, way/28013768, way/28013764] # the map gives 4a the status of 4
+  "run:5": [way/28013758, way/28013754] # the map gives 5a the status of 5
+  "run:6": [way/28014761, way/28014775] # Todorka
+  "run:9": [way/28013759, way/28013487] # the map gives 9a the status of 9
+  "run:15": [way/28007937, way/911566851]
+  "run:Chalin Valog 1": [way/28015025, way/911566852, way/28015243] # 16
+  "lift:Cabin": [way/482075639, way/1518974603] # the gondola, one lift in two sections
+  "lift:Panitsa B": [way/942992805]
+  "lift:Plato": [way/207990828] # "Плато" is also in the OSM names of Shiligarnik and Mosta
+
+ignore:
+  "run:14": "Tsarna Mogila isn't in OpenStreetMap"
+  "lift:Tsarna Mogila": "isn't in OpenStreetMap"
+
+# No status in the source: way/28013766 (tagged 5a, the operator's link 10a), the beginner lifts Panica A, C and D,
+# Banderischka Polyana and Baby Drag.

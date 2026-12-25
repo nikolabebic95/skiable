@@ -1,0 +1,19 @@
+id: pamporovo
+name: Pamporovo & Mechi Chal
+country: BG
+timezone: Europe/Sofia
+website: https://pamporovo.me
+bbox: [24.635, 41.613, 24.71, 41.72]
+center: [24.672, 41.673]
+zoom: 12
+ski_areas:
+  - way/98508528
+  - way/144869848
+status_sources:
+  - key: lifts
+    name: Pamporovo – Lifts
+    url: https://pamporovo.me/en/winter/show/lifts
+  - key: slopes
+    name: Pamporovo – Slopes
+    url: https://pamporovo.me/en/winter/show/slopes
+matching_last_verified: 2026-12-25

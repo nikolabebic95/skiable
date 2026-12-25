@@ -1,0 +1,35 @@
+id: hochzillertal
+name: Hochzillertal-Hochfügen-Spieljoch
+country: AT
+timezone: Europe/Vienna
+website: https://www.hochzillertal.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.747, 47.24, 11.895, 47.344]
+center: [11.815, 47.29]
+zoom: 11.5
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Hochzillertal and Hochfügen are linked by piste. Spieljoch above Fügen isn't, but it is sold and listed together with them.
+ski_areas:
+  - relation/5675207
+  - way/585748317
+# The Intermaps JSON with all three areas. Hochzillertal and Hochfügen are also listed on
+# https://www.hochfuegenski.com/am-berg/live-aktuelles/geoeffnete-lifte-pisten/
+status_sources:
+  - key: intermaps
+    name: Intermaps (Hochzillertal, Hochfügen and Spieljoch)
+    url: https://winter.intermaps.com/hochzillertal/data?lang=en
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+# Hochfügen: https://www.hochfuegenski.com/am-berg/live-aktuelles/geoeffnete-lifte-pisten/
+# Spieljoch: https://www.spieljochbahn.at/service/betriebszeiten/
+hours:
+  source:
+    name: Hochzillertal – Lifte und Pisten Winter 2026/27
+    url: https://www.hochzillertal.com/skiregion/lifte-und-pisten
+  periods:
+    - from: "2026-12-05"
+      to: "2027-04-11"
+      opens: "07:30"
+      closes: "16:30"
+      note: Hochzillertal; Hochfügen 08:15–16:00, most of its lifts from 09:00; Spieljoch 08:30–16:30 until 29 March, last ride up 16:00

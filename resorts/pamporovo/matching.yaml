@@ -1,0 +1,53 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- pamporovo <text>).
+# The source has two areas, Pamporovo and Mechi Chal, which both number their runs from 1. The lifts are named by their
+# end points, which are too alike for name matching. Checked 2026-12-25.
+match:
+  "run:Yazovira - Small Wall": [way/98519449]
+  "run:Bypass Small Wall": [way/788295323] # 1a
+  "run:Stenata - The Wall": [way/98519436]
+  "run:Arch. Peter Petrov - European": [way/694499485]
+  "run:Snezhanka": [way/694499486] # 4
+  "run:Snezhanka 4A": [way/694499488]
+  "run:Malina": [way/694499490]
+  "run:Bypass Malina": [way/694499487, way/694499489] # 5a
+  "run:Ski route Pamporovo - Tourist": [way/98512792]
+  "run:Orlovetz": [way/98519372]
+  "run:Delyovo dere": [way/98519364, way/98512809] # 10, by the coordinates in the source; OSM has one name for 10 and 10a
+  "run:Ladies slalom": [way/303748576] # 10a, likewise
+  "run:Kartola": [way/98519400]
+  "run:Stoykite 1": [way/98519404] # 12
+  "run:Stoykite 2": [way/694499491, way/788295325] # 12a
+  # Mechi Chal
+  "run:Ski slope 1": [way/144829156]
+  "run:Bypass 1A": [way/146180086]
+  "run:Bypass 1B": [way/1040634329]
+  "run:Ski slope 2": [way/146180090]
+
+  "lift:Ski center 1 - Studenets": [way/98519363]
+  "lift:Studenets - Snezhanka peak": [way/98512784]
+  "lift:Malina - Studenets": [way/98512806]
+  "lift:Malina - Snezhanka peak": [way/98508786]
+  "lift:Stoykite - Snezhanka peak": [way/96532208]
+  "lift:Arch. Peter Petrov - Snezhanka peak": [way/303748573]
+  "lift:Drag lift - Yazovira": [way/303748574]
+  "lift:Drag lft - Stenata": [way/303748572] # sic
+  "lift:Mini drag - Snezhanka": [way/98512787] # the only small lift at the peak
+  "lift:Big transport trail - Malina": [way/1464368907] # Malina has two conveyors; this is the longer one
+  "lift:Small transport trail - Malina": [way/1464368908]
+  "lift:Lift Mechi chal (Chepelare)": [way/144829159]
+
+ignore:
+  "run:Snezhanka 6A": "not identifiable in OpenStreetMap"
+  "run:Snezhanka 6B": "not identifiable in OpenStreetMap"
+  "run:Snezhanka 13": "isn't in OpenStreetMap at the coordinates in the source"
+  "run:Perelik (South)": "isn't in OpenStreetMap"
+  "run:Smolyan Lakes": "isn't in OpenStreetMap"
+  "run:Snow Fun Park": "isn't in OpenStreetMap"
+  "run:Kids Ski Park Malina": "a children's area, not a piste"
+  "run:Kids Park Snezhanka": "a children's area, not a piste"
+  "lift:Smolyan lakes - Snezhanka peak": "isn't in OpenStreetMap"
+  "lift:Drag lift - Academic": "isn't in OpenStreetMap"
+  "lift:Mini drag - South": "isn't in OpenStreetMap"
+  "lift:Small transport trail - Studenetz": "isn't in OpenStreetMap"
+  "lift:Mini drag - Mechi chal": "isn't in OpenStreetMap"

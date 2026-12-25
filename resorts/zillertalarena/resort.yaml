@@ -1,0 +1,37 @@
+id: zillertalarena
+name: Zillertal Arena
+country: AT
+timezone: Europe/Vienna
+website: https://www.zillertalarena.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.885, 47.182, 12.175, 47.27]
+center: [12.03, 47.235]
+zoom: 11.3
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Zell, Gerlos, Königsleiten and Hochkrimml are linked by piste. Gerlosstein isn't, but the resort runs and lists it as one of its areas.
+ski_areas:
+  - way/539189765
+  - way/641650599
+# The Intermaps JSON behind the resort's own list of lifts and runs: https://www.zillertalarena.com/winter/skigebiet/lifte-pisten/
+status_sources:
+  - key: intermaps
+    name: Intermaps (Zillertal Arena)
+    url: https://winter.intermaps.com/zillertalarena/data?lang=en
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Zillertal Arena – Betriebszeiten Winter 2026/27
+    url: https://www.zillertalarena.com/winter/skigebiet/betriebszeiten/
+  periods:
+    - from: "2026-12-04"
+      to: "2026-12-24"
+      opens: "08:30"
+      closes: "16:30"
+      note: Karspitzbahn and Dorfbahn Gerlos close 16:00; Königsleiten and Hochkrimml 09:00–16:00; last ride up Rosenalmbahn and Isskogelbahn 16:00
+    - from: "2026-12-25"
+      to: "2027-04-11"
+      opens: "08:00"
+      closes: "16:30"
+      note: Rosenalmbahn; Gerlos opens 08:30; Karspitzbahn and Dorfbahn Gerlos close 16:00; Königsleiten and Hochkrimml 09:00–16:00; last ride up Rosenalmbahn and Isskogelbahn 16:00
