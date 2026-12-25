@@ -45,6 +45,12 @@ describe('matchItems', () => {
     expect(entries.map((e) => [e.match, e.osm_ids[0]])).toEqual([['name', 'way/1'], ['fuzzy', 'way/2']]);
   });
 
+  it('matches Japanese names by their characters, not just by the number in them', () => {
+    const features = [run(['way/1'], undefined, '第1ゲレンデ'), run(['way/2'], undefined, 'ダイヤモンドゲレンデ')];
+    const { entries } = matchItems('t', [item('run', '第1林間コース'), item('run', 'ダイヤモンドゲレンデ')], features, {});
+    expect(entries.map((e) => e.osm_ids)).toEqual([[], ['way/2']]);
+  });
+
   it('does not name-match items whose name the source repeats with different statuses', () => {
     const features = [run(['way/1'], undefined, 'Karaman greben')];
     const items = [item('run', 'Karaman greben', '7', 'open'), item('run', 'Karaman greben', '7z', 'closed')];
