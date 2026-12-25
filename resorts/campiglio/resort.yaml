@@ -1,0 +1,23 @@
+id: campiglio
+name: Madonna di Campiglio
+country: IT
+timezone: Europe/Rome
+website: https://www.ski.it
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [10.76, 46.158, 10.907, 46.324]
+center: [10.83, 46.24]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Campiglio, Folgarida-Marilleva and Pinzolo: linked by lift and shown together on the status pages.
+ski_areas:
+  - way/540714397
+  - way/540714398
+  - way/540714830
+status_sources:
+  - key: lifts
+    name: ski.it – Lift status
+    url: https://www.ski.it/en/info-live/lift-status
+  - key: slopes
+    name: ski.it – Slopes
+    url: https://www.ski.it/en/info-live/slopes
+matching_last_verified: 2026-12-25
