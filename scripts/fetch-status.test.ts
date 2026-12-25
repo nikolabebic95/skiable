@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { attention, carryForward, resortHours, sourceTime, withinInterval } from './fetch-status.ts';
+import { attention, carryForward, resortHours, sourceTime, undated, withinInterval } from './fetch-status.ts';
 import type { Hours, HoursPeriod, ResortConfig, ResortStatus, SourceItem, StatusAdapter } from './lib/types.ts';
 
 const zero = { total: 0, matched: 0, open: 0, closed: 0 };
@@ -29,13 +29,27 @@ describe('a failed status fetch', () => {
 describe('attention', () => {
   const hoursAfter = (h: number) => Date.parse('2025-01-15T08:00:00Z') + h * 3_600_000;
 
-  it('flags a status over 3 hours old, and a source that has not changed for 2 days', () => {
+  const changed = (h: number) => ({ ...status(true), source_updated_at: new Date(hoursAfter(h)).toISOString() });
+
+  it('flags a status over 3 hours old, and a source that has not changed for 2 days, with since when', () => {
     const now = hoursAfter(2);
-    expect(attention(status(true), undefined, now)).toBeUndefined();
-    expect(attention(status(true), undefined, hoursAfter(4))).toBe('last good status is 4 h old');
-    expect(attention(status(true), hoursAfter(-27), now)).toBeUndefined();
-    expect(attention(status(true), hoursAfter(-50), now)).toBe('source last updated 52 h ago, may be frozen');
-    expect(attention(status(false), undefined, now)).toBe('has no good status');
+    const since = status(true).fetched_at;
+    expect(attention(status(true), now)).toEqual({});
+    expect(attention({ ...status(true), failed_at: since }, now)).toEqual({});
+    expect(attention({ ...status(true), failed_at: since }, hoursAfter(4))).toEqual({ attention: expect.stringContaining('keeps failing, so the map shows an old status'), attention_since: since });
+    expect(attention(status(true), hoursAfter(4))).toEqual({ attention: expect.stringContaining('with old data'), attention_since: since });
+    expect(attention(changed(-27), now)).toEqual({});
+    expect(attention(changed(-50), now)).toEqual({ attention: expect.stringContaining('may be frozen'), attention_since: '2025-01-13T06:00:00.000Z' });
+    expect(attention({ ...status(false), failing_since: '2025-01-10T08:00:00Z' }, now)).toEqual({ attention: expect.stringContaining('no status to show'), attention_since: '2025-01-10T08:00:00Z' });
+  });
+
+  it('says when a frozen source would go unnoticed', () => {
+    const adapter: StatusAdapter = { parse: () => [] };
+    const dated: StatusAdapter = { ...adapter, sourceChangedAt: () => undefined };
+    expect(undated(adapter, status(true))).toContain("doesn't say when");
+    expect(undated(dated, status(true))).toContain("couldn't read");
+    expect(undated(dated, changed(0))).toBeUndefined();
+    expect(undated({ ...dated, undatedPart: 'the Swiss side' }, changed(0))).toBe('no update time for the Swiss side');
   });
 
   it("reads a source's time without an offset in the resort's timezone", () => {

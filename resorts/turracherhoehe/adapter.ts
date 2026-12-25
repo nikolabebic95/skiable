@@ -28,6 +28,7 @@ function dropDuplicateIds(items: SourceItem[]): SourceItem[] {
 }
 
 const adapter: StatusAdapter = {
+  ...feed,
   parse: (raw, config) => dropDuplicateIds(feed.parse(raw, config)),
 };
 

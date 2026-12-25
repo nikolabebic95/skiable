@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ResortStatus, StatusSourceConfig } from './lib/types.ts';
 
-const fake = vi.hoisted(() => ({ root: '', sources: {} as Record<string, Partial<StatusSourceConfig>[]> }));
+const fake = vi.hoisted(() => ({ root: '', sources: {} as Record<string, Partial<StatusSourceConfig>[]>, interval: undefined as number | undefined }));
 
 vi.mock('./lib/resorts.ts', async (original) => ({
   ...(await original<typeof import('./lib/resorts.ts')>()),
@@ -15,7 +15,7 @@ vi.mock('./lib/resorts.ts', async (original) => ({
     return join(fake.root, 'runs');
   },
   loadResort: async (id: string) => ({
-    config: { id, timezone: 'Europe/Vienna', status_sources: fake.sources[id] },
+    config: { id, timezone: 'Europe/Vienna', status_sources: fake.sources[id], min_interval_minutes: fake.interval },
     adapter: {
       parse: (raw: Record<string, string>) => {
         if (raw.main === 'garbage') throw new Error('cannot parse');
@@ -23,6 +23,7 @@ vi.mock('./lib/resorts.ts', async (original) => ({
       },
       // A page named after a time says it was updated then; the others are always up to date.
       updatedAt: (raw: Record<string, string>) => new Date(Date.parse(raw.main.slice(1)) || Date.now() + 60_000),
+      sourceChangedAt: (_raw: unknown, _config: unknown, lastModified: Record<string, string>) => lastModified.main,
     },
     overrides: {},
   }),
@@ -62,6 +63,7 @@ function network(answer: (url: URL) => Response | Promise<Response> = (url) => n
   return seen;
 }
 
+const NOTHING = 'no status to show: the website keeps failing';
 const statusFile = (id: string) => join(fake.root, 'public', 'status', `${id}.json`);
 const published = (id: string) => JSON.parse(readFileSync(statusFile(id), 'utf8')) as ResortStatus;
 let lines: string[];
@@ -69,6 +71,7 @@ let lines: string[];
 beforeEach(() => {
   fake.root = mkdtempSync(join(tmpdir(), 'skiable-'));
   fake.sources = {};
+  fake.interval = undefined;
   lines = [];
   vi.stubEnv('SKIABLE_PREVIOUS_URL', '');
   for (const level of ['log', 'warn', 'error'] as const) vi.spyOn(console, level).mockImplementation((s: string) => void lines.push(s));
@@ -144,10 +147,44 @@ describe('fetching many resorts', () => {
     const summary = await fetchStatus(ids, { retryPausesMs: [1, 1] });
     expect(summary.map((s) => [s.resort, s.ok])).toEqual([['down', false], ['busy', false], ['odd', false], ['corrupt', false], ['fine', true], ['next', false]]);
     expect(published('busy')).toMatchObject({ ...last, error: 'https://busy.test/: HTTP 503' });
-    expect(summary.map((s) => s.attention)).toEqual(['has no good status', expect.stringMatching(/^last good status is \d+ h old$/), ...Array(2).fill('has no good status'), undefined, 'has no good status']);
+    expect(summary.map((s) => s.attention)).toEqual([NOTHING, expect.stringContaining('shows an old status'), NOTHING, NOTHING, undefined, NOTHING]);
     expect(published('fine').items[0]).toMatchObject({ source_name: 'Some run', status: 'open' });
     const at = lines.findIndex((l) => l.startsWith('busy: FAILED'));
     expect(lines[at + 1]).toBe('busy: keeping last good status from 2025-01-15T08:00:00Z');
+  });
+
+  it('remembers since when a resort without a good status has been failing', async () => {
+    network(() => new Response('gone', { status: 404 }));
+    const ids = resorts({ a: ['https://a.test/'] });
+    const [first] = await fetchStatus(ids);
+    await new Promise((r) => setTimeout(r, 5));
+    const [second] = await fetchStatus(ids);
+    expect(second!.fetched_at > first!.fetched_at).toBe(true);
+    expect(second!.attention_since).toBe(first!.fetched_at);
+  });
+
+  it("tries again to read a failed resort's last good status from the deployed site", async () => {
+    vi.stubEnv('SKIABLE_PREVIOUS_URL', 'https://skiable.test');
+    let tries = 0;
+    network((url) => {
+      if (url.host === 'down.test') return new Response('gone', { status: 404 });
+      if (++tries < 3) return new Response('busy', { status: 503 });
+      return Response.json({ resort: 'a', ok: true, fetched_at: '2025-01-15T08:00:00Z', counts: {}, items: [], by_osm: {} });
+    });
+    await fetchStatus(resorts({ a: ['https://down.test/'] }), { retryPausesMs: [1, 1] });
+    expect(published('a')).toMatchObject({ ok: true, fetched_at: '2025-01-15T08:00:00Z', error: expect.stringContaining('404') });
+  });
+
+  it('keeps flagging a frozen source when its status is republished without fetching', async () => {
+    fake.interval = 30;
+    const ids = resorts({ a: ['https://a.test/'] });
+    mkdirSync(join(fake.root, 'public', 'status'), { recursive: true });
+    const last = { resort: 'a', ok: true, fetched_at: new Date().toISOString(), source_updated_at: '2025-01-15T08:00:00.000Z', counts: {}, items: [], by_osm: {} };
+    writeFileSync(statusFile('a'), JSON.stringify(last));
+    const seen = network();
+    const [summary] = await fetchStatus(ids);
+    expect(seen.urls).toEqual([]);
+    expect(summary).toMatchObject({ ok: true, attention: expect.stringContaining('may be frozen'), attention_since: last.source_updated_at });
   });
 
   it('stops fetching when the time is up and keeps the last good status', async () => {

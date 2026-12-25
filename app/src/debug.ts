@@ -1,16 +1,9 @@
-// Debug view: per-resort matched/unmatched counts and the unmatched source items, straight from
-// the published status/index.json and data/<id>/match-report.json.
-import type { ResortIndexEntry } from '../../scripts/lib/types.ts';
+// Debug view: the status health, then per-resort matched/unmatched counts and the unmatched source items, straight
+// from the published status/index.json and data/<id>/match-report.json.
+import type { ResortIndexEntry, StatusIndex } from '../../scripts/lib/types.ts';
 import { el, openSheet } from './ui.ts';
 import { ago } from './status-core.ts';
-
-interface IndexEntry {
-  resort: string;
-  ok: boolean;
-  fetched_at: string;
-  error?: string;
-  counts?: { runs: { total: number; matched: number; open: number; closed: number }; lifts: { total: number; matched: number; open: number; closed: number } };
-}
+import { renderHealth } from './health.ts';
 
 interface Report {
   generated_at: string;
@@ -31,8 +24,12 @@ async function get<T>(url: string): Promise<T | undefined> {
 }
 
 export async function showDebug(resorts: ResortIndexEntry[], root: string): Promise<void> {
-  openSheet('Debug', el('p', { class: 'muted' }, 'Loading…'));
-  const index = await get<{ resorts: IndexEntry[] }>(`${root}status/index.json`);
+  // Filled in as it loads: the health doesn't wait for the match reports, and a closed sheet stays closed.
+  const health = el('div', {}, el('p', { class: 'muted' }, 'Loading…'));
+  const matching = el('div', { class: 'matching' });
+  openSheet('Debug', health, matching);
+  const index = await get<StatusIndex>(`${root}status/index.json`);
+  health.replaceChildren(renderHealth(resorts, index));
   const reports = await Promise.all(resorts.map((r) => get<Report>(`${root}data/${r.id}/match-report.json`)));
   const sections = resorts.map((r, i) => {
     const s = index?.resorts.find((x) => x.resort === r.id);
@@ -75,5 +72,5 @@ export async function showDebug(resorts: ResortIndexEntry[], root: string): Prom
         : el('p', { class: 'muted' }, 'No match report published.'),
     );
   });
-  openSheet('Debug', ...sections);
+  matching.replaceChildren(el('h2', {}, 'Matching'), ...sections);
 }
