@@ -1,53 +1,14 @@
-import type { Hours, ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import type { Hours, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 import { parseTime, parseTimeRange } from '../../scripts/lib/hours.ts';
+import { collectItems, isNonSki, mapStatus, rawStatus, readFeed, type IntermapsItem } from '../_shared/intermaps.ts';
 
-// Source: the Intermaps JSON feed that also powers the official live page
-// https://www.saalbach.com/en/live-info/lifts-and-pistes. Shape (abridged):
-//   { lifts: [{ status, popup: { title: "B1 12er KOGEL I", subtitle, status } }],
-//     slopes: [{ status, popup: { title: "30", number, subtitle: "Slopes, Easy" } }],
-//     routes, pois, lookup, lastUpdate }
-// Only `lifts` and `slopes` are read; `routes` (winter hiking, toboggan, cross-country)
-// and `pois` (huts, rinks, ...) are ignored.
-//
-// Status mapping (Intermaps codes, case-insensitive):
-//   open                                   -> open
-//   closed, in_preparation, preparation,
-//   prepared_later, out_of_order, ...      -> closed (anything matching /clos|prep|out_of/)
-//   unknown, missing or any other code     -> unknown
+// Source: the Intermaps feed (see _shared/intermaps.ts) that also powers the official live page
+// https://www.saalbach.com/en/live-info/lifts-and-pistes. Its items are read here rather than by the shared parser:
+// lift titles are split into code and name ("B1 12er KOGEL I"), run titles are mostly just the number ("30"), and the
+// feed carries the lifts' hours.
 //
 // Lift hours: popup.info "opening-hours-from"/"-to" when present, else the winter part of the free-text
 // searchdesc ("Operating hours winter: 08.30 am - 04.15 pm, 04.15 pm last ascent ... summer: ...").
-
-interface IntermapsPopup {
-  'lynx-type'?: string;
-  title?: string;
-  number?: string | null;
-  subtitle?: string;
-  status?: string;
-  info?: { 'opening-hours-from'?: string; 'opening-hours-to'?: string };
-  searchdesc?: string;
-}
-
-interface IntermapsItem {
-  id?: string;
-  number?: string | null;
-  status?: string;
-  subtitle?: string;
-  searchdesc?: string;
-  popup?: IntermapsPopup;
-}
-
-interface IntermapsData {
-  lifts?: IntermapsItem[];
-  slopes?: IntermapsItem[];
-}
-
-export function mapStatus(raw: string | undefined): ItemStatus {
-  const s = (raw ?? '').trim().toLowerCase();
-  if (s === 'open') return 'open';
-  if (/clos|prep|out_of/.test(s)) return 'closed';
-  return 'unknown';
-}
 
 const NON_SKI = /toboggan|sledding|rodel|cross-country|langlauf|hiking|winterwander|\bice\b|eislauf/i;
 const RUN_NUMBER = /^\d{1,3}[a-z]?$/i;
@@ -87,10 +48,6 @@ function runSector(num: string | undefined): string | undefined {
   return undefined;
 }
 
-function rawStatus(it: IntermapsItem): string | undefined {
-  return it.status ?? it.popup?.status ?? undefined;
-}
-
 const TIME_TEXT = String.raw`\d{1,2}[.:]\d{2}(?:\s*[ap]\.?\s?m\.?)?`;
 const WINTER = /winter\s*:?\s*(.*?)(?=operat\w*\s+hours\s+summer|summer|$)/is;
 const LAST_ASCENT = new RegExp(`(${TIME_TEXT})\\s*last ascent|last ascent\\s*:?\\s*(${TIME_TEXT})`, 'i');
@@ -110,7 +67,7 @@ function liftHours(it: IntermapsItem): Hours | undefined {
 
 function parseLift(it: IntermapsItem): SourceItem | undefined {
   const title = it.popup?.title?.trim();
-  if (!title || NON_SKI.test(it.popup?.subtitle ?? it.subtitle ?? '')) return undefined;
+  if (!title || isNonSki(it, NON_SKI)) return undefined;
   const m = LIFT_CODE.exec(title);
   const code = m?.[1];
   const name = (m?.[2] ?? title).trim();
@@ -131,7 +88,7 @@ function parseRun(it: IntermapsItem): SourceItem | undefined {
   const title = it.popup?.title?.trim();
   if (!title) return undefined;
   if (it.popup?.['lynx-type'] && it.popup['lynx-type'] !== 'slope') return undefined;
-  if (NON_SKI.test(it.popup?.subtitle ?? it.subtitle ?? '')) return undefined;
+  if (isNonSki(it, NON_SKI)) return undefined;
   const candidates = [it.popup?.number, it.number, title].map((s) => s?.trim());
   // OSM refs have no leading zeros (the feed has e.g. "01").
   const num = candidates.find((s): s is string => !!s && RUN_NUMBER.test(s))?.replace(/^0+(?=\d)/, '');
@@ -148,25 +105,8 @@ function parseRun(it: IntermapsItem): SourceItem | undefined {
 }
 
 const adapter: StatusAdapter = {
-  parse(raw) {
-    const body = raw.intermaps;
-    if (!body) throw new Error('saalbach: missing "intermaps" response');
-    let data: IntermapsData;
-    try {
-      data = JSON.parse(body) as IntermapsData;
-    } catch (e) {
-      throw new Error(`saalbach: intermaps response is not JSON (${(e as Error).message})`);
-    }
-    if (!data || !Array.isArray(data.lifts) || !Array.isArray(data.slopes)) {
-      throw new Error('saalbach: intermaps JSON has no "lifts"/"slopes" arrays; feed format changed?');
-    }
-    const lifts = data.lifts.map(parseLift).filter((x): x is SourceItem => !!x);
-    const runs = data.slopes.map(parseRun).filter((x): x is SourceItem => !!x);
-    if (lifts.length === 0 || runs.length === 0) {
-      throw new Error(`saalbach: parsed ${lifts.length} lifts and ${runs.length} runs from intermaps; expected both > 0`);
-    }
-    return [...runs, ...lifts];
-  },
+  parse: (raw, config) =>
+    collectItems(readFeed(raw, 'intermaps', config.id), config.id, (it, kind) => (kind === 'lift' ? parseLift(it) : parseRun(it))),
 };
 
 export default adapter;
