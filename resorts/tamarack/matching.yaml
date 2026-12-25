@@ -1,0 +1,17 @@
+# Keys are <kind>:<source_name>, values are OSM way ids of runs/lifts in app/public/data/tamarack.
+match:
+  "lift:Mutton Buster Carpet": [way/257183858]
+  # OpenStreetMap also has an "Easy Way Down", but that's a run at the bottom of the Wildwood Express.
+  "run:Waltz (Easy Way Down)": [way/776095113, way/1472837062]
+  "run:Wildwood Way Blue": [way/1356799054] # the blue stretch at the top
+  "run:Wildwood Way Green": [way/1356799052, way/776095150] # the green rest of it
+  # One line for both halves. Its other way, way/776095132, is also part of an unnamed run to the Summit Express.
+  "run:Upper Enigma": [way/776095154]
+  "run:Lower Enigma": [way/776095154]
+ignore:
+  "run:Calle Ocho": "not in OpenStreetMap"
+  "run:En Fuego": "not in OpenStreetMap"
+  "run:Grand Finale": "not in OpenStreetMap"
+  "run:Lumberjack Land": "not in OpenStreetMap; it has Lumberjack Way, which the report lists separately"
+  "run:Mutton Buster": "not in OpenStreetMap, which only has the carpet of that name"
+  "run:Next Up": "not in OpenStreetMap"

@@ -1,0 +1,19 @@
+id: tamarack
+name: Tamarack Resort
+country: US
+timezone: America/Boise
+website: https://tamarackidaho.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-116.169, 44.662, -116.113, 44.703]
+center: [-116.141, 44.682]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1232164006 # Tamarack Resort
+# The official snow report. Lifts, with their hours, and trails are in its HTML.
+status_sources:
+  - key: official
+    name: Tamarack snow report (tamarackidaho.com)
+    url: https://tamarackidaho.com/the-mountain/snow-report
+    crawl_delay_seconds: 10 # robots.txt
+matching_last_verified: 2026-12-25
