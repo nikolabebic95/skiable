@@ -1,0 +1,65 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- zillertalarena <text>).
+# Where the feed uses a piste number twice, the key is "<number> <feed id>" (splitRepeats in adapter.ts).
+# Verified against OpenSkiData 2026-12-25.
+match:
+  # Königsleiten splits 51, 52, 53 and 53a into two items each. The map has the same numbers, so they are told
+  # apart by difficulty: the feed's black 51, easy 52, easy 53 and easy 53a go to the ways of that difficulty.
+  "run:51 R_45115": [way/139012573, way/139013934, way/139013937, way/1577242487, way/257170013, way/46766999, way/88723898, way/48240935, way/88816298, relation/13612728]
+  "run:51 R_48674": [way/1016677403, way/139012574]
+  "run:52 R_45118": [way/139012589, way/174584260, way/48646993, way/1137849619]
+  "run:52 R_51245": [way/1016655324, way/1016655328, way/1016655329, way/46766576, way/51110767, way/1577244184]
+  "run:53 R_45122": [way/140262030, way/304412828, way/46767001]
+  "run:53 R_45123": [way/1577242488, way/48646992, way/140262029, way/1577243184]
+  "run:53a R_45124": [way/139013938, way/1577243181]
+  "run:53a R_45125": [way/1260599652, way/46766998]
+  # The resort also lists an easy 54 and an easy 55, which the feed leaves out and which can have another status than the
+  # medium ones it has. The easy ways therefore stay without a status.
+  "run:54": [way/1577242486, way/139012575, way/1016677402, way/139012588]
+  "run:55": [way/1016657370, way/139012576, way/1016657369, way/334827496]
+  # Zell has two 18s with the same title; the feed's difficulty (easy, medium) tells them apart.
+  "run:18 R_45162": [way/1016734480, way/1016734481, way/106413553]
+  "run:18 R_45218": [way/1016734479, way/846964838]
+  # Numbers 2 and 10 are also tagged on short pieces far away (Larmach, Plattenkogel), which aren't these runs.
+  "run:2": [way/138971770]
+  "run:10": [way/1344668946, way/376933941, way/1344780444, way/558399829]
+  # Named differently on the map.
+  "run:Kinderland Arena Center": [way/139297312]
+  "run:Skiwege gesamt Gerlosplatte": [way/1259204618]
+  "run:Funty-Piste": [way/1163865439, way/1408556408, way/1408556409, way/1408555670, way/1408555980, way/1408555979, way/1408555671, way/1408553920, way/1408553919, way/1163865440, way/1408553923, way/1408553922, way/558399857, way/1408553925, way/1408428283, way/1408427740, way/558399858]
+  # The feed prefixes seat counts ("6er", "8er") and adds "X-Press"; OSM uses other forms of the same names.
+  "lift:Dorfbahn 1": [way/1495273384]
+  "lift:Dorfbahn 2": [way/48240933]
+  "lift:Gipfelbahn": [way/46766447]
+  "lift:Märchenwald I": [way/138964869]
+  "lift:Märchenwald II": [way/124679409]
+  "lift:Eberharterlift": [way/88513134]
+  "lift:6er Ebenfeld X-Press": [way/46766440]
+  "lift:6er Krummbach X-Press": [way/46766438]
+  "lift:6er Moseltret-X-Press": [way/46766445]
+  "lift:6er Fussalm X-Press": [way/46766444]
+  "lift:Falschbachbahn": [way/46766443]
+  "lift:6er Karspitz X-Press": [way/29149340]
+  "lift:6er Hanser X-Press": [way/29149587]
+  "lift:6er Kreuzjoch X-Press": [way/29149586]
+  "lift:6er Kreuzwiesn-X-Press": [way/43112920]
+  "lift:8er Sesselbahn Kapauns": [way/776227468]
+  "lift:10er Stuanmandl": [way/46766442]
+  "lift:6er Larmach": [way/46766448]
+  "lift:6er Mitterleger": [way/46766446]
+  "lift:2er Arbiskogel": [way/138971759]
+  "lift:2er Sonnalm": [way/138971755]
+  "lift:Filzsteinlift 1": [way/132105166]
+  "lift:Filzsteinlift 2": [way/138959928]
+  "lift:4er Filzsteinbahn Speedy": [way/25478842]
+  "lift:Duxer Tellerlift": [way/138959924]
+  # Beginner lifts without a name on the map, placed by position.
+  "lift:Kinderland Gerlos": [way/344388795, way/344889632]
+  "lift:Babylift Rosenalm": [way/1016734460, way/344386575, way/1016734459]
+  "lift:Babylift Gerlosstein": [way/344895857, way/956559545]
+  "lift:Förderbahnd Duxeralm": [way/991919362]
+ignore:
+  "run:Gerlos Übungswiese (Haberl)": the practice meadow isn't on the map; the similar name there is the link run 31b
+  "run:Skiroute Kreuzwiese": no run on the map has this name; an unnamed 3.6 km track near the Kreuzwiesen lift may be it, but nothing confirms it
+  "run:Zell am Ziller - Umfahrung Karspitzbahn": two unnamed easy runs near the Karspitzbahn fit equally well
+  "lift:Almhoflift": not on the map; an unnamed drag lift near Haberl may be it, but nothing confirms it

@@ -1,0 +1,108 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- hochzillertal <text>).
+# Hochzillertal, Hochfügen and the Spieljoch each number their runs from 1, so nearly every number repeats and the
+# key is "<number> <feed id>" (splitRepeats in adapter.ts). The map has the same numbers: each item takes the ways
+# with its number in its own area, and where one area uses a number twice, those of its own difficulty.
+# Verified against OpenSkiData 2026-12-25.
+match:
+  # --- Hochzillertal (east) ---
+  "run:1 R_23244": [way/30326642, way/563462048, way/1145433934, way/50287098, way/563462049]
+  "run:1 R_23245": [way/30286460, way/563462047, way/327055983, way/149583416]
+  "run:2 R_23311": [way/749853106]
+  "run:3 R_23246": [way/1481678521, way/1481678523, way/30123898, way/31269052]
+  "run:3 R_23247": [way/30286278]
+  "run:3 R_23263": [way/30286327]
+  "run:4 R_23248": [way/52519672, way/563467861]
+  "run:5 R_23249": [way/30285827, way/30285674, way/1145433725, way/149585348, way/777324297, way/777324298]
+  "run:5 R_23264": [way/31896252, way/30284994, way/30284981, way/30284988, way/1145433724, way/30285573]
+  "run:6 R_23250": [way/30285473, way/580569362, way/30284878, way/660926941, way/52246691, way/1145433713, way/1145433654]
+  "run:6 R_23261": [way/1052013664, way/1145433716]
+  "run:6 R_23296": [way/1145433715, way/1145433714, way/259221229]
+  "run:7 R_23251": [way/327085513, way/327085512, way/327085511, way/1145433718, way/30284657, way/1145433717, way/1145433719]
+  "run:7 R_23297": [way/30284767]
+  "run:7 R_23316": [way/1481678526]
+  "run:8 R_23252": [way/30123065]
+  "run:8 R_23286": [way/259221230, way/30123637]
+  "run:9 R_23253": [way/1111705642, way/30121304, way/1145433696]
+  # OSM calls both 10 and 11 "Rennstrecke"; the number decides.
+  "run:10 R_23254": [way/30121291, way/258364092]
+  "run:10 R_23298": [way/748405240]
+  "run:11 R_23255": [way/30122848]
+  "run:12 R_23256": [way/30123813, way/258512744]
+  "run:12 R_23257": [way/48094327]
+  "run:13 R_23258": [way/30123803]
+  "run:13 R_23259": [way/48093819]
+  "run:14 R_23260": [way/1145433651, way/30284980, way/327056583, way/30285032, way/1056721346, way/1145433807, way/1145433808, way/30285201, way/1145433813, way/1056721343, way/1056721344, way/156232998]
+  "run:16": [way/1145433665, way/1145433666]
+  "run:17 R_23285": [way/748405241]
+  "run:17 R_23317": [way/48630394]
+  "run:Z Zentralstation": [way/30285095, way/30285057, way/30286469, way/30123880, way/30123681]
+  # --- Hochfügen (west) ---
+  # Runs 1 and 2 share their last stretch; it shows the more open of the two.
+  "run:1 R_23413": [way/31001253, way/48092920, way/48092933, way/48092921]
+  "run:2 R_23414": [way/48092000, way/48092089, way/258512743, way/48092933, way/48092921]
+  "run:3 R_23415": [way/48092353]
+  "run:4 R_23416": [way/212324833]
+  "run:5 R_23417": [way/50286475, way/1481678527, way/1481678529, way/1145433778, way/1481678530]
+  "run:6 R_23418": [way/1145433624, way/48096980, way/1145433627, way/30959036]
+  "run:7 R_23419": [way/30960122]
+  "run:8 R_23420": [way/30960125, way/48088144, way/1145433635, way/210995300]
+  "run:9 R_23421": [way/30959708, way/48090204]
+  "run:9a": [way/30959707, way/48090114, way/210995077, way/766522291, way/48089552]
+  "run:10 R_23423": [way/30960123, way/1145433631, way/259355976, way/48096890, way/1466714708]
+  "run:11 R_23424": [way/48091649, way/1145433612, way/48090873, way/1466714716, way/1145433614, way/1466714718, way/48095348]
+  "run:12 R_23426": [way/259355975]
+  "run:13 R_23427": [way/48095212, way/1145433613, way/48091204, way/1466714717, way/1466714710, way/1466714719, way/1466714711, way/31893362, way/30960124]
+  "run:14 R_23428": [way/1466714720, way/1466714709, way/48091802]
+  # --- Spieljoch (north) ---
+  "run:1 R_23616": [way/376163741]
+  "run:1a R_23617": [way/376163740]
+  # The feed's 2.4 km ski path; the only number 1a on the map that runs to the Onkeljoch valley station.
+  "run:1a R_23645": [way/1387348456]
+  "run:2 R_23619": [way/376163737]
+  "run:3 R_23620": [way/376163744]
+  "run:4 R_23621": [way/376163738]
+  "run:5 R_23622": [way/376163739]
+  # --- Lifts: the feed prefixes types and seat counts ("SL", "DSL", "8er EUB"), or spells them differently ---
+  "lift:Schnee-Express": [way/26322055]
+  "lift:Wedelexpress": [way/26322057]
+  "lift:Öfelerbahn": [way/30123554]
+  "lift:Kristall- Express": [way/258364090]
+  "lift:Mizunbahn": [way/30121336]
+  "lift:Hirschbichllift I + II": [way/381123924]
+  # Zirbenlift II also has an item of its own, which matches by name.
+  "lift:Zirbenlift I + II": [way/30121350]
+  "lift:Übungslift-Telecorde I": [way/344382221]
+  "lift:Übungslift Telecorde II": [way/344382294]
+  "lift:Übungslift-Telecorde III": [way/344382338]
+  "lift:8er Jet Hochfügen": [way/31269057]
+  "lift:6er KSB Holzalm": [way/26322059]
+  "lift:8er EUB Zillertal Shuttle": [way/26322058]
+  "lift:DSL Pfaffenbühel": [way/31263294]
+  "lift:SL Pfaffenbühel III": [way/48087656]
+  "lift:SL Lamarklift I": [way/30959604]
+  "lift:SL Lamarklift II": [way/30959605]
+  "lift:SL Lamarklift IV": [way/30959709]
+  "lift:6er Sesselbahn Waidoffen": [way/30886471]
+  "lift:SL Achteralm": [way/30958624]
+  # The two carpets at the Lamark lifts; the feed's 175 m for I fits Lamark III, which leaves IIIa for II.
+  "lift:Förderband I": [way/766522289]
+  "lift:Förderband II": [way/30959607]
+  "lift:I Spieljochbahn": [way/89701444]
+  "lift:II Spieljochbahn": [way/89701446]
+  "lift:Onkeljochbahn": [way/89864113]
+  "lift:Arzjochbahn": [way/89864112]
+  "lift:Förderband Übungswiese Berg": [way/653817639]
+  # The two carpets of the ski school meadow in Fügen. Nothing tells them apart, so each shows the more open of the two.
+  "lift:Zauberteppich": [way/386749287, way/386749178]
+  "lift:Kinderskiwiese": [way/386749287, way/386749178]
+ignore:
+  "run:10a": a planned run ("10a Projekt"), not on the map
+  "run:8 R_23623": no Spieljoch run on the map has number 8 or is named as the Geols ski route
+  "run:1c": the training piste isn't on the map
+  "run:Übungspisten": the practice slopes aren't on the map as runs
+  "run:Übungspisten 1 + 2": the practice slopes aren't on the map as runs
+  "run:K2 Mindbender Canyon": a fun run that isn't on the map
+  "lift:Übungslift I": the practice lift isn't on the map
+  "lift:Übungslift II": the practice lift isn't on the map
+  "lift:Zauberteppich Marendalm": the carpet at the Marendalm isn't on the map
