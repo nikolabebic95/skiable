@@ -1,0 +1,89 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- aspen <text>).
+# Verified against OpenSkiData 2026-12-25: every match, automatic ones included, is on the mountain that lists the item.
+#
+# The resort reports some runs in stretches (Upper/Lower). Where OSM has one line for all of it, the stretches share that
+# line: the app shows it open if any of them is open, and lists the stretches in the run's sheet.
+#
+# The four mountains reuse names, and the matcher doesn't know mountains apart. An id pinned here is never also matched
+# automatically, so each pin below also keeps the other mountain's run of that name off it.
+#
+# Left unmatched on purpose, because OSM has nothing that is clearly the same thing:
+#   Snowmass: Coyote Hollow, Free Fall Glades, West Garrett, Burn Cliffs, Hang On Halvin's, Sunkiss Glades, Cabin Cut
+#     Off, Burnt Mountain Glades, Elk Camp Meadows, High Pass (Lower BD), Mousetrap, and all parks but Snowmass Park.
+#   Aspen Mountain: Hero's Chutes #1 and #2 (OSM only has the traverse to them), Beattie Way, Tower 7 Road, Gent's Flats.
+#   Aspen Highlands: Child's Play, Northwoods, Finale, Mac 6, Moment Catwalk, Hot Spot, A+, Fran's Love, GLE, Hot Ridge,
+#     Log Jam Gully, Snyder's Ridge, Mystery Gully, Thermal, Cakewalk, Shred It, Easy Street, El's Wood, Sashay, Turk's
+#     Delight; Jerome Park (OSM's plain "Jerome" is likely, but nothing confirms it).
+#   Buttermilk: Northeast Passage; Klaus' Way (an older run renamed in 2019, possibly OSM's "Tiehack Parkway", unconfirmed);
+#     and the parks Family Cross, Mini Pipe, Panda Park, Teaser Park and Tiehack Snow Cross.
+#   Lifts: the Treehouse, Bear Bottom and Meadows carpets and Buttermilk's Magic Carpet. OSM has unnamed carpets at
+#     Snowmass and Buttermilk, and a "Ski School Magic Carpet" at Buttermilk, but not which is which.
+match:
+  # Names used on more than one mountain
+  "run:Buckskin (Snowmass)": [way/1451781852]
+  "run:Buckskin (Buttermilk)": [way/99961336, way/1049113765]
+  "run:Ptarmigan (Snowmass)": [way/772798776]
+  "run:Ptarmigan (Buttermilk)": [way/99961334, way/1049113763]
+  "run:Blue Grouse": [way/1049113766] # Buttermilk
+  "run:Blue Grouse (Upper)": [way/556749570] # Snowmass
+  "run:Blue Grouse (Lower)": [way/1566844037] # continues the upper one; tagged as a park
+  "run:Mousetrap (Aspen Highlands)": [way/1460650123] # Snowmass's isn't in OSM
+  "run:No Name": [way/556749601] # Snowmass
+  "run:No Name Bowl": [way/1466107548] # Aspen Highlands, OSM "No Name (Highlands)"
+
+  # Snowmass
+  "run:A.M.F.": [way/772798777]
+  "run:Adam's Avenue (Upper)": [way/556749625]
+  "run:Adam's Avenue (Lower)": [way/556749617]
+  "run:Cabin": [way/1566844038, way/556749560] # the lower part is tagged as a park
+  "run:Hanging Vly Headwall": [way/1451781831] # OSM "Headwall", in Hanging Valley; not Funnel (Headwall)
+  "run:High Pass": [way/772798770] # the Cirque run; High Pass (Lower BD) is in Hanging Valley
+  "run:Powerline (Snowmass)": [way/1451783652] # OSM "Powerline Glades", also black and on the Big Burn
+  "run:Snowmass Park": [way/1566844032, way/1566844033, way/1566844034]
+  "run:West 1 & 2": [way/1451781829, way/1451781830]
+  "run:Wildcat (Upper)": [way/556749717] # not way/556749711, Wildcat (Lower)
+  "lift:Elk Camp Chairlift": [way/17117918]
+  "lift:Meadows Chairlift": [way/135480768]
+  "lift:Scooper Surface Lift": [way/258700714]
+  "lift:Sky Cab Gondola": [way/135480769]
+
+  # Aspen Mountain
+  "run:Buckhorn Cutoff": [way/1049271337, way/423507039] # OSM "Cutoff", ends on Buckhorn
+  "run:E=MSKI2 Glade": [way/1443980867]
+  "run:Gentleman's Ridge": [way/423526666, way/423966025]
+  "run:Jim's (expert)": [way/1228342186] # the upper, black half
+  "run:Jim's (intermediate)": [way/1228342184]
+  "run:Little Nell": [way/423700005, way/423700006, way/423700008]
+  "run:Northstar (Upper)": [way/423526657, way/1049271287]
+  "run:Northstar Steeps": [way/423526657, way/1049271287]
+  "run:One And Two Leaf": [way/423512824, way/1443980865, way/1049271330]
+  "run:Powerline (Aspen Mountain)": [way/1443980888, way/1443980869] # OSM "Powerline I" and "II"
+  "run:Pussyfoot Flats": [way/423523529]
+  "run:Pussyfoot Steeps": [way/423523529]
+  "run:Red's": [way/423510565]
+  "run:Roch Run (Upper)": [way/423694072, way/1049271342]
+  "run:Roch Run": [way/423694127]
+  "run:Roch Run (Lower)": [way/423698146]
+  "run:Sunrise/Sunset": [way/1049271292, way/423526687]
+  "lift:Silver Queen Gondola": [way/17117689]
+
+  # Aspen Highlands
+  "run:Ace's & 8\"s": [way/1049084933]
+  "run:Aerobie": [way/1049084953]
+  "run:Bear Hollow Road": [way/579412472] # shares two metres with South Fork
+  "run:South Fork": [way/1015108586]
+  "run:G-Zero": [way/1049084909]
+  "run:Grand Prix": [way/1080644837]
+  "run:Meadows": [way/772755559]
+  "run:Upper Meadows": [way/772755559]
+  "run:Oly Bowl Catwalk": [way/1049084957] # OSM "Olymic Bowl Exit": also black, and nearly flat
+  "run:Sepperator": [way/772755586]
+  "run:T-Lazy-7 Catwalk": [way/772755566]
+  "run:Thunderbowl": [way/1049084918, way/1049084910, way/1049084966, way/772755573]
+  "run:Troyer's": [way/1049084963]
+
+  # Buttermilk
+  "run:Alex's Alley (formerly Jacob's ladder)": [way/99961337]
+ignore:
+  "run:Willy's": Aspen Highlands' Willy's isn't in OSM; the one of that name is at Snowmass, which doesn't list it
