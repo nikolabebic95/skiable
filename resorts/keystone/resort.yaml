@@ -1,0 +1,18 @@
+id: keystone
+name: Keystone
+country: US
+timezone: America/Denver
+website: https://www.keystoneresort.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-105.97, 39.53, -105.9, 39.613]
+center: [-105.934, 39.572]
+zoom: 12.5
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/531000583 # Keystone
+# The official status page. The lift and trail list is JSON inside the HTML (FR.TerrainStatusFeed).
+status_sources:
+  - key: official
+    name: Keystone terrain & lift status (keystoneresort.com)
+    url: https://www.keystoneresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+matching_last_verified: 2026-12-25

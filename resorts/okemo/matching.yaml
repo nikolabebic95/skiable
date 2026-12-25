@@ -1,0 +1,19 @@
+# Checked against each run's area and difficulty in the feed and its line on the map.
+match:
+  "run:Kettle Brook Trail": [way/257647334]
+  "run:Ledgewood Trail": [way/257647878]
+  "run:Lower Mtn Road": [way/617397998, way/1089488596]
+  "run:Upper Mtn Road": [way/257538760, way/617397997]
+  # Terrain parks, which are only matched by hand
+  "run:Gordon's Garden": [way/1384191672]
+  "run:Halfpipe": [way/1089488618, way/1588464089]
+  "run:Progression Park": [way/1384190553]
+  "run:The Zone": [way/1384190677]
+  "run:Tree Tap": [way/1384187540]
+  "lift:Ski and Ride School Carpet": [way/1384193788]
+  "lift:Stargazer": [way/255728271]
+  "lift:Starlight": [way/255728270]
+
+ignore:
+  "run:Lower Sel's": "not in OpenStreetMap; Sel's Choice is another run in the feed"
+  "run:Tomahawk": "the terrain park isn't in OpenStreetMap; the Upper and Lower Tomahawk runs are listed separately"

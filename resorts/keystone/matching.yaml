@@ -1,0 +1,20 @@
+# Checked against each run's area and difficulty in the feed and its line on the map.
+match:
+  "run:Glades": [way/1515399851] # North Peak's; Dercum's Peru Glades is another one
+  "run:Go Devil - Lower": [way/185132629]
+  "run:Grays": [way/1257250268]
+  "run:I-70 Cross Course": [way/889064121] # in the A-51 terrain park
+  "run:Murphy's Mine": [way/1596481530]
+  "run:Two Sled Road": [way/185326820]
+  # One carpet on the map for the two side by side
+  "lift:Double Barrel 1": [way/258685061]
+  "lift:Double Barrel 2": [way/258685061]
+  "lift:Sun Kid": [way/258685059, way/258685060]
+
+ignore:
+  "run:Discovery": "not in OpenStreetMap by that name; its Learning Area next to the Discovery lift may be it, but nothing confirms that"
+  "run:H&H Mine": "not in OpenStreetMap; Lost Mine is another run in the feed"
+  "run:Tornado Alley": "not in OpenStreetMap; The Alley is another run in the feed"
+  "run:Lower Windows": "not in OpenStreetMap; it only has the hike up to the Windows"
+  "run:Black Forest": "not in OpenStreetMap"
+  "lift:Triangle": "not in OpenStreetMap"

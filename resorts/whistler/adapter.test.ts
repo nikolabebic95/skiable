@@ -58,7 +58,7 @@ describe('whistler adapter', () => {
 
   it('gives runs the hours of the lifts up the mountain, not of the gondola down to the village', () => {
     expect(lift('Excalibur Gondola - Lower')?.hours?.closes).toBe('17:30');
-    expect(adapter.hours!(raw)).toEqual([{ opens: '09:00', closes: '15:45' }]);
+    expect(adapter.hours(raw, config)).toEqual([{ opens: '09:00', closes: '15:45' }]);
   });
 
   it('throws on unrecognised input', () => {

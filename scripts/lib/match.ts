@@ -76,8 +76,8 @@ export function canonicalName(s: string): string {
     .join(' ');
 }
 
-/** Name parts that only say which stretch of a run or lift is meant: "GS - Lower" isn't every other "... - Lower". */
-const STRETCH = new Set(['upper', 'middle', 'mid', 'lower']);
+/** Name parts that only say which stretch or side of a run or lift is meant: "GS - Lower" isn't every other "... - Lower". */
+const STRETCH = new Set(['upper', 'middle', 'mid', 'lower', 'north', 'south', 'east', 'west']);
 
 const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', Ä: 'Ae', Ö: 'Oe', Ü: 'Ue' };
 
