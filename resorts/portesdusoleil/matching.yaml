@@ -1,0 +1,190 @@
+# Hand matching for items the automatic matcher (name > fuzzy name) can't place, or would place wrongly.
+# Keys: "<run|lift>:<feed id>" (see adapter.ts). Values: OpenStreetMap ids (npm run find -- portesdusoleil <text>).
+# The comment is the feed's name for the item. Where several items share a way, the app shows it open if any of them is.
+#
+# The villages reuse each other's names, so a link by name alone can be to a run in another valley. Every link, also the
+# automatic ones, was checked against where the item is drawn on the official map (converted to coordinates using 139
+# lifts with unmistakable names; typically within 200 m), its difficulty, and its number where it has one.
+# Below, ways shared with a run of another name are left out, except where the item would have no way of its own.
+# Verified against OpenSkiData 2026-12-25.
+match:
+  "lift:L_58664": [way/24916412] # STADE
+  "lift:L_58691": [way/29285752] # CUBORE AVORIAZ: Cuboré Morzine on the official list
+  "lift:L_58713": [way/53165460] # SUPER
+  "lift:L_58728": [way/8216510] # MOSSETTES
+  "lift:L_58770": [way/225288644, way/1590483500] # PRODAINS 3S
+  "lift:L_58774": [way/30353221] # CHAPELLE
+  "lift:L_58787": [way/24916937] # LES COMBES
+  "lift:L_58788": [way/1553224788] # STADE
+  "lift:L_58884": [way/677468931] # TAPIS DE PRÉ LA JOUX: OSM puts it just outside the ski area
+  "lift:L_58943": [way/325533218] # PORTES DU SOLEIL
+  "lift:L_58944": [way/1075520907] # CONCHE
+  "lift:L_59075": [way/32344730] # Chamossière
+  "lift:L_59076": [way/30626904] # la Charniaz
+  "lift:L_59077": [way/32310310] # Les Têtes
+  "lift:L_59109": [way/49511436] # CHERY
+  "lift:L_59114": [way/1582367206] # Pointe aux Gets: the detachable Pointe chairlift (979 m); OSM also still has the older La Pointe
+  "lift:L_59166": [way/30749534] # ROSTA EXPRESS
+  "lift:L_59205": [way/8215671] # 15 Mossettes
+  "lift:L_59263": [way/8215989] # 40 Morgins
+  "lift:L_59266": [way/327585052] # 42 Tapis Foilleuse: lift 42, which the official list calls Gourtet
+  "lift:L_59274": [way/332976755] # 51 Culet
+  "lift:L_59331": [way/32425248] # Pointe de Nyon
+  "lift:L_59333": [way/771016803] # Les Troncs
+  "lift:L_59335": [way/96366493] # Pointe de Nyon
+  "lift:L_59533": [way/31738075] # LA COMBE
+  "lift:L_59534": [way/31349047] # LE BAMBI
+  "lift:L_59535": [way/317444742] # LE DAHU
+  "lift:L_59536": [way/31349049] # LES PRES 1
+  "lift:L_59537": [way/31349048] # LES PRES 2
+  "lift:L_59559": [way/35881681] # BRAITAZ
+  "lift:L_66299": [way/151490329] # COVAGNY
+  "lift:L_66305": [way/316300475] # TAPIS DES LUTINS
+  "lift:L_67241": [way/151490332] # LE LAC
+  "lift:L_67390": [way/776556045] # LAC
+  "lift:L_67397": [way/378209423] # TETES
+  "lift:L_67434": [way/317021298] # LES ETANGS
+  "lift:L_74543": [way/383430774, way/315824149] # LES FOLLYS: OSM has two parallel tows, Follys 1 and 2
+  "run:R_58670": [way/420620995, way/827668557, way/1353207967, way/420887329, way/29286843, way/749926532, way/1582501423, way/32383017] # BLEUE D'ARARE
+  "run:R_58672": [way/1595395607, way/827671415, way/760269508, way/420887321, way/749926518, way/752910790, way/749926520, way/420887319] # LE CROT
+  "run:R_58677": [way/1354751471, way/749926522, way/749926526] # ARETE DES INTRETS
+  "run:R_58680": [way/787880622, way/30684523, way/749926525, way/749926521] # COUPE DU MONDE
+  "run:R_58685": [way/29286845] # ROUGE SURF
+  "run:R_58693": [way/1215489357, way/420887318, way/1215489356, way/749926534, way/1227051427, way/827705317] # ALLER CHAVANETTE
+  "run:R_58694": [way/30481274] # BLANCHOTS
+  "run:R_58696": [way/24916411] # FORNET
+  "run:R_58699": [way/30480941] # ALPAGES
+  "run:R_58700": [way/29287626, way/30482883, way/750097928, way/24900095] # LANCHES
+  "run:R_58710": [way/659765560, way/322645283, way/659765558, way/760269512, way/760269513, way/760269515, way/760269514] # MELEZES
+  "run:R_58742": [way/749945614, way/329029907] # LECHERETTE
+  "run:R_58743": [way/749945605] # ABRICOTINE
+  "run:R_58746": [way/1053580544, way/1053589806, way/328853700, way/325534151, way/328870501, way/325549571, way/1190828663, way/1162857628, way/1162857629, way/1162857631, way/1162857630, way/328870498] # COMBE A FLORET
+  "run:R_58749": [way/325530797, way/827705316] # LA CRETE
+  "run:R_58750": [way/420518194, way/440013121, way/440013122, way/327863778, way/1587786134, way/226051784, way/327863776, way/327863777, way/327863772, way/327863775, way/327863774] # PARCHETS
+  "run:R_58756": [way/1500298472, way/749945612, way/29283988] # VAUTNA
+  "run:R_58780": [way/545353050, way/422737345, way/503236757, way/503236758] # TETRAS
+  "run:R_58789": [way/30750444] # LE STADE DU LINGA
+  "run:R_58817": [way/49802643, way/24898724, way/49802654] # LA COMBE
+  "run:R_58819": [way/49802660] # OMBRIEUX
+  "run:R_58839": [way/31770802, way/45666719] # Conche
+  "run:R_58841": [way/45815043] # Itinéraire
+  "run:R_58886": [way/1554727973, way/1351036934, way/377219066, way/1554727971, way/377216348, way/377215154, way/1554727969, way/1554727970, way/1554727978, way/1554727976] # LA BELETTE
+  "run:R_58891": [way/1009745414, way/1009745416, way/1009745417] # LES BLATTINS
+  "run:R_58892": [way/1555037311, way/1555037317, way/1555037308, way/1555037316, way/1555037315] # LA CASSE-NOISETTE
+  "run:R_58893": [way/1554169336, way/1554169340, way/1554169337, way/1554169339, way/29288818] # LA PERDRIX BLANCHE
+  "run:R_58894": [way/377609038] # LES RENNES
+  "run:R_58895": [way/1555037310, way/1555037318, way/1554727980, way/1554233885] # LES ROCHASSONS
+  "run:R_58896": [way/1009745413, way/1554167590, way/1009745415] # PRÉ LA JOUX
+  "run:R_58968": [way/49058424, way/24898722, way/908013401, way/789215147] # CHANTERELLE: unnamed in OSM; matched by position, length and difficulty
+  "run:R_58969": [way/45726070] # CHERMEU
+  "run:R_58972": [way/49802659, way/1019585581] # LE LAC
+  "run:R_59020": [way/1476278855, way/49511441] # EPERVIER
+  "run:R_59022": [way/1475676879, way/53180785] # LIEVRE
+  "run:R_59023": [way/49511433, relation/20228679, way/1473536542] # MARMOTTE
+  "run:R_59032": [way/32312978, way/693010439, way/715411632, way/715411631, way/951813992, way/951813993, way/951813994] # Retour des Nants
+  "run:R_59034": [way/53181064, way/1475675684] # OURSON
+  "run:R_59069": [way/1475941242, way/1469844241, way/693056544] # BLEUET
+  "run:R_59070": [way/693011919, way/1422365980, way/1422365981, relation/20194724, way/96364602] # BRUYERE
+  "run:R_59074": [relation/20194741, way/1143789809, way/303636674, way/49511447, way/30686356, way/96364682, way/1489109364, way/1476283974, way/49511446] # GENTIANE
+  "run:R_59080": [way/32345050, way/1596227195] # Les Arbis
+  "run:R_59083": [way/32310289] # Les Choucas
+  "run:R_59084": [way/32344734, way/1159381665] # Les Creux
+  "run:R_59086": [way/1476281792, way/693056538] # ORCHIS
+  "run:R_59091": [way/693056545, way/1475942282, way/1475942281, way/1482903274] # CYCLAMEN
+  "run:R_59100": [way/30983287] # Corbeau
+  "run:R_59155": [way/1483305700, way/626396637, way/53183255] # SAUTENAILLES
+  "run:R_59156": [relation/20194749, way/32310281] # TULIPE
+  "run:R_59157": [way/32344727, way/49511445, relation/20194455] # VIOLETTE
+  "run:R_59170": [way/1081722238, way/53183214, way/259080839] # MELEZES
+  "run:R_59217": [way/49600976] # 3 Les Crosets
+  "run:R_59218": [way/29283981, way/8216356] # 4 Marcheuson
+  "run:R_59219": [way/32310247, way/30980423, way/8216337, way/503568760] # 5 Planachaux
+  "run:R_59220": [way/1352889221, way/8215527, way/274579769] # 6 Les Crosets
+  "run:R_59221": [way/29283980] # 7 Marcheuson
+  "run:R_59223": [way/32310263] # 9 Planachaux
+  "run:R_59224": [way/29287625, way/8215624, way/8216557, way/30350366, way/8215638, way/30350303, way/30350382, way/30350307] # 10a Ripaille
+  "run:R_59228": [way/908938562, way/908938563, way/8216458, way/274898290] # 14 Grand-Conche
+  "run:R_59230": [way/8215654, way/29144940, way/908938564] # 16 Grand-Conche
+  "run:R_59231": [way/274898287, way/274898288] # 17 Pauvre-Conche
+  "run:R_59232": [way/8215594] # 18 Pauvre-Conche
+  "run:R_59233": [way/49397550] # 20 Portes du Soleil
+  "run:R_59234": [way/8216223] # 21 Les Mossettes
+  "run:R_59240": [way/29283990] # 25 Abricotine
+  "run:R_59288": [way/49591066] # 51 Didier Défago
+  "run:R_59291": [way/24899605] # 28 Dronnaire
+  "run:R_59297": [way/49591064] # 35 Didier Défago
+  "run:R_59298": [way/8216161, way/908938561] # 36 L'Hermine: numbered 36 in OSM
+  "run:R_59299": [way/49444487] # 37 Aiguille des Champeys: unnamed in OSM; matched by position, length and difficulty
+  "run:R_59308": [way/8216018, way/8216049] # 45 Foilleuse: unnamed in OSM; matched by position, length and difficulty
+  "run:R_59310": [way/29289476, way/49802644] # 47 Corbeau
+  "run:R_59312": [way/29289474] # 48a Bochasses: unnamed in OSM; matched by position, length and difficulty
+  "run:R_59313": [way/29289475] # 49 Ecottis
+  "run:R_59327": [way/1596227194, way/303774885] # Le Tétras
+  "run:R_59340": [way/1143796348, way/303878906] # La Combe
+  "run:R_59342": [way/1143797353, way/303878900, way/945022529] # L'Aigle Rouge
+  "run:R_59344": [way/627563845, way/32345053, way/693053154] # Le Lièvre
+  "run:R_59370": [way/30962156, way/1136494484, way/1595342896] # Les Granges
+  "run:R_59372": [way/96366485, way/96366488] # Les Paquerages
+  "run:R_59407": [way/1595342303, way/286275369] # Hermine
+  "run:R_59415": [way/286275377] # Nabor
+  "run:R_59417": [way/96360481] # Le Stade
+  "run:R_59423": [way/1595342302, way/286275375, way/286275374, way/1449667741] # Piste B
+  "run:R_59540": [way/1081167907, way/376372736] # Bamby: unnamed in OSM; matched by position, length and difficulty
+  "run:R_59542": [way/1081167902, way/787517301] # Biche Haut: unnamed in OSM; matched by position, length and difficulty
+  "run:R_59548": [relation/5608417, way/31738086, way/376371971, way/31738079, way/376371973, way/1081167899] # Hermine
+  "run:R_59549": [way/31349263, way/1081167896] # Huski 1: OSM has Huski 1 and 2 as one run
+  "run:R_59550": [way/31349263, way/1081167896] # Huski 2: OSM has Huski 1 and 2 as one run
+  "run:R_59553": [way/1081167905, way/376346597, way/376346911, way/376346694, way/1059318013] # Ourson
+  "run:R_59562": [way/31770795] # Blanchot Haut
+  "run:R_59566": [way/383249676, way/398942314, way/383422564, way/168362149] # Marmotte
+  "run:R_66273": [way/316300493] # PETIT FREMOUX
+  "run:R_66279": [way/316300491] # LE LAC
+  "run:R_66281": [way/387311517] # RETOUR VILLAGE B
+  "run:R_67394": [way/389105300] # LES ETANGS
+  "run:R_67395": [way/1081722242] # LES FAVIERES BLEUE
+  "run:R_67396": [way/383430775, way/330357130] # LES FAVIERES VERTE
+  "run:R_67399": [way/904857549] # CHANTERELLES
+  "run:R_67418": [way/387079469] # GRAYDON ROUGE
+  "run:R_67421": [way/1556269862] # L'AIGLE
+  "run:R_67422": [way/386909522, way/386909532, way/386909534, way/386909533, way/288898197, way/386909523, way/386909529, way/386909526] # GRAND-SOUVROZ
+  "run:R_67425": [way/904857551] # LES LANCHES BLEUE
+  "run:R_67426": [way/904857552] # LES LANCHES ROUGE
+  "run:R_67427": [way/904857554] # LES LANCHES VERTE
+  "run:R_67428": [way/1081727821, way/1081727820] # LES TETES BLEUE
+  "run:R_67429": [way/318287425] # LES TETES ROUGE
+  "run:R_67437": [way/387076909] # ALPAGES
+ignore:
+  "lift:L_58830": rope tow Fil neige Mini Moilles isn't in OpenStreetMap
+  "lift:L_58831": carpet Plan de Croix isn't in OpenStreetMap
+  "lift:L_58879": ski lift Covagnys (Pré la Joux) isn't in OpenStreetMap; Petit Covagny there is the one at Abondance
+  "lift:L_59206": carpet at Planachaux isn't in OpenStreetMap, which has only the Babylift rope tow there
+  "lift:L_66304": rope tow Brion isn't in OpenStreetMap
+  "run:R_58751": Sapinette (Lindarets) isn't in OpenStreetMap
+  "run:R_58820": the easy Chermillon; OpenStreetMap has only the intermediate one (R_58992)
+  "run:R_58971": Le Boude isn't in OpenStreetMap
+  "run:R_58973": Maxime isn't in OpenStreetMap
+  "run:R_59073": Fougère isn't in OpenStreetMap
+  "run:R_59216": 2 Le Hameau isn't in OpenStreetMap, or only as an unnamed run
+  "run:R_59292": 29 Les Chapelles isn't in OpenStreetMap, or only as an unnamed run
+  "run:R_59293": 30a Gueilly isn't in OpenStreetMap, or only as an unnamed run
+  "run:R_59296": 34 Planaille isn't in OpenStreetMap, or only as an unnamed run
+  "run:R_59300": 38 Champeys isn't in OpenStreetMap, or only as an unnamed run
+  "run:R_59301": 39 Sépaya isn't in OpenStreetMap, or only as an unnamed run
+  "run:R_59302": 40 Pertuis isn't in OpenStreetMap, or only as an unnamed run
+  "run:R_59303": 41a Bochasses isn't in OpenStreetMap, or only as an unnamed run
+  "run:R_59304": 41b Bochasses par restaurant isn't in OpenStreetMap, or only as an unnamed run
+  "run:R_59305": 42 Foilleuse - Les Bochasses isn't in OpenStreetMap, or only as an unnamed run
+  "run:R_59306": 43 La Chaux isn't in OpenStreetMap, or only as an unnamed run
+  "run:R_59309": 46 Plan-Joyeux isn't in OpenStreetMap, or only as an unnamed run
+  "run:R_59380": Les Poireaux isn't in OpenStreetMap (only its two lifts are)
+  "run:R_59547": Dahu isn't in OpenStreetMap (only its lift is)
+  "run:R_59555": Renard at Saint-Jean-d'Aulps isn't in OpenStreetMap; the Renard there is at Morzine, 14 km away
+  "run:R_66277": La Chaux isn't in OpenStreetMap
+  "run:R_66280": Les Follys at Abondance isn't in OpenStreetMap; the Follys there is at Bellevaux
+  "run:R_67417": the easy Graydon is drawn 1.5 km from the easy Graydon in OpenStreetMap
+  "run:R_21077": boardercross, not drawn on the official map and not in OpenStreetMap
+  "run:R_59546": Cerf Intermédiaire isn't drawn on the official map, so it can't be told from the other Cerf runs
+  "run:R_59557": slalom course, not drawn on the official map and not in OpenStreetMap
+  "run:R_66271": Brion isn't drawn on the official map and isn't in OpenStreetMap
+  "run:R_66278": La Variante isn't drawn on the official map; the only La Variante in OpenStreetMap is outside this resort
+  "run:R_59578": freeride area Chamossière, not a run
