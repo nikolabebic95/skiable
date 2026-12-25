@@ -1,0 +1,13 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- lusia <text>).
+# Numbered items match OSM's ref; a number listed twice is keyed "<number> <name>". Checked by length, altitude,
+# difficulty and position against OpenSkiData / OSM 2026-12-25.
+match:
+  "run:6": [way/145007889] # only its own way
+  "run:9": [way/145007910] # only its own way
+  "run:7 Direttissima": [way/145007902] # hard; the other no. 7 is a snowpark
+ignore:
+  "run:6a": "Boardercross Lusia isn't in OpenStreetMap"
+  "run:6b": "Baby Boardercross isn't in OpenStreetMap"
+  "run:8 Cervo Fun Slope": "not in OpenStreetMap; no. 8 there is Lastè"
+  "run:7 Morea Snowpark": "a snowpark, not a run"

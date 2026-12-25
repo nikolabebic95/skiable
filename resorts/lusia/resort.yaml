@@ -1,0 +1,21 @@
+id: lusia
+name: Alpe Lusia / Bellamonte
+country: IT
+timezone: Europe/Rome
+website: https://www.alpelusia.it
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.65, 46.3, 11.73, 46.385]
+center: [11.695, 46.345]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - way/542227215 # Alpe Lusia, incl. Bellamonte / Castelir
+# Open Data Hub republishes Dolomiti Superski's lifts and slopes (see ../_shared/opendatahub-dss.ts); sector 67 of region 11 is Alpe
+# Lusia, sector 43 of region 8 is Bellamonte, the other side of the same ski area. No ski link to San Pellegrino, the
+# rest of region 11. alpelusia.it can be read too, but on 2026-12-25 it had runs 6-9 closed where Dolomiti Superski had
+# them open, and a third site agreed with neither, so it isn't clearly better.
+status_sources:
+  - key: dss
+    name: Open Data Hub – Dolomiti Superski lifts and slopes, Alpe Lusia and Bellamonte
+    url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?pagesize=500&source=dss&rawfilter=or(eq(Mapping.dss.skiresort_rid,%2767%27),eq(Mapping.dss.skiresort_rid,%2743%27))&fields=Id,IsOpen,Active,Number,Detail.en.Title,Detail.it.Title,Mapping.dss,OperationSchedule,_Meta.LastUpdate,SyncSourceInterface
+matching_last_verified: 2026-12-25

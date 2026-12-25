@@ -1,0 +1,20 @@
+id: gitschberg
+name: Gitschberg Jochtal
+country: IT
+timezone: Europe/Rome
+website: https://www.gitschberg-jochtal.com/en
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.58, 46.79, 11.7, 46.87]
+center: [11.64, 46.83]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - way/540697973 # Gitschberg Jochtal
+# Open Data Hub republishes Dolomiti Superski's lifts and slopes (see ../_shared/opendatahub-dss.ts); sector 70 of region 10,
+# a separate mountain from ../plose. gitschberg-jochtal.com's own list can be read too; all 42 items compared on 2026-12-25
+# agreed. Whether it shows changes sooner than Open Data Hub wasn't measured.
+status_sources:
+  - key: dss
+    name: Open Data Hub – Dolomiti Superski lifts and slopes, Gitschberg Jochtal
+    url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?pagesize=500&source=dss&rawfilter=eq(Mapping.dss.skiresort_rid,%2770%27)&fields=Id,IsOpen,Active,Number,Detail.en.Title,Detail.it.Title,Mapping.dss,OperationSchedule,_Meta.LastUpdate,SyncSourceInterface
+matching_last_verified: 2026-12-25

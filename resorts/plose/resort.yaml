@@ -1,0 +1,20 @@
+id: plose
+name: Plose (Brixen)
+country: IT
+timezone: Europe/Rome
+website: https://www.plose.org/en/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.58, 46.62, 11.79, 46.75]
+center: [11.715, 46.69]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - way/540700967 # Brixen Plose
+# Open Data Hub republishes Dolomiti Superski's lifts and slopes (see ../_shared/opendatahub-dss.ts); region 10 without
+# sector 70, Gitschberg Jochtal, a separate mountain in ../gitschberg. The small lifts at Feldthurns, Lüsen and Villnöß
+# belong to the same region. plose.org can be read too, but lists only the Plose itself.
+status_sources:
+  - key: dss
+    name: Open Data Hub – Dolomiti Superski lifts and slopes, Plose, Feldthurns, Lüsen and Villnöß
+    url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?pagesize=500&source=dss&rawfilter=and(eq(Mapping.dss.regionId,%2710%27),ne(Mapping.dss.skiresort_rid,%2770%27))&fields=Id,IsOpen,Active,Number,Detail.en.Title,Detail.it.Title,Mapping.dss,OperationSchedule,_Meta.LastUpdate,SyncSourceInterface
+matching_last_verified: 2026-12-25

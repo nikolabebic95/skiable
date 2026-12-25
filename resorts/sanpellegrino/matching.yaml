@@ -1,0 +1,27 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- sanpellegrino <text>).
+# Numbered items match OSM's ref; a number listed twice is keyed "<number> <name>". Checked by length, altitude,
+# difficulty and position against OpenSkiData / OSM 2026-12-25.
+match:
+  "run:66": [way/160039477] # only its own way
+  "run:58": [way/664516006] # only its own way
+  "run:60": [way/199276086] # only its own way
+  "run:57": [way/393653039] # only its own way
+  "run:33": [way/145005767] # OSM "Lago Cavia", ref 33
+  "run:44": [way/145005788, way/201014165] # only its own ways
+  "run:49a": [way/913618783, way/199276088] # only its own ways
+  "run:27": [way/145007897] # Plateau: only its own way
+  "run:25": [way/145007904, way/913601363] # Saline - Lago Cavia
+  "run:23": [way/199070684] # Laresei, medium; the easy Skiweg Laresei is no. 28
+  "run:31": [way/1011504751, way/199070679] # OSM "Raccordo Pradazzo - Zingari" and its continuation, tagged ref 31
+ignore:
+  "run:31a": "Raccordo Zingari - Lago Cavia isn't in OpenStreetMap; by name it took five other runs"
+  "run:54": "Gigante Funpark isn't in OpenStreetMap; no. 54 there is Variante Ciadin, another run"
+  "run:29a": "a 100 m beginners' slope that isn't in OpenStreetMap"
+  "run:29b": "Falcade Funpark isn't in OpenStreetMap"
+  "run:22": "Falcade X-Cross isn't in OpenStreetMap"
+  "run:48a": "Blanco Funslope isn't in OpenStreetMap"
+  "run:48b": "Blanco Funpark isn't in OpenStreetMap"
+  "run:61": "Ski Cross Monzoni isn't in OpenStreetMap"
+  "lift:Free Ski Shuttle Alpe Lusia-San Pellegrino": "a shuttle bus"
+  "lift:Connection Alpe Lusia-San Pellegrino": "a ski bus"

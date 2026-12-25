@@ -1,0 +1,18 @@
+id: sanmartino
+name: San Martino di Castrozza / Passo Rolle
+country: IT
+timezone: Europe/Rome
+website: https://www.sanmartino.com/en
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.74, 46.225, 11.845, 46.31]
+center: [11.79, 46.265]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - relation/7752047 # San Martino di Castrozza - Passo Rolle
+# Open Data Hub republishes Dolomiti Superski's lifts and slopes (see ../_shared/opendatahub-dss.ts); region 9 is San Martino.
+status_sources:
+  - key: dss
+    name: Open Data Hub – Dolomiti Superski lifts and slopes, San Martino di Castrozza / Passo Rolle
+    url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?pagesize=500&source=dss&rawfilter=eq(Mapping.dss.regionId,%279%27)&fields=Id,IsOpen,Active,Number,Detail.en.Title,Detail.it.Title,Mapping.dss,OperationSchedule,_Meta.LastUpdate,SyncSourceInterface
+matching_last_verified: 2026-12-25

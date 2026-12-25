@@ -1,0 +1,57 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- dreizinnen <text>).
+# Numbered items match OSM's ref; a number listed twice is keyed "<number> <name>". Checked by length, altitude,
+# difficulty and position against OpenSkiData / OSM 2026-12-25.
+# Most OSM names here start with the number ("7 - Bruggerleite") and have no ref, so the number can't match by itself.
+match:
+  "run:7": [way/539304871, way/245610100] # OSM "7 - Bruggerleite"
+  "run:7b": [way/539304867, way/539304868] # OSM "7b - Verbindung Bruggerleite"
+  "run:11 M. Elmo - Stiergarten": [way/938589207, way/938589206, way/238192362, way/1232000001, way/1232000002, way/54457362, way/231615113, way/231615102, way/231615111] # OSM "11 - Helm Sexten", down to the foot of lift 40 (its first ways are unnamed)
+  "run:11 Stiergarten - Sesto": [way/773742065, way/1231999987, way/777529468] # OSM "11 - Kristlerhang", from there to the Helmjet valley station
+  "run:11a": [way/54457361, way/773742064, way/539304866, way/777529479] # OSM "11a - Kristlerhang", without the 11 of the same name
+  "run:11c": [way/778025187] # OSM "11c - Hanhspieleck Sexten"
+  "run:12a": [way/778025210] # OSM "12a - Training Hahnspiel"
+  "run:13": [way/1231999982, way/1231999981, way/54237928, way/1231999983] # OSM "13 - Helm Vierschach"; only its last part has the ref
+  "run:13b": [way/245607056] # OSM "13b - Raut Vierschach"
+  "run:14": [way/778025185, way/1231999984] # OSM "14 - Mittelstation"; ref 14 is a ski tour at Plätzwiese
+  "run:16": [way/788241248, way/1232000003, way/245607059] # OSM "16 - Helm"
+  "run:18": [way/245607057, way/1231999980] # OSM "18 - Übungshang Raut"; the ref "18;19" is on the Skiweg Unesco
+  "run:19": [way/245597680] # OSM "19 - Haunold"; the ref "18;19" is on the Skiweg Unesco
+  "run:2": [way/775984730, way/1231999991] # OSM "2 - Marc Giradelli"
+  "run:21": [way/245597674] # OSM "21 - Untertal"; by name 21a took it too
+  "run:26": [way/245598089] # Trenker: the unnamed run along lift 26
+  "run:27": [way/245598090] # Rienz: the unnamed run along lift 27
+  "run:38": [way/245599360] # Sonnleiten: of the two unnamed runs along lift 38, the one its position is on
+  "run:38a": [way/245599361] # Sonnleiten: the other run along lift 38, 21 m from its position
+  "run:39": [way/245599362] # Kameriot: the unnamed run along lift 39
+  "run:4": [way/54239048] # OSM ref 4, without the Porzen variante it shares 15 m with
+  "run:5b": [way/54239051] # OSM ref 5b, without the Rotwandwiesen it shares 15 m with
+  "run:40": [way/776522171, way/1147609542, way/292474098] # OSM "Stiergarten - Orto del Toro"; by name both no. 11 took it too
+  "run:41a": [way/1147610935, way/1147610934] # OSM "Drei Zinnen 41a"
+  "run:41c": [way/773742066] # OSM "Moos-Sexten 41c"
+  "run:8": [way/245610098] # Waldheim I: of the two unnamed runs along lifts 8 and 9, the one its position is on
+  "run:9": [way/245610099] # Waldheim I/bis: the other one
+  "lift:11": [way/831281054] # OSM "Helmjet Sexten"
+  "lift:12": [way/54359830] # Hawaii: OSM "12 - Hahnspiel", same length and altitude
+  "lift:6": [way/123178974] # Heinrich Harrer: the unnamed drag lift between its two stations
+  "lift:8": [way/54458471] # the northern of the two parallel Waldheim lifts (OSM "Waldheim II")
+  "lift:9": [way/54458472] # the southern of the two parallel Waldheim lifts (OSM "Waldheim I")
+  "lift:51": [way/256502186] # Cenerentola: OSM "Campo Scuola", the same stations
+ignore:
+  "run:5a": "Trainingspiste Porzen isn't in OpenStreetMap"
+  "run:6a": "Heinrich Harrer isn't in OpenStreetMap; the run along lift 6 is no. 6 Moos"
+  "run:15a": "a second Uebungslift; OpenStreetMap has one run of that name, which goes to no. 15"
+  "run:15b": "Uebungslift II isn't in OpenStreetMap"
+  "run:16f": "Olperl Weg isn't in OpenStreetMap"
+  "run:16g": "Olperls Funslope isn't in OpenStreetMap"
+  "run:17": "Wiese, a 150 m practice slope, isn't in OpenStreetMap"
+  "run:20a": "Doris II isn't in OpenStreetMap; its one Doris run is no. 20"
+  "run:21a": "a training slope on the same hill as no. 21; not in OpenStreetMap"
+  "run:21b": "Kids Ski Cross isn't in OpenStreetMap"
+  "run:25": "Rienz Ski School isn't in OpenStreetMap"
+  "run:26a": "Trainingspiste Trenker can't be told apart from the short links beside no. 26"
+  "run:38b": "Crosspiste Sonnleiten isn't in OpenStreetMap"
+  "run:39a": "Crosspiste Kameriot isn't in OpenStreetMap"
+  "run:R1": "a toboggan run"
+  "run:R2": "a toboggan run"
+  "lift:17": "Wiese isn't in OpenStreetMap; the rope tow nearby is another lift (47 m, not 125 m)"

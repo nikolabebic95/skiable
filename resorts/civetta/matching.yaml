@@ -1,0 +1,22 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- civetta <text>).
+# Numbered items match OSM's ref; a number listed twice is keyed "<number> <name>". Checked by length, altitude,
+# difficulty and position against OpenSkiData / OSM 2026-12-25.
+match:
+  "run:Baby Cabinovia": [way/321290565] # by name; its position and length agree
+  "run:5": [way/923006240, way/321290539, way/923006239] # Campo Scuola Baby
+  "run:8": [way/43117267, way/1027464979, way/1486859904, way/923054897, way/38378150, way/88741169, way/447102258, way/931374522, way/931374525, way/921519307, way/117071047, way/1540210802] # OSM "Pian dei Sec"; two of its stretches have no ref
+  "run:23": [way/321290549, way/1394499090, way/923054901, way/677243160, way/43117271] # OSM "Fertazza", and "23 Fertazza" without a ref
+  "run:39 Cristelin 1": [way/76449322] # the upper one, along lift 33
+  "run:39 Cristelin 2": [way/52491235] # the lower one (1382-1608 m)
+  "run:47 Raccordo Casot": [way/49248797] # OSM ref 47, the same name
+  "lift:1": [way/43117187] # by its stations
+  "lift:3": [way/43117188] # by its stations
+  "lift:11": [way/43117222] # OSM "Seggiovia Pescul - Fertazza"
+  "lift:13": [way/43117221] # OSM "Seggiovia Fertazza"; by name it also took no. 11
+ignore:
+  "run:47 Raccordo Casot di Pecol-Lendina": "OpenStreetMap has one no. 47, the other Raccordo Casot"
+  "lift:Alleghe-Malga Ciapela": "13 km between two valleys: a connection by road, not a lift"
+  "lift:Malga Ciapela-Alleghe": "13 km between two valleys: a connection by road, not a lift"
+  "lift:Fedare-Pescul": "11 km between two valleys: a connection by road, not a lift"
+  "lift:Pescul-Fedare": "11 km between two valleys: a connection by road, not a lift"
