@@ -1,0 +1,83 @@
+# Checked against each run's area and difficulty in the feed and its line on the map.
+# Where OpenStreetMap has a way per stretch, the stretches are pinned from the top down by position and colour.
+# Where it has one line for several stretches, they share it, and it shows open if any of them is.
+match:
+  "run:Avanti - Upper": [way/97562613]
+  "run:Avanti - Middle": [way/190609322]
+  "run:Berries - Upper": [way/190609324]
+  "run:Berries - Lower": [way/191683832]
+  # Blue, green, blue, green from the top, as in the feed
+  "run:Born Free - Upper": [way/95401207, way/1564018111]
+  "run:Born Free - Upper Middle": [way/95401574]
+  "run:Born Free - Lower Middle": [way/190601954]
+  "run:Born Free - Lower": [way/95401573, way/208190101]
+  "run:Bwana - Upper": [way/95398938]
+  "run:Bwana - Middle": [way/95398938]
+  "run:Bwana - Lower": [way/95398938]
+  "run:Bwana - Expert Face": [way/190601952] # the only black stretch
+  "run:Grand Junction CW": [way/1562631244, way/1595791343]
+  "run:Grand Review": [way/1345259399] # not its lower part, which the feed lists too
+  "run:Ledges - Upper": [way/190613827]
+  "run:Ledges - Lower": [way/190613830]
+  "run:Lionsway - Upper": [way/137922015, way/1564018109]
+  "run:Lionsway - Lower": [way/191594111]
+  "run:Ouzo": [way/95403818]
+  "run:Ouzo - Lower": [way/1564018114]
+  "run:Pickeroon - Upper": [way/190609323]
+  "run:Pickeroon - Lower": [way/190609336]
+  "run:Pumphouse": [way/191944214]
+  "run:Riva Ridge - Upper": [way/186005970]
+  "run:Riva Ridge - Middle": [way/97563542]
+  "run:Riva Ridge - Lower": [way/97563540]
+  "run:Ruder's - Upper": [way/191547018]
+  "run:Ruder's - Lower": [way/191547018]
+  "run:Safari - Middle": [way/190598914, way/1562631274]
+  "run:Safari - Lower": [way/190598910]
+  # Three blue stretches, with the black face before the last one
+  "run:Simba - Upper": [way/1564018112]
+  "run:Simba - Middle": [way/95396490]
+  "run:Simba - Expert Face": [way/190598913]
+  "run:Simba - Lower": [way/190598909]
+  "run:The Preserve": [way/190601951]
+  "run:The Star": [way/191587654]
+  "run:Vail Village Catwalk - Middle": [way/190609325, way/17041385, way/191684511]
+  "run:Vail Village Catwalk - Lower": [way/190609325, way/17041385, way/191684511]
+  "lift:Golden Peak T-Bar": [way/772494514]
+  "lift:Lionshead Magic Carpet #34": [way/258694653] # unnamed; the only carpet at the Lionshead base
+
+ignore:
+  # Listed next to a run of nearly the same name, which has its own line
+  "run:Resolution Road": "not in OpenStreetMap; Resolution is another run in the feed"
+  "run:The Divide Ridge": "not in OpenStreetMap; The Divide is another run in the feed"
+  "run:Lost Boy Catwalk": "not in OpenStreetMap; Lost Boy is another run in the feed"
+  "run:Lodgepole Gulch Cutoff": "not in OpenStreetMap; Lodgepole Gulch is another run in the feed"
+  "run:Northwoods - Yeti's Face": "not drawn separately; Northwoods is another run in the feed"
+  "run:Swingsville Ridge": "not in OpenStreetMap; Swingsville is another run in the feed"
+  "run:Powerline": "not in OpenStreetMap; Powerline Glade is another run in the feed"
+  "run:Tin Pants Connector": "not in OpenStreetMap; Tin Pants is another run in the feed"
+  "run:Highline Runout": "not in OpenStreetMap; Highline is another run in the feed"
+  "run:Yonder Road": "not in OpenStreetMap; Yonder and Yonder Gully are other runs in the feed"
+  "run:Headwall Ridge": "not in OpenStreetMap; Headwall is another run in the feed"
+  "run:Ricky's Tube": "not in OpenStreetMap; Ricky's Ridge is another run in the feed"
+  "run:Prima - Upper": "not in OpenStreetMap; it has Prima's other three stretches"
+  # Nothing on the map with that name
+  "run:10% Road": "not in OpenStreetMap"
+  "run:Poker Flats": "not in OpenStreetMap"
+  "run:Faro Glade": "not in OpenStreetMap"
+  "run:12 to 1 Connector": "not in OpenStreetMap"
+  "run:Rip's Ride Teaching Area": "not in OpenStreetMap"
+  "run:Bwana Junction": "not in OpenStreetMap"
+  "run:Ha Ha - West": "not in OpenStreetMap; Minnie Ha Ha is another run in the feed"
+  "run:Owl's Roost 1": "not in OpenStreetMap"
+  "run:Owl's Roost 2": "not in OpenStreetMap"
+  "run:Spring Catwalk": "not in OpenStreetMap"
+  "run:Buckskin Glade": "not in OpenStreetMap"
+  "run:G-Force Alley": "not in OpenStreetMap"
+  "run:Avanti Terrain Park": "not in OpenStreetMap"
+  "run:Timberline Face - East": "not in OpenStreetMap"
+  "run:Timberline Face - South": "not in OpenStreetMap"
+  "run:High Noon Ridge": "not in OpenStreetMap"
+  "run:Two Elk Ridge": "not in OpenStreetMap"
+  "run:Marmot South Gate": "not in OpenStreetMap"
+  "lift:Gopher Hill #12": "not in OpenStreetMap"
+  "lift:Patty Bahn": "not in OpenStreetMap"
