@@ -1,0 +1,166 @@
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ResortStatus, StatusSourceConfig } from './lib/types.ts';
+
+const fake = vi.hoisted(() => ({ root: '', sources: {} as Record<string, Partial<StatusSourceConfig>[]> }));
+
+vi.mock('./lib/resorts.ts', async (original) => ({
+  ...(await original<typeof import('./lib/resorts.ts')>()),
+  get PUBLIC_DIR() {
+    return join(fake.root, 'public');
+  },
+  get RUNS_DIR() {
+    return join(fake.root, 'runs');
+  },
+  loadResort: async (id: string) => ({
+    config: { id, timezone: 'Europe/Vienna', status_sources: fake.sources[id] },
+    adapter: {
+      parse: (raw: Record<string, string>) => {
+        if (raw.main === 'garbage') throw new Error('cannot parse');
+        return [{ kind: 'run', source_name: raw.main, status: 'open' }];
+      },
+    },
+    overrides: {},
+  }),
+}));
+
+const { fetchStatus } = await import('./fetch-status.ts');
+
+/** Resorts by id, each with the URLs of its sources (the first one is what the adapter reads). */
+function resorts(urls: Record<string, string[]>): string[] {
+  for (const [id, list] of Object.entries(urls)) {
+    fake.sources[id] = list.map((url, i) => ({ key: i ? `extra${i}` : 'main', name: url, url }));
+    const dir = join(fake.root, 'public', 'data', id);
+    mkdirSync(dir, { recursive: true });
+    for (const kind of ['runs', 'lifts']) writeFileSync(join(dir, `${kind}.geojson`), '{"features":[]}');
+  }
+  return Object.keys(urls);
+}
+
+/** Stubs the network: every request takes a moment, and the most that ran at once is recorded, overall and per site. */
+function network(answer: (url: URL) => Response | Promise<Response> = (url) => new Response(url.pathname)) {
+  const seen = { urls: [] as string[], most: 0, mostPerSite: 0 };
+  const active: string[] = [];
+  vi.stubGlobal('fetch', async (href: string) => {
+    const url = new URL(href);
+    const site = url.host.replace('www.', '');
+    seen.urls.push(href);
+    active.push(site);
+    seen.most = Math.max(seen.most, active.length);
+    seen.mostPerSite = Math.max(seen.mostPerSite, active.filter((s) => s === site).length);
+    try {
+      await new Promise((r) => setTimeout(r, 5));
+      return await answer(url);
+    } finally {
+      active.splice(active.indexOf(site), 1);
+    }
+  });
+  return seen;
+}
+
+const statusFile = (id: string) => join(fake.root, 'public', 'status', `${id}.json`);
+const published = (id: string) => JSON.parse(readFileSync(statusFile(id), 'utf8')) as ResortStatus;
+let lines: string[];
+
+beforeEach(() => {
+  fake.root = mkdtempSync(join(tmpdir(), 'skiable-'));
+  fake.sources = {};
+  lines = [];
+  vi.stubEnv('SKIABLE_PREVIOUS_URL', '');
+  for (const level of ['log', 'warn', 'error'] as const) vi.spyOn(console, level).mockImplementation((s: string) => void lines.push(s));
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+  rmSync(fake.root, { recursive: true, force: true });
+});
+
+describe('fetching many resorts', () => {
+  it('sends at most 8 requests at once, and keeps the order of the resorts', async () => {
+    const seen = network();
+    const ids = resorts(Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`r${i}`, [`https://site${i}.test/x`]])));
+    const summary = await fetchStatus(ids);
+    expect(seen.most).toBe(8);
+    expect(summary.map((s) => [s.resort, s.ok])).toEqual(ids.map((id) => [id, true]));
+  });
+
+  it('never sends a website two requests at once, and fetches a shared source once', async () => {
+    const seen = network();
+    const ids = resorts({
+      a: ['https://shared.test/a', 'https://shared.test/common'],
+      b: ['https://www.shared.test/b', 'https://shared.test/common'],
+      c: ['https://shared.test/common'],
+      d: ['https://other.test/d'],
+    });
+    const summary = await fetchStatus(ids);
+    expect(summary.every((s) => s.ok)).toBe(true);
+    expect(seen.mostPerSite).toBe(1);
+    expect(seen.most).toBe(2);
+    expect(seen.urls.toSorted()).toEqual(
+      ['https://other.test/d', 'https://shared.test/a', 'https://shared.test/common', 'https://www.shared.test/b'].toSorted(),
+    );
+  });
+
+  it('asks the deployed site for earlier results one at a time too', async () => {
+    vi.stubEnv('SKIABLE_PREVIOUS_URL', 'https://skiable.test');
+    const seen = network((url) => new Response(url.pathname, { status: url.host === 'skiable.test' ? 404 : 200 }));
+    await fetchStatus(resorts({ a: ['https://a.test/'], b: ['https://b.test/'], c: ['https://c.test/'] }));
+    expect(seen.urls.filter((u) => u.startsWith('https://skiable.test/'))).toHaveLength(3);
+    expect(seen.mostPerSite).toBe(1);
+  });
+
+  it('publishes the others while one website hangs, even when more resorts than slots wait for it', async () => {
+    let release!: () => void;
+    const hanging = new Promise<void>((r) => (release = r));
+    network(async (url) => {
+      if (url.host === 'slow.test') await hanging;
+      return new Response(url.pathname);
+    });
+    const ids = resorts({ s1: ['https://slow.test/1'], s2: ['https://slow.test/2'], s3: ['https://slow.test/3'], ok1: ['https://a.test/'], ok2: ['https://b.test/'] });
+    const run = fetchStatus(ids, { requestsAtOnce: 2 });
+    await vi.waitFor(() => expect([published('ok1').ok, published('ok2').ok]).toEqual([true, true]));
+    expect(() => published('s1')).toThrow();
+    release();
+    expect((await run).map((s) => s.resort)).toEqual(ids);
+  });
+
+  it('keeps failures to their own resort, with each resort\'s log lines together', async () => {
+    network((url) => {
+      if (url.host === 'down.test') throw new Error('connection refused');
+      if (url.host === 'busy.test') return new Response('busy', { status: 503 });
+      return new Response(url.host === 'odd.test' ? 'garbage' : 'Run 1');
+    });
+    const ids = resorts({ down: ['https://down.test/'], busy: ['https://busy.test/'], odd: ['https://odd.test/'], corrupt: ['https://down.test/2'], fine: ['https://fine.test/'], next: ['https://down.test/3'] });
+    mkdirSync(join(fake.root, 'public', 'status'), { recursive: true });
+    writeFileSync(statusFile('corrupt'), '{"ok":tr');
+    const last = { resort: 'busy', ok: true, fetched_at: '2025-01-15T08:00:00Z', counts: {}, items: [], by_osm: {} };
+    writeFileSync(statusFile('busy'), JSON.stringify(last));
+    const summary = await fetchStatus(ids);
+    expect(summary.map((s) => [s.resort, s.ok])).toEqual([['down', false], ['busy', false], ['odd', false], ['corrupt', false], ['fine', true], ['next', false]]);
+    expect(published('busy')).toMatchObject({ ...last, error: 'https://busy.test/: HTTP 503' });
+    expect(published('fine').items[0]).toMatchObject({ source_name: 'Run 1', status: 'open' });
+    const at = lines.findIndex((l) => l.startsWith('busy: FAILED'));
+    expect(lines[at + 1]).toBe('busy: keeping last good status from 2025-01-15T08:00:00Z');
+  });
+
+  it('stops fetching when the time is up and keeps the last good status', async () => {
+    const seen = network();
+    const ids = resorts({ a: ['https://a.test/'] });
+    mkdirSync(join(fake.root, 'public', 'status'), { recursive: true });
+    writeFileSync(statusFile('a'), JSON.stringify({ resort: 'a', ok: true, fetched_at: '2025-01-15T08:00:00Z', counts: {}, items: [], by_osm: {} }));
+    const [summary] = await fetchStatus(ids, { maxFetchMs: 0 });
+    expect(seen.urls).toEqual([]);
+    expect(summary).toMatchObject({ ok: false, error: expect.stringContaining('not fetched') });
+    expect(published('a')).toMatchObject({ ok: true, fetched_at: '2025-01-15T08:00:00Z' });
+  });
+
+  it('dates a status by when its website was asked, not by when the run started', async () => {
+    network();
+    const [first, second] = await fetchStatus(resorts({ a: ['https://shared.test/a'], b: ['https://shared.test/b'] }));
+    expect(Date.parse(second!.fetched_at)).toBeGreaterThan(Date.parse(first!.fetched_at));
+  });
+});
