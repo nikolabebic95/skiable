@@ -1,0 +1,19 @@
+id: palisades
+name: Palisades Tahoe
+country: US
+timezone: America/Los_Angeles
+website: https://www.palisadestahoe.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-120.295, 39.13, -120.21, 39.22]
+center: [-120.25, 39.175]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/13336421
+  - relation/6704136
+# The MtnPowder feed behind the resort's own mountain report; see resorts/_shared/mtnpowder.ts.
+status_sources:
+  - key: mtnpowder
+    name: Palisades Tahoe mountain report (mtnpowder.com)
+    url: https://www.mtnpowder.com/feed?resortId=61
+matching_last_verified: 2026-12-25
