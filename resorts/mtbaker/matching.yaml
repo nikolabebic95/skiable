@@ -1,0 +1,6 @@
+# The report has lifts only. The two base areas have one handle tow each (OpenSkiData 2026-12-24).
+match:
+  "lift:Heather Meadows handle tow": [way/1159356289] # Handle Tow 1
+  "lift:White Salmon handle tow": [way/1159356294] # Handle Tow 2
+
+ignore: {}

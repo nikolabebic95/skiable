@@ -1,0 +1,38 @@
+id: gstaad
+name: Gstaad
+country: CH
+timezone: Europe/Zurich
+website: https://bergbahnen-gstaad.ch
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [7.193, 46.37, 7.449, 46.558]
+center: [7.321, 46.464]
+zoom: 10
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# All the areas of Bergbahnen Destination Gstaad. Glacier 3000 is a separate area (way/1252352411), not included.
+ski_areas:
+  - way/665163885 # Zweisimmen, Saanenmöser, Schönried, St. Stephan
+  - way/665161040 # Eggli, Videmanette (Gstaad, Saanen, Rougemont)
+  - way/665161895 # Wispile
+  - relation/14362068 # Wasserngrat
+  - way/1227291469 # Lauenen
+  - way/1227307628 # Gsteig
+# The Intermaps JSON behind the map on https://bergbahnen-gstaad.ch/live-info. It also lists Glacier 3000, which the
+# adapter drops.
+status_sources:
+  - key: intermaps
+    name: Intermaps (Gstaad)
+    url: https://winter.intermaps.com/gstaad/data?lang=en
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+# Each area has its own season. These are Saanenmöser-Saanerslochgrat's, the longest.
+hours:
+  source:
+    name: Bergbahnen Gstaad – Öffnungszeiten Winter 2026/27
+    url: https://bow.datacycle.cloud/assets/betriebszeiten-winter.pdf
+  periods:
+    - from: "2026-12-05"
+      to: "2027-04-04"
+      opens: "08:30"
+      closes: "16:30"
+      note: Some areas open at 09:00 and close for the season in March

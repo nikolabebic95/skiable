@@ -32,7 +32,7 @@ describe('bormio adapter', () => {
   });
 
   it('calls an unfamiliar icon unknown', () => {
-    const at = raw.impianti.indexOf('Ski area Bormio\n');
+    const at = raw.impianti.search(/Ski area Bormio\r?\n/);
     const html = raw.impianti.slice(0, at) + raw.impianti.slice(at).replace('alt="Chiuso"', 'alt="In preparazione"');
     expect(adapter.parse({ impianti: html }, config)[0].status).toBe('unknown');
   });
