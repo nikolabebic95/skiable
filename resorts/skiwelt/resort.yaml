@@ -10,14 +10,15 @@ zoom: 12
 # OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
 ski_areas:
   - relation/4643831 # SkiWelt Wilder Kaiser - Brixental
-# The Intermaps JSON behind SkiWelt's interactive ski map. It also lists every KitzSki lift and slope (the two areas
-# connect at Pengelstein), always with status "unknown". The KitzSki feed is read only to tell those apart; KitzSki's
-# own status comes from the kitzbuehel resort.
+# The lists behind SkiWelt's own status pages (https://www.skiwelt.at/en/lift-status-winter.html and
+# https://www.skiwelt.at/en/slope-status.html). They cover SkiWelt only, not KitzSki. The Intermaps feed behind the
+# interactive map (https://winter.intermaps.com/skiwelt/data) isn't used: it stopped updating on 2026-12-11 and has
+# reported everything as "unknown" since. German, because the map's names are.
 status_sources:
-  - key: intermaps
-    name: Intermaps (SkiWelt)
-    url: https://winter.intermaps.com/skiwelt/data?lang=en
-  - key: kitzski
-    name: Intermaps (KitzSki, to filter it out)
-    url: https://winter.intermaps.com/kitzski/data?lang=en
-matching_last_verified: 2026-12-10
+  - key: lifts
+    name: SkiWelt lift status
+    url: https://www.skiwelt.at/webapi/micadoweb?api=Micado.Ski.Web/Micado.Ski.Web.IO.Api.FacilityApi/List.api&client=https%3A%2F%2Fsgm.skiwelt.at&lang=de&region=skiwelt&season=winter&typeIDs=1
+  - key: slopes
+    name: SkiWelt slope status
+    url: https://www.skiwelt.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https%3A%2F%2Fsgm.skiwelt.at&lang=de&region=skiwelt&type=piste
+matching_last_verified: 2026-12-25
