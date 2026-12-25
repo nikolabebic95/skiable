@@ -21,9 +21,9 @@ rule: One resort when the areas are connected, or when one operator runs them on
 totals:
   have: 20
   to_add: 185
-  by_tier: {B: 85, C: 70, A: 30}
+  by_tier: {B: 84, C: 71, A: 30}
   by_platform:
-    own-site: 41
+    own-site: 40
     intermaps: 13
     vail: 11
     mtnpowder: 11
@@ -47,9 +47,9 @@ platforms:
   lumiplan-bulletin: Server-rendered French bulletins. The state is in the image's name and alt text.
   powdr: Plain tables at api.<site>/api/v1/dor/agent-friendly/, no key.
   ski-amade: One facilities page per area on skiamade.com. Only Hochkönig needs it; the other areas have Intermaps feeds.
-  skistar: HTML fragments per area. The main page lists them as data-url.
+  skistar: HTML fragments per area. The main page lists them as data-url. Adapter: resorts/_shared/skistar.ts.
   zillertal.at: One page for the whole valley. Only Mayrhofen needs it; the other two areas have Intermaps feeds.
-  aramon: One page layout for the Aramon resorts in Spain.
+  aramon: One page layout for the Aramon resorts in Spain. Without prevision=1 the page shows the forecast for the next day from about noon.
   sun-valley-company: Sun Valley and Snowbasin share an owner and a page layout.
   rcr: Resorts of the Canadian Rockies sites.
   status-entry: French sites with the same "status entry" markup; the vendor isn't known.
@@ -172,7 +172,7 @@ batches:
     why: Own pages, one small adapter each.
   - order: 23
     id: switzerland-1
-    resorts: [arosalenzerheide, davosklosters, aletsch]
+    resorts: [davosklosters, aletsch]
     why: Swiss areas outside infosnow.
   - order: 24
     id: italy-1
@@ -834,11 +834,11 @@ resorts:
     osm: [relation/7119568]
     website: https://arosalenzerheide.swiss/
     platform: own-site
-    tier: B
+    tier: C
     status_url: https://arosalenzerheide.swiss/en/Lenzerheide/Winter/Skiing-and-Snowboarding-Lenzerheide/Winter-sports-report
     names_matched: {lifts: 28/46, runs: 134/189}
     checked: 2026-12-25
-    batch: switzerland-1
+    note: "Its website terms (clause 10) forbid any use of its data or information without written permission: https://arosalenzerheide.swiss/2-pdf/AGB/agb-arosa-lenzerheide-en.pdf"
 
   - id: sunpeaks
     name: Sun Peaks Resort
@@ -1053,11 +1053,11 @@ resorts:
     country: Spain
     run_km: 104
     lifts: 25
-    osm: [relation/2946764]
+    osm: [relation/2946764, relation/3545063]
     website: https://www.formigal-panticosa.com/
     platform: aramon
     tier: B
-    status_url: https://www.aramon.com/formigal-panticosa/partes/parteNieve
+    status_url: https://www.aramon.com/formigal-panticosa/partes/parteNieve?prevision=1
     names_matched: {lifts: 18/23, runs: 63/95}
     checked: 2026-12-25
     batch: aramon-1
@@ -1619,7 +1619,7 @@ resorts:
     website: https://www.cerler.com/
     platform: aramon
     tier: B
-    status_url: https://www.aramon.com/cerler/partes/parteNieve
+    status_url: https://www.aramon.com/cerler/partes/parteNieve?prevision=1
     names_matched: {lifts: 8/20, runs: 66/73}
     checked: 2026-12-25
     batch: aramon-1
