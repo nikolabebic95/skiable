@@ -1,0 +1,28 @@
+id: angelfire
+name: Angel Fire
+country: US
+timezone: America/Denver
+website: https://www.angelfireresort.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-105.283, 36.366, -105.215, 36.393]
+center: [-105.249, 36.379]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1263733614 # Angel Fire
+# The official status page. Lifts and trails are in its HTML. It says "Updated today at 05:43am", without a date.
+status_sources:
+  - key: official
+    name: Angel Fire trail & lift status (angelfireresort.com)
+    url: https://www.angelfireresort.com/trail-and-lift-status/
+    crawl_delay_seconds: 10 # robots.txt
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the status page only has closing times). Update each season.
+hours:
+  source:
+    name: Angel Fire mountain stats
+    url: https://www.angelfireresort.com/activities/winter-activities/skiing-and-snowboarding/mountain-stats/
+  periods:
+    - opens: "09:00"
+      closes: "16:00"

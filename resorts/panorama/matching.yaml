@@ -1,0 +1,51 @@
+# Checked against each item's zone and grade in the report and its line on the map (OpenSkiData 2026-12-24).
+match:
+  "lift:Village Gondola": [way/48572355]
+  "lift:Discovery Quad": [way/774866309]
+  "lift:Toby Chair": [way/48836459]
+  "lift:Sunbird Chair": [way/31290876]
+  # Runs that meet in a short stretch, so automatic matching gave each one the other's line
+  "run:Madson's Mile": [way/774866308]
+  "run:Delesalle": [way/774866313]
+  "run:Taynton Trail": [way/646068189, way/1347197772]
+  "run:Getmedown": [way/48572351]
+  "run:Outback Ridge": [way/777349962]
+  "run:McIntosh Way": [way/774866310, way/1359426024]
+  "run:Strobl Strasse": [way/48572331]
+  "run:Boomerang": [way/48572337]
+  "run:Out Rider": [way/819989108]
+  # Runs the report has in two parts
+  "run:Canadian Way - Upper": [way/48572344]
+  "run:Canadian Way - Lower": [way/455423305]
+  "run:Showoff Blue": [way/48836223]
+  "run:Showoff Green": [way/1363783082]
+  "run:Millennium Black": [way/48572340]
+  "run:Millennium Blue": [way/48572333] # Lower Millennium
+  "run:Powder Trail Blue": [way/48572328]
+  # One line for both halves
+  "run:Heaven Can Wait - Upper": [way/774866298]
+  "run:Heaven Can Wait - Lower": [way/774866298]
+  "run:Little Dipper - Upper": [way/48836227]
+  "run:Little Dipper - Lower": [way/48836227]
+  # Three stretches, and their grades on the map don't show where the upper half ends
+  "run:Schober's Dream - Upper": [way/48572345, way/48572334, way/774866294]
+  "run:Schober's Dream - Lower": [way/48572345, way/48572334, way/774866294]
+  "run:Rollercoaster": [way/48572338, way/774866303] # Roller Coaster continues straight into it
+  "run:C.F.I.": [way/777349946] # CFI
+
+ignore:
+  "lift:Monster X Snowcat": "a snowcat, not a lift on the map"
+  "run:Powder Trail Green": "the map has one Powder Trail, the blue one"
+  "run:Village Way - Upper": "the map only has Lower Village Way"
+  "run:Evasion Traverse": "can't tell if it's the map's Evasion"
+  "run:Zone 2": "not in OpenStreetMap, which only has Zone 4"
+  "run:Powder Trail Park": "not in OpenStreetMap; it isn't Powder Trail"
+  "run:Jib Park": "not in OpenStreetMap"
+  "run:Stringer Park": "not in OpenStreetMap; it isn't Stringer"
+  "run:Skyway": "not in OpenStreetMap by name"
+  "run:Grice Paddy": "not in OpenStreetMap by name"
+  "run:Liftline": "not in OpenStreetMap by name"
+  "run:Pod's": "not in OpenStreetMap by name"
+  "run:Sundog": "not in OpenStreetMap by name"
+  "run:Sidebocks": "not in OpenStreetMap by name"
+  "run:Funnel": "not in OpenStreetMap by name"

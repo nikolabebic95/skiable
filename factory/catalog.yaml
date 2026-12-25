@@ -1299,10 +1299,11 @@ resorts:
     osm: [way/1388573249]
     website: https://skiwhitefish.com
     platform: own-site
-    tier: B
+    tier: C
     status_url: https://skiwhitefish.com/snowreport/
     names_matched: {lifts: 12/17, runs: 90/128}
     checked: 2026-12-25
+    note: "Its owner's website terms forbid reading the site by script and republishing it: https://www.foleyentertainmentgroup.com/terms-of-use/"
     batch: north-america-5
 
   - id: adelbodenlenk
