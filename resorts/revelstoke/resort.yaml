@@ -1,0 +1,21 @@
+id: revelstoke
+name: Revelstoke
+country: CA
+timezone: America/Vancouver
+website: https://www.revelstokemountainresort.com
+bbox: [-118.17, 50.935, -118.065, 50.995]
+center: [-118.128, 50.967]
+zoom: 12.8
+ski_areas:
+  - way/475720359 # Revelstoke Mountain Resort
+status_sources:
+  - key: official
+    name: Revelstoke lifts & grooming (revelstokemountainresort.com)
+    url: https://www.revelstokemountainresort.com/mountain/conditions/lifts-grooming/
+    crawl_delay_seconds: 10 # robots.txt
+  - key: report # off-piste zones, and a few runs the page above leaves out
+    name: Revelstoke snow report (revelstokemountainresort.com)
+    url: https://www.revelstokemountainresort.com/internal/printable-avalanche-report/
+    crawl_delay_seconds: 10
+    optional: true
+matching_last_verified: 2026-12-25
