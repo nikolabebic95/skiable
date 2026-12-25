@@ -1,0 +1,63 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- silvrettamontafon <text>).
+# Where several items share a way, the app shows it open if any of them is open.
+# "20a R_17453" is one of several runs numbered 20a, with its Intermaps id (see adapter.ts).
+# Verified against OpenSkiData 2026-12-24.
+match:
+  # Two stretches with the same number: matched by difficulty and length.
+  "run:20a R_17453": [way/49596607, way/49341471, way/137214933, way/137214944, way/49265697, way/49425523, way/137214962, way/578793629]
+  "run:20a R_17572": [way/49596601]
+  "run:21 R_17454": [way/30757886]
+  "run:30 R_17462": [way/30249211, way/49341470, way/49341469, way/1595140907]
+  "run:30 R_17691": [way/98498013]
+  # way/49596606 is left out: it is part of both an easy and an intermediate stretch of 40.
+  "run:40 R_17451": [way/1455784861, way/1455784862, way/1455784865, way/49293581, way/137214922, way/49293590, way/49342777, way/98498022, way/49596615, way/1595141509]
+  "run:40 R_17460": [way/137206211]
+  "run:42 R_17461": [way/47309145, way/98498005, way/98498029, way/137206224]
+  "run:42 R_145355": [way/49265703, way/137206204, way/137206166]
+  "run:46 R_24627": [way/1443347055]
+  # way/1455784855 and way/150102467 have ref 60a but name 60b, and are intermediate and as long as this 60b (60a is easy).
+  # The three short intermediate ways with ref 60a beside them are below the end of 60a.
+  "run:60b R_17685": [way/1455784855, way/150102467, way/1551209627, way/137206208, way/137206190]
+  "run:60b R_24729": [way/1361435866]
+  "run:60a": [way/1455784854, way/1456258718]
+  # way/49271314 has ref 20c but name 20d, and is the difficult 1 km stretch of 20d. With 20c it would show open while 20d
+  # is closed. The easy 20d shares its ways with the Garfrescha toboggan run.
+  "run:20d R_17537": [way/49271314]
+  "run:20d R_17458": [way/1329188165, way/1329188164, way/441253449, way/441253450, way/1329188161, way/1329188170, way/1329188160, way/1329188159, way/1329188172, way/1329188168, way/1329188169, way/1329188171, way/153334474, way/1182834853]
+  "run:20c": [way/737879789, way/737879786, way/1329205562, way/49271311]
+  # way/173555246 has ref 1a but name 1b, and is easy like 1b (1a is intermediate): 1b only.
+  "run:1a": [way/49511024, way/137219024, way/137219032, way/137219044, way/1361439009, way/1595137955, way/1595137956, way/173555219]
+  "run:1b": [way/98486497, way/98486518, way/49511043, way/98486529, way/173555246]
+  # way/1595140907 has ref 33 but name 30, and is easy like 30 (33 is intermediate): 30 only.
+  "run:33": [way/49342779, way/137214964]
+  # The short ways OSM gives to "42, 43" and "43, 45" would otherwise bring the whole of 40, 42 and 45 along.
+  "run:43": [way/30249222, way/49596588, way/49596598, way/137206182, way/137206207, way/98498009, way/137206164]
+  "run:45": [way/30249206, way/98498020, way/98498019, way/218441754]
+  # The difficult 19. The easy ways with ref 19 are from an older numbering (14 now covers that slope).
+  "run:19": [way/1595139784]
+  # Parts of these OSM only names ("R4 Wang", "60c Talabfahrt Gaschurn"), without a ref.
+  "run:R4": [way/443741856, way/1595137064, way/1595137066, way/1595137067]
+  "run:60c": [way/52527245, way/817868960, way/817868961, way/817868957, way/817868958, way/137206176, way/817868956, way/817868959, way/817868962]
+  "run:1e": [way/100007388]
+  # The practice slopes ("Übungslift"), unnamed in OSM: the runs beside the Kapell lift and conveyor, and the Vallüla lift.
+  "run:ÜL Kapell": [way/137219007, way/206377120, way/206377125]
+  "run:ÜL Vallüla": [way/52414350, way/817869112]
+  "lift:Spatla Bahn": [way/31100990]
+  "lift:Nova Bahn": [way/23402099]
+  "lift:Burg Lift": [way/31100988]
+  "lift:Heimspitz Bahn": [way/31101151]
+  "lift:Grandau Bahn": [way/45754983]
+  "lift:Madrisella Bahn": [way/23402097]
+  "lift:Rinderhütten Bahn": [way/30249202]
+  "lift:Vermiel Bahn": [way/45754984]
+  "lift:Vallüla Lift": [way/52414349]
+ignore:
+  "run:2b": piste 2b isn't in OpenStreetMap; the ways with ref 2b are in Gargellen, a separate ski area
+  "run:21 R_17628": the easy 815 m stretch of 21 isn't in OpenStreetMap, which has one intermediate run 21
+  "run:46 R_17726": the intermediate stretch of 46 isn't in OpenStreetMap, only the difficult one
+  "run:70": piste 70 isn't in OpenStreetMap (no run with ref or name 70)
+  "run:71": piste 71 isn't in OpenStreetMap (no run with ref or name 71)
+  "run:Snowpark": listed as a 3.5 km easy slope without saying which park; OpenStreetMap has several
+  "lift:Lifinar Lift": not in OpenStreetMap (a 310 m ski lift)
+  "lift:Jägerlift": not in OpenStreetMap

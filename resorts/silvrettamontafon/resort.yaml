@@ -1,0 +1,32 @@
+id: silvrettamontafon
+name: Silvretta Montafon
+country: AT
+timezone: Europe/Vienna
+website: https://www.silvretta-montafon.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [9.905, 46.955, 10.085, 47.105]
+center: [9.99, 47.03]
+zoom: 11
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# One area: Hochjoch and Nova. Kristberg, Golm and Gargellen are separate ski areas nearby and not included.
+ski_areas:
+  - way/539421257
+# The Intermaps JSON behind the ski map on silvretta-montafon.at. It also lists Kristberg, which the adapter drops.
+# Same statuses as https://www.silvretta-montafon.at/en/info-service/lift-info.
+status_sources:
+  - key: intermaps
+    name: Intermaps (Silvretta Montafon)
+    url: https://winter.intermaps.com/silvretta_montafon/data?lang=en
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Silvretta Montafon – opening times
+    url: https://www.silvretta-montafon.at/en/info-service/opening-times
+  periods:
+    - from: "2026-11-27"
+      to: "2027-04-11"
+      opens: "08:00"
+      closes: "16:30"
+      note: Zamang Bahn opens first; most lifts open 08:15-09:00, last rides up 15:45-16:30
