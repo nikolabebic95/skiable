@@ -62,6 +62,12 @@ describe('matchItems', () => {
     expect(matchItems('t', [item('lift', 'Furnes - Seceda')], features, {}).entries[0].osm_ids).toEqual(['way/3']);
   });
 
+  it('does not match runs that only share the side they name', () => {
+    const features = [run(['way/1'], undefined, 'Silk Road - West'), run(['way/2'], undefined, 'Safari - West')];
+    const { entries } = matchItems('t', [item('run', 'Ha Ha - West'), item('run', 'Safari - West')], features, {});
+    expect(entries.map((e) => e.osm_ids)).toEqual([[], ['way/2']]);
+  });
+
   it('does not match runs that only share the stretch they name', () => {
     const features = [run(['way/1'], undefined, 'Adagio - Lower'), run(['way/2'], undefined, 'Olympic - Lower'), run(['way/3'], undefined, 'Ratfink')];
     const { entries } = matchItems('t', [item('run', 'GS - Lower'), item('run', 'Adagio Lower'), item('run', 'Ratfink - Lower')], features, {});

@@ -1,0 +1,18 @@
+id: okemo
+name: Okemo
+country: US
+timezone: America/New_York
+website: https://www.okemo.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-72.76, 43.38, -72.707, 43.434]
+center: [-72.733, 43.407]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1236284348 # Okemo Mountain
+# The official status page. The lift and trail list is JSON inside the HTML (FR.TerrainStatusFeed).
+status_sources:
+  - key: official
+    name: Okemo lift & terrain status (okemo.com)
+    url: https://www.okemo.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx
+matching_last_verified: 2026-12-25
