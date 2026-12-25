@@ -1,0 +1,82 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- mayrhofen <text>).
+# Where the feed uses a piste number twice, the key is "<number> <feed id>" (splitRepeats in adapter.ts).
+# Verified against OpenSkiData 2026-12-25.
+match:
+  # OSM also tags 1, 5 and 15 on pieces of other runs (Bärenroute, Zauberwald, Lanersbach, Nordhang).
+  "run:1": [way/475122534, way/31892245, way/31892244, way/1056721339, way/1135475545, way/31892246]
+  "run:5": [way/51519932]
+  "run:15": [way/29190919, way/29190918, way/139080667]
+  "run:Ahorn Skiweg": [way/51781544, way/141323624]
+  # Albert's Penken Tour is OSM's "KarlKraxler Tour": the medium 25, next to the easy Gschößalm 25.
+  "run:25 R_70474": [way/1134931280, way/390227680, way/1134931279, way/390227681, way/390227682]
+  "run:25 R_70475": [way/1135421703, way/32549962]
+  # Both 33s are "Knorren"; the feed's difficulty (medium, black) tells them apart.
+  "run:33 R_70482": [way/97609421, way/97609436, way/1135459798]
+  "run:33 R_70483": [way/29191124]
+  # Both 63s are easy and the map has one Zeigerspitze, so it shows the more open of the two.
+  "run:63 R_70631": [way/29190914, way/32076298, way/331869376, way/1257898098, way/32549632, way/29190912, way/29190910, way/332025048]
+  "run:63 R_70632": [way/29190914, way/32076298, way/331869376, way/1257898098, way/32549632, way/29190912, way/29190910, way/332025048]
+  # The run from the Rastkogel to the Eggalm Nord lift, and the link from the Lämmerbichl to the Eggalm.
+  "run:75 R_70661": [way/29165286, way/68252541, way/68252489]
+  "run:75 R_70659": [way/97474372]
+  # Four 77s, told apart by OSM's names.
+  "run:77 R_70716": [way/29165287, way/1123472241, way/97474380]
+  "run:77 R_70718": [way/48144041, way/48144043, way/144009154, way/144009250]
+  "run:77 R_70717": [way/97474371, way/202867176, way/202867175, way/68280577, way/68280585, way/371238522, way/68248206, way/97474375, way/97474374, way/700627333]
+  "run:77 R_70657": [way/1163829757, way/97474379, way/124775312, way/977977739]
+  # Three 78s: the easy Lattenalmabfahrt, its medium variant and the valley run.
+  "run:78 R_70654": [way/48144042, way/97474376]
+  "run:78 R_74991": [way/1577845605]
+  "run:78 R_70656": [way/93658771]
+  # The feed prefixes seat counts ("6 SB", "8er"); OSM uses other forms of the same names.
+  "lift:Möslbahn": [way/1547790150, way/655440326]
+  "lift:8 SB Tappenalm": [way/26158261]
+  "lift:6 SB Penken Express": [way/26158184]
+  "lift:6 SB Schneekar": [way/29160840]
+  "lift:6 SB Unterbergalm": [way/29160841]
+  "lift:6 SB Gerent": [way/29160842]
+  "lift:4 SB Lärchwald": [way/29160843]
+  "lift:4 SB Sun-Jet": [way/29160837]
+  "lift:6 SB Knorren": [way/26158183]
+  "lift:Kombibahn": [way/97725127]
+  "lift:Mittertrett": [way/29160839]
+  "lift:6 SB Ebenwald": [way/51781543]
+  "lift:8 SB Ahorn": [way/31892240]
+  "lift:Übungslift": [way/31892242]
+  "lift:10er Finkenberg 1": [way/29160845]
+  "lift:8er Finkenberg 2": [way/51781539]
+  "lift:Hasenmulde I": [way/331853331]
+  "lift:Hasenmulde II": [way/130580355]
+  "lift:6er Katzenmoos mit Bubble": [way/29160846]
+  "lift:4er Rastkogel": [way/29159902]
+  "lift:Minilift/Zubringer 150er": [way/209254360]
+  "lift:6 SB Eggalm Nord": [way/29164678]
+  "lift:6SB Lattenalm": [way/47511949]
+  # Beginner lifts, mostly without a name on the map, placed by position and type. Two are just "Babylift" in the
+  # feed, so those keys use the feed id (liftNumber in adapter.ts).
+  "lift:L_70452": [way/343558827]
+  "lift:ÜbungsLand Ahorn": [way/475122533]
+  "lift:Übungsland Ahorn II (Bj. 2024)": [way/598626246]
+  "lift:ÜbungsLand Penken": [way/1040656055]
+  "lift:Übungsland Penken 2 (Bj. 2014)": [way/1040656054]
+  "lift:ÜbungsLand Lärchwald": [way/32076222]
+  "lift:Kinderland Horberg (Bj. 2010)": [way/1057114985]
+  "lift:Übungsland Lämmerbichl (Bj. 1994)": [way/1257898107]
+  # Three carpets form the Horberg Shuttle, and the map doesn't number them, so each shows the most open of the three.
+  "lift:Horberg Shuttle": [way/208720781, way/32076202, way/564726491]
+  "lift:Horberg Shuttle 2 (Bj. 2007)": [way/208720781, way/32076202, way/564726491]
+  "lift:Horberg Shuttle 3 (Bj. 2007)": [way/208720781, way/32076202, way/564726491]
+ignore:
+  "run:Rennstrecke Sun-Jet": the race course isn't on the map
+  "lift:L_70625": the Babylift at the Rastkogel isn't on the map
+  "lift:KinderLand Horberg": the 153 m carpet isn't on the map
+  "lift:ÜbungsLand Mösl": the Mösl practice lifts aren't on the map
+  "lift:Übungsland Mösl": the Mösl practice lifts aren't on the map
+  "lift:Übungsland Penken 2 (Bj. 2016)": nothing tells which unnamed Penken carpet this is
+  "lift:Übungsland Penken III (Bj. 2009)": nothing tells which unnamed Penken carpet this is
+  "lift:Übungsland Penken IV (Bj. 2009)": nothing tells which unnamed Penken carpet this is
+  "lift:Übungsland Eggalm 1": the Eggalm practice lifts aren't on the map
+  "lift:Übungsland Eggalm 2": the Eggalm practice lifts aren't on the map
+  "lift:Übungsland Lämmerbichl 1": only the older Lämmerbichl rope tow is on the map
+  "lift:Übungsland Lämmerbichl 2": only the older Lämmerbichl rope tow is on the map
