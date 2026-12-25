@@ -186,6 +186,6 @@ export function intermapsAdapter(options: IntermapsOptions & { liftHours?: (html
       }
       return items;
     },
-    updatedAt: (raw, config) => readFeed(raw, 'intermaps', config.id).lastUpdate,
+    sourceChangedAt: (raw, config) => readFeed(raw, 'intermaps', config.id).lastUpdate,
   };
 }

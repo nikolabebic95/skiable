@@ -125,6 +125,6 @@ export function dssUpdatedAt(json: string | undefined): string | undefined {
 export function dssAdapter(options: Pick<DssOptions, 'where' | 'sectors'>): StatusAdapter {
   return {
     parse: (raw, config) => parseDss(raw.dss, config.id, { ...options, kinds: ['run', 'lift'], matchByNumber: true }),
-    updatedAt: (raw) => dssUpdatedAt(raw.dss),
+    sourceChangedAt: (raw) => dssUpdatedAt(raw.dss),
   };
 }

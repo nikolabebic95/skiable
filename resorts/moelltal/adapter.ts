@@ -60,7 +60,7 @@ const adapter: StatusAdapter = {
     const lifts = parseTable(raw.lifts, 'lifts', 'lanovky_table', 'lift');
     return [...runs, ...lifts];
   },
-  updatedAt(raw) {
+  sourceChangedAt(raw) {
     const m = /updated:\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(\d{1,2}):(\d{2})/i.exec(raw.lifts ?? '');
     if (!m) return undefined;
     const [day, month, year, hour, minute] = m.slice(1).map((s) => s.padStart(2, '0'));

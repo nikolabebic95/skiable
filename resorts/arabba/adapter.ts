@@ -11,7 +11,7 @@ const adapter: StatusAdapter = {
     if (lifts.length === 0) throw new Error('arabba: parsed 0 lifts; expected > 0');
     return [...lifts, ...parseDss(raw.dss, 'arabba', { kinds: ['run'], where: (region) => region === '6', sectors: { '55': 'Arabba', '65': 'Marmolada' } })];
   },
-  updatedAt: (raw) => dssUpdatedAt(raw.dss),
+  sourceChangedAt: (raw) => dssUpdatedAt(raw.dss),
 };
 
 export default adapter;

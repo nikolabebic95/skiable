@@ -70,7 +70,7 @@ const adapter: StatusAdapter = {
     ];
   },
   // The older of the two, as either list can freeze.
-  updatedAt: (raw) =>
+  sourceChangedAt: (raw) =>
     [raw.lifts!, raw.slopes!].flatMap((body) => (JSON.parse(body) as { meta?: { lastUpdate?: string } }).meta?.lastUpdate ?? []).sort()[0],
 };
 

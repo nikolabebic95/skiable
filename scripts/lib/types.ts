@@ -76,12 +76,13 @@ export interface StatusSourceConfig {
 export type RawResponses = Record<string, string>;
 
 export interface StatusAdapter {
+  /** When the source itself last changed, if it says so: ISO 8601, in the resort's local time when it has no offset. Only
+   *  used to report a source that seems frozen; it doesn't change the status's age. */
+  sourceChangedAt?(raw: RawResponses, config: ResortConfig): string | undefined;
   /** Pure function: raw responses -> normalized items. Must not do I/O. */
   parse(raw: RawResponses, config: ResortConfig): SourceItem[];
   /** Resort-wide operating hours the source publishes (pure, like parse); fetch-status picks today's. */
   hours?(raw: RawResponses, config: ResortConfig): HoursPeriod[];
-  /** When the source itself last changed, if it says so: ISO 8601, in the resort's local time when it has no offset. */
-  updatedAt?(raw: RawResponses, config: ResortConfig): string | undefined;
 }
 
 export interface ResortConfig {

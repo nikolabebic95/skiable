@@ -133,7 +133,7 @@ export function attention(status: ResortStatus, sourceUpdatedAt: number | undefi
 
 function readSourceTime(config: ResortConfig, adapter: StatusAdapter, raw: RawResponses, log: Pick<Console, 'warn'>): number | undefined {
   try {
-    const time = adapter.updatedAt?.(raw, config);
+    const time = adapter.sourceChangedAt?.(raw, config);
     if (!time) return undefined;
     const ms = sourceTime(time, config.timezone);
     if (Number.isNaN(ms)) throw new Error(`"${time}" is not a time`);

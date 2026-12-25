@@ -67,7 +67,7 @@ const adapter: StatusAdapter = {
     if (lifts === 0 || runs === 0) throw new Error(`kitzbuehel: parsed ${lifts} lifts and ${runs} runs; expected both > 0`);
     return items;
   },
-  updatedAt: (raw) => (JSON.parse(raw.facilities!) as { meta?: { lastUpdate?: string } }).meta?.lastUpdate,
+  sourceChangedAt: (raw) => (JSON.parse(raw.facilities!) as { meta?: { lastUpdate?: string } }).meta?.lastUpdate,
 };
 
 export default adapter;

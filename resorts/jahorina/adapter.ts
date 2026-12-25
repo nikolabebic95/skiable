@@ -90,7 +90,7 @@ const adapter: StatusAdapter = {
     }
     return out;
   },
-  updatedAt(raw) {
+  sourceChangedAt(raw) {
     const seconds = /data-timestamp="(\d+)"/.exec(raw.skiinfo ?? '')?.[1];
     return seconds && new Date(Number(seconds) * 1000).toISOString();
   },
