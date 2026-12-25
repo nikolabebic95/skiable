@@ -1,0 +1,52 @@
+# Hand matching for items the automatic matcher (name > fuzzy name) can't place or gets wrong.
+# Keys: "<run|lift>:<source_id>", SkiStar's own ids. Values: OpenStreetMap ids (npm run find -- are <text>).
+# Every match, automatic ones included, was checked against the numbers on the official piste maps for 2026/27:
+# https://www.skistar.com/globalassets/bilder-nya-skistar.com/kartor/pistkartor-2627/1920x1080/
+# are_1920x1080_26272.jpg, are_bjornen_1920x1080_2627_ny1.jpg and are_duved_1920x1080_2627.jpg.
+# Verified against OpenSkiData 2026-12-25.
+match:
+  # Åre By
+  "lift:l-232": [way/30014436] # Å22 VM8:an
+  "lift:l-439": [way/261268863] # ÅR1, the carpet next to Å16
+  "run:s-772": [way/1441693038] # 39 Rödhaken, along Å16
+  # 47 and 60 share one short piece (way/48427124 and way/1442907021 together).
+  "run:s-776": [way/48427124, way/1573808880, way/1442907015, way/1442907018] # 47 Worldcupleden
+  "run:s-358": [way/97576617, way/203626143, way/203626150, way/203626146, way/203626139, way/1443001301] # 50, "Bräckevägen" in OSM
+  # Snow parks, which are only matched by hand
+  "run:s-778": [way/1011491473] # 51
+  "run:s-779": [way/1353041838] # 52
+  "run:s-1056": [way/1011491472] # 53
+  "run:s-841": [way/203671623] # 54, "Fun Ride" in OSM
+
+  # Högzon
+  "run:s-413": [way/1442907021, way/1573808882] # 60 Röda Rappet
+  "run:s-414": [way/36166780] # 80, "Tusenmetern" in OSM
+  "run:s-401": [way/36159712] # 81 Fjällbacken. Duved has a Fjällbacken too
+  "run:s-407": [way/36166783] # 83, the red run along H25. "Tväråvalvet" in OSM is a backcountry run
+
+  # Björnen
+  "run:s-349": [way/213557267] # 115 Lokattsbacken, along B41
+  "run:s-350": [way/32647687] # 116 Mårdbacken, along B43
+  "run:s-351": [way/1443001330] # 117 Nallebacken, along B45
+  # OpenStreetMap calls these Förbacken and Försvängen. North and south of B44, as on the piste map.
+  "run:s-352": [way/32647645] # 118 Järvbacken
+  "run:s-354": [way/32647697] # 119 Järvsvängen
+  # 121 Örnleden, from 119 past the bottom of B46 and on west
+  "run:s-571": [way/32647647, way/1443001342, way/1443001343, way/32647638, way/32647637, way/32647648, way/32647625, way/32647626, way/32647689, way/32647722]
+  "run:s-570": [way/32647705] # 122 Örnbacken, along B46
+  "run:s-1046": [way/1433880554] # 123 Getvalsbacken: OpenStreetMap only has the stretch from 105 down to the bottom of B48
+
+  # Duved
+  "lift:l-440": [way/261269260] # DR2, the carpet next to D8
+  "run:s-377": [way/1372727370] # 5, the snow park
+  "run:s-399": [way/98912832] # 4 Träningsbacken
+  "run:s-379": [way/327550733] # 6 Träningsbacken Puckeln
+  "run:s-393": [way/98912846] # 18 Fjällbacken
+  # 20 Lillåleden: some pieces have only the number in OSM, others only the name
+  "run:s-396": [way/98912837, way/327550734, way/1446957490, way/1574940997, way/1446957493]
+
+ignore:
+  "lift:l-441": The carpet BR1 in Björnen isn't in OpenStreetMap
+  "run:s-801": A children's route over parts of 34, 46 and 48, which have their own status
+  "run:s-802": Garden, a floodlit park area, isn't on the piste map or in OpenStreetMap by that name
+  "run:s-1070": The green snow park line has no number on the piste map, and none of the unnamed park lines in OpenStreetMap is clearly it
