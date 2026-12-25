@@ -1,0 +1,18 @@
+id: schweitzer
+name: Schweitzer
+country: US
+timezone: America/Los_Angeles
+website: https://www.schweitzer.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-116.65, 48.353, -116.592, 48.403]
+center: [-116.621, 48.378]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1388583977 # Schweitzer
+# The MtnPowder feed; see resorts/_shared/mtnpowder.ts.
+status_sources:
+  - key: mtnpowder
+    name: Schweitzer mountain report (mtnpowder.com)
+    url: https://www.mtnpowder.com/feed?resortId=168
+matching_last_verified: 2026-12-25
