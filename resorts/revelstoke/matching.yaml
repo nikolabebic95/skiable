@@ -1,0 +1,33 @@
+# Runs listed once per stretch, each placed by where its line runs: the Stoke Chair, then from its base to Revelation
+# Lodge (the gondola's mid-station), then to the village (OpenSkiData 2026-12-24).
+match:
+  "lift:Stoke Chair": [way/101303264] # The Stoke
+  "lift:Stellar Chair": [way/876357454] # Stellar
+  "lift:Ripper Chair": [way/101303245] # The Ripper
+
+  "run:Stoke Chair: The Last Spike": [way/373396460, way/373396461, way/373396459]
+  "run:Stoke Base to Revelation Lodge: The Last Spike": [way/373396458, way/1284770130]
+  "run:Revelation Lodge to Village Base: The Last Spike": [way/137286067] # The Last Spike (Lower)
+  "run:Stoke Chair: Snow Rodeo": [way/373396457]
+  "run:Stoke Base to Revelation Lodge: Snow Rodeo": [way/137286058]
+  "run:Revelation Lodge to Village Base: Snow Rodeo": [way/137286057] # Snow Rodeo (Lower)
+  "run:Stoke Chair: Devil's Club": [way/373396437]
+  # The map draws these two ways as one line, so the lower stretch is on both to be listed when the line is tapped
+  "run:Stoke Base to Revelation Lodge: Devil's Club": [way/373396436]
+  "run:Revelation Lodge to Village Base: Devil's Club": [way/373396438, way/373396436]
+  # One line for both stretches
+  "run:Stoke Chair: Pitch Black": [way/373396452]
+  "run:Stoke Base to Revelation Lodge: Pitch Black": [way/373396452]
+
+  "run:Stoke Chair: Critical Path": [way/373396434] # not the piece below the Stoke's base, which isn't reported
+  "run:Stoke Chair: Ripper Connector": [way/373396462] # The Ripper Connector
+  "run:Ripper Chair: Coursier Way": [way/876357460] # its old name, Blowdown
+
+ignore:
+  "run:Stoke Base to Revelation Lodge: Little Bit": "not in OpenStreetMap, only its carpet"
+  "run:Stellar Chair: Pole Drop": "not in OpenStreetMap"
+  "run:Southside": "a zone; can't tell if it's only the map's Upper South Side"
+  "run:Lower North Bowl": "a zone, not in OpenStreetMap"
+  "run:Three Bears": "a zone, not in OpenStreetMap"
+  "run:Subpeak": "a zone; the map has only the hikes up to it"
+  "run:Lemming Line": "a zone; the map has only the hike to it"

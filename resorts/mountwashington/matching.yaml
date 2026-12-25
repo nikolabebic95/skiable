@@ -1,0 +1,37 @@
+# Keys are <kind>:<source_name>, values are OSM way ids of runs/lifts in app/public/data/mountwashington.
+match:
+  "lift:Eagle Quad": [way/66339684]
+  "lift:Hawk 6 Pack": [way/66339695]
+  "lift:Whiskey Jack": [way/66339688]
+  "lift:Boomerang Quad": [way/66339704]
+  "lift:Lower Carpet": [way/258227604]
+  "lift:Mid Carpet": [way/258227603]
+  "lift:Upper Carpet": [way/258227602]
+  "lift:Training Carpet": [way/760881077] # Teaching Carpet
+  # Two lines of one name in OpenStreetMap: the upper one is black and the lower one blue, as in the report.
+  "run:Exhibition Upper": [way/66344936]
+  "run:Exhibition Lower": [way/66344941]
+  "run:Rick's Ride Upper": [way/66362475]
+  "run:Rick's Ride Lower": [way/66362479]
+  "run:Schum's Delight Upper": [way/66362535]
+  "run:Schum's Delight Lower": [way/66362541]
+  # The lower half is the one without "Upper" in its name.
+  "run:Lower Whiskey Jack": [way/66362499]
+  "run:Coaster Lower": [way/98967599, way/1448121211]
+  "run:Upper Retirement": [way/98967597]
+  "run:Invitation Upper": [way/66362546]
+  "run:Sunvitation Invitation Lower": [way/66362548] # Sunvitation, which starts where Invitation ends
+  "run:Tyee Lower": [way/66344960] # starts halfway down
+  # One line for both halves.
+  "run:Rainbow": [way/66362520, way/1464886521]
+  "run:Rainbow Lower": [way/66362520, way/1464886521]
+  "run:Fantastic Upper": [way/66362554]
+  "run:Fantastic Lower": [way/66362554]
+  # The report has one, blue. Upper West Bull is black in OpenStreetMap, so it has no status.
+  "run:West Bull": [way/1357135027, way/1595163231, way/1595163232]
+  "run:Washington Terrain Park": [way/768400830, way/1319795160, way/1595163246, way/1319795159] # the park by Whiskey Jack
+ignore:
+  "run:Tyee Upper": "not in OpenStreetMap by name, which only has the lower half"
+  "run:Upper Park View": "OpenStreetMap has two lines named Parkview and nothing says which is the upper one"
+  "run:Boom Front": "not in OpenStreetMap"
+  "run:Easy Acres Terrain Park": "OpenStreetMap has two parks there, one unnamed and one named Marmot, and nothing says which it is"

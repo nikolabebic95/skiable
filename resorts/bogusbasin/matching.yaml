@@ -1,0 +1,24 @@
+# Keys are <kind>:<source_name>, values are OSM way ids of runs/lifts in app/public/data/bogusbasin.
+match:
+  "run:Lulu": [way/338098370] # Lu Lu
+  "run:Buttercup Trail": [way/1160778176]
+  "run:Upper Triumph": [way/338141969] # one line for both halves
+  "run:Lower Triumph": [way/338141969]
+  "run:Majestic": [way/338141968] # one line, down to where Lower Bonanza ends
+  "run:Lower Majestic": [way/338141968]
+  # These two meet at the bottom in a stretch named "Smuggler, Comeback", so by name each would also get the other's line.
+  "run:Comeback": [way/338141972]
+  "run:Smuggler": [way/13766204, way/1347204941]
+  "run:Lazy Mary": [way/1160778183] # not "To Superior", the link at its bottom
+  "lift:Deer Point Express": [way/158794849]
+  "lift:Morning Star Express": [way/158794851]
+  "lift:Superior Express": [way/158794855]
+  "lift:Showcase Chair": [way/158794848]
+  "lift:Bitterroot Chair": [way/1263931355] # spelled "Bitteroot" in OpenStreetMap
+  "lift:Pine Creek Express": [way/158794847]
+  "lift:Coach Chairlift": [way/1263931356]
+  "lift:Easy Rider Carpet": [way/319975150]
+  "lift:Discovery Carpet": [way/319975149]
+  "lift:Explorer Carpet": [way/1237638153]
+ignore:
+  "run:Utopia": "not in OpenStreetMap"
