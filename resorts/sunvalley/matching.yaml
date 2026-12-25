@@ -1,0 +1,34 @@
+# Checked against each item's area in the report and its line on the map (OpenSkiData 2026-12-24).
+match:
+  "lift:Roundhouse Express": [way/58996544] # the report lists it as a gondola
+  "run:Sunrise Bowl": [way/907060416, way/1340804775] # not the map's Sunrise Bowl (Out of Bounds)
+  # The map leaves "Upper" out of the name, and the line ends where the lower part starts
+  "run:Upper Can-Can": [way/342092644]
+  "run:Upper French Dip": [way/342092655]
+  "run:Upper Janss Pass": [way/342092661]
+  "run:Upper Flying Squirrel": [way/342092653]
+  "run:Lower Picabo's Street": [way/342092682]
+  # One line for both parts
+  "run:Upper Picabo's Street": [way/342092697]
+  "run:Mid Picabo's Street": [way/342092697]
+  "run:Mid Cozy": [way/342092649]
+  "run:Lower Cozy": [way/342092649]
+  "run:Mid Hemingway": [way/342092657]
+  "run:Lower Hemingway": [way/342092657]
+
+ignore:
+  "run:Lookout Lane": "not in OpenStreetMap by name; can't tell if it's the unnamed run from the top of Lookout"
+  "run:Upper Warm Springs": "can't tell it from Warm Springs Face, which the map draws down to Mid Warm Springs"
+  "run:42nd Street": "not in OpenStreetMap"
+  "run:Kinderspielplatz": "not in OpenStreetMap, only its carpet"
+  "run:Tim's": "not in OpenStreetMap"
+  "run:Bear Den": "not in OpenStreetMap"
+  "run:Pioneer Bowl": "not in OpenStreetMap"
+  "run:Ridge S. Slopes": "not in OpenStreetMap"
+  "run:Sheep Camp": "not in OpenStreetMap"
+  "run:Wolverton": "not in OpenStreetMap"
+  "run:29 Turns": "not in OpenStreetMap"
+  "run:Broadway Family Cross Course": "a terrain park, not in OpenStreetMap"
+  "run:College Hike Park": "a terrain park, not in OpenStreetMap"
+  "run:Saddle Up Park": "a terrain park, not in OpenStreetMap"
+  "run:Showtime Park": "a terrain park, not in OpenStreetMap"
