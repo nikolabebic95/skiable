@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { loadSchedule, scheduledItems, validateSchedule, withSchedule, type Schedule } from './schedule.ts';
+import { scheduledItems, validateSchedule, withSchedule, type Schedule } from './schedule.ts';
 
 const schedule: Schedule = {
   source: { name: 'By hand', url: 'https://example.test' },
@@ -67,19 +67,5 @@ describe('scheduled status', () => {
       ['Campo Scuola Socrepes', 'open', 'Campo Scuola Socrepes'],
     ]);
     expect(items({ ...s, match_by_number: true }).map((i) => i[2])).toEqual(['1', '1', '48 Canalini 1', '48 Canalini 2', 'Campo Scuola Socrepes']);
-  });
-
-  it("loads Arabba's transcription", () => {
-    const arabba = loadSchedule('arabba')!;
-    expect(arabba.items).toHaveLength(38);
-    expect(scheduledItems(arabba, new Date('2026-12-09T10:00:00Z')).filter((i) => i.status === 'open')).toHaveLength(17);
-  });
-
-  it("loads Cortina's transcription, lifts included", () => {
-    const cortina = loadSchedule('cortina')!;
-    const items = scheduledItems(cortina, new Date('2026-12-10T10:00:00Z'));
-    expect(items.filter((i) => i.kind === 'run')).toHaveLength(85);
-    expect(items.filter((i) => i.kind === 'lift')).toHaveLength(34);
-    expect(items.filter((i) => i.status === 'open')).toHaveLength(32);
   });
 });

@@ -10,8 +10,12 @@ zoom: 12
 # OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
 ski_areas:
   - relation/6990942 # Cortina d'Ampezzo (Tofane, Cristallo-Faloria, Lagazuoi-5 Torri, ...)
-# No live source: Cortina's own pages (cortinadampezzo.it, skipasscortina.com) only embed the Dolomiti Superski widget,
-# which answers our honest user agent with a Cloudflare challenge, and Intermaps has no Cortina feed. Every run and
-# lift comes from the hand-transcribed schedule.yaml.
-status_sources: []
-matching_last_verified: 2026-12-10
+# Cortina's own pages (cortinadampezzo.it, skipasscortina.com) only embed the Dolomiti Superski widget, which answers our
+# honest user agent with a Cloudflare challenge. Open Data Hub, South Tyrol's public open-data platform, republishes
+# Dolomiti Superski's lifts and slopes for every valley (CC0, no key); region 1 is Cortina. It seems to import about
+# every two hours, so changes can show up that much later than on the official site.
+status_sources:
+  - key: dss
+    name: Open Data Hub – Dolomiti Superski lifts and slopes, Cortina d'Ampezzo
+    url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?pagesize=500&source=dss&rawfilter=eq(Mapping.dss.regionId,%271%27)&fields=Id,IsOpen,Active,Number,Detail.en.Title,Detail.it.Title,Mapping.dss,OperationSchedule,_Meta.LastUpdate,SyncSourceInterface
+matching_last_verified: 2026-12-25

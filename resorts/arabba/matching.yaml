@@ -3,7 +3,7 @@
 # Verified against OpenSkiData 2026-12-09.
 match:
   "lift:Burz": [way/24310345] # no. 5, OSM "Arabba - Monte Burz" (ref 05)
-  # Runs from schedule.yaml (Dolomiti Superski numbers = OSM ref):
+  # Runs (Dolomiti Superski numbers = OSM ref):
   "run:Le Pale": [way/263014395, way/48800394] # no. 27, OSM "Bec de Roces" (ref 27), from the top of the Le Pale lift to its bottom
   "run:Variante Le Pale": [way/32126482] # no. 28, OSM "Variante Bec" (ref 28), branches off Bec de Roces
   "run:Finau": [way/696532896, way/696532897, way/568751054] # no. 65, OSM "Sass del Mul" (ref 65) at the Marmolada; same number and area, name differs
