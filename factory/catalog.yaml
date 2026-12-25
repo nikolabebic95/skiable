@@ -1,0 +1,3129 @@
+# The world's ski resorts with at least 50 km of runs, and where their live status
+# comes from. Pick the next batch from "batches"; they are in the order to do them.
+# Skip a batch once its resorts are in resorts/.
+
+checked: 2026-12-25
+measured:
+  source: OpenSkiData, built from OpenStreetMap data of 2026-12-24
+  run_km: Sum of all downhill runs, ungraded and freeride included, so it is higher than most resorts advertise, above all in North America. For grouped areas each run counts once.
+  lifts: Every mapped lift, including drag lifts and carpets.
+  cutoff: At least 50 km of runs.
+tiers:
+  A: We already have an adapter for the platform.
+  B: We fetched a source with today's states, but it needs a new adapter.
+  C: No usable source found, or it is blocked. The note says why. "unknown" means we could not confirm one.
+fields:
+  names_matched: OSM lift and run names found next to an open/closed state on the status page, out of all named ones. Low means more aliases or numbers to match by hand, not a broken source. For Intermaps, names found in the feed. The MtnPowder numbers are how many lifts and trails the feed lists.
+  scope: Why it is one resort or several.
+  batch: The batch below that adds it.
+  planned: The factory task that already covers it.
+rule: One resort when the areas are connected, or when one operator runs them on one ticket. Several when operators and status pages are separate, even if they share a pass.
+totals:
+  have: 20
+  to_add: 185
+  by_tier: {B: 85, C: 70, A: 30}
+  by_platform:
+    own-site: 41
+    intermaps: 13
+    vail: 11
+    mtnpowder: 11
+    infosnow: 8
+    opendatahub-dss: 6
+    lumiplan-bulletin: 6
+    skistar: 4
+    powdr: 3
+    woody: 2
+    status-entry: 2
+    aramon: 2
+    rcr: 2
+    sun-valley-company: 2
+    zillertal.at: 1
+    ski-amade: 1
+platforms:
+  vail: Vail Resorts sites. The adapter lives in resorts/whistler/adapter.ts and has to move to resorts/_shared first.
+  opendatahub-dss: "South Tyrol's Open Data Hub, CC0, no key. Adapter: resorts/_shared/opendatahub-dss.ts. It has 12 Dolomiti Superski regions and no more. Its other source, lts, lists 426 lifts and 732 slopes elsewhere in South Tyrol, of which only Ahrntal looks like 50 km or more. Not confirmed that its IsOpen follows the day's state."
+  mtnpowder: "Keyless JSON feed per resort id, with English states and a last-update time. Ids: see status_url."
+  infosnow: Swiss piste maps. Each lift and run is in the page's script with "offen" or "geschlossen". Pages are 0.7 to 14 MB.
+  lumiplan-bulletin: Server-rendered French bulletins. The state is in the image's name and alt text.
+  powdr: Plain tables at api.<site>/api/v1/dor/agent-friendly/, no key.
+  ski-amade: One facilities page per area on skiamade.com. Only Hochkönig needs it; the other areas have Intermaps feeds.
+  skistar: HTML fragments per area. The main page lists them as data-url.
+  zillertal.at: One page for the whole valley. Only Mayrhofen needs it; the other two areas have Intermaps feeds.
+  aramon: One page layout for the Aramon resorts in Spain.
+  sun-valley-company: Sun Valley and Snowbasin share an owner and a page layout.
+  rcr: Resorts of the Canadian Rockies sites.
+  status-entry: French sites with the same "status entry" markup; the vendor isn't known.
+  woody: French tourism CMS. Two resorts show states in the HTML; not confirmed that one adapter fits both.
+  own-site: The resort's own page, so one adapter per resort.
+  intermaps: "Used by 10 resorts we have. Adapter: resorts/_shared/intermaps.ts. Decided by Nikola on 2026-12-25: we use it despite its robots.txt, because we fetch rarely and say who we are. This covers Intermaps only. Feeds can freeze (SkiWelt's did), so check lastUpdate."
+  boyne: Five US resorts. Their shared conditions feed is disallowed by robots.txt. One adapter would cover all five if they agree.
+  lumiplay: French interactive maps. No status in the HTML, and the data address wasn't found.
+  skiplan and digisnow: French vendors whose robots.txt disallows everything.
+excluded:
+  - "Yellowstone Club, US (103 km): private club."
+  - "Island Lake Cat Skiing, CA (89 km): no lifts."
+  - "Stubai, AT (103 km in OSM): a shared pass. We have the glacier; the other areas are small."
+  - "Zauchensee (40) and Shuttleberg (35), AT: Ski amadé areas under 50 km."
+  - "Mürren-Schilthorn, CH (39) and Valle Nevado, CL (47): under 50 km, separate operators from their neighbours."
+  - "Hemsedal, NO; Brandnertal, AT; Solitude, US: just under 50 km."
+  - "Only over 50 km if separate operators were counted together: Brighton and Solitude, US; Secret Garden and Wanlong, CN; Toggenburg and Mythen/Hoch-Ybrig, CH; the private clubs next to Blue Mountain, CA; Geilo and Ål, and Hafjell and Kvitfjell, NO; Cardrona and Treble Cone, NZ; the Friuli ski areas, IT."
+smaller_areas:
+  note: Operating downhill areas with some mapped runs but under 50 km, by country. These are single OpenSkiData areas before any grouping, so parts of a resort above can be counted here too.
+  by_country: {DE: 480, US: 463, JP: 451, AT: 313, CH: 312, CZ: 311, CN: 242, IT: 239, CA: 233, FR: 200, RU: 189, NO: 170, PL: 166, SE: 131, SK: 117, FI: 72, RO: 59, UA: 58, GB: 34, ES: 28, SI: 26, BG: 22, NZ: 21, HU: 20, RS: 17, IR: 16, TR: 16, BA: 15, GR: 15, KR: 14, CL: 14, HR: 14, AR: 13, IS: 12, KG: 11, EE: 9, KZ: 9, NL: 8, AU: 8, GE: 8, MK: 7, BE: 7, ME: 6, LB: 5, LT: 5, UZ: 4, LV: 4, KP: 4, AD: 3, unknown: 3, DK: 3, MA: 3, BY: 3, GL: 3, AM: 3, AZ: 2, IN: 2, CY: 1, PK: 1, AL: 1, XK: 1, IL: 1, LI: 1, IE: 1, PT: 1, MN: 1, BR: 1, LS: 1, ZA: 1, MX: 1}
+have_under_50_km:
+  - pitztal (49 km, own-site)
+  - kitzsteinhorn (45 km, intermaps)
+  - gerlitzen (40 km, intermaps)
+  - jahorina (34 km, own-site)
+  - turracherhoehe (34 km, intermaps)
+  - kaunertal (31 km, own-site)
+  - moelltal (26 km, own-site)
+  - kolasin (22 km, own-site)
+  - staraplanina (12 km, skijalistasrbije.rs)
+  - zlatibor (6 km, skijalistasrbije.rs)
+batches:
+  - order: 1
+    id: intermaps-1
+    resorts: [ischgl, silvrettamontafon]
+    why: Two large Austrian areas with fresh feeds, on an adapter we already have. Mostly config and name matching.
+  - order: 2
+    id: intermaps-2
+    resorts: [portesdusoleil]
+    why: The second-largest resort in the catalog, from one feed. On its own because about 300 runs need matching.
+  - order: 3
+    id: vail-1
+    resorts: [vail, keystone, okemo]
+    why: Moves the Whistler adapter to resorts/_shared and proves it on both page addresses Vail uses.
+  - order: 4
+    id: intermaps-3
+    resorts: [zillertalarena, hochzillertal]
+    why: Two large areas in one valley, each with its own fresh feed. Mostly config.
+  - order: 5
+    id: mtnpowder-1
+    resorts: [palisades, steamboat, winterpark]
+    why: "Builds the MtnPowder adapter: one keyless JSON feed per resort, 11 resorts in this catalog. The state list is long (scheduled, expected, on hold, delayed, wind closure), so settle the mapping here."
+  - order: 6
+    id: vail-2
+    resorts: [parkcity, heavenly, northstar, stowe, crestedbutte, mountsnow]
+    why: The rest of Vail that needs no extra work. Config only.
+  - order: 7
+    id: intermaps-4
+    resorts: [schladming, snowspace]
+    why: Both feeds also list neighbouring areas, so each needs a filter.
+  - order: 8
+    id: intermaps-5
+    resorts: [gastein, grossarltal]
+    why: One feed split into two resorts, so do them together.
+  - order: 9
+    id: intermaps-6
+    resorts: [damuelsmellau, katschberg, gstaad, gurgl]
+    why: The smaller Intermaps areas. Gurgl showed everything closed, so check that its feed changes.
+  - order: 10
+    id: infosnow-1
+    resorts: [zermatt, corviglia, flumserberg]
+    why: Builds the infosnow adapter, which opens up eight large Swiss resorts, and gets Zermatt live. The pages are 1 to 5 MB, so decide here how to handle size.
+  - order: 11
+    id: mtnpowder-2
+    resorts: [mammoth, deervalley, tremblant, abasin]
+    why: Config only once mtnpowder-1 has landed.
+  - order: 12
+    id: mtnpowder-3
+    resorts: [sugarbush, stratton, schweitzer, crystalwa]
+    why: The last of MtnPowder. Config only.
+  - order: 13
+    id: infosnow-2
+    resorts: [adelbodenlenk, saintlucchandolin, corvatschdiavolezza]
+    why: Config only, except that Corvatsch-Diavolezza needs two maps.
+  - order: 14
+    id: infosnow-3
+    resorts: [4vallees, grimentzzinal]
+    why: "The two heaviest or oddest maps: 4 Vallées uses another tab, Grimentz is 14 MB."
+  - order: 15
+    id: les3vallees-1
+    resorts: [les3vallees]
+    why: The largest single resort. On its own because matching about 400 runs is a review in itself.
+  - order: 16
+    id: lumiplan-1
+    resorts: [chamonix, devoluy, isola2000]
+    why: Builds the Lumiplan bulletin adapter on the three best-matching bulletins.
+  - order: 17
+    id: lumiplan-2
+    resorts: [laclusaz, portesdumontblanc, espacediamant]
+    why: The rest of Lumiplan. Espace Diamant needs more bulletins found.
+  - order: 18
+    id: powdr-1
+    resorts: [snowbird, copper, mtbachelor]
+    why: One small API with lift and trail tables, best name matches of any new platform.
+  - order: 19
+    id: skistar-1
+    resorts: [salen, vemdalen]
+    why: Builds the SkiStar adapter where names match well.
+  - order: 20
+    id: skistar-2
+    resorts: [are, trysil]
+    why: Few names match OSM here, so most of the work is aliases.
+  - order: 21
+    id: austria-1
+    resorts: [serfausfissladis, mayrhofen, hochkoenig]
+    why: Three areas not on Intermaps, one small adapter each.
+  - order: 22
+    id: austria-2
+    resorts: [skijuwel, oberstdorf-kleinwalsertal]
+    why: Own pages, one small adapter each.
+  - order: 23
+    id: switzerland-1
+    resorts: [arosalenzerheide, davosklosters, aletsch]
+    why: Swiss areas outside infosnow.
+  - order: 24
+    id: italy-1
+    resorts: [campiglio, monterosa, ponteditonale]
+    why: Own pages, one small adapter each.
+  - order: 25
+    id: italy-2
+    resorts: [pila, bardonecchia, mondole]
+    why: Smaller areas. Bardonecchia and Mondolè still need part of their source found.
+  - order: 26
+    id: france-1
+    resorts: [tignes-valdisere, grandbornand]
+    why: Both use the Woody CMS. Check whether one adapter fits both.
+  - order: 27
+    id: france-2
+    resorts: [megeve, lesauze]
+    why: Same status markup on both sites.
+  - order: 28
+    id: france-3
+    resorts: [sanbernardo, grandtourmalet, lesorres]
+    why: Own pages, one small adapter each.
+  - order: 29
+    id: aramon-1
+    resorts: [formigal, cerler]
+    why: One operator, one page layout.
+  - order: 30
+    id: sun-valley-company-1
+    resorts: [sunvalley, snowbasin]
+    why: One owner, one page layout.
+  - order: 31
+    id: rcr-1
+    resorts: [fernie, kimberley]
+    why: One owner. Fernie's run list still needs finding.
+  - order: 32
+    id: north-america-1
+    resorts: [powdermountain, alta, loveland]
+    why: Own pages, one small adapter each.
+  - order: 33
+    id: north-america-2
+    resorts: [telluride, taos, angelfire]
+    why: Own pages, one small adapter each.
+  - order: 34
+    id: north-america-3
+    resorts: [sunpeaks, sunshine, panorama]
+    why: Own pages, one small adapter each.
+  - order: 35
+    id: north-america-4
+    resorts: [killington, massif]
+    why: Own pages, one small adapter each.
+  - order: 36
+    id: north-america-5
+    resorts: [whitefish, castle, 49north]
+    why: Own pages, one small adapter each.
+  - order: 37
+    id: north-america-6
+    resorts: [bogusbasin, tamarack, mountwashington]
+    why: Own pages, one small adapter each.
+  - order: 38
+    id: north-america-7
+    resorts: [revelstoke, whitewater, bigwhite]
+    why: Own pages, one small adapter each.
+  - order: 39
+    id: rest-of-world-1
+    resorts: [shigakogen, sheregesh, yllas]
+    why: Own pages, one small adapter each. The first two are in Japanese and Russian.
+  - order: 40
+    id: vail-3
+    resorts: [beavercreek, breckenridge]
+    why: "Blocked until the missing OSM ski areas are sorted out (see their notes). Move it up as soon as they are: the status source is ready."
+  - order: 41
+    id: southern-1
+    resorts: [perisher, laparva]
+    why: Wait until June, when there are open lifts to test against.
+resorts:
+  - id: portesdusoleil
+    name: Les Portes du Soleil
+    country: France / Switzerland
+    run_km: 417
+    lifts: 193
+    osm: [relation/19457834]
+    website: https://www.portesdusoleil.com/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/portes_du_soleil/data?lang=en
+    names_matched: {lifts: 145/185, runs: 218/348}
+    checked: 2026-12-25
+    scope: "One: 12 linked resorts on one pass. One feed covers it."
+    note: One feed for both the French and the Swiss side.
+    batch: intermaps-2
+
+  - id: parkcity
+    name: Park City Mountain
+    country: United States
+    run_km: 261
+    lifts: 44
+    osm: [way/918681867]
+    website: https://www.parkcitymountain.com/
+    platform: vail
+    tier: A
+    status_url: https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+    checked: 2026-12-25
+    scope: "Separate from Deer Valley: neighbours without a shared ticket, on different platforms."
+    batch: vail-2
+
+  - id: vail
+    name: Vail
+    country: United States
+    run_km: 222
+    lifts: 32
+    osm: [way/531009607]
+    website: https://www.vail.com
+    platform: vail
+    tier: A
+    status_url: https://www.vail.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+    checked: 2026-12-25
+    batch: vail-1
+
+  - id: schladming
+    name: Schladming-Dachstein (Planai, Hochwurzen, Hauser Kaibling, Reiteralm, Fageralm, Ramsau, Galsterberg)
+    country: Austria
+    run_km: 180
+    lifts: 73
+    osm: [relation/8896546]
+    website: https://www.planai.at/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/schladming_dachstein/data?lang=en
+    names_matched: {lifts: 55/69, runs: 81/194}
+    checked: 2026-12-25
+    scope: Separate Ski amadé area. Ski amadé (626 km) is a shared pass over five regions that don't connect.
+    note: The feed also lists neighbouring areas, so filter by sector or name.
+    batch: intermaps-4
+
+  - id: beavercreek
+    name: Beaver Creek
+    country: United States
+    run_km: 167
+    lifts: 25
+    osm: []
+    website: https://www.beavercreek.com/
+    skimap: [skimap.org:497]
+    platform: vail
+    tier: A
+    status_url: https://www.beavercreek.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+    checked: 2026-12-25
+    note: OpenSkiData has no OSM ski area for it (only a Skimap.org one), and resort.yaml needs an OSM id. Check OSM first, or teach the extract to use the Skimap id.
+    batch: vail-3
+
+  - id: ischgl
+    name: Silvretta Arena Ischgl/Samnaun
+    country: Austria / Switzerland
+    run_km: 163
+    lifts: 47
+    osm: [relation/3508010]
+    website: https://www.ischgl.com/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/silvretta_arena/data?lang=en
+    names_matched: {lifts: 41/48, runs: 70/96}
+    checked: 2026-12-25
+    batch: intermaps-1
+
+  - id: keystone
+    name: Keystone
+    country: United States
+    run_km: 128
+    lifts: 20
+    osm: [way/531000583]
+    website: https://www.keystoneresort.com/
+    platform: vail
+    tier: A
+    status_url: https://www.keystoneresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+    checked: 2026-12-25
+    batch: vail-1
+
+  - id: zillertalarena
+    name: Zillertal Arena
+    country: Austria
+    run_km: 125
+    lifts: 55
+    osm: [way/539189765]
+    website: https://www.zillertalarena.com/
+    platform: intermaps
+    tier: A
+    status_url: https://zillertal.intermaps.com/zillertalarena/data?lang=en
+    names_matched: {lifts: 27/45, runs: 68/90}
+    checked: 2026-12-25
+    batch: intermaps-3
+
+  - id: silvrettamontafon
+    name: Silvretta Montafon
+    country: Austria
+    run_km: 124
+    lifts: 37
+    osm: [way/539421257]
+    website: https://www.silvretta-montafon.at
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/silvretta_montafon/data?lang=en
+    names_matched: {lifts: 24/37, runs: 71/105}
+    checked: 2026-12-25
+    batch: intermaps-1
+
+  - id: breckenridge
+    name: Breckenridge
+    country: United States
+    run_km: 116
+    lifts: 35
+    osm: []
+    website: https://www.breckenridge.com/
+    skimap: [skimap.org:510]
+    platform: vail
+    tier: A
+    status_url: https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+    checked: 2026-12-25
+    note: OpenSkiData has no OSM ski area for it (only a Skimap.org one), and resort.yaml needs an OSM id. Check OSM first, or teach the extract to use the Skimap id.
+    batch: vail-3
+
+  - id: dreizinnen
+    name: 3 Zinnen Dolomites (with Padola)
+    country: Italy / Austria
+    run_km: 105
+    lifts: 37
+    osm: [relation/7751878]
+    website: https://www.dreizinnen.com/de
+    platform: opendatahub-dss
+    tier: A
+    status_url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&rawfilter=eq(Mapping.dss.regionId,%277%27)
+    planned: add-dolomiti-valleys
+    checked: 2026-12-25
+    scope: Separate Dolomiti Superski valley. Dolomiti Superski (1,044 km) is a shared pass over 12 regions; we already add it by valley.
+    note: Open Data Hub region 7.
+
+  - id: gstaad
+    name: Gstaad (Zweisimmen-Saanenmöser-Schönried, Eggli-La Videmanette, Wispile)
+    country: Switzerland
+    run_km: 105
+    lifts: 31
+    osm: [way/665163885, way/665161040, way/665161895]
+    website: https://www.gstaad.ch/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/gstaad/data?lang=en
+    names_matched: {lifts: 24/31, runs: 15/39}
+    checked: 2026-12-25
+    note: Few OSM run names matched.
+    batch: intermaps-6
+
+  - id: gastein
+    name: Ski Gastein (Schlossalm-Angertal-Stubnerkogel, Sportgastein, Graukogel)
+    country: Austria
+    run_km: 99
+    lifts: 29
+    osm: [relation/14367673, relation/14367674, relation/14367672]
+    website: https://www.skigastein.com/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/ski_gastein/data?lang=en
+    names_matched: {lifts: 17/25, runs: 26/38}
+    checked: 2026-12-25
+    scope: Separate Ski amadé area. Dorfgastein goes with Großarltal, which it connects to.
+    note: The feed also lists Großarltal-Dorfgastein, which is its own resort here.
+    batch: intermaps-5
+
+  - id: heavenly
+    name: Heavenly
+    country: United States
+    run_km: 94
+    lifts: 27
+    osm: [relation/12152028]
+    website: https://www.skiheavenly.com/
+    platform: vail
+    tier: A
+    status_url: https://www.skiheavenly.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+    checked: 2026-12-25
+    batch: vail-2
+
+  - id: damuelsmellau
+    name: Damüls-Mellau-Faschina
+    country: Austria
+    run_km: 91
+    lifts: 31
+    osm: [relation/6940815]
+    website: https://www.damuels-mellau.at/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/damuels_mellau_faschina/data?lang=en
+    names_matched: {lifts: 21/23, runs: 47/74}
+    checked: 2026-12-25
+    batch: intermaps-6
+
+  - id: snowspace
+    name: Snow Space Salzburg
+    country: Austria
+    run_km: 88
+    lifts: 47
+    osm: [relation/15072985]
+    website: https://www.snow-space.com/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/salzburger_sportwelt/data?lang=en
+    names_matched: {lifts: 28/44, runs: 38/88}
+    checked: 2026-12-25
+    scope: "Separate Ski amadé area: shares the pass, isn't connected to the others."
+    note: The feed covers all of Salzburger Sportwelt, so filter out the areas that are not Snow Space.
+    batch: intermaps-4
+
+  - id: hochzillertal
+    name: Hochzillertal-Hochfügen
+    country: Austria
+    run_km: 80
+    lifts: 34
+    osm: [relation/5675207]
+    website: https://www.hochfuegenski.com/
+    platform: intermaps
+    tier: A
+    status_url: https://zillertal.intermaps.com/hochfuegen/data?lang=en
+    names_matched: {lifts: 28/35, runs: 30/35}
+    checked: 2026-12-25
+    note: One feed for Hochfügen and Hochzillertal.
+    batch: intermaps-3
+
+  - id: trevalli
+    name: Ski Area San Pellegrino-Falcade and Alpe Lusia
+    country: Italy
+    run_km: 80
+    lifts: 27
+    osm: [way/542227211, way/542227215]
+    website: https://www.skiareasanpellegrino.it/
+    platform: opendatahub-dss
+    tier: A
+    status_url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&rawfilter=eq(Mapping.dss.regionId,%2711%27)
+    planned: add-dolomiti-valleys
+    checked: 2026-12-25
+    scope: Separate Dolomiti Superski valley.
+    note: Open Data Hub region 11.
+
+  - id: northstar
+    name: Northstar California
+    country: United States
+    run_km: 80
+    lifts: 20
+    osm: [relation/7095958]
+    website: https://www.northstarcalifornia.com/
+    platform: vail
+    tier: A
+    status_url: https://www.northstarcalifornia.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+    checked: 2026-12-25
+    batch: vail-2
+
+  - id: okemo
+    name: Okemo
+    country: United States
+    run_km: 76
+    lifts: 21
+    osm: [way/1236284348]
+    website: https://www.okemo.com
+    platform: vail
+    tier: A
+    status_url: https://www.okemo.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx
+    checked: 2026-12-25
+    batch: vail-1
+
+  - id: crestedbutte
+    name: Crested Butte
+    country: United States
+    run_km: 76
+    lifts: 15
+    osm: [way/530521512]
+    website: https://www.skicb.com/
+    platform: vail
+    tier: A
+    status_url: https://www.skicb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx
+    checked: 2026-12-25
+    batch: vail-2
+
+  - id: stowe
+    name: Stowe
+    country: United States
+    run_km: 71
+    lifts: 12
+    osm: [way/620836496]
+    website: https://www.stowe.com
+    platform: vail
+    tier: A
+    status_url: https://www.stowe.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+    checked: 2026-12-25
+    batch: vail-2
+
+  - id: valdifiemme
+    name: Val di Fiemme / Obereggen
+    country: Italy
+    run_km: 67
+    lifts: 28
+    osm: [way/542223677, way/542238137]
+    website: https://www.latemar.it/
+    platform: opendatahub-dss
+    tier: A
+    status_url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&rawfilter=eq(Mapping.dss.regionId,%278%27)
+    planned: add-dolomiti-valleys
+    checked: 2026-12-25
+    scope: "Separate Dolomiti Superski valley: Obereggen-Latemar and Alpe Cermis aren't connected but share region 8."
+    note: Open Data Hub region 8.
+
+  - id: gurgl
+    name: Obergurgl-Hochgurgl
+    country: Austria
+    run_km: 66
+    lifts: 27
+    osm: [way/508236935]
+    website: https://www.gurgl.com/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/obergurgl_hochgurgl/data?lang=en
+    names_matched: {lifts: 14/24, runs: 19/36}
+    checked: 2026-12-25
+    note: Dated today, but every lift and run was closed. gurgl.com said the same. Check that states change before building on it.
+    batch: intermaps-6
+
+  - id: mountsnow
+    name: Mount Snow
+    country: United States
+    run_km: 61
+    lifts: 19
+    osm: [way/860260235]
+    website: https://www.mountsnow.com/
+    platform: vail
+    tier: A
+    status_url: https://www.mountsnow.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx
+    names_matched: {lifts: 0/19, runs: 78/87}
+    checked: 2026-12-25
+    note: None of the 19 OSM lift names matched, so lifts will need aliases.
+    batch: vail-2
+
+  - id: plosegitschberg
+    name: Plose / Gitschberg Jochtal
+    country: Italy
+    run_km: 55
+    lifts: 22
+    osm: [way/540700967, way/540697973]
+    website: https://www.plose.org/
+    platform: opendatahub-dss
+    tier: A
+    status_url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&rawfilter=eq(Mapping.dss.regionId,%2710%27)
+    planned: add-dolomiti-valleys
+    checked: 2026-12-25
+    scope: "Separate Dolomiti Superski valley: Plose and Gitschberg Jochtal aren't connected but share region 10."
+    note: Open Data Hub region 10.
+
+  - id: grossarltal
+    name: Großarltal-Dorfgastein
+    country: Austria
+    run_km: 54
+    lifts: 20
+    osm: [way/341992395]
+    website: https://www.grossarltal.info/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/ski_gastein/data?lang=en
+    names_matched: {lifts: 6/20, runs: 31/39}
+    checked: 2026-12-25
+    scope: "Separate Ski amadé area: Großarltal and Dorfgastein are connected."
+    note: "Shares Ski Gastein's feed. Backup: https://www.grossarltal.info/de/winter/skiurlaub/aktueller-lift-pistenstatus.html"
+    batch: intermaps-5
+
+  - id: civetta
+    name: Ski Civetta
+    country: Italy
+    run_km: 53
+    lifts: 27
+    osm: [relation/9752774]
+    website: https://www.skicivetta.com/
+    platform: opendatahub-dss
+    tier: A
+    status_url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&rawfilter=eq(Mapping.dss.regionId,%2712%27)
+    planned: add-dolomiti-valleys
+    checked: 2026-12-25
+    scope: Separate Dolomiti Superski valley.
+    note: Open Data Hub region 12.
+
+  - id: katschberg
+    name: Katschberg-Aineck
+    country: Austria
+    run_km: 52
+    lifts: 18
+    osm: [way/29188395]
+    website: https://www.katschi.at/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/katschberg/data?lang=en
+    names_matched: {lifts: 14/19, runs: 33/37}
+    checked: 2026-12-25
+    note: States agreed with https://www.katschi.at/live-vom-berg the same day.
+    batch: intermaps-6
+
+  - id: sanmartino
+    name: San Martino di Castrozza / Passo Rolle
+    country: Italy
+    run_km: 43
+    lifts: 21
+    osm: [relation/7752047]
+    website: https://www.sanmartino.com/
+    platform: opendatahub-dss
+    tier: A
+    status_url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?source=dss&rawfilter=eq(Mapping.dss.regionId,%279%27)
+    planned: add-dolomiti-valleys
+    checked: 2026-12-25
+    scope: "Separate Dolomiti Superski valley: San Martino and Passo Rolle. Under 50 km, listed because the task that adds the valleys includes it."
+    note: Open Data Hub region 9.
+
+  - id: les3vallees
+    name: Les 3 Vallées
+    country: France
+    run_km: 541
+    lifts: 169
+    osm: [relation/3545276]
+    website: https://www.les3vallees.com/
+    platform: own-site
+    tier: B
+    status_url: https://www.les3vallees.com/fr/live/ouverture-des-pistes-et-remontees
+    names_matched: {lifts: 126/142, runs: 133/405}
+    checked: 2026-12-25
+    scope: "One: connected, one pass, and one site covers it."
+    batch: les3vallees-1
+
+  - id: zermatt
+    name: Zermatt - Breuil-Cervinia - Valtournenche
+    country: Switzerland / Italy
+    run_km: 231
+    lifts: 63
+    osm: [way/540681046]
+    website: https://www.zermatt.ch/
+    platform: infosnow
+    tier: B
+    status_url:
+      - https://www.infosnow.ch/~apgmontagne/?id=174&tab=map-wi
+      - https://www.cervinia.it/impianti
+    names_matched: {lifts: 32/60, runs: 91/146}
+    checked: 2026-12-25
+    scope: "One: Zermatt and Cervinia are connected, but each country has its own operator and status page."
+    note: The map covers the Zermatt side best; cervinia.it lists the Italian side.
+    batch: infosnow-1
+
+  - id: tignes-valdisere
+    name: Tignes - Val d'Isère
+    country: France
+    run_km: 214
+    lifts: 84
+    osm: [way/45421423]
+    website: https://www.valdisere.com/
+    platform: woody
+    tier: B
+    status_url: https://www.valdisere.com/live/plan-des-pistes/
+    names_matched: {lifts: 46/79, runs: 88/176}
+    checked: 2026-12-25
+    scope: "One: connected, one pass."
+    note: Val d'Isère's page; check how much of Tignes it covers.
+    batch: france-1
+
+  - id: 4vallees
+    name: 4 Vallées (Verbier, Nendaz, Veysonnaz, Thyon)
+    country: Switzerland
+    run_km: 202
+    lifts: 76
+    osm: [way/660203241]
+    website: https://verbier4vallees.ch/
+    platform: infosnow
+    tier: B
+    status_url:
+      - https://www.infosnow.ch/~apgmontagne/?id=45&tab=map-wi3
+      - https://verbier4vallees.ch/en/useful-information/live-information-winter
+    names_matched: {lifts: 56/65, runs: 61/105}
+    checked: 2026-12-25
+    scope: "One: connected, and one infosnow map covers it."
+    batch: infosnow-3
+
+  - id: espacediamant
+    name: Espace Diamant
+    country: France
+    run_km: 199
+    lifts: 85
+    osm: [relation/5993384]
+    website: https://www.lessaisies.com/
+    platform: lumiplan-bulletin
+    tier: B
+    status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=les-saisies&lang=fr
+    names_matched: {lifts: 36/80, runs: 64/233}
+    checked: 2026-12-25
+    scope: "One: connected and on one pass, though the operators report separately."
+    note: This bulletin covers Les Saisies only. No bulletin found yet for Crest-Voland, Praz-sur-Arly, Notre-Dame-de-Bellecombe or Flumet.
+    batch: lumiplan-2
+
+  - id: deervalley
+    name: Deer Valley Resort
+    country: United States
+    run_km: 190
+    lifts: 37
+    osm: [way/682241434]
+    website: https://www.deervalley.com/
+    platform: mtnpowder
+    tier: B
+    status_url: https://www.mtnpowder.com/feed?resortId=49
+    names_matched: {lifts_and_trails_in_feed: 33/234}
+    checked: 2026-12-25
+    scope: "Separate from Park City: neighbours without a shared ticket, on different platforms."
+    batch: mtnpowder-2
+
+  - id: powdermountain
+    name: Powder Mountain
+    country: United States
+    run_km: 183
+    lifts: 14
+    osm: [way/1124250244]
+    website: https://powdermountain.com/
+    platform: own-site
+    tier: B
+    status_url: https://powdermountain.com/conditions
+    names_matched: {lifts: 8/17, runs: 106/196}
+    checked: 2026-12-25
+    note: JSON in the page, with openingStatus per lift and trail. montblancnaturalresort.com (Chamonix) uses the same field names.
+    batch: north-america-1
+
+  - id: davosklosters
+    name: Davos Klosters (Parsenn, Jakobshorn, Rinerhorn, Madrisa)
+    country: Switzerland
+    run_km: 172
+    lifts: 75
+    osm: [relation/5974629, relation/9326272, relation/9062014, relation/9326271]
+    website: https://www.davosklostersmountains.ch/
+    platform: own-site
+    tier: B
+    status_url:
+      - https://www.davosklostersmountains.ch/en/mountains/winter/live-info/slopes?active=slopes
+      - https://www.davosklostersmountains.ch/en/mountains/winter/live-info/lifts?active=facilities
+    names_matched: {lifts: 10/46, runs: 32/90}
+    checked: 2026-12-25
+    scope: "One: four mountains, one operator, one status page."
+    batch: switzerland-1
+
+  - id: serfausfissladis
+    name: Serfaus-Fiss-Ladis
+    country: Austria
+    run_km: 169
+    lifts: 48
+    osm: [relation/5644297]
+    website: https://www.serfaus-fiss-ladis.at/de/winter
+    platform: own-site
+    tier: B
+    status_url: https://www.serfaus-fiss-ladis.at/de/winterurlaub/skigebietsstatus-und-pistenplan
+    names_matched: {lifts: 35/39, runs: 96/132}
+    checked: 2026-12-25
+    batch: austria-1
+
+  - id: arosalenzerheide
+    name: Arosa Lenzerheide
+    country: Switzerland
+    run_km: 163
+    lifts: 49
+    osm: [relation/7119568]
+    website: https://arosalenzerheide.swiss/
+    platform: own-site
+    tier: B
+    status_url: https://arosalenzerheide.swiss/en/Lenzerheide/Winter/Skiing-and-Snowboarding-Lenzerheide/Winter-sports-report
+    names_matched: {lifts: 28/46, runs: 134/189}
+    checked: 2026-12-25
+    batch: switzerland-1
+
+  - id: sunpeaks
+    name: Sun Peaks Resort
+    country: Canada
+    run_km: 162
+    lifts: 13
+    osm: [way/1138470815]
+    website: https://www.sunpeaksresort.com/
+    platform: own-site
+    tier: B
+    status_url: https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status
+    names_matched: {lifts: 7/12, runs: 131/204}
+    checked: 2026-12-25
+    batch: north-america-3
+
+  - id: sanbernardo
+    name: Espace San Bernardo (La Rosière, La Thuile)
+    country: Italy / France
+    run_km: 142
+    lifts: 48
+    osm: [relation/5752851, relation/5752780]
+    website: https://www.larosiere.net/
+    platform: own-site
+    tier: B
+    status_url: https://www.larosiere.ski/fr/ouvertures
+    names_matched: {lifts: 28/45, runs: 61/103}
+    checked: 2026-12-25
+    scope: "One: La Rosière and La Thuile are connected on one pass."
+    batch: france-3
+
+  - id: megeve
+    name: Megève (Evasion Mont-Blanc)
+    country: France
+    run_km: 137
+    lifts: 54
+    osm: [relation/5993424]
+    website: https://megeve.com/
+    platform: status-entry
+    tier: B
+    status_url: https://www.megeve-tourisme.fr/en/informations-pratiques/infos-live/enneigement/
+    names_matched: {lifts: 27/52, runs: 85/103}
+    checked: 2026-12-25
+    scope: "Separate from the other Evasion Mont Blanc areas (308 km together): shared pass, separate operators and status pages."
+    batch: france-2
+
+  - id: winterpark
+    name: Winter Park Resort
+    country: United States
+    run_km: 124
+    lifts: 25
+    osm: [way/460246666]
+    website: https://www.winterparkresort.com
+    platform: mtnpowder
+    tier: B
+    status_url: https://www.mtnpowder.com/feed?resortId=5
+    names_matched: {lifts_and_trails_in_feed: 26/172}
+    checked: 2026-12-25
+    batch: mtnpowder-1
+
+  - id: palisades
+    name: Palisades Tahoe (Olympic Valley, Alpine Meadows)
+    country: United States
+    run_km: 123
+    lifts: 43
+    osm: [relation/13336421, relation/6704136]
+    website: https://www.palisadestahoe.com
+    platform: mtnpowder
+    tier: B
+    status_url: https://www.mtnpowder.com/feed?resortId=61
+    names_matched: {lifts_and_trails_in_feed: 39/301}
+    checked: 2026-12-25
+    batch: mtnpowder-1
+
+  - id: campiglio
+    name: Madonna di Campiglio - Folgarida-Marilleva - Pinzolo
+    country: Italy
+    run_km: 122
+    lifts: 62
+    osm: [way/540714397, way/540714398, way/540714830]
+    website: https://www.ski.it/
+    platform: own-site
+    tier: B
+    status_url:
+      - https://www.ski.it/en/info-live/lift-status
+      - https://www.ski.it/en/info-live/slopes
+    names_matched: {lifts: 46/59, runs: 93/107}
+    checked: 2026-12-25
+    batch: italy-1
+
+  - id: steamboat
+    name: Steamboat
+    country: United States
+    run_km: 121
+    lifts: 24
+    osm: [way/530998526]
+    website: https://www.steamboat.com/
+    platform: mtnpowder
+    tier: B
+    status_url: https://www.mtnpowder.com/feed?resortId=6
+    names_matched: {lifts_and_trails_in_feed: 24/198}
+    checked: 2026-12-25
+    batch: mtnpowder-1
+
+  - id: mayrhofen
+    name: Mayrhofen (Penken, Ahorn, Rastkogel)
+    country: Austria
+    run_km: 119
+    lifts: 54
+    osm: [way/539196496]
+    website: https://www.mayrhofner-bergbahnen.com/
+    platform: zillertal.at
+    tier: B
+    status_url: https://www.zillertal.at/en/lifts
+    names_matched: {lifts: 21/44, runs: 25/67}
+    checked: 2026-12-25
+    batch: austria-1
+
+  - id: are
+    name: Åre
+    country: Sweden
+    run_km: 117
+    lifts: 48
+    osm: [relation/17228758]
+    website: https://www.skistar.com/en/ski-destinations/are/
+    platform: skistar
+    tier: B
+    status_url:
+      - https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/
+      - https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/are-by/SimpleView/
+      - https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/are-hogzon/SimpleView/
+      - https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/are-bjornen/SimpleView/
+      - https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/duved/SimpleView/
+    names_matched: {lifts: 3/48, runs: 24/88}
+    checked: 2026-12-25
+    note: Few OSM lift names match; SkiStar's lift names or numbers differ from OSM's.
+    batch: skistar-2
+
+  - id: telluride
+    name: Telluride
+    country: United States
+    run_km: 116
+    lifts: 20
+    osm: [way/528965906]
+    website: https://tellurideskiresort.com
+    platform: own-site
+    tier: B
+    status_url: https://tellurideskiresort.com/snow-report/
+    names_matched: {lifts: 13/19, runs: 99/156}
+    checked: 2026-12-25
+    batch: north-america-2
+
+  - id: copper
+    name: Copper Mountain
+    country: United States
+    run_km: 115
+    lifts: 23
+    osm: [way/531005986]
+    website: https://www.coppercolorado.com/
+    platform: powdr
+    tier: B
+    status_url:
+      - https://api.coppercolorado.com/api/v1/dor/agent-friendly/lifts
+      - https://api.coppercolorado.com/api/v1/dor/agent-friendly/trails
+    names_matched: {lifts: 20/26, runs: 133/146}
+    checked: 2026-12-25
+    batch: powdr-1
+
+  - id: killington
+    name: Killington
+    country: United States
+    run_km: 113
+    lifts: 22
+    osm: [way/1228774360]
+    website: https://www.killington.com/
+    platform: own-site
+    tier: B
+    status_url: https://killington.com/lifts-and-trails-status
+    names_matched: {lifts: 14/22, runs: 138/146}
+    checked: 2026-12-25
+    batch: north-america-4
+
+  - id: oberstdorf-kleinwalsertal
+    name: Oberstdorf - Kleinwalsertal
+    country: Austria / Germany
+    run_km: 108
+    lifts: 52
+    osm: [relation/7772597]
+    website: https://www.ok-bergbahnen.com/
+    platform: own-site
+    tier: B
+    status_url: https://www.ok-bergbahnen.com/info-service/anlagen-pistenstatus/
+    names_matched: {lifts: 29/45, runs: 62/89}
+    checked: 2026-12-25
+    batch: austria-2
+
+  - id: panorama
+    name: Panorama Mountain Resort
+    country: Canada
+    run_km: 104
+    lifts: 10
+    osm: [way/476844342]
+    website: https://www.panoramaresort.com
+    platform: own-site
+    tier: B
+    status_url: https://www.panoramaresort.com/panorama-today/daily-snow-report
+    names_matched: {lifts: 10/10, runs: 119/128}
+    checked: 2026-12-25
+    batch: north-america-3
+
+  - id: formigal
+    name: Formigal - Panticosa
+    country: Spain
+    run_km: 104
+    lifts: 25
+    osm: [relation/2946764]
+    website: https://www.formigal-panticosa.com/
+    platform: aramon
+    tier: B
+    status_url: https://www.aramon.com/formigal-panticosa/partes/parteNieve
+    names_matched: {lifts: 18/23, runs: 63/95}
+    checked: 2026-12-25
+    batch: aramon-1
+
+  - id: snowbird
+    name: Snowbird
+    country: United States
+    run_km: 104
+    lifts: 14
+    osm: [way/1023308078]
+    website: https://www.snowbird.com/
+    platform: powdr
+    tier: B
+    status_url:
+      - https://api.snowbird.com/api/v1/dor/agent-friendly/lifts
+      - https://api.snowbird.com/api/v1/dor/agent-friendly/trails
+    names_matched: {lifts: 10/15, runs: 164/187}
+    checked: 2026-12-25
+    scope: "Separate from Alta: connected, but two operators and two status pages."
+    batch: powdr-1
+
+  - id: mammoth
+    name: Mammoth Mountain
+    country: United States
+    run_km: 101
+    lifts: 28
+    osm: [way/682231907]
+    website: https://www.mammothmountain.com/
+    platform: mtnpowder
+    tier: B
+    status_url: https://www.mtnpowder.com/feed?resortId=60
+    names_matched: {lifts_and_trails_in_feed: 25/192}
+    checked: 2026-12-25
+    batch: mtnpowder-2
+
+  - id: chamonix
+    name: Chamonix (Brévent-Flégère, Grands Montets, Balme)
+    country: France / Switzerland
+    run_km: 100
+    lifts: 36
+    osm: [way/642247840, way/642251577, way/642249053]
+    website: https://www.montblancnaturalresort.com/
+    platform: lumiplan-bulletin
+    tier: B
+    status_url:
+      - https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&lang=fr
+      - https://www.montblancnaturalresort.com/en/info-live
+    names_matched: {lifts: 30/34, runs: 67/97}
+    checked: 2026-12-25
+    scope: "One: several areas, one operator, one pass and one bulletin."
+    batch: lumiplan-1
+
+  - id: salen
+    name: Sälen (Lindvallen, Högfjället, Tandådalen, Hundfjället)
+    country: Sweden
+    run_km: 100
+    lifts: 100
+    osm: [relation/16923474]
+    website: https://www.skistar.com/en/ski-destinations/salen
+    platform: skistar
+    tier: B
+    status_url:
+      - https://www.skistar.com/en/ski-destinations/salen/winter-in-salen/weather-slopes/
+      - https://www.skistar.com/en/ski-destinations/salen/winter-in-salen/weather-slopes/lindvallen/SimpleView/
+      - https://www.skistar.com/en/ski-destinations/salen/winter-in-salen/weather-slopes/hogfjallet/SimpleView/
+      - https://www.skistar.com/en/ski-destinations/salen/winter-in-salen/weather-slopes/tandadalen/SimpleView/
+      - https://www.skistar.com/en/ski-destinations/salen/winter-in-salen/weather-slopes/hundfjallet/SimpleView/
+    names_matched: {lifts: 56/80, runs: 64/102}
+    checked: 2026-12-25
+    batch: skistar-1
+
+  - id: bigwhite
+    name: Big White
+    country: Canada
+    run_km: 98
+    lifts: 16
+    osm: [way/476836855]
+    website: https://www.bigwhite.com/
+    platform: own-site
+    tier: B
+    status_url: https://www.bigwhite.com/mountain-conditions/lift-status-hours
+    names_matched: {lifts: 9/18}
+    checked: 2026-12-25
+    note: Lifts only.
+    batch: north-america-7
+
+  - id: aletsch
+    name: Aletsch Arena
+    country: Switzerland
+    run_km: 98
+    lifts: 43
+    osm: [way/1226018440]
+    website: https://www.aletscharena.ch/
+    platform: own-site
+    tier: B
+    status_url: https://www.aletscharena.ch/hier-jetzt/live/statusbericht/statusbericht-winter
+    names_matched: {lifts: 27/35, runs: 13/60}
+    checked: 2026-12-25
+    batch: switzerland-1
+
+  - id: trysil
+    name: Trysil
+    country: Norway
+    run_km: 98
+    lifts: 39
+    osm: [way/1210019615]
+    website: https://www.skistar.com/en/ski-destinations/trysil/
+    platform: skistar
+    tier: B
+    status_url: https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/
+    names_matched: {lifts: 9/35, runs: 4/18}
+    checked: 2026-12-25
+    note: The per-area pages it loads carry the states.
+    batch: skistar-2
+
+  - id: laclusaz
+    name: La Clusaz
+    country: France
+    run_km: 96
+    lifts: 51
+    osm: [relation/5994241]
+    website: https://www.laclusaz.com/
+    platform: lumiplan-bulletin
+    tier: B
+    status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=la-clusaz&lang=fr
+    names_matched: {lifts: 36/50, runs: 40/79}
+    checked: 2026-12-25
+    batch: lumiplan-2
+
+  - id: sunshine
+    name: Banff Sunshine Village
+    country: Canada
+    run_km: 93
+    lifts: 14
+    osm: [way/739168515]
+    website: https://www.skibanff.com
+    platform: own-site
+    tier: B
+    status_url: https://www.skibanff.com/the-mountain/mountain-report/lifts-trails-report
+    names_matched: {lifts: 5/11, runs: 114/161}
+    checked: 2026-12-25
+    batch: north-america-3
+
+  - id: fernie
+    name: Fernie Alpine Resort
+    country: Canada
+    run_km: 92
+    lifts: 10
+    osm: [way/1388612283]
+    website: https://www.skifernie.com
+    platform: rcr
+    tier: B
+    status_url: https://skifernie.com/conditions/snow-report/
+    names_matched: {lifts: 10/11}
+    checked: 2026-12-25
+    note: Lifts confirmed, but few run names matched.
+    batch: rcr-1
+
+  - id: snowbasin
+    name: Snowbasin
+    country: United States
+    run_km: 91
+    lifts: 13
+    osm: [way/1201185853]
+    website: https://www.snowbasin.com/
+    platform: sun-valley-company
+    tier: B
+    status_url: https://www.snowbasin.com/the-mountain/mountain-report/
+    names_matched: {lifts: 7/14, runs: 75/121}
+    checked: 2026-12-25
+    batch: sun-valley-company-1
+
+  - id: mtbachelor
+    name: Mt. Bachelor
+    country: United States
+    run_km: 91
+    lifts: 15
+    osm: [way/1306486693]
+    website: https://www.mtbachelor.com/
+    platform: powdr
+    tier: B
+    status_url:
+      - https://api.mtbachelor.com/api/v1/dor/agent-friendly/lifts
+      - https://api.mtbachelor.com/api/v1/dor/agent-friendly/trails
+    names_matched: {lifts: 6/15, runs: 112/135}
+    checked: 2026-12-25
+    batch: powdr-1
+
+  - id: sunvalley
+    name: Sun Valley (Bald Mountain)
+    country: United States
+    run_km: 89
+    lifts: 12
+    osm: [way/1244099443]
+    website: https://www.sunvalley.com/
+    platform: sun-valley-company
+    tier: B
+    status_url: https://www.sunvalley.com/the-mountain/mountain-report
+    names_matched: {lifts: 9/12, runs: 79/101}
+    checked: 2026-12-25
+    batch: sun-valley-company-1
+
+  - id: revelstoke
+    name: Revelstoke Mountain Resort
+    country: Canada
+    run_km: 88
+    lifts: 7
+    osm: [way/475720359]
+    website: https://www.revelstokemountainresort.com/
+    platform: own-site
+    tier: B
+    status_url: https://www.revelstokemountainresort.com/mountain/conditions/lifts-grooming/
+    names_matched: {lifts: 2/6, runs: 33/75}
+    checked: 2026-12-25
+    batch: north-america-7
+
+  - id: perisher
+    name: Perisher
+    country: Australia
+    run_km: 87
+    lifts: 45
+    osm: [way/178133225]
+    website: https://www.perisher.com.au/
+    platform: own-site
+    tier: B
+    status_url:
+      - https://www.perisher.com.au/reports-cams/reports/lift-report
+      - https://www.perisher.com.au/reports-cams/reports/trail-status-grooming-report
+    names_matched: {lifts: 36/41, runs: 80/121}
+    checked: 2026-12-25
+    note: "Owned by Vail Resorts, but doesn't use the Vail feed. Off season: check again in June."
+    batch: southern-1
+
+  - id: whitefish
+    name: Whitefish Mountain Resort
+    country: United States
+    run_km: 85
+    lifts: 16
+    osm: [way/1388573249]
+    website: https://skiwhitefish.com
+    platform: own-site
+    tier: B
+    status_url: https://skiwhitefish.com/snowreport/
+    names_matched: {lifts: 12/17, runs: 90/128}
+    checked: 2026-12-25
+    batch: north-america-5
+
+  - id: adelbodenlenk
+    name: Adelboden-Lenk
+    country: Switzerland
+    run_km: 84
+    lifts: 21
+    osm: [way/665124161]
+    website: https://www.adelboden-lenk.ch/de/Erlebnis/Skiregion/Adelboden-Lenk
+    platform: infosnow
+    tier: B
+    status_url: https://www.infosnow.ch/~apgmontagne/?id=62&tab=map-wi
+    names_matched: {lifts: 16/18, runs: 39/59}
+    checked: 2026-12-25
+    batch: infosnow-2
+
+  - id: tremblant
+    name: Mont Tremblant
+    country: Canada
+    run_km: 83
+    lifts: 15
+    osm: [way/671144531]
+    website: https://www.tremblant.ca
+    platform: mtnpowder
+    tier: B
+    status_url: https://www.mtnpowder.com/feed?resortId=4
+    names_matched: {lifts_and_trails_in_feed: 15/130}
+    checked: 2026-12-25
+    batch: mtnpowder-2
+
+  - id: portesdumontblanc
+    name: Les Portes du Mont-Blanc (Combloux, La Giettaz)
+    country: France
+    run_km: 83
+    lifts: 24
+    osm: [relation/5993417]
+    website: https://www.combloux.com/
+    platform: lumiplan-bulletin
+    tier: B
+    status_url:
+      - https://bulletinv3.lumiplan.pro/bulletin.php?station=portes-du-mont-blanc&lang=fr
+      - https://www.combloux.com/profiter/ski/info-pistes/ouverture-pistes/
+    names_matched: {lifts: 12/28, runs: 42/87}
+    checked: 2026-12-25
+    scope: "Separate Evasion Mont Blanc area: shared pass, own operator and status page."
+    batch: lumiplan-2
+
+  - id: hochkoenig
+    name: Hochkönig
+    country: Austria
+    run_km: 83
+    lifts: 28
+    osm: [way/342008514]
+    website: https://www.hochkoenig.at
+    platform: ski-amade
+    tier: B
+    status_url:
+      - https://www.skiamade.com/en/ski-areas/hochkoenig/maria-alm/facilities
+      - https://www.skiamade.com/en/ski-areas/hochkoenig/dienten/facilities
+      - https://www.skiamade.com/en/ski-areas/hochkoenig/muehlbach/facilities
+      - https://www.hochkoenig.at/de/winter/skigebiet/lift-und-pistenstatus.html
+    names_matched: {lifts: 19/28}
+    checked: 2026-12-25
+    scope: "Separate Ski amadé area: shares the pass, isn't connected to the others."
+    note: Lifts confirmed, slopes not. hochkoenig.at is another option.
+    batch: austria-1
+
+  - id: sugarbush
+    name: Sugarbush
+    country: United States
+    run_km: 80
+    lifts: 18
+    osm: [way/1094579154]
+    website: https://www.sugarbush.com/
+    platform: mtnpowder
+    tier: B
+    status_url: https://www.mtnpowder.com/feed?resortId=70
+    names_matched: {lifts_and_trails_in_feed: 16/142}
+    checked: 2026-12-25
+    batch: mtnpowder-3
+
+  - id: mondole
+    name: Mondolè Ski (Artesina, Prato Nevoso, Frabosa Soprana)
+    country: Italy
+    run_km: 80
+    lifts: 26
+    osm: [way/45147731, way/45147728, relation/3545207]
+    website: https://www.mondole.it/
+    platform: own-site
+    tier: B
+    status_url: https://pratonevoso.com/inverno/live/aperture/
+    names_matched: {lifts: 7/24, runs: 12/49}
+    checked: 2026-12-25
+    scope: "One: Prato Nevoso, Artesina and Frabosa Soprana are connected."
+    note: Covers Prato Nevoso only; Artesina and Frabosa Soprana need their own sources.
+    batch: italy-2
+
+  - id: sheregesh
+    name: Sheregesh
+    country: Russia
+    run_km: 79
+    lifts: 25
+    osm: [way/1266093626]
+    website: https://www.sheregesh.su/
+    platform: own-site
+    tier: B
+    status_url: https://sheregesh.su/live
+    names_matched: {lifts: 14/25, runs: 9/35}
+    checked: 2026-12-25
+    note: Status is a coloured image (green.jpg) per lift and run.
+    batch: rest-of-world-1
+
+  - id: stratton
+    name: Stratton
+    country: United States
+    run_km: 78
+    lifts: 17
+    osm: [way/682228180, way/1367311040]
+    website: https://www.stratton.com/
+    platform: mtnpowder
+    tier: B
+    status_url: https://www.mtnpowder.com/feed?resortId=1
+    names_matched: {lifts_and_trails_in_feed: 14/123}
+    checked: 2026-12-25
+    batch: mtnpowder-3
+
+  - id: castle
+    name: Castle Mountain Resort
+    country: Canada
+    run_km: 78
+    lifts: 7
+    osm: [way/766056081]
+    website: https://www.skicastle.ca
+    platform: own-site
+    tier: B
+    status_url: https://www.skicastle.ca/snowreport/
+    names_matched: {lifts: 2/11, runs: 102/151}
+    checked: 2026-12-25
+    batch: north-america-5
+
+  - id: schweitzer
+    name: Schweitzer
+    country: United States
+    run_km: 77
+    lifts: 10
+    osm: [way/1388583977]
+    website: https://www.schweitzer.com/
+    platform: mtnpowder
+    tier: B
+    status_url: https://www.mtnpowder.com/feed?resortId=168
+    names_matched: {lifts_and_trails_in_feed: 10/128}
+    checked: 2026-12-25
+    batch: mtnpowder-3
+
+  - id: bogusbasin
+    name: Bogus Basin
+    country: United States
+    run_km: 76
+    lifts: 11
+    osm: [way/1470441271]
+    website: https://bogusbasin.org
+    platform: own-site
+    tier: B
+    status_url: https://bogusbasin.org/your-mountain/trails-grooming/
+    names_matched: {lifts: 3/13, runs: 77/120}
+    checked: 2026-12-25
+    batch: north-america-6
+
+  - id: grimentzzinal
+    name: Grimentz-Zinal
+    country: Switzerland
+    run_km: 73
+    lifts: 23
+    osm: [way/1138703077]
+    website: https://www.valdanniviers.ch/fr/grimentz-zinal-134.html
+    platform: infosnow
+    tier: B
+    status_url: https://www.infosnow.ch/~apgmontagne/?id=56&tab=map-wi
+    names_matched: {lifts: 14/21, runs: 40/53}
+    checked: 2026-12-25
+    scope: "Separate from St-Luc/Chandolin: shared pass, not connected, own map."
+    note: The page is 14 MB, by far the largest of these maps.
+    batch: infosnow-3
+
+  - id: shigakogen
+    name: Shiga Kogen
+    country: Japan
+    run_km: 73
+    lifts: 36
+    osm: [way/937398571, way/937384804, way/937384807, way/937398575, way/937384810, way/937398576, way/937384805, way/937384809, way/937384806, way/937384808, way/937384811, way/937398568, way/937398570, way/937398573, way/937398574]
+    website: https://shigakogen.co.jp/
+    platform: own-site
+    tier: B
+    status_url: https://www.shigakogen.gr.jp/lift_information/
+    names_matched: {lifts: 19/67, runs: 51/87}
+    checked: 2026-12-25
+    scope: "One: many small areas, one pass, one lift page."
+    note: Japanese status text per lift and course.
+    batch: rest-of-world-1
+
+  - id: monterosa
+    name: Monterosa Ski
+    country: Italy
+    run_km: 72
+    lifts: 37
+    osm: [relation/12402754]
+    website: https://www.monterosa-ski.com/
+    platform: own-site
+    tier: B
+    status_url: https://monterosaski.eu/en/experiences/which-lifts-and-slopes-are-open-25257
+    names_matched: {lifts: 3/29, runs: 22/56}
+    checked: 2026-12-25
+    note: Slopes confirmed; few lifts matched.
+    batch: italy-1
+
+  - id: devoluy
+    name: Dévoluy
+    country: France
+    run_km: 71
+    lifts: 21
+    osm: [relation/8012984]
+    website: https://www.ledevoluy.com/
+    platform: lumiplan-bulletin
+    tier: B
+    status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=super-devoluy&lang=fr
+    names_matched: {lifts: 17/18, runs: 52/68}
+    checked: 2026-12-25
+    batch: lumiplan-1
+
+  - id: alta
+    name: Alta
+    country: United States
+    run_km: 71
+    lifts: 11
+    osm: [way/1023308077]
+    website: https://www.alta.com/
+    platform: own-site
+    tier: B
+    status_url: https://www.alta.com/lift-terrain-status
+    names_matched: {lifts: 5/12, runs: 96/117}
+    checked: 2026-12-25
+    scope: "Separate from Snowbird: connected, but two operators and two status pages."
+    batch: north-america-1
+
+  - id: vemdalen
+    name: Vemdalen
+    country: Sweden
+    run_km: 70
+    lifts: 44
+    osm: [relation/23138311]
+    website: https://www.skistar.com/sv/vara-skidorter/vemdalen/vinter-i-vemdalen/
+    platform: skistar
+    tier: B
+    status_url:
+      - https://www.skistar.com/en/ski-destinations/vemdalen/winter-in-vemdalen/weather-and-slopes/
+      - https://www.skistar.com/en/ski-destinations/vemdalen/winter-in-vemdalen/weather-and-slopes/vemdalsskalet/SimpleView/
+      - https://www.skistar.com/en/ski-destinations/vemdalen/winter-in-vemdalen/weather-and-slopes/bjornrike/SimpleView/
+      - https://www.skistar.com/en/ski-destinations/vemdalen/winter-in-vemdalen/weather-and-slopes/klovsjo/SimpleView/
+    names_matched: {lifts: 22/33, runs: 35/77}
+    checked: 2026-12-25
+    batch: skistar-1
+
+  - id: skijuwel
+    name: Ski Juwel Alpbachtal Wildschönau
+    country: Austria
+    run_km: 69
+    lifts: 22
+    osm: [relation/14300493]
+    website: https://skijuwel.com
+    platform: own-site
+    tier: B
+    status_url: https://www.skijuwel.com/en/winter/lifts-and-pistes
+    names_matched: {lifts: 16/21, runs: 2/12}
+    checked: 2026-12-25
+    batch: austria-2
+
+  - id: abasin
+    name: Arapahoe Basin
+    country: United States
+    run_km: 67
+    lifts: 9
+    osm: [way/461239598]
+    website: https://www.arapahoebasin.com/
+    platform: mtnpowder
+    tier: B
+    status_url: https://www.mtnpowder.com/feed?resortId=93
+    names_matched: {lifts_and_trails_in_feed: 9/155}
+    checked: 2026-12-25
+    batch: mtnpowder-2
+
+  - id: corviglia
+    name: St. Moritz - Corviglia
+    country: Switzerland
+    run_km: 66
+    lifts: 49
+    osm: [relation/9061197]
+    website: https://www.mountains.ch/
+    platform: infosnow
+    tier: B
+    status_url:
+      - https://www.infosnow.ch/~apgmontagne/?id=41&tab=map-wi
+      - https://www.mountains.ch/de/anlagen
+    names_matched: {lifts: 14/21, runs: 21/39}
+    checked: 2026-12-25
+    scope: "Separate from Corvatsch-Diavolezza: shared Engadin pass, not connected."
+    batch: infosnow-1
+
+  - id: cerler
+    name: Cerler
+    country: Spain
+    run_km: 64
+    lifts: 21
+    osm: [relation/2927134]
+    website: https://www.cerler.com/
+    platform: aramon
+    tier: B
+    status_url: https://www.aramon.com/cerler/partes/parteNieve
+    names_matched: {lifts: 8/20, runs: 66/73}
+    checked: 2026-12-25
+    batch: aramon-1
+
+  - id: taos
+    name: Taos Ski Valley
+    country: United States
+    run_km: 64
+    lifts: 14
+    osm: [relation/13573224]
+    website: https://www.skitaos.com/
+    platform: own-site
+    tier: B
+    status_url: https://www.skitaos.com/weather
+    names_matched: {lifts: 11/13, runs: 72/110}
+    checked: 2026-12-25
+    batch: north-america-2
+
+  - id: tamarack
+    name: Tamarack Resort
+    country: United States
+    run_km: 63
+    lifts: 7
+    osm: [way/1232164006]
+    website: https://tamarackidaho.com
+    platform: own-site
+    tier: B
+    status_url: https://tamarackidaho.com/the-mountain/snow-report
+    names_matched: {lifts: 7/12, runs: 55/71}
+    checked: 2026-12-25
+    batch: north-america-6
+
+  - id: mountwashington
+    name: Mount Washington Alpine Resort
+    country: Canada
+    run_km: 62
+    lifts: 10
+    osm: [relation/10664978]
+    website: https://www.mountwashington.ca
+    platform: own-site
+    tier: B
+    status_url: https://www.mountwashington.ca/the-mountain/snow-report/
+    names_matched: {lifts: 5/9, runs: 78/101}
+    checked: 2026-12-25
+    batch: north-america-6
+
+  - id: kimberley
+    name: Kimberley Alpine Resort
+    country: Canada
+    run_km: 61
+    lifts: 5
+    osm: [way/1388616336]
+    website: https://www.skikimberley.com
+    platform: rcr
+    tier: B
+    status_url:
+      - https://skikimberley.com/conditions/snow-report/
+      - https://skikimberley.com/conditions/grooming-report/
+    names_matched: {lifts: 4/5, runs: 10/62}
+    checked: 2026-12-25
+    batch: rcr-1
+
+  - id: corvatschdiavolezza
+    name: Corvatsch-Furtschellas and Diavolezza-Lagalb
+    country: Switzerland
+    run_km: 59
+    lifts: 22
+    osm: [relation/9056262, relation/9061196]
+    website: https://www.corvatsch-diavolezza.ch/
+    platform: infosnow
+    tier: B
+    status_url:
+      - https://www.infosnow.ch/~apgmontagne/?id=42&tab=map-wi
+      - https://www.infosnow.ch/~apgmontagne/?id=38&tab=map-wi
+      - https://www.corvatsch-diavolezza.ch/betriebszeiten-tarife/anlagen-und-pisten
+    checked: 2026-12-25
+    scope: "One: neither reaches 50 km alone, but one operator page covers both."
+    note: Two maps, one per mountain.
+    batch: infosnow-2
+
+  - id: grandbornand
+    name: Le Grand-Bornand
+    country: France
+    run_km: 59
+    lifts: 26
+    osm: [relation/5994252]
+    website: https://www.legrandbornand.com/
+    platform: woody
+    tier: B
+    status_url: https://www.legrandbornand.com/ouvertures-des-pistes-et-remontees-mecaniques/
+    names_matched: {lifts: 24/26, runs: 38/52}
+    checked: 2026-12-25
+    batch: france-1
+
+  - id: flumserberg
+    name: Flumserberg
+    country: Switzerland
+    run_km: 58
+    lifts: 24
+    osm: [relation/9053173]
+    website: https://www.flumserberg.ch/
+    platform: infosnow
+    tier: B
+    status_url:
+      - https://www.infosnow.ch/~apgmontagne/?id=37&tab=map-wi
+      - https://www.flumserberg.ch/en/information/Open-facilities/Winter
+    names_matched: {lifts: 14/17, runs: 38/49}
+    checked: 2026-12-25
+    batch: infosnow-1
+
+  - id: whitewater
+    name: Whitewater
+    country: Canada
+    run_km: 57
+    lifts: 5
+    osm: [way/475723205]
+    website: https://whitewatermountainresort.com/
+    platform: own-site
+    tier: B
+    status_url: https://whitewatermountainresort.com/lift-grooming-status
+    names_matched: {lifts: 5/5, runs: 35/93}
+    checked: 2026-12-25
+    batch: north-america-7
+
+  - id: bardonecchia
+    name: Bardonecchia
+    country: Italy
+    run_km: 57
+    lifts: 20
+    osm: [way/45094811, way/45094892]
+    website: https://www.bardonecchiaski.com
+    platform: own-site
+    tier: B
+    status_url: https://www.bardonecchiaski.com/en/live-info/open-lifts
+    names_matched: {lifts: 15/20}
+    checked: 2026-12-25
+    scope: "One: two areas, one operator, one status page."
+    note: The lifts page is confirmed; its slopes page still has to be found.
+    batch: italy-2
+
+  - id: laparva
+    name: La Parva
+    country: Chile
+    run_km: 57
+    lifts: 15
+    osm: [relation/6559514]
+    website: https://www.laparva.cl/
+    platform: own-site
+    tier: B
+    status_url: https://laparva.cl/en/mountain-report/slopes-and-ski-lifts/
+    names_matched: {lifts: 12/15, runs: 26/52}
+    checked: 2026-12-25
+    scope: "Separate from El Colorado and Valle Nevado (47 km): connected, but three operators."
+    note: "Off season: everything shows closed. Check again in June."
+    batch: southern-1
+
+  - id: ponteditonale
+    name: Pontedilegno-Tonale
+    country: Italy
+    run_km: 56
+    lifts: 28
+    osm: [way/542235880]
+    website: https://www.pontedilegnotonale.com/
+    platform: own-site
+    tier: B
+    status_url: https://www.pontedilegnotonale.com/en/ski-area/lifts/
+    checked: 2026-12-25
+    note: Status is only a coloured icon, so the match count doesn't see it. The names and icons were read by hand.
+    batch: italy-1
+
+  - id: angelfire
+    name: Angel Fire
+    country: United States
+    run_km: 56
+    lifts: 8
+    osm: [way/1263733614]
+    website: https://www.angelfireresort.com/
+    platform: own-site
+    tier: B
+    status_url: https://www.angelfireresort.com/trail-and-lift-status/
+    names_matched: {lifts: 5/9, runs: 78/92}
+    checked: 2026-12-25
+    batch: north-america-2
+
+  - id: loveland
+    name: Loveland
+    country: United States
+    run_km: 56
+    lifts: 7
+    osm: [way/184326673]
+    website: https://www.skiloveland.com/
+    platform: own-site
+    tier: B
+    status_url: https://skiloveland.com/trail-lift-report/
+    names_matched: {lifts: 8/9, runs: 71/85}
+    checked: 2026-12-25
+    batch: north-america-1
+
+  - id: pila
+    name: Pila
+    country: Italy
+    run_km: 56
+    lifts: 16
+    osm: [relation/3545279]
+    website: https://www.pila.it/
+    platform: own-site
+    tier: B
+    status_url: https://pila.it/tempo-reale/apertura-piste-impianti/
+    names_matched: {lifts: 12/16, runs: 27/42}
+    checked: 2026-12-25
+    batch: italy-2
+
+  - id: saintlucchandolin
+    name: Saint-Luc - Chandolin
+    country: Switzerland
+    run_km: 55
+    lifts: 18
+    osm: [relation/5976698]
+    website: https://www.anniviers.ch/
+    platform: infosnow
+    tier: B
+    status_url: https://www.infosnow.ch/~apgmontagne/?id=176&tab=map-wi
+    names_matched: {lifts: 12/15, runs: 29/42}
+    checked: 2026-12-25
+    scope: "Separate from Grimentz-Zinal: shared pass, not connected, own map."
+    batch: infosnow-2
+
+  - id: crystalwa
+    name: Crystal Mountain (WA)
+    country: United States
+    run_km: 55
+    lifts: 11
+    osm: [relation/11518092]
+    website: https://www.crystalmountainresort.com/
+    platform: mtnpowder
+    tier: B
+    status_url: https://www.mtnpowder.com/feed?resortId=80
+    names_matched: {lifts_and_trails_in_feed: 11/86}
+    checked: 2026-12-25
+    batch: mtnpowder-3
+
+  - id: 49north
+    name: 49 Degrees North
+    country: United States
+    run_km: 55
+    lifts: 7
+    osm: [way/884007908]
+    website: https://www.ski49n.com
+    platform: own-site
+    tier: B
+    status_url: https://www.ski49n.com/mountain-info/trail-status
+    names_matched: {lifts: 0/7, runs: 67/83}
+    checked: 2026-12-25
+    note: "Runs only: no OSM lift name matched."
+    batch: north-america-5
+
+  - id: grandtourmalet
+    name: Grand Tourmalet
+    country: France
+    run_km: 54
+    lifts: 29
+    osm: [relation/2927196]
+    website: https://www.n-py.com/fr/grand-tourmalet
+    platform: own-site
+    tier: B
+    status_url: https://www.n-py.com/fr/grand-tourmalet/infos-neige
+    names_matched: {lifts: 22/34, runs: 31/42}
+    checked: 2026-12-25
+    note: N-PY runs other Pyrenees resorts too, all under 50 km, and one adapter may cover them.
+    batch: france-3
+
+  - id: isola2000
+    name: Isola 2000
+    country: France
+    run_km: 53
+    lifts: 20
+    osm: [relation/3545221]
+    website: https://www.isola2000.com/
+    platform: lumiplan-bulletin
+    tier: B
+    status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000&lang=fr
+    names_matched: {lifts: 16/18, runs: 40/50}
+    checked: 2026-12-25
+    batch: lumiplan-1
+
+  - id: yllas
+    name: Ylläs
+    country: Finland
+    run_km: 52
+    lifts: 26
+    osm: [relation/8361489, relation/10948689]
+    website: https://ski.yllas.fi/
+    platform: own-site
+    tier: B
+    status_url: https://ski.yllas.fi/
+    names_matched: {lifts: 8/26}
+    checked: 2026-12-25
+    scope: "One: OSM maps its sides as separate areas; one resort on one ticket."
+    note: Lifts only.
+    batch: rest-of-world-1
+
+  - id: lesauze
+    name: Le Sauze - Super Sauze
+    country: France
+    run_km: 52
+    lifts: 19
+    osm: [relation/19550313]
+    website: https://www.sauze.com
+    platform: status-entry
+    tier: B
+    status_url: https://www.sauze.com/ski/bulletin-neige/
+    names_matched: {lifts: 17/20, runs: 25/48}
+    checked: 2026-12-25
+    batch: france-2
+
+  - id: massif
+    name: Le Massif de Charlevoix
+    country: Canada
+    run_km: 51
+    lifts: 9
+    osm: [relation/8027590]
+    website: https://www.lemassif.com/
+    platform: own-site
+    tier: B
+    status_url: https://www.lemassif.com/fr/montagne/hiver/remontees-pistes-et-damage
+    names_matched: {lifts: 7/9, runs: 52/60}
+    checked: 2026-12-25
+    batch: north-america-4
+
+  - id: lesorres
+    name: Les Orres
+    country: France
+    run_km: 50
+    lifts: 21
+    osm: [way/296909728]
+    website: https://www.lesorres.com
+    platform: own-site
+    tier: B
+    status_url: https://www.lesorres.com/infos-pratiques/infos-neige-et-ouverture-des-pistes
+    names_matched: {lifts: 15/20, runs: 36/48}
+    checked: 2026-12-25
+    batch: france-3
+
+  - id: paradiski
+    name: Paradiski (La Plagne, Les Arcs, Peisey-Vallandry)
+    country: France
+    run_km: 400
+    lifts: 163
+    osm: [way/1227560922]
+    website: https://paradiski.com/
+    platform: lumiplay
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: "One: La Plagne and Les Arcs are linked by the Vanoise Express and sold as one area."
+    note: The Lumiplay map has no status in its HTML, and the resort pages fetched have none either.
+
+  - id: skiarlberg
+    name: Ski Arlberg
+    country: Austria
+    run_km: 277
+    lifts: 92
+    osm: [way/539407909]
+    website: https://www.skiarlberg.at/
+    platform: intermaps
+    tier: C
+    status_url: unknown
+    names_matched: {lifts: 79/86, runs: 133/230}
+    checked: 2026-12-25
+    scope: "One: connected, one pass, one status page."
+    note: The Intermaps feed (https://skiarlberg.intermaps.com/skiarlberg/data?lang=en) has every lift and run with a state, but no date, so we cannot tell whether it is current. It agreed with the 10 lifts on skiarlberg.at the same day, all open. Tier A if its states are seen to change.
+
+  - id: bigsky
+    name: Big Sky Resort
+    country: United States
+    run_km: 249
+    lifts: 45
+    osm: [way/1254863688]
+    website: https://bigskyresort.com
+    platform: boyne
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+
+  - id: vialattea
+    name: Vialattea (Sestriere, Sauze d'Oulx, Sansicario, Claviere)
+    country: Italy / France
+    run_km: 195
+    lifts: 63
+    osm: [way/45438174, way/45438173, way/45438175, way/49393402]
+    website: https://www.vialattea.it
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: "Separate from Montgenèvre: connected, but two operators and two status pages."
+    note: Site returned 403.
+
+  - id: espacelumiere
+    name: Espace Lumière (Pra-Loup, Val d'Allos)
+    country: France
+    run_km: 179
+    lifts: 39
+    osm: [relation/19325191]
+    website: https://www.valdallos.com/
+    platform: skiplan, digisnow
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: "One: Pra Loup and Val d'Allos are connected."
+    note: praloup.ski links Skiplan and digisnow.app; robots.txt on both disallows everything. Nothing found for Val d'Allos.
+
+  - id: grandmassif
+    name: Le Grand Massif
+    country: France
+    run_km: 174
+    lifts: 69
+    osm: [relation/5994258]
+    website: https://www.flaine.com/
+    platform: lumiplay
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: flaine.com links a Lumiplay report with no status in its HTML. grand-massif.com only gives season dates.
+
+  - id: alpedhuez
+    name: Alpe d'Huez Grand Domaine
+    country: France
+    run_km: 172
+    lifts: 82
+    osm: [way/45438982]
+    website: https://skipass.alpedhuez.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: grandvalira
+    name: Grandvalira
+    country: Andorra / France
+    run_km: 161
+    lifts: 77
+    osm: [relation/3445954, relation/5381952]
+    website: https://www.grandvalira.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: baqueira
+    name: Baqueira Beret
+    country: Spain
+    run_km: 153
+    lifts: 36
+    osm: [relation/2924735]
+    website: https://www.baqueira.es/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Site returned 403.
+
+  - id: sybelles
+    name: Les Sybelles
+    country: France
+    run_km: 153
+    lifts: 73
+    osm: [relation/6960124]
+    website: https://www.sybelles.ski/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: serrechevalier
+    name: Serre Chevalier
+    country: France
+    run_km: 152
+    lifts: 70
+    osm: [relation/3160540]
+    website: https://www.serre-chevalier.com/
+    platform: digisnow
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Links digisnow.app, whose robots.txt disallows everything.
+
+  - id: laax
+    name: Laax (Flims Laax Falera)
+    country: Switzerland
+    run_km: 151
+    lifts: 37
+    osm: [relation/3578610]
+    website: https://www.flimslaax.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: flimslaax.com returned 429; no states on laax.com pages fetched.
+
+  - id: foretblanche
+    name: La Forêt Blanche (Vars, Risoul)
+    country: France
+    run_km: 131
+    lifts: 38
+    osm: [relation/17247901]
+    website: https://www.risoul.com/
+    platform: woody
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: The live pages fetched have no per-lift or per-run states in their HTML (vars.com); risoul.com only gives dates.
+
+  - id: galibierthabor
+    name: Galibier-Thabor (Valloire, Valmeinier)
+    country: France
+    run_km: 130
+    lifts: 34
+    osm: [relation/5731035]
+    website: https://www.valloire.com/
+    platform: lumiplay
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: The Lumiplay map has no status in its HTML, and the resort pages fetched have none either.
+
+  - id: jungfrau
+    name: Jungfrau Region (Grindelwald-Wengen, Grindelwald-First)
+    country: Switzerland
+    run_km: 128
+    lifts: 35
+    osm: [relation/3412584, relation/3412583]
+    website: https://www.jungfrau.ch/de-ch/jungfrau-ski-region/grindelwald-wengen/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: Grindelwald-Wengen and First. Mürren-Schilthorn (39 km) has its own operator and stays out.
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: granddomaine
+    name: Le Grand Domaine (Valmorel, Saint-François-Longchamp)
+    country: France
+    run_km: 125
+    lifts: 53
+    osm: [relation/5993118]
+    website: https://www.valmorel.com/
+    platform: skiplan
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: "One: Valmorel and Saint-François-Longchamp are connected."
+    note: valmorel.com links Skiplan, whose robots.txt disallows everything. legranddomaine.fr timed out.
+
+  - id: silverstar
+    name: SilverStar Mountain Resort
+    country: Canada
+    run_km: 115
+    lifts: 11
+    osm: [way/476840539]
+    website: https://www.skisilverstar.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Only a link to its own lift and trail status page found, with no states in its HTML. Powdr resort, but no Powdr API link seen.
+
+  - id: 2alpes
+    name: Les 2 Alpes
+    country: France
+    run_km: 113
+    lifts: 46
+    osm: [way/45146739]
+    website: https://www.les2alpes.com
+    platform: woody
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: The live pages fetched have no per-lift or per-run states in their HTML.
+
+  - id: sierranevada
+    name: Sierra Nevada
+    country: Spain
+    run_km: 108
+    lifts: 24
+    osm: [way/654498540]
+    website: https://sierranevada.es
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: lakelouise
+    name: Lake Louise
+    country: Canada
+    run_km: 103
+    lifts: 13
+    osm: [way/1388611703]
+    website: https://www.skilouise.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: The status page embeds https://status.skilouise.com/status, an app with no states in its HTML. Worth a closer look.
+
+  - id: andermatt
+    name: Andermatt-Sedrun-Disentis
+    country: Switzerland
+    run_km: 102
+    lifts: 38
+    osm: [way/601136048, way/601136179, way/1210030245]
+    website: https://andermatt-sedrun-disentis.ch
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: "One: Andermatt, Sedrun and Disentis are linked and share a pass."
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: alp2500
+    name: Alp 2500 (La Molina, Masella)
+    country: Spain
+    run_km: 99
+    lifts: 35
+    osm: [relation/19938775, relation/19938694]
+    website: https://www.masella.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: jacksonhole
+    name: Jackson Hole
+    country: United States
+    run_km: 97
+    lifts: 17
+    osm: [way/1074335726]
+    website: https://www.jacksonhole.com
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: koktokay
+    name: Koktokay
+    country: China
+    run_km: 94
+    lifts: 9
+    osm: [way/1290860691]
+    website: unknown
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No website in OSM.
+
+  - id: obersaxen
+    name: Obersaxen Mundaun
+    country: Switzerland
+    run_km: 92
+    lifts: 19
+    osm: [relation/9050227]
+    website: https://www.obersaxen-mundaun.ch
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: rosakhutor
+    name: Rosa Khutor
+    country: Russia
+    run_km: 90
+    lifts: 26
+    osm: [relation/6929820]
+    website: https://rosaski.com
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: valcenis
+    name: Val Cenis
+    country: France
+    run_km: 90
+    lifts: 32
+    osm: [way/332881926]
+    website: https://www.valcenis.com
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: The only part of Espace Haute Maurienne Vanoise (shared pass, not connected) with 50 km.
+    note: Site returned 403.
+
+  - id: jikepulin
+    name: Jikepulin (Hemu)
+    country: China
+    run_km: 87
+    lifts: 11
+    osm: [way/1127891843]
+    website: unknown
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No website in OSM.
+
+  - id: sundayriver
+    name: Sunday River
+    country: United States
+    run_km: 86
+    lifts: 20
+    osm: [relation/10817722]
+    website: https://www.sundayriver.com/
+    platform: boyne
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+
+  - id: purgatory
+    name: Purgatory
+    country: United States
+    run_km: 80
+    lifts: 12
+    osm: [way/529997955]
+    website: https://www.purgatory.ski/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: sugarloaf
+    name: Sugarloaf
+    country: United States
+    run_km: 78
+    lifts: 15
+    osm: [relation/18484946]
+    website: https://www.sugarloaf.com/
+    platform: boyne
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+
+  - id: cransmontana
+    name: Crans-Montana
+    country: Switzerland
+    run_km: 74
+    lifts: 24
+    osm: [relation/3162703]
+    website: https://www.crans-montana.ch/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: robots.txt disallows the site.
+
+  - id: elcolorado
+    name: El Colorado - Farellones
+    country: Chile
+    run_km: 74
+    lifts: 19
+    osm: [relation/6559485, relation/6559484]
+    website: https://www.elcolorado.cl/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: "Separate from La Parva and Valle Nevado (47 km): connected, but three operators."
+    note: robots.txt disallows the feed behind its status page (hub.partnerd.cl). Off season.
+
+  - id: hoodmeadows
+    name: Mt. Hood Meadows
+    country: United States
+    run_km: 73
+    lifts: 11
+    osm: [way/866496711]
+    website: https://www.skihood.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: red
+    name: RED Mountain Resort
+    country: Canada
+    run_km: 72
+    lifts: 8
+    osm: [way/397735832]
+    website: https://www.redresort.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: grandtarghee
+    name: Grand Targhee
+    country: United States
+    run_km: 72
+    lifts: 6
+    osm: [way/952802401]
+    website: https://www.grandtarghee.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Site timed out.
+
+  - id: saintlary
+    name: Saint-Lary
+    country: France
+    run_km: 71
+    lifts: 27
+    osm: [relation/2926613]
+    website: https://www.saintlary.com/
+    platform: skiplan, digisnow
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Links Skiplan and digisnow.app; robots.txt on both disallows everything.
+
+  - id: montsainteanne
+    name: Mont-Sainte-Anne
+    country: Canada
+    run_km: 70
+    lifts: 9
+    osm: [relation/22784952]
+    website: https://mont-sainte-anne.com/
+    platform: rcr
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: RCR site like Fernie, but its conditions page has no states in its HTML.
+
+  - id: montgenevre
+    name: Montgenèvre
+    country: France / Italy
+    run_km: 70
+    lifts: 24
+    osm: [way/45438172]
+    website: https://www.montgenevre.com
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: "Separate from Vialattea: connected, but two operators and two status pages."
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: wildkogel
+    name: Wildkogel Arena
+    country: Austria
+    run_km: 69
+    lifts: 21
+    osm: [relation/15023775]
+    website: https://www.wildkogel-arena.at/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Only opening hours found.
+
+  - id: roccaraso
+    name: Roccaraso - Rivisondoli
+    country: Italy
+    run_km: 67
+    lifts: 30
+    osm: [way/1282432449]
+    website: https://roccaraso.net/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: villars
+    name: Villars - Gryon - Les Diablerets
+    country: Switzerland
+    run_km: 66
+    lifts: 30
+    osm: [way/660210948]
+    website: https://www.villars-diablerets.ch/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: niseko
+    name: Niseko United
+    country: Japan
+    run_km: 65
+    lifts: 29
+    osm: [relation/14756845]
+    website: https://www.niseko.ne.jp/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: https://www.niseko.ne.jp/en/niseko-lift-status/ lists 14 of 80 lift names, but its script draws the states on a map. Worth a closer look.
+
+  - id: gore
+    name: Gore Mountain
+    country: United States
+    run_km: 65
+    lifts: 14
+    osm: [way/1238042221]
+    website: https://goremountain.com
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Site answers with a bot challenge (403).
+
+  - id: wolfcreek
+    name: Wolf Creek
+    country: United States
+    run_km: 63
+    lifts: 11
+    osm: [way/530503256]
+    website: https://wolfcreekski.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Only a written snow report.
+
+  - id: auron
+    name: Auron
+    country: France
+    run_km: 62
+    lifts: 20
+    osm: [way/1137390776]
+    website: https://hiver.auron.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: villarddelans
+    name: Villard-de-Lans - Corrençon
+    country: France
+    run_km: 62
+    lifts: 25
+    osm: [way/1137880487]
+    website: https://www.villarddelans-correnconenvercors.com/
+    platform: woody
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: The live pages fetched have no per-lift or per-run states in their HTML.
+
+  - id: snoqualmie
+    name: The Summit at Snoqualmie
+    country: United States
+    run_km: 61
+    lifts: 26
+    osm: [way/1361868120, way/1499174311, relation/6855067]
+    website: https://www.summitatsnoqualmie.com/
+    platform: boyne
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: "One: several base areas, one operator and ticket."
+    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+
+  - id: ahrntal
+    name: Skiworld Ahrntal (Klausberg, Speikboden)
+    country: Italy
+    run_km: 60
+    lifts: 20
+    osm: [relation/7751891]
+    website: https://www.klausberg.it/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No states found in the HTML of its status page. Open Data Hub's second source (source=lts) covers South Tyrol outside Dolomiti Superski, but a search for Klausberg returned nothing and it isn't confirmed that its IsOpen follows the day's state.
+
+  - id: 7laux
+    name: Les 7 Laux
+    country: France
+    run_km: 60
+    lifts: 23
+    osm: [way/294826110]
+    website: http://www.les7laux.com/
+    platform: woody
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: The live pages fetched have no per-lift or per-run states in their HTML.
+
+  - id: manzherok
+    name: Manzherok
+    country: Russia
+    run_km: 60
+    lifts: 12
+    osm: [way/742790547]
+    website: https://xn--80akcrghjp.xn--p1ai/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: beidahu
+    name: Beidahu
+    country: China
+    run_km: 60
+    lifts: 18
+    osm: [way/1232164322]
+    website: https://www.beidahu.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: superbesse
+    name: Super Besse - Le Mont-Dore
+    country: France
+    run_km: 58
+    lifts: 37
+    osm: [relation/3545070]
+    website: https://lemontdore.fr
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: bukovel
+    name: Bukovel
+    country: Ukraine
+    run_km: 58
+    lifts: 27
+    osm: [way/418063764]
+    website: https://bukovel.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Site timed out.
+
+  - id: hochoetzkuehtai
+    name: Hochoetz-Kühtai
+    country: Austria
+    run_km: 57
+    lifts: 26
+    osm: [relation/7718003]
+    website: https://www.hochoetz.at/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: hochoetz.at has an expired certificate.
+
+  - id: catedral
+    name: Cerro Catedral
+    country: Argentina
+    run_km: 57
+    lifts: 33
+    osm: [way/28707473]
+    website: https://www.catedralaltapatagonia.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site. Off season.
+
+  - id: lescontamines
+    name: Les Contamines
+    country: France
+    run_km: 56
+    lifts: 25
+    osm: [relation/5993391]
+    website: https://www.lescontamines.net/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: "Separate Evasion Mont Blanc area: shared pass, own operator and status page."
+    note: https://www.lescontamines.net/live/ names the lifts and runs, but no per-item state was found in its HTML. Worth a closer look.
+
+  - id: valberg
+    name: Valberg
+    country: France
+    run_km: 54
+    lifts: 25
+    osm: [way/368787406]
+    website: https://www.valberg.com
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: thredbo
+    name: Thredbo
+    country: Australia
+    run_km: 54
+    lifts: 15
+    osm: [way/499034347]
+    website: https://www.thredbo.com.au/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site. Off season.
+
+  - id: garmisch
+    name: Garmisch-Classic and Zugspitze
+    country: Germany / Austria
+    run_km: 53
+    lifts: 74
+    osm: [relation/18842423, relation/12276184]
+    website: https://zugspitze.de/en/winter/skiarea/garmisch-classic
+    platform: intermaps
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: "One: Garmisch-Classic and Zugspitze have one operator."
+    note: The Intermaps feed (https://winter.intermaps.com/zugspitzbahn_garmisch/data?lang=en) covers Garmisch-Classic only, not the Zugspitze glacier, and was last updated the day before the check. Garmisch-Classic alone is 38 km.
+
+  - id: timberline
+    name: Timberline Lodge
+    country: United States
+    run_km: 53
+    lifts: 12
+    osm: [way/679189584]
+    website: https://www.timberlinelodge.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: gradonna
+    name: Großglockner Resort Kals-Matrei
+    country: Austria
+    run_km: 52
+    lifts: 16
+    osm: [way/342013032]
+    website: https://www.gg-resort.at/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: meiringen
+    name: Meiringen-Hasliberg
+    country: Switzerland
+    run_km: 51
+    lifts: 16
+    osm: [relation/3578623]
+    website: https://www.meiringen-hasliberg.ch/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: leysin
+    name: Leysin - Les Mosses
+    country: Switzerland
+    run_km: 51
+    lifts: 25
+    osm: [way/1138615003, way/1138617897]
+    website: https://leysin.ch/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    scope: "One: Leysin and Les Mosses share a pass, and neither reaches 50 km alone."
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: ax3domaines
+    name: Ax 3 Domaines
+    country: France
+    run_km: 51
+    lifts: 24
+    osm: [relation/2927215]
+    website: https://www.ax-ski.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Site timed out.
+
+  - id: bearvalley
+    name: Bear Valley
+    country: United States
+    run_km: 50
+    lifts: 9
+    osm: [relation/16792393]
+    website: https://www.bearvalley.com/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: chamrousse
+    name: Chamrousse
+    country: France
+    run_km: 50
+    lifts: 20
+    osm: [relation/8763133, way/1254312210]
+    website: https://www.chamrousse.com/
+    platform: digisnow
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Its status page has no states in the HTML; it links digisnow.app, whose robots.txt disallows everything.
+
+  - id: folgaria
+    name: Alpe Cimbra (Folgaria-Lavarone)
+    country: Italy
+    run_km: 50
+    lifts: 32
+    osm: [way/336229660]
+    website: https://www.alpecimbra.it/de/skigebiet-alpe-cimbra/lavarone-folgaria-skigebiet/46-0.html
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: levi
+    name: Levi
+    country: Finland
+    run_km: 50
+    lifts: 27
+    osm: [way/1107815765]
+    website: https://www.levi.fi/
+    platform: unknown
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: No per-lift or per-run states in the pages fetched from its site.
+
+  - id: loon
+    name: Loon Mountain
+    country: United States
+    run_km: 50
+    lifts: 12
+    osm: [way/334246239]
+    website: https://www.loonmtn.com/
+    platform: boyne
+    tier: C
+    status_url: unknown
+    checked: 2026-12-25
+    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+
+  - id: whistler
+    name: Whistler Blackcomb
+    country: Canada
+    run_km: 339
+    lifts: 36
+    osm: [way/474288286]
+    website: https://www.whistlerblackcomb.com
+    platform: vail
+    have: true
+    status_url: https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+    checked: 2026-12-25
+
+  - id: aspen
+    name: Aspen Snowmass
+    country: United States
+    run_km: 309
+    lifts: 39
+    osm: [way/1144096092, way/530531925, way/530531926, way/530538581]
+    website: https://www.aspensnowmass.com
+    platform: own-site
+    have: true
+    status_url: https://www.aspensnowmass.com/AspenSnowmass/LiftStatus/Feed?mountain=Snowmass&areas=&isSummer=False
+    checked: 2026-12-25
+
+  - id: saalbach
+    name: Skicircus Saalbach Hinterglemm Leogang Fieberbrunn
+    country: Austria
+    run_km: 280
+    lifts: 83
+    osm: [way/342018770]
+    website: https://www.saalbach.com
+    platform: intermaps
+    have: true
+    status_url: https://winter.intermaps.com/saalbach_hinterglemm_leogang_fieberbrunn/data?lang=en
+    checked: 2026-12-25
+
+  - id: skiwelt
+    name: SkiWelt Wilder Kaiser - Brixental
+    country: Austria
+    run_km: 237
+    lifts: 80
+    osm: [relation/4643831]
+    website: https://www.skiwelt.at/en/
+    platform: micado
+    have: true
+    status_url: https://www.skiwelt.at/webapi/micadoweb?api=Micado.Ski.Web/Micado.Ski.Web.IO.Api.FacilityApi/List.api&client=https%3A%2F%2Fsgm.skiwelt.at&lang=de&region=skiwelt&season=winter&typeIDs=1
+    checked: 2026-12-25
+
+  - id: kitzbuehel
+    name: KitzSki (Kitzbühel)
+    country: Austria
+    run_km: 206
+    lifts: 63
+    osm: [relation/10938000]
+    website: https://www.kitzski.at
+    platform: micado
+    have: true
+    status_url: https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https%3A%2F%2Fsgm.kitzski.at&lang=en&region=kitzski&season=winter
+    checked: 2026-12-25
+
+  - id: valgardena
+    name: Val Gardena / Alpe di Siusi
+    country: Italy
+    run_km: 177
+    lifts: 107
+    osm: [relation/10732928, way/540659516]
+    website: https://www.valgardena.it
+    platform: valgardena.it
+    have: true
+    status_url: https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-slopes/
+    checked: 2026-12-25
+
+  - id: altabadia
+    name: Alta Badia
+    country: Italy
+    run_km: 125
+    lifts: 59
+    osm: [relation/12342024]
+    website: https://www.altabadia.org
+    platform: own-site
+    have: true
+    status_url: https://www.altabadia.org/en/open-lifts-snow-report-dolomites
+    checked: 2026-12-25
+
+  - id: valdifassa
+    name: Val di Fassa / Carezza
+    country: Italy
+    run_km: 105
+    lifts: 55
+    osm: [relation/6989110, way/334817747]
+    website: https://www.fassa.com
+    platform: own-site
+    have: true
+    status_url: https://www.fassa.com/en/ski-lifts-slopes/ski-areas/belvedere-col-rodella
+    checked: 2026-12-25
+
+  - id: soelden
+    name: Sölden
+    country: Austria
+    run_km: 105
+    lifts: 39
+    osm: [relation/15961562]
+    website: https://www.soelden.com
+    platform: intermaps
+    have: true
+    status_url: https://winter.intermaps.com/soelden/data?lang=en
+    checked: 2026-12-25
+
+  - id: obertauern
+    name: Obertauern
+    country: Austria
+    run_km: 88
+    lifts: 28
+    osm: [relation/3165847]
+    website: https://www.ski-obertauern.at
+    platform: intermaps
+    have: true
+    status_url: https://winter.intermaps.com/obertauern/data?lang=en
+    checked: 2026-12-25
+
+  - id: kronplatz
+    name: Kronplatz / Plan de Corones
+    country: Italy
+    run_km: 87
+    lifts: 32
+    osm: [way/474258174, way/909762715, way/909762716, relation/12350096]
+    website: https://www.kronplatz.com
+    platform: intermaps
+    have: true
+    status_url: https://winter.intermaps.com/kronplatz/data?lang=en
+    checked: 2026-12-25
+
+  - id: livigno
+    name: Livigno (Mottolino, Carosello 3000, Sitas)
+    country: Italy
+    run_km: 81
+    lifts: 37
+    osm: [way/540676705]
+    website: https://www.livigno.eu
+    platform: own-site
+    have: true
+    status_url: https://www.livigno.eu/impianti-di-risalita
+    checked: 2026-12-25
+
+  - id: cortina
+    name: Cortina d'Ampezzo
+    country: Italy
+    run_km: 78
+    lifts: 25
+    osm: [relation/6990942]
+    website: https://cortinadampezzo.it/en/
+    platform: opendatahub-dss
+    have: true
+    status_url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?pagesize=500&source=dss&rawfilter=eq(Mapping.dss.regionId,%271%27)&fields=Id,IsOpen,Active,Number,Detail.en.Title,Detail.it.Title,Mapping.dss,OperationSchedule,_Meta.LastUpdate,SyncSourceInterface
+    checked: 2026-12-25
+
+  - id: nassfeld
+    name: Nassfeld
+    country: Italy / Austria
+    run_km: 76
+    lifts: 29
+    osm: [way/29463355]
+    website: https://www.nassfeld.at
+    platform: own-site
+    have: true
+    status_url: https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Anlagen
+    checked: 2026-12-25
+
+  - id: badkleinkirchheim
+    name: Bad Kleinkirchheim
+    country: Austria
+    run_km: 70
+    lifts: 27
+    osm: [way/341904633]
+    website: https://www.badkleinkirchheim.com
+    platform: intermaps
+    have: true
+    status_url: https://winter.intermaps.com/bad_kleinkirchheim/data?lang=en
+    checked: 2026-12-25
+
+  - id: arabba
+    name: Arabba / Marmolada
+    country: Italy
+    run_km: 64
+    lifts: 21
+    osm: [relation/10732925, relation/13798381]
+    website: https://www.arabba.it
+    platform: valgardena.it+opendatahub-dss
+    have: true
+    status_url: https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/
+    checked: 2026-12-25
+
+  - id: kopaonik
+    name: Kopaonik
+    country: Serbia
+    run_km: 64
+    lifts: 27
+    osm: [way/1245646562, relation/10372357]
+    website: https://www.skijalistasrbije.rs
+    platform: skijalistasrbije.rs
+    have: true
+    status_url: https://www.skijalistasrbije.rs/sr/prohodnost-staza-i-rad-zicara-kopaonik
+    checked: 2026-12-25
+
+  - id: schmitten
+    name: Schmittenhöhe
+    country: Austria
+    run_km: 61
+    lifts: 27
+    osm: [way/319914086]
+    website: https://www.schmitten.at
+    platform: own-site
+    have: true
+    status_url: https://www.schmitten.at/en/Winter-on-the-mountain/Skiing/Open-slopes-facilities
+    checked: 2026-12-25
+
+  - id: stubai
+    name: Stubai Glacier (Stubaier Gletscher)
+    country: Austria
+    run_km: 56
+    lifts: 23
+    osm: [way/539209006]
+    website: https://www.stubaier-gletscher.com
+    platform: intermaps
+    have: true
+    status_url: https://winter.intermaps.com/stubaier_gletscher/data?lang=en
+    checked: 2026-12-25
+
+  - id: hintertux
+    name: Hintertux Glacier
+    country: Austria
+    run_km: 54
+    lifts: 23
+    osm: [way/539199305]
+    website: https://www.hintertuxergletscher.at
+    platform: intermaps
+    have: true
+    status_url: https://winter.intermaps.com/hintertuxer_gletscher/data?lang=en
+    checked: 2026-12-25

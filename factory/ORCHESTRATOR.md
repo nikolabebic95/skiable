@@ -14,7 +14,7 @@ The factory needs Windows, PowerShell 7, Node 22 or newer and `gh`.
 
 ## Start a task
 
-1. Agree on the task with Nikola. Run at most about 3 developers at once.
+1. Agree on the task with Nikola. Run at most about 3 developers at once. To add resorts, take the next batch from `factory/catalog.yaml`: they are listed in order, each sized for one task.
 2. Create `.factory/tasks/<task>.md` with `title`, `state: queued`, `step`, `updated`, `branch` and `pr` at the top, then `## Task` and `## Log`.
 3. Give it a port, even if you doubt it will need one: `pwsh -NoProfile -File factory\ports.ps1 assign <task>`.
 4. Start a chat in its own worktree. The prompt says to read `factory/DEVELOPER.md` first, gives the task file's full path, and describes the task: the goal, what's known, and how to tell it's done. Limit the purpose, not the files.
