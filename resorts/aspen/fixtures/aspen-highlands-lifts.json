@@ -1,0 +1,55 @@
+{
+  "lastUpdated": null,
+  "liftStatuses": [
+    {
+      "status": "Open",
+      "liftName": "Exhibition",
+      "type": "4",
+      "area": "Lower Mountain",
+      "hoursOfOperation": "9:00 AM - 3:30 PM",
+      "elevationGainFeet": "1,950",
+      "elevationGainMeters": "594",
+      "time": "9"
+    },
+    {
+      "status": "Open",
+      "liftName": "Thunderbowl",
+      "type": "3",
+      "area": "Lower Mountain",
+      "hoursOfOperation": "9:00 AM - 3:30 PM",
+      "elevationGainFeet": "1,478",
+      "elevationGainMeters": "450",
+      "time": "8"
+    },
+    {
+      "status": "Open",
+      "liftName": "Cloud Nine",
+      "type": "4",
+      "area": "Mid Mountain",
+      "hoursOfOperation": "9:00 AM - 3:30 PM",
+      "elevationGainFeet": "1,116",
+      "elevationGainMeters": "340",
+      "time": "5"
+    },
+    {
+      "status": "Open",
+      "liftName": "Deep Temerity",
+      "type": "3",
+      "area": "Temerity",
+      "hoursOfOperation": "9:00 AM - 2:30 PM",
+      "elevationGainFeet": "1,690",
+      "elevationGainMeters": "515",
+      "time": "7"
+    },
+    {
+      "status": "Open",
+      "liftName": "Loge Peak",
+      "type": "4",
+      "area": "Upper Mountain",
+      "hoursOfOperation": "9:00 AM - 3:30 PM",
+      "elevationGainFeet": "1,800",
+      "elevationGainMeters": "549",
+      "time": "8"
+    }
+  ]
+}

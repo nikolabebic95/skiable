@@ -1,0 +1,575 @@
+{
+  "noonGroom": "",
+  "areas": [
+    {
+      "name": "Main",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": false,
+      "hasOpenMessage": false,
+      "isGatedClass": "not-gated",
+      "trails": [
+        {
+          "name": "Baby Doe",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Bear",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Columbine",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Friedl's",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Homestead Road",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "beginner",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Lover's Lane",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Lower Savio ",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Midway Avenue",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "No Problem",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Northeast Passage",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Panda Hill",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "beginner",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Ridge Trail",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "beginner",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Ridge Trail",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Savio (Upper)",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Spruce (Upper)",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "beginner",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Sterner Catwalk",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "beginner",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        }
+      ]
+    },
+    {
+      "name": "Pipes/Parks",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": true,
+      "hasOpenMessage": false,
+      "isGatedClass": "is-gated",
+      "trails": [
+        {
+          "name": "Alex's Alley (formerly Jacob's ladder)",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "terrain-park",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Family Cross",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "terrain-park",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Government",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "terrain-park",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Mini Pipe",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "terrain-park",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Panda Park",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "terrain-park",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Red's Rover",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "terrain-park",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Spruce Face",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "terrain-park",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Super Pipe",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "terrain-park",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Teaser Park",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "terrain-park",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Tiehack Snow Cross",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "terrain-park",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Uncle Chucks Glades",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "terrain-park",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        }
+      ]
+    },
+    {
+      "name": "Tiehack",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": false,
+      "hasOpenMessage": false,
+      "isGatedClass": "not-gated",
+      "trails": [
+        {
+          "name": "Buckskin",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Eagle Hill",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Javelin",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Klaus' Way",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Magic Carpet",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Oregon Trail",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "beginner",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Ptarmigan",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Rabbit Run",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Racer's Edge",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Sterner",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Sterner Gulch",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Tiehack Trail",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Timberdoodle Glad",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        }
+      ]
+    },
+    {
+      "name": "West Buttermilk",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": false,
+      "hasOpenMessage": false,
+      "isGatedClass": "not-gated",
+      "trails": [
+        {
+          "name": "Big Face Hollow",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Blue Grouse",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "beginner",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Camp Bird",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Larkspur",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "beginner",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Little Teaser",
+          "isOpen": false,
+          "isDayOpen": false,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": false
+        },
+        {
+          "name": "Lower Larkspur",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Teaser",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Tom's Thumb",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "beginner",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Westward Ho",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "beginner",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        }
+      ]
+    },
+    {
+      "name": "Uphill Routes",
+      "isOpen": false,
+      "openMessage": "",
+      "isGatedTerrain": true,
+      "hasOpenMessage": false,
+      "isGatedClass": "is-gated",
+      "trails": [
+        {
+          "name": "Main Buttermilk Uphill Route",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "intermediate",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "Tiehack Uphill Route",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "advanced",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        },
+        {
+          "name": "West Buttermilk Route",
+          "isOpen": true,
+          "isDayOpen": true,
+          "isGroomed": false,
+          "difficulty": "beginner",
+          "statusIcon": null,
+          "showOpen": false,
+          "showDayOpen": true
+        }
+      ]
+    }
+  ]
+}

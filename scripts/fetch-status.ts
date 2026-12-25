@@ -12,7 +12,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cliResorts, loadResort, PUBLIC_DIR, resortIds, RUNS_DIR } from './lib/resorts.ts';
-import { extensionFor, fetchSource, type FetchResult } from './lib/http.ts';
+import { extensionFor, fetchSource, requestBudget, whenSiteIsFree, type FetchResult } from './lib/http.ts';
 import { indexByOsm, matchItems, reportToMarkdown, type MapFeature, type MatchReport } from './lib/match.ts';
 import type { HoursPeriod, RawResponses, ResortConfig, ResortStatus, SourceItem, StatusAdapter, StatusEntry } from './lib/types.ts';
 import { isMain } from './lib/cli.ts';
@@ -34,30 +34,31 @@ export function loadMapFeatures(id: string): MapFeature[] {
   return out;
 }
 
-async function previousReport(id: string): Promise<MatchReport | null> {
+/** A file from the deployed site (SKIABLE_PREVIOUS_URL), or null when there is none or it can't be read. */
+async function fromDeployedSite<T>(path: string): Promise<T | null> {
   const base = process.env.SKIABLE_PREVIOUS_URL;
-  if (base) {
-    try {
-      const res = await fetch(`${base.replace(/\/$/, '')}/data/${id}/match-report.json`);
-      if (res.ok) return (await res.json()) as MatchReport;
-    } catch {
-      // fall through to the local copy
-    }
+  if (!base) return null;
+  const url = `${base.replace(/\/$/, '')}/${path}`;
+  try {
+    return await whenSiteIsFree(url, async () => {
+      const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+      return res.ok ? ((await res.json()) as T) : (await res.body?.cancel(), null);
+    });
+  } catch {
+    return null;
   }
+}
+
+async function previousReport(id: string): Promise<MatchReport | null> {
+  const deployed = await fromDeployedSite<MatchReport>(`data/${id}/match-report.json`);
+  if (deployed) return deployed;
   const local = join(PUBLIC_DIR, 'data', id, 'match-report.json');
   return existsSync(local) ? (JSON.parse(readFileSync(local, 'utf8')) as MatchReport) : null;
 }
 
 async function previousStatus(id: string): Promise<ResortStatus | null> {
-  const base = process.env.SKIABLE_PREVIOUS_URL;
-  if (base) {
-    try {
-      const res = await fetch(`${base.replace(/\/$/, '')}/status/${id}.json`);
-      if (res.ok) return (await res.json()) as ResortStatus;
-    } catch {
-      // fall through to the local copy
-    }
-  }
+  const deployed = await fromDeployedSite<ResortStatus>(`status/${id}.json`);
+  if (deployed) return deployed;
   const local = join(PUBLIC_DIR, 'status', `${id}.json`);
   return existsSync(local) ? (JSON.parse(readFileSync(local, 'utf8')) as ResortStatus) : null;
 }
@@ -85,13 +86,14 @@ export function resortHours(
   raw: RawResponses,
   items: SourceItem[],
   now: Date,
+  log: Pick<Console, 'warn'> = console,
 ): Pick<ResortStatus, 'hours' | 'hours_basis'> {
   const today = localDate(now, config.timezone);
   let live: HoursPeriod[] = [];
   try {
     live = adapter.hours?.(raw, config) ?? [];
   } catch (e) {
-    console.warn(`${config.id}: could not read hours: ${(e as Error).message}`);
+    log.warn(`${config.id}: could not read hours: ${(e as Error).message}`);
   }
   // Item-specific periods fill in items that have no hours of their own (so they must run before derivedHours).
   applyItemHours(items, live, today);
@@ -120,19 +122,45 @@ function countEntries(entries: StatusEntry[]): ResortStatus['counts'] {
   return c;
 }
 
-export async function fetchStatus(ids: string[], opts: { matchReport?: boolean; fixtures?: boolean } = {}) {
+interface SummaryEntry {
+  resort: string;
+  ok: boolean;
+  fetched_at: string;
+  error?: string;
+  counts: ResortStatus['counts'];
+}
+
+type ResortLog = ReturnType<typeof resortLog>;
+
+/** Collects one resort's log lines and prints them together, so resorts running at the same time don't mix theirs. */
+function resortLog() {
+  const lines: ['log' | 'warn' | 'error', string][] = [];
+  return {
+    log: (s: string) => void lines.push(['log', s]),
+    warn: (s: string) => void lines.push(['warn', s]),
+    error: (s: string) => void lines.push(['error', s]),
+    flush: () => lines.forEach(([level, s]) => console[level](s)),
+  };
+}
+
+export async function fetchStatus(
+  ids: string[],
+  opts: { matchReport?: boolean; fixtures?: boolean; requestsAtOnce?: number; maxFetchMs?: number } = {},
+) {
+  // Past maxFetchMs, resorts that are still queued keep their last good status, so that a website with many resorts
+  // that has stopped answering can't push the job past its time limit and block everyone's update.
+  const budget = requestBudget(opts.requestsAtOnce ?? 8, opts.maxFetchMs ?? 8 * 60_000);
   const runId = new Date().toISOString().replace(/[:.]/g, '-');
   const runDir = join(RUNS_DIR, runId);
   const statusDir = join(PUBLIC_DIR, 'status');
   mkdirSync(statusDir, { recursive: true });
   // One request per distinct source per run, even if several resorts share it.
   const fetched = new Map<string, Promise<FetchResult>>();
-  const summary: { resort: string; ok: boolean; fetched_at: string; error?: string; counts: ResortStatus['counts'] }[] = [];
 
-  for (const id of ids) {
+  async function processResort(id: string, log: ResortLog): Promise<SummaryEntry> {
     const dir = join(runDir, id);
     mkdirSync(dir, { recursive: true });
-    const fetchedAt = new Date().toISOString();
+    let fetchedAt = new Date().toISOString();
     let status: ResortStatus;
     let ok = true;
     try {
@@ -140,31 +168,34 @@ export async function fetchStatus(ids: string[], opts: { matchReport?: boolean; 
       if (!opts.fixtures && !opts.matchReport && config.min_interval_minutes) {
         const prev = await previousStatus(id);
         if (withinInterval(prev, config.min_interval_minutes, Date.parse(fetchedAt))) {
-          console.log(`${id}: last fetched ${prev!.fetched_at}, under ${config.min_interval_minutes} min ago; republishing it`);
+          log.log(`${id}: last fetched ${prev!.fetched_at}, under ${config.min_interval_minutes} min ago; republishing it`);
           writeFileSync(join(statusDir, `${id}.json`), JSON.stringify(prev));
-          summary.push({ resort: id, ok: true, fetched_at: prev!.fetched_at, counts: prev!.counts });
-          continue;
+          return { resort: id, ok: true, fetched_at: prev!.fetched_at, counts: prev!.counts };
         }
       }
       const raw: Record<string, string> = opts.fixtures && config.status_sources.length ? loadFixtures(id) : {};
+      const requestTimes: string[] = [];
       for (const src of opts.fixtures ? [] : config.status_sources) {
         const key = `${src.method ?? 'GET'} ${src.url} ${src.body ?? ''}`;
-        if (!fetched.has(key)) fetched.set(key, fetchSource(src));
+        if (!fetched.has(key)) fetched.set(key, fetchSource(src, undefined, budget));
         try {
           const res = await fetched.get(key)!;
           writeFileSync(join(dir, `${src.key}.${extensionFor(res.contentType, res.body)}`), res.body);
           if (res.status >= 400) throw new Error(`${src.name}: HTTP ${res.status}`);
           raw[src.key] = res.body;
+          requestTimes.push(res.fetchedAt);
         } catch (e) {
           if (!src.optional) throw e;
-          console.warn(`${id}: optional source ${src.name} failed, continuing without it: ${(e as Error).message}`);
+          log.warn(`${id}: optional source ${src.name} failed, continuing without it: ${(e as Error).message}`);
         }
       }
+      // Resorts queue for their website, so the status is as old as its first request, not as the start of the run.
+      fetchedAt = requestTimes.sort()[0] ?? fetchedAt;
       const schedule = loadSchedule(id);
       if (!config.status_sources.length && !schedule) throw new Error('no status_sources configured and no schedule.yaml');
       const items = schedule ? withSchedule(adapter.parse(raw, config), scheduledItems(schedule, new Date(fetchedAt))) : adapter.parse(raw, config);
       writeFileSync(join(dir, 'normalized.json'), JSON.stringify(items, null, 1));
-      const hours = resortHours(config, adapter, raw, items, new Date(fetchedAt));
+      const hours = resortHours(config, adapter, raw, items, new Date(fetchedAt), log);
 
       const prev = await previousReport(id);
       const { entries, report } = matchItems(id, items, loadMapFeatures(id), overrides, prev);
@@ -193,24 +224,35 @@ export async function fetchStatus(ids: string[], opts: { matchReport?: boolean; 
         by_osm: indexByOsm(entries),
       };
       const c = status.counts;
-      console.log(
+      log.log(
         `${id}: runs ${c.runs.open} open/${c.runs.total} (matched ${c.runs.matched}), lifts ${c.lifts.open} open/${c.lifts.total} (matched ${c.lifts.matched})` +
           (report.regressions?.length ? `  ⚠️ ${report.regressions.length} regressions` : '') +
           (report.stale_override_osm_ids.length ? `  ⚠️ ${report.stale_override_osm_ids.length} stale override ids` : ''),
       );
     } catch (e) {
       const msg = (e as Error).message;
-      console.error(`${id}: FAILED: ${msg}`);
+      log.error(`${id}: FAILED: ${msg}`);
       writeFileSync(join(dir, 'error.txt'), (e as Error).stack ?? msg);
       ok = false;
-      const kept = opts.fixtures ? null : carryForward(await previousStatus(id), msg, fetchedAt);
-      if (kept) console.error(`${id}: keeping last good status from ${kept.fetched_at}`);
+      const kept = opts.fixtures ? null : carryForward(await previousStatus(id).catch(() => null), msg, fetchedAt);
+      if (kept) log.error(`${id}: keeping last good status from ${kept.fetched_at}`);
       status = kept ?? { resort: id, ok: false, fetched_at: fetchedAt, source: [], error: msg, counts: emptyCounts(), items: [], by_osm: {} };
     }
     writeFileSync(join(statusDir, `${id}.json`), JSON.stringify(status));
     // The summary reports this run's outcome, even when an older good status is republished.
-    summary.push({ resort: id, ok, fetched_at: fetchedAt, error: status.error, counts: status.counts });
+    return { resort: id, ok, fetched_at: fetchedAt, error: status.error, counts: status.counts };
   }
+  // Every resort starts right away and waits its turn per website; the budget limits the requests, not the resorts.
+  const summary = await Promise.all(
+    ids.map(async (id) => {
+      const log = resortLog();
+      try {
+        return await processResort(id, log);
+      } finally {
+        log.flush();
+      }
+    }),
+  );
   writeFileSync(join(statusDir, 'index.json'), JSON.stringify({ generated_at: new Date().toISOString(), resorts: summary }, null, 1));
   writeFileSync(join(runDir, 'summary.json'), JSON.stringify(summary, null, 1));
   console.log(`Debug artifacts: ${runDir}`);
