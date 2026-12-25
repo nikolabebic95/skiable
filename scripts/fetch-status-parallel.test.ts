@@ -132,7 +132,7 @@ describe('fetching many resorts', () => {
     network((url) => {
       if (url.host === 'down.test') throw new Error('connection refused');
       if (url.host === 'busy.test') return new Response('busy', { status: 503 });
-      return new Response(url.host === 'odd.test' ? 'garbage' : 'Run 1');
+      return new Response(url.host === 'odd.test' ? 'garbage' : 'Some run');
     });
     const ids = resorts({ down: ['https://down.test/'], busy: ['https://busy.test/'], odd: ['https://odd.test/'], corrupt: ['https://down.test/2'], fine: ['https://fine.test/'], next: ['https://down.test/3'] });
     mkdirSync(join(fake.root, 'public', 'status'), { recursive: true });
@@ -143,7 +143,7 @@ describe('fetching many resorts', () => {
     expect(summary.map((s) => [s.resort, s.ok])).toEqual([['down', false], ['busy', false], ['odd', false], ['corrupt', false], ['fine', true], ['next', false]]);
     expect(published('busy')).toMatchObject({ ...last, error: 'https://busy.test/: HTTP 503' });
     expect(summary.map((s) => s.attention)).toEqual(['has no good status', expect.stringMatching(/^last good status is \d+ h old$/), ...Array(2).fill('has no good status'), undefined, 'has no good status']);
-    expect(published('fine').items[0]).toMatchObject({ source_name: 'Run 1', status: 'open' });
+    expect(published('fine').items[0]).toMatchObject({ source_name: 'Some run', status: 'open' });
     const at = lines.findIndex((l) => l.startsWith('busy: FAILED'));
     expect(lines[at + 1]).toBe('busy: keeping last good status from 2025-01-15T08:00:00Z');
   });
