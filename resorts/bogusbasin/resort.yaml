@@ -1,0 +1,44 @@
+id: bogusbasin
+name: Bogus Basin
+country: US
+timezone: America/Boise
+website: https://bogusbasin.org
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-116.127, 43.747, -116.058, 43.793]
+center: [-116.093, 43.77]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1470441271 # Bogus Basin Mountain Recreation Area
+# The official trail report. Its lifts and trails are JSON in the page's HTML.
+status_sources:
+  - key: official
+    name: Bogus Basin trail report (bogusbasin.org)
+    url: https://bogusbasin.org/your-mountain/trails-grooming/
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the report only has them as free text). Update each season.
+hours:
+  source:
+    name: Bogus Basin operating hours
+    url: https://bogusbasin.org/your-mountain/operating-hours/
+  periods:
+    - { opens: "09:00", closes: "21:00" } # Sunday to Thursday
+    # Fridays and Saturdays
+    - { from: 2026-12-25, to: 2026-12-26, opens: "09:00", closes: "22:00" }
+    - { from: 2027-01-01, to: 2027-01-02, opens: "09:00", closes: "22:00" }
+    - { from: 2027-01-08, to: 2027-01-09, opens: "09:00", closes: "22:00" }
+    - { from: 2027-01-15, to: 2027-01-16, opens: "09:00", closes: "22:00" }
+    - { from: 2027-01-22, to: 2027-01-23, opens: "09:00", closes: "22:00" }
+    - { from: 2027-01-29, to: 2027-01-30, opens: "09:00", closes: "22:00" }
+    - { from: 2027-02-05, to: 2027-02-06, opens: "09:00", closes: "22:00" }
+    - { from: 2027-02-12, to: 2027-02-13, opens: "09:00", closes: "22:00" }
+    - { from: 2027-02-19, to: 2027-02-20, opens: "09:00", closes: "22:00" }
+    - { from: 2027-02-26, to: 2027-02-27, opens: "09:00", closes: "22:00" }
+    - { from: 2027-03-05, to: 2027-03-06, opens: "09:00", closes: "22:00" }
+    - { from: 2027-03-12, to: 2027-03-13, opens: "09:00", closes: "22:00" }
+    - { from: 2027-03-19, to: 2027-03-20, opens: "09:00", closes: "22:00" }
+    - { from: 2027-03-26, to: 2027-03-27, opens: "09:00", closes: "22:00" }
+    - { from: 2027-04-02, to: 2027-04-03, opens: "09:00", closes: "22:00" }
+    - { from: 2027-04-09, to: 2027-04-10, opens: "09:00", closes: "22:00" }
+    - { from: 2027-04-16, to: 2027-04-17, opens: "09:00", closes: "22:00" }
