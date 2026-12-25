@@ -1,0 +1,14 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- ravnaplanina <text>).
+# The source's run numbers are not used: its 3 is Okuke B, while OSM's 3 is Njivice.
+# Verified against OpenSkiData / OSM 2026-12-25.
+match:
+  "lift:Gondola": [way/749442225] # (A) Gondola "Jahorina ekspres"
+  "lift:Ski lift": [way/749442224] # (B) Ski lift "Ravna planina"
+  "lift:Ski vrtić": [way/1013487152] # the unnamed magic carpet in the "Ski vrtić" area
+  # OSM's route "1 Stjenčica". The source doesn't mention the expert variant 1a (way/750029189), so that has no status.
+  # The ways it shares with route 2 Okuke are matched to both, and show as open when either is.
+  "run:Stjenčica": [way/750029188, way/753408120, way/750029187, way/753408118, way/750928518, way/750908422, way/750029190, way/753408123, way/750736032]
+  # OSM's routes "2 Okuke laka staza" and "2a Okuke laka II"
+  "run:Okuke A + B": [way/750029188, way/753408120, way/753408119, way/753408121, way/750928518, way/750908421, way/753408124, way/753399700, way/753408128, way/753399699, way/753408127, way/753399701, way/753408129, way/750736032]
+  "run:Njivice A + B": [way/753408131, way/753408125, way/753408126, way/753408130]

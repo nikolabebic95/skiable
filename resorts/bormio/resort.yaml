@@ -1,0 +1,20 @@
+id: bormio
+name: Bormio
+country: IT
+timezone: Europe/Rome
+website: https://www.bormioski.eu
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [10.362, 46.415, 10.422, 46.468]
+center: [10.394, 46.442]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily. Only the Bormio 2000/3000 area:
+# Cima Piazzi - San Colombano and Santa Caterina are separate ski areas.
+ski_areas:
+  - way/621268191
+# Official tourist office's "Impianti e piste" page, which dates each area's states. The operator's own page
+# (https://www.bormioski.eu/info-impianti-e-piste/) shows the same states without a date.
+status_sources:
+  - key: impianti
+    name: Bormio.eu – Impianti e piste
+    url: https://www.bormio.eu/it/live-info/impianti-e-piste
+matching_last_verified: 2026-12-25
