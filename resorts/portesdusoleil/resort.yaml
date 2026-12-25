@@ -1,0 +1,15 @@
+id: portesdusoleil
+name: Les Portes du Soleil
+country: FR/CH
+timezone: Europe/Paris
+website: https://www.portesdusoleil.com
+bbox: [6.53, 46.10, 6.93, 46.36]
+center: [6.76, 46.21]
+zoom: 10.5
+ski_areas:
+  - relation/19457834
+status_sources:
+  - key: intermaps
+    name: Intermaps (Portes du Soleil)
+    url: https://winter.intermaps.com/portes_du_soleil/data?lang=en
+matching_last_verified: 2026-12-25
