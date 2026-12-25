@@ -32,6 +32,7 @@ import { loadProfiles, pointAlong, renderProfile } from './profile.ts';
 import { showDebug } from './debug.ts';
 import { showLegend } from './legend.ts';
 import { conventionsOf, difficultyName, withConvention } from './difficulty.ts';
+import { parseLink, viewLink, type LinkTarget } from './permalink.ts';
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -52,6 +53,8 @@ const state = {
   offline: !navigator.onLine,
   follow: false,
   autoPicked: false,
+  /** The app was opened with a link to a place that doesn't exist; true until the message is dismissed. */
+  brokenLink: false,
 };
 /** Resorts whose map data couldn't be loaded; tried again while they're in view. */
 const failedData = new Set<string>();
@@ -265,10 +268,13 @@ async function loadResorts(resorts: ResortIndexEntry[], retryNow = false): Promi
   await Promise.all([loadData(due), refreshStatus(due, false)]);
 }
 
+/** True while the map jumps to where a link points: the resort there isn't one the person chose, so it isn't remembered. */
+let openingLink = false;
+
 function updateView(): void {
   const c = map.getCenter();
   const r = map.getZoom() >= SKI_MINZOOM ? resortAt(c.lng, c.lat, FOCUS_RADIUS_KM) : undefined;
-  if (r && r.id !== state.resort?.id) localStorage.setItem(LS_RESORT, r.id);
+  if (r && r.id !== state.resort?.id && !openingLink) localStorage.setItem(LS_RESORT, r.id);
   state.resort = r;
   const name = document.getElementById('resort-name')!;
   if (name.textContent !== (r?.name ?? 'All resorts')) name.textContent = r?.name ?? 'All resorts';
@@ -303,6 +309,20 @@ function goToResort(r: ResortIndexEntry, animate = true): Promise<void> {
   if (animate) map.flyTo({ ...view, essential: true });
   else map.jumpTo(view);
   return loaded;
+}
+
+/** Starts the map where a link points, and keeps the first GPS fix from moving it away. */
+function openLink(target: LinkTarget): Promise<void> {
+  state.autoPicked = true;
+  // Jumping fires moveend right away, so updateView has run by the time this returns.
+  openingLink = true;
+  try {
+    if ('resort' in target) return goToResort(target.resort, false);
+    map.jumpTo(target);
+    return Promise.resolve();
+  } finally {
+    openingLink = false;
+  }
 }
 
 // ---------------------------------------------------------------- status
@@ -376,9 +396,22 @@ function renderStatusUI(): void {
   const banners: { level: BannerLevel; text: string; action?: { label: string; run: () => void } }[] = [];
   const missing = failedData.size ? neededResorts().filter((r) => failedData.has(r.id)).map((r) => r.name).join(', ') : '';
   if (missing) banners.push({ level: 'error', text: state.offline ? `The map needs a connection — couldn't load ${missing}.` : `Couldn't load the map data for ${missing}.` });
-  // Banners only explain a map that's wrong or missing; an old status is told by the pill alone.
+  // Not a toast: the first GPS fix (or its error) would replace it at once.
+  if (state.brokenLink) {
+    banners.push({
+      level: 'info',
+      text: 'That link didn’t work, so the map opened as usual.',
+      action: { label: 'OK', run: dismissBrokenLink },
+    });
+  }
+  // Other banners only explain a map that's wrong or missing; an old status is told by the pill alone.
   if (state.resort && f === 'unavailable') banners.push({ level: 'error', text: `Live status for ${state.resort.name} is unavailable right now (the resort's website didn't answer). Its runs and lifts are shown grey.` });
   setBanners(banners);
+}
+
+function dismissBrokenLink(): void {
+  state.brokenLink = false;
+  renderStatusUI();
 }
 
 // ---------------------------------------------------------------- tap details
@@ -535,6 +568,9 @@ function resortDotAt(point: maplibregl.Point): ResortIndexEntry | undefined {
 /** The user chose this resort, so the first GPS fix no longer moves the map to the nearest one. */
 function pickResort(r: ResortIndexEntry): void {
   localStorage.setItem(LS_RESORT + '.manual', '1');
+  // Here too, because updateView only remembers a change of resort, and a link may already have opened this one.
+  localStorage.setItem(LS_RESORT, r.id);
+  state.brokenLink = false;
   closeSheet();
   void goToResort(r);
 }
@@ -637,6 +673,30 @@ document.getElementById('resort-btn')!.addEventListener('click', showResorts);
 document.getElementById('refresh-btn')!.addEventListener('click', refreshNow);
 document.getElementById('fresh')!.addEventListener('click', refreshNow);
 
+// ---------------------------------------------------------------- share
+
+async function shareView(): Promise<void> {
+  const { lat, lng } = map.getCenter().wrap();
+  const url = viewLink(ROOT, lat, lng, map.getZoom());
+  closeSheet();
+  // Desktop browsers may have a share dialog too, but there a copied link is quicker to use.
+  if ('share' in navigator && matchMedia('(pointer: coarse)').matches) {
+    try {
+      await navigator.share({ title: state.resort ? `${state.resort.name} on Skiable` : 'Skiable', url });
+      return;
+    } catch (err) {
+      if ((err as DOMException).name === 'AbortError') return; // closed without sharing
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    toast('Link copied');
+  } catch {
+    // No clipboard, e.g. over plain http on the local network.
+    openSheet('Share this view', el('p', {}, 'Copy this link:'), el('p', { class: 'share-link' }, url));
+  }
+}
+
 // ---------------------------------------------------------------- menu / install
 
 let installPrompt: (Event & { prompt: () => Promise<void> }) | undefined;
@@ -661,6 +721,7 @@ document.getElementById('menu-btn')!.addEventListener('click', () => {
     'Skiable',
     el('div', { class: 'menu' },
       el('button', { class: 'menu-item', onclick: showResorts }, 'Resorts'),
+            el('button', { class: 'menu-item', onclick: () => void shareView() }, 'Share this view'),
       el('button', { class: 'menu-item', onclick: () => showLegend(conventionsInView()) }, 'Map legend'),
       !isStandalone() && (installPrompt || isIOS())
         ? el('button', { class: 'menu-item', onclick: () => (installPrompt ? void installPrompt.prompt() : showIOSInstall()) }, 'Install app')
@@ -705,8 +766,13 @@ async function boot(): Promise<void> {
     setBanners([{ level: 'error', text: 'Couldn’t load the resort list. Check your connection and reopen the app.', action: { label: 'Retry', run: () => location.reload() } }]);
     return;
   }
+  const link = parseLink(location.search, state.resorts);
+  state.brokenLink = link === 'broken';
   const saved = state.resorts.find((r) => r.id === localStorage.getItem(LS_RESORT));
-  const loaded = goToResort(saved ?? state.resorts.find((r) => r.id === FIRST_RESORT) ?? state.resorts[0], false);
+  const loaded =
+    link && link !== 'broken'
+      ? openLink(link)
+      : goToResort(saved ?? state.resorts.find((r) => r.id === FIRST_RESORT) ?? state.resorts[0], false);
   void applyStyle();
   await loaded;
   startGps();

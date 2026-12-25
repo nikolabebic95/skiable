@@ -38,6 +38,8 @@ Merging always needs Nikola's go-ahead. One go-ahead can cover several PRs. Land
 5. Run `ports.ps1 free <task>`, then `ports.ps1 list` to confirm.
 6. Set `state: landed` and add a log entry.
 
+When you tell Nikola about something on the live site, give a direct link for each thing to check, as a full, clickable link and not in backticks: `https://nikolabebic95.github.io/skiable/?resort=<id>` for a resort, `https://nikolabebic95.github.io/skiable/?at=<latitude>,<longitude>,<zoom>` for a place such as a single lift.
+
 A new resort only appears on the live map after a **Weekly extract** run. Ask Nikola before starting it.
 
 GitHub account and commit email: `.factory/MACHINE.md`. Commit trailer: as in `DEVELOPER.md`.
