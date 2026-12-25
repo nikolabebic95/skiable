@@ -8,6 +8,8 @@ import { parseTimeRange } from '../../scripts/lib/hours.ts';
 //     ([data-content-uid="2520"]), plus a summary box "Open lifts 45 / 54".
 //   lifts_more / slopes_more: the site's own "load more" POSTs, fetched page by page (see paginate in resort.yaml)
 //     and joined with PAGE_SEPARATOR; each page is a bare run of <tr> rows.
+//   lifts_count / slopes_count: the site's own item count for each list, a number followed by hidden inputs. The
+//     summary box can't be used to check paging: its total can differ from the list (53 vs 54 lifts, December 2026).
 // Row: tr.f_entity-element; svg.icon-checked-circle = open, svg.icon-not-checked-circle = closed; name in
 //   .name-cell-inner. Lifts: [status, name, type, number, alert, season, hours]; slopes: [status, name,
 //   difficulty (span.color-item blue/red/black + text), number, season]. Lift hours ("08:45 - 16:15") are read;
@@ -51,6 +53,15 @@ function parseFragments(raw: string | undefined, kind: 'lift' | 'run'): SourceIt
   });
 }
 
+/** A mismatch means paging broke (a missing or repeated page). */
+function checkCount(raw: string | undefined, parsed: number, what: 'lifts' | 'slopes'): void {
+  const total = raw?.match(/^\s*(\d+)(?=\s|<|$)/)?.[1];
+  if (total === undefined) throw new Error(`altabadia: missing or unreadable "${what}_count" response`);
+  if (Number(total) !== parsed) {
+    throw new Error(`altabadia: parsed ${parsed} ${what} but the site's list has ${total}; paging changed?`);
+  }
+}
+
 const adapter: StatusAdapter = {
   parse(raw) {
     if (!raw.page) throw new Error('altabadia: missing "page" response');
@@ -66,11 +77,8 @@ const adapter: StatusAdapter = {
     if (lifts.length === 0 || runs.length === 0) {
       throw new Error(`altabadia: parsed ${lifts.length} lifts and ${runs.length} runs; expected both > 0`);
     }
-    // The summary box states the lift total; a mismatch means paging broke (a missing or repeated page).
-    const total = clean($('body').text()).match(/Open lifts (\d+) \/ (\d+)/);
-    if (total && Number(total[2]) !== lifts.length) {
-      throw new Error(`altabadia: parsed ${lifts.length} lifts but the page says ${total[2]}; paging changed?`);
-    }
+    checkCount(raw.lifts_count, lifts.length, 'lifts');
+    checkCount(raw.slopes_count, runs.length, 'slopes');
     return [...runs, ...lifts];
   },
 };

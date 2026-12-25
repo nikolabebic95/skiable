@@ -28,8 +28,22 @@ describe('altabadia adapter', () => {
 
   it('throws when a page is missing or paging lost rows', () => {
     expect(() => adapter.parse({ page: raw.page, slopes_more: raw.slopes_more }, config)).toThrow(/missing "lifts_more"/);
-    const short = raw.lifts_more.split(PAGE_SEPARATOR).slice(1).join(PAGE_SEPARATOR);
-    expect(() => adapter.parse({ ...raw, lifts_more: short }, config)).toThrow(/page says 54/);
+    // Trimmed, because a Windows checkout can turn the fixture's line endings into CRLF.
+    const short = (s: string) => s.split(PAGE_SEPARATOR.trim()).slice(1).join(PAGE_SEPARATOR);
+    expect(() => adapter.parse({ ...raw, lifts_more: short(raw.lifts_more) }, config)).toThrow(/42 lifts but the site's list has 54/);
+    expect(() => adapter.parse({ ...raw, slopes_more: short(raw.slopes_more) }, config)).toThrow(/89 slopes but the site's list has 101/);
+  });
+
+  it('accepts a summary box total that differs from the list', () => {
+    const page = raw.page.replace(/45 \/ 54/, '50 / 53');
+    expect(page).not.toBe(raw.page);
+    expect(adapter.parse({ ...raw, page }, config).filter((i) => i.kind === 'lift')).toHaveLength(54);
+  });
+
+  it('throws when a list count is missing or unreadable', () => {
+    expect(() => adapter.parse({ ...raw, lifts_count: '<html>Error</html>' }, config)).toThrow(/"lifts_count"/);
+    const { slopes_count: _, ...withoutSlopesCount } = raw;
+    expect(() => adapter.parse(withoutSlopesCount, config)).toThrow(/"slopes_count"/);
   });
 });
 
