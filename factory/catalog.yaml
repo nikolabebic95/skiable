@@ -1,6 +1,6 @@
 # The world's ski resorts with at least 50 km of runs, and where their live status
 # comes from. Pick the next batch from "batches"; they are in the order to do them.
-# Skip a batch once its resorts are in resorts/.
+# Skip a batch once its resorts are in resorts/, and skip the resorts under "left_out".
 
 checked: 2026-12-25
 measured:
@@ -40,14 +40,14 @@ totals:
     zillertal.at: 1
     ski-amade: 1
 platforms:
-  vail: Vail Resorts sites. Adapter: resorts/_shared/vail-resorts.ts.
+  vail: "Vail Resorts sites. Adapter: resorts/_shared/vail-resorts.ts."
   opendatahub-dss: "South Tyrol's Open Data Hub, CC0, no key. Adapter: resorts/_shared/opendatahub-dss.ts. It has 12 Dolomiti Superski regions and no more. Its other source, lts, lists 426 lifts and 732 slopes elsewhere in South Tyrol, of which only Ahrntal looks like 50 km or more. Not confirmed that its IsOpen follows the day's state."
   mtnpowder: "Keyless JSON feed per resort id, with English states and a last-update time. Ids: see status_url. Adapter: resorts/_shared/mtnpowder.ts."
   infosnow: Swiss piste maps. Each lift and run is in the page's script with "offen" or "geschlossen". Pages are 0.7 to 14 MB.
   lumiplan-bulletin: Server-rendered French bulletins. The state is in the image's name and alt text.
   powdr: Plain tables at api.<site>/api/v1/dor/agent-friendly/, no key.
   ski-amade: One facilities page per area on skiamade.com. Only Hochkönig needs it; the other areas have Intermaps feeds.
-  skistar: HTML fragments per area. The main page lists them as data-url. Adapter: resorts/_shared/skistar.ts.
+  skistar: "HTML fragments per area. The main page lists them as data-url. Adapter: resorts/_shared/skistar.ts."
   zillertal.at: One page for the whole valley. Only Mayrhofen needs it; the other two areas have Intermaps feeds.
   aramon: One page layout for the Aramon resorts in Spain. Without prevision=1 the page shows the forecast for the next day from about noon.
   sun-valley-company: Sun Valley and Snowbasin share an owner and a page layout.
@@ -70,6 +70,32 @@ excluded:
 smaller_areas:
   note: Operating downhill areas with some mapped runs but under 50 km, by country. These are single OpenSkiData areas before any grouping, so parts of a resort above can be counted here too.
   by_country: {DE: 480, US: 463, JP: 451, AT: 313, CH: 312, CZ: 311, CN: 242, IT: 239, CA: 233, FR: 200, RU: 189, NO: 170, PL: 166, SE: 131, SK: 117, FI: 72, RO: 59, UA: 58, GB: 34, ES: 28, SI: 26, BG: 22, NZ: 21, HU: 20, RS: 17, IR: 16, TR: 16, BA: 15, GR: 15, KR: 14, CL: 14, HR: 14, AR: 13, IS: 12, KG: 11, EE: 9, KZ: 9, NL: 8, AU: 8, GE: 8, MK: 7, BE: 7, ME: 6, LB: 5, LT: 5, UZ: 4, LV: 4, KP: 4, AD: 3, unknown: 3, DK: 3, MA: 3, BY: 3, GL: 3, AM: 3, AZ: 2, IN: 2, CY: 1, PK: 1, AL: 1, XK: 1, IL: 1, LI: 1, IE: 1, PT: 1, MN: 1, BR: 1, LS: 1, ZA: 1, MX: 1}
+left_out:
+  note: Resorts from the batches that aren't on the map, as of 2026-12-25. Nothing here gets built or landed without Nikola's decision. "draft" means it's built and waits in that PR.
+  france: "Nikola decided on 2026-12-25 to add nothing more in France: most big French sites restrict reuse without permission. That drops les3vallees, tignes-valdisere, grandbornand, chamonix, devoluy, isola2000, laclusaz, portesdumontblanc, espacediamant, megeve, lesauze, grandtourmalet and lesorres. sanbernardo (Italy and France) is left out with them. portesdusoleil stays."
+  terms_forbid_it:
+    parkcity, heavenly, northstar, stowe, crestedbutte, mountsnow: https://www.parkcitymountain.com/policies?tc_1=4
+    schladming, snowspace: "Terms of skiamade.com and snow-space.com. Draft: https://github.com/nikolabebic95/skiable/pull/42"
+    serfausfissladis: Terms of serfaus-fiss-ladis.at.
+    mammoth, deervalley, tremblant, abasin, sugarbush, stratton: Alterra's website terms ban bots. Open question whether that covers the MtnPowder feed.
+    crystalwa, schweitzer: "Alterra too. Draft: https://github.com/nikolabebic95/skiable/pull/38"
+    snowbird, copper, mtbachelor: https://www.powdr.com/terms
+    fernie, kimberley: https://skircr.com/tac/privacy-policy/
+    oberstdorf-kleinwalsertal: https://www.ok-bergbahnen.com/impressum/
+    pila: https://pila.it/privacy/privacy-policy/
+    powdermountain: https://powdermountain.com/termsofuse
+    alta: https://www.alta.com/mountain-policy
+    taos: https://www.skitaos.com/terms
+    sunpeaks: https://www.sunpeaksresort.com/terms-of-use
+    whitefish: https://www.foleyentertainmentgroup.com/terms-of-use/
+    killington: https://killington.com/terms-of-use
+    massif: "https://www.lemassif.com/en/terms-and-conditions, possibly an old leftover page."
+    whitewater: https://whitewatermountainresort.com/terms-of-use/
+    bigwhite: "https://www.bigwhite.com/resort-policies bans use of its intellectual property and doesn't mention status data. A judgment call."
+  terms_not_read:
+    bardonecchia: "robots.txt keeps bots off its privacy page. Draft: https://github.com/nikolabebic95/skiable/pull/48"
+    sunvalley, snowbasin: "Their Terms of Service couldn't be found. Draft: https://github.com/nikolabebic95/skiable/pull/51"
+    tamarack: "Its Terms of Use couldn't be found. Draft: https://github.com/nikolabebic95/skiable/pull/58"
 have_under_50_km:
   - pitztal (49 km, own-site)
   - kitzsteinhorn (45 km, intermaps)
@@ -1360,15 +1386,11 @@ resorts:
     website: https://www.hochkoenig.at
     platform: ski-amade
     tier: B
-    status_url:
-      - https://www.skiamade.com/en/ski-areas/hochkoenig/maria-alm/facilities
-      - https://www.skiamade.com/en/ski-areas/hochkoenig/dienten/facilities
-      - https://www.skiamade.com/en/ski-areas/hochkoenig/muehlbach/facilities
-      - https://www.hochkoenig.at/de/winter/skigebiet/lift-und-pistenstatus.html
+    status_url: https://www.hochkoenig.at/de/winter/skigebiet/lift-und-pistenstatus.html
     names_matched: {lifts: 19/28}
     checked: 2026-12-25
     scope: "Separate Ski amadé area: shares the pass, isn't connected to the others."
-    note: Lifts confirmed, slopes not. hochkoenig.at is another option.
+    note: "Built from hochkoenig.at. Don't use skiamade.com: its terms allow showing its content only with permission."
     batch: austria-1
 
   - id: sugarbush
@@ -1398,7 +1420,7 @@ resorts:
     names_matched: {lifts: 7/24, runs: 12/49}
     checked: 2026-12-25
     scope: "One: Prato Nevoso, Artesina and Frabosa Soprana are connected."
-    note: Covers Prato Nevoso only; Artesina and Frabosa Soprana need their own sources.
+    note: "Built from two pages: this one, which also covers Frabosa Soprana, and https://www.artesina.it/page.asp?pg=mondoleski."
     batch: italy-2
 
   - id: sheregesh
