@@ -13,7 +13,7 @@ tiers:
   B: We fetched a source with today's states, but it needs a new adapter.
   C: No usable source found, or it is blocked. The note says why. "unknown" means we could not confirm one.
 fields:
-  names_matched: OSM lift and run names found next to an open/closed state on the status page, out of all named ones. Low means more aliases or numbers to match by hand, not a broken source. The MtnPowder numbers are how many lifts and trails the feed lists.
+  names_matched: OSM lift and run names found next to an open/closed state on the status page, out of all named ones. Low means more aliases or numbers to match by hand, not a broken source. For Intermaps, names found in the feed. The MtnPowder numbers are how many lifts and trails the feed lists.
   scope: Why it is one resort or several.
   batch: The batch below that adds it.
   planned: The factory task that already covers it.
@@ -21,23 +21,24 @@ rule: One resort when the areas are connected, or when one operator runs them on
 totals:
   have: 20
   to_add: 185
-  by_tier: {B: 96, C: 72, A: 17}
+  by_tier: {B: 85, C: 70, A: 30}
   by_platform:
-    own-site: 45
+    own-site: 41
+    intermaps: 13
     vail: 11
     mtnpowder: 11
     infosnow: 8
     opendatahub-dss: 6
     lumiplan-bulletin: 6
-    ski-amade: 5
     skistar: 4
-    woody: 3
-    zillertal.at: 3
     powdr: 3
+    woody: 2
     status-entry: 2
     aramon: 2
     rcr: 2
     sun-valley-company: 2
+    zillertal.at: 1
+    ski-amade: 1
 platforms:
   vail: Vail Resorts sites. The adapter lives in resorts/whistler/adapter.ts and has to move to resorts/_shared first.
   opendatahub-dss: "South Tyrol's Open Data Hub, CC0, no key. Adapter: resorts/_shared/opendatahub-dss.ts. It has 12 Dolomiti Superski regions and no more. Its other source, lts, lists 426 lifts and 732 slopes elsewhere in South Tyrol, of which only Ahrntal looks like 50 km or more. Not confirmed that its IsOpen follows the day's state."
@@ -45,16 +46,16 @@ platforms:
   infosnow: Swiss piste maps. Each lift and run is in the page's script with "offen" or "geschlossen". Pages are 0.7 to 14 MB.
   lumiplan-bulletin: Server-rendered French bulletins. The state is in the image's name and alt text.
   powdr: Plain tables at api.<site>/api/v1/dor/agent-friendly/, no key.
-  ski-amade: One facilities page per area on skiamade.com.
+  ski-amade: One facilities page per area on skiamade.com. Only Hochkönig needs it; the other areas have Intermaps feeds.
   skistar: HTML fragments per area. The main page lists them as data-url.
-  zillertal.at: One page for the whole valley.
+  zillertal.at: One page for the whole valley. Only Mayrhofen needs it; the other two areas have Intermaps feeds.
   aramon: One page layout for the Aramon resorts in Spain.
   sun-valley-company: Sun Valley and Snowbasin share an owner and a page layout.
   rcr: Resorts of the Canadian Rockies sites.
   status-entry: French sites with the same "status entry" markup; the vendor isn't known.
-  woody: French tourism CMS. Three resorts show states in the HTML; not confirmed that one adapter fits all three.
+  woody: French tourism CMS. Two resorts show states in the HTML; not confirmed that one adapter fits both.
   own-site: The resort's own page, so one adapter per resort.
-  intermaps: 'Used by 10 resorts we have, but not counted as a source for new ones: robots.txt on winter., skiarlberg. and zillertal.intermaps.com disallows "/*/", which covers the /<slug>/data feed we read. Decide on that before adding more.'
+  intermaps: "Used by 10 resorts we have. Adapter: resorts/_shared/intermaps.ts. Decided by Nikola on 2026-12-25: we use it despite its robots.txt, because we fetch rarely and say who we are. This covers Intermaps only. Feeds can freeze (SkiWelt's did), so check lastUpdate."
   boyne: Five US resorts. Their shared conditions feed is disallowed by robots.txt. One adapter would cover all five if they agree.
   lumiplay: French interactive maps. No status in the HTML, and the data address wasn't found.
   skiplan and digisnow: French vendors whose robots.txt disallows everything.
@@ -82,166 +83,186 @@ have_under_50_km:
   - zlatibor (6 km, skijalistasrbije.rs)
 batches:
   - order: 1
+    id: intermaps-1
+    resorts: [ischgl, silvrettamontafon]
+    why: Two large Austrian areas with fresh feeds, on an adapter we already have. Mostly config and name matching.
+  - order: 2
+    id: intermaps-2
+    resorts: [portesdusoleil]
+    why: The second-largest resort in the catalog, from one feed. On its own because about 300 runs need matching.
+  - order: 3
     id: vail-1
     resorts: [vail, keystone, okemo]
     why: Moves the Whistler adapter to resorts/_shared and proves it on both page addresses Vail uses.
-  - order: 2
+  - order: 4
+    id: intermaps-3
+    resorts: [zillertalarena, hochzillertal]
+    why: Two large areas in one valley, each with its own fresh feed. Mostly config.
+  - order: 5
     id: mtnpowder-1
     resorts: [palisades, steamboat, winterpark]
     why: "Builds the MtnPowder adapter: one keyless JSON feed per resort, 11 resorts in this catalog. The state list is long (scheduled, expected, on hold, delayed, wind closure), so settle the mapping here."
-  - order: 3
+  - order: 6
     id: vail-2
     resorts: [parkcity, heavenly, northstar, stowe, crestedbutte, mountsnow]
     why: The rest of Vail that needs no extra work. Config only.
-  - order: 4
+  - order: 7
+    id: intermaps-4
+    resorts: [schladming, snowspace]
+    why: Both feeds also list neighbouring areas, so each needs a filter.
+  - order: 8
+    id: intermaps-5
+    resorts: [gastein, grossarltal]
+    why: One feed split into two resorts, so do them together.
+  - order: 9
+    id: intermaps-6
+    resorts: [damuelsmellau, katschberg, gstaad, gurgl]
+    why: The smaller Intermaps areas. Gurgl showed everything closed, so check that its feed changes.
+  - order: 10
     id: infosnow-1
     resorts: [zermatt, corviglia, flumserberg]
     why: Builds the infosnow adapter, which opens up eight large Swiss resorts, and gets Zermatt live. The pages are 1 to 5 MB, so decide here how to handle size.
-  - order: 5
+  - order: 11
     id: mtnpowder-2
     resorts: [mammoth, deervalley, tremblant, abasin]
     why: Config only once mtnpowder-1 has landed.
-  - order: 6
+  - order: 12
     id: mtnpowder-3
     resorts: [sugarbush, stratton, schweitzer, crystalwa]
     why: The last of MtnPowder. Config only.
-  - order: 7
+  - order: 13
     id: infosnow-2
     resorts: [adelbodenlenk, saintlucchandolin, corvatschdiavolezza]
     why: Config only, except that Corvatsch-Diavolezza needs two maps.
-  - order: 8
+  - order: 14
     id: infosnow-3
     resorts: [4vallees, grimentzzinal]
     why: "The two heaviest or oddest maps: 4 Vallées uses another tab, Grimentz is 14 MB."
-  - order: 9
+  - order: 15
     id: les3vallees-1
     resorts: [les3vallees]
     why: The largest single resort. On its own because matching about 400 runs is a review in itself.
-  - order: 10
+  - order: 16
     id: lumiplan-1
     resorts: [chamonix, devoluy, isola2000]
     why: Builds the Lumiplan bulletin adapter on the three best-matching bulletins.
-  - order: 11
+  - order: 17
     id: lumiplan-2
     resorts: [laclusaz, portesdumontblanc, espacediamant]
     why: The rest of Lumiplan. Espace Diamant needs more bulletins found.
-  - order: 12
+  - order: 18
     id: powdr-1
     resorts: [snowbird, copper, mtbachelor]
     why: One small API with lift and trail tables, best name matches of any new platform.
-  - order: 13
-    id: ski-amade-1
-    resorts: [schladming, snowspace]
-    why: Builds the Ski amadé adapter and settles where slopes come from.
-  - order: 14
-    id: ski-amade-2
-    resorts: [hochkoenig, gastein, grossarltal]
-    why: The rest of Ski amadé.
-  - order: 15
-    id: zillertal-1
-    resorts: [zillertalarena, mayrhofen, hochzillertal]
-    why: One page covers the whole valley.
-  - order: 16
+  - order: 19
     id: skistar-1
     resorts: [salen, vemdalen]
     why: Builds the SkiStar adapter where names match well.
-  - order: 17
+  - order: 20
     id: skistar-2
     resorts: [are, trysil]
     why: Few names match OSM here, so most of the work is aliases.
-  - order: 18
+  - order: 21
     id: austria-1
-    resorts: [serfausfissladis, ischgl]
-    why: Two large Tyrolean areas with their own pages.
-  - order: 19
+    resorts: [serfausfissladis, mayrhofen, hochkoenig]
+    why: Three areas not on Intermaps, one small adapter each.
+  - order: 22
     id: austria-2
-    resorts: [silvrettamontafon, gurgl, katschberg]
-    why: Own pages, one small adapter each.
-  - order: 20
-    id: austria-3
     resorts: [skijuwel, oberstdorf-kleinwalsertal]
     why: Own pages, one small adapter each.
-  - order: 21
+  - order: 23
     id: switzerland-1
     resorts: [arosalenzerheide, davosklosters, aletsch]
     why: Swiss areas outside infosnow.
-  - order: 22
+  - order: 24
     id: italy-1
     resorts: [campiglio, monterosa, ponteditonale]
     why: Own pages, one small adapter each.
-  - order: 23
+  - order: 25
     id: italy-2
     resorts: [pila, bardonecchia, mondole]
     why: Smaller areas. Bardonecchia and Mondolè still need part of their source found.
-  - order: 24
+  - order: 26
     id: france-1
     resorts: [tignes-valdisere, grandbornand]
     why: Both use the Woody CMS. Check whether one adapter fits both.
-  - order: 25
+  - order: 27
     id: france-2
-    resorts: [portesdusoleil]
-    why: Several sources and 340 runs, so on its own. Reuse france-1's adapter if it fits.
-  - order: 26
-    id: france-3
     resorts: [megeve, lesauze]
     why: Same status markup on both sites.
-  - order: 27
-    id: france-4
+  - order: 28
+    id: france-3
     resorts: [sanbernardo, grandtourmalet, lesorres]
     why: Own pages, one small adapter each.
-  - order: 28
+  - order: 29
     id: aramon-1
     resorts: [formigal, cerler]
     why: One operator, one page layout.
-  - order: 29
+  - order: 30
     id: sun-valley-company-1
     resorts: [sunvalley, snowbasin]
     why: One owner, one page layout.
-  - order: 30
+  - order: 31
     id: rcr-1
     resorts: [fernie, kimberley]
     why: One owner. Fernie's run list still needs finding.
-  - order: 31
+  - order: 32
     id: north-america-1
     resorts: [powdermountain, alta, loveland]
     why: Own pages, one small adapter each.
-  - order: 32
+  - order: 33
     id: north-america-2
     resorts: [telluride, taos, angelfire]
     why: Own pages, one small adapter each.
-  - order: 33
+  - order: 34
     id: north-america-3
     resorts: [sunpeaks, sunshine, panorama]
     why: Own pages, one small adapter each.
-  - order: 34
+  - order: 35
     id: north-america-4
     resorts: [killington, massif]
     why: Own pages, one small adapter each.
-  - order: 35
+  - order: 36
     id: north-america-5
     resorts: [whitefish, castle, 49north]
     why: Own pages, one small adapter each.
-  - order: 36
+  - order: 37
     id: north-america-6
     resorts: [bogusbasin, tamarack, mountwashington]
     why: Own pages, one small adapter each.
-  - order: 37
+  - order: 38
     id: north-america-7
     resorts: [revelstoke, whitewater, bigwhite]
     why: Own pages, one small adapter each.
-  - order: 38
+  - order: 39
     id: rest-of-world-1
     resorts: [shigakogen, sheregesh, yllas]
     why: Own pages, one small adapter each. The first two are in Japanese and Russian.
-  - order: 39
+  - order: 40
     id: vail-3
     resorts: [beavercreek, breckenridge]
     why: "Blocked until the missing OSM ski areas are sorted out (see their notes). Move it up as soon as they are: the status source is ready."
-  - order: 40
+  - order: 41
     id: southern-1
     resorts: [perisher, laparva]
     why: Wait until June, when there are open lifts to test against.
 resorts:
+  - id: portesdusoleil
+    name: Les Portes du Soleil
+    country: France / Switzerland
+    run_km: 417
+    lifts: 193
+    osm: [relation/19457834]
+    website: https://www.portesdusoleil.com/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/portes_du_soleil/data?lang=en
+    names_matched: {lifts: 145/185, runs: 218/348}
+    checked: 2026-12-25
+    scope: "One: 12 linked resorts on one pass. One feed covers it."
+    note: One feed for both the French and the Swiss side.
+    batch: intermaps-2
+
   - id: parkcity
     name: Park City Mountain
     country: United States
@@ -269,6 +290,22 @@ resorts:
     checked: 2026-12-25
     batch: vail-1
 
+  - id: schladming
+    name: Schladming-Dachstein (Planai, Hochwurzen, Hauser Kaibling, Reiteralm, Fageralm, Ramsau, Galsterberg)
+    country: Austria
+    run_km: 180
+    lifts: 73
+    osm: [relation/8896546]
+    website: https://www.planai.at/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/schladming_dachstein/data?lang=en
+    names_matched: {lifts: 55/69, runs: 81/194}
+    checked: 2026-12-25
+    scope: Separate Ski amadé area. Ski amadé (626 km) is a shared pass over five regions that don't connect.
+    note: The feed also lists neighbouring areas, so filter by sector or name.
+    batch: intermaps-4
+
   - id: beavercreek
     name: Beaver Creek
     country: United States
@@ -284,6 +321,20 @@ resorts:
     note: OpenSkiData has no OSM ski area for it (only a Skimap.org one), and resort.yaml needs an OSM id. Check OSM first, or teach the extract to use the Skimap id.
     batch: vail-3
 
+  - id: ischgl
+    name: Silvretta Arena Ischgl/Samnaun
+    country: Austria / Switzerland
+    run_km: 163
+    lifts: 47
+    osm: [relation/3508010]
+    website: https://www.ischgl.com/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/silvretta_arena/data?lang=en
+    names_matched: {lifts: 41/48, runs: 70/96}
+    checked: 2026-12-25
+    batch: intermaps-1
+
   - id: keystone
     name: Keystone
     country: United States
@@ -296,6 +347,34 @@ resorts:
     status_url: https://www.keystoneresort.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
     checked: 2026-12-25
     batch: vail-1
+
+  - id: zillertalarena
+    name: Zillertal Arena
+    country: Austria
+    run_km: 125
+    lifts: 55
+    osm: [way/539189765]
+    website: https://www.zillertalarena.com/
+    platform: intermaps
+    tier: A
+    status_url: https://zillertal.intermaps.com/zillertalarena/data?lang=en
+    names_matched: {lifts: 27/45, runs: 68/90}
+    checked: 2026-12-25
+    batch: intermaps-3
+
+  - id: silvrettamontafon
+    name: Silvretta Montafon
+    country: Austria
+    run_km: 124
+    lifts: 37
+    osm: [way/539421257]
+    website: https://www.silvretta-montafon.at
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/silvretta_montafon/data?lang=en
+    names_matched: {lifts: 24/37, runs: 71/105}
+    checked: 2026-12-25
+    batch: intermaps-1
 
   - id: breckenridge
     name: Breckenridge
@@ -327,6 +406,37 @@ resorts:
     scope: Separate Dolomiti Superski valley. Dolomiti Superski (1,044 km) is a shared pass over 12 regions; we already add it by valley.
     note: Open Data Hub region 7.
 
+  - id: gstaad
+    name: Gstaad (Zweisimmen-Saanenmöser-Schönried, Eggli-La Videmanette, Wispile)
+    country: Switzerland
+    run_km: 105
+    lifts: 31
+    osm: [way/665163885, way/665161040, way/665161895]
+    website: https://www.gstaad.ch/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/gstaad/data?lang=en
+    names_matched: {lifts: 24/31, runs: 15/39}
+    checked: 2026-12-25
+    note: Few OSM run names matched.
+    batch: intermaps-6
+
+  - id: gastein
+    name: Ski Gastein (Schlossalm-Angertal-Stubnerkogel, Sportgastein, Graukogel)
+    country: Austria
+    run_km: 99
+    lifts: 29
+    osm: [relation/14367673, relation/14367674, relation/14367672]
+    website: https://www.skigastein.com/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/ski_gastein/data?lang=en
+    names_matched: {lifts: 17/25, runs: 26/38}
+    checked: 2026-12-25
+    scope: Separate Ski amadé area. Dorfgastein goes with Großarltal, which it connects to.
+    note: The feed also lists Großarltal-Dorfgastein, which is its own resort here.
+    batch: intermaps-5
+
   - id: heavenly
     name: Heavenly
     country: United States
@@ -339,6 +449,51 @@ resorts:
     status_url: https://www.skiheavenly.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
     checked: 2026-12-25
     batch: vail-2
+
+  - id: damuelsmellau
+    name: Damüls-Mellau-Faschina
+    country: Austria
+    run_km: 91
+    lifts: 31
+    osm: [relation/6940815]
+    website: https://www.damuels-mellau.at/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/damuels_mellau_faschina/data?lang=en
+    names_matched: {lifts: 21/23, runs: 47/74}
+    checked: 2026-12-25
+    batch: intermaps-6
+
+  - id: snowspace
+    name: Snow Space Salzburg
+    country: Austria
+    run_km: 88
+    lifts: 47
+    osm: [relation/15072985]
+    website: https://www.snow-space.com/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/salzburger_sportwelt/data?lang=en
+    names_matched: {lifts: 28/44, runs: 38/88}
+    checked: 2026-12-25
+    scope: "Separate Ski amadé area: shares the pass, isn't connected to the others."
+    note: The feed covers all of Salzburger Sportwelt, so filter out the areas that are not Snow Space.
+    batch: intermaps-4
+
+  - id: hochzillertal
+    name: Hochzillertal-Hochfügen
+    country: Austria
+    run_km: 80
+    lifts: 34
+    osm: [relation/5675207]
+    website: https://www.hochfuegenski.com/
+    platform: intermaps
+    tier: A
+    status_url: https://zillertal.intermaps.com/hochfuegen/data?lang=en
+    names_matched: {lifts: 28/35, runs: 30/35}
+    checked: 2026-12-25
+    note: One feed for Hochfügen and Hochzillertal.
+    batch: intermaps-3
 
   - id: trevalli
     name: Ski Area San Pellegrino-Falcade and Alpe Lusia
@@ -422,6 +577,21 @@ resorts:
     scope: "Separate Dolomiti Superski valley: Obereggen-Latemar and Alpe Cermis aren't connected but share region 8."
     note: Open Data Hub region 8.
 
+  - id: gurgl
+    name: Obergurgl-Hochgurgl
+    country: Austria
+    run_km: 66
+    lifts: 27
+    osm: [way/508236935]
+    website: https://www.gurgl.com/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/obergurgl_hochgurgl/data?lang=en
+    names_matched: {lifts: 14/24, runs: 19/36}
+    checked: 2026-12-25
+    note: Dated today, but every lift and run was closed. gurgl.com said the same. Check that states change before building on it.
+    batch: intermaps-6
+
   - id: mountsnow
     name: Mount Snow
     country: United States
@@ -452,6 +622,22 @@ resorts:
     scope: "Separate Dolomiti Superski valley: Plose and Gitschberg Jochtal aren't connected but share region 10."
     note: Open Data Hub region 10.
 
+  - id: grossarltal
+    name: Großarltal-Dorfgastein
+    country: Austria
+    run_km: 54
+    lifts: 20
+    osm: [way/341992395]
+    website: https://www.grossarltal.info/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/ski_gastein/data?lang=en
+    names_matched: {lifts: 6/20, runs: 31/39}
+    checked: 2026-12-25
+    scope: "Separate Ski amadé area: Großarltal and Dorfgastein are connected."
+    note: "Shares Ski Gastein's feed. Backup: https://www.grossarltal.info/de/winter/skiurlaub/aktueller-lift-pistenstatus.html"
+    batch: intermaps-5
+
   - id: civetta
     name: Ski Civetta
     country: Italy
@@ -466,6 +652,21 @@ resorts:
     checked: 2026-12-25
     scope: Separate Dolomiti Superski valley.
     note: Open Data Hub region 12.
+
+  - id: katschberg
+    name: Katschberg-Aineck
+    country: Austria
+    run_km: 52
+    lifts: 18
+    osm: [way/29188395]
+    website: https://www.katschi.at/
+    platform: intermaps
+    tier: A
+    status_url: https://winter.intermaps.com/katschberg/data?lang=en
+    names_matched: {lifts: 14/19, runs: 33/37}
+    checked: 2026-12-25
+    note: States agreed with https://www.katschi.at/live-vom-berg the same day.
+    batch: intermaps-6
 
   - id: sanmartino
     name: San Martino di Castrozza / Passo Rolle
@@ -496,22 +697,6 @@ resorts:
     checked: 2026-12-25
     scope: "One: connected, one pass, and one site covers it."
     batch: les3vallees-1
-
-  - id: portesdusoleil
-    name: Les Portes du Soleil
-    country: France / Switzerland
-    run_km: 417
-    lifts: 193
-    osm: [relation/19457834]
-    website: https://www.portesdusoleil.com/
-    platform: woody
-    tier: B
-    status_url: https://www.portesdusoleil.com/live/
-    names_matched: {lifts: 51/182, runs: 56/340}
-    checked: 2026-12-25
-    scope: "One: 12 linked resorts on one pass. If the PR gets too big, split it by the Avoriaz side and the Swiss side."
-    note: The page shows about a third of the lifts. Member resorts (e.g. lesgets.com/live) have their own pages, so expect several sources.
-    batch: france-2
 
   - id: zermatt
     name: Zermatt - Breuil-Cervinia - Valtournenche
@@ -610,29 +795,6 @@ resorts:
     note: JSON in the page, with openingStatus per lift and trail. montblancnaturalresort.com (Chamonix) uses the same field names.
     batch: north-america-1
 
-  - id: schladming
-    name: Schladming-Dachstein (Planai, Hochwurzen, Hauser Kaibling, Reiteralm, Fageralm, Ramsau, Galsterberg)
-    country: Austria
-    run_km: 180
-    lifts: 73
-    osm: [relation/8896546]
-    website: https://www.planai.at/
-    platform: ski-amade
-    tier: B
-    status_url:
-      - https://www.skiamade.com/en/ski-areas/schladming-dachstein/planai/facilities
-      - https://www.skiamade.com/en/ski-areas/schladming-dachstein/hochwurzen/facilities
-      - https://www.skiamade.com/en/ski-areas/schladming-dachstein/hauser-kaibling/facilities
-      - https://www.skiamade.com/en/ski-areas/schladming-dachstein/reiteralm/facilities
-      - https://www.skiamade.com/en/ski-areas/schladming-dachstein/fageralm/facilities
-      - https://www.skiamade.com/en/ski-areas/schladming-dachstein/galsterberg/facilities
-      - https://www.skiamade.com/en/ski-areas/schladming-dachstein/ramsau/facilities
-    names_matched: {lifts: 45/69}
-    checked: 2026-12-25
-    scope: Separate Ski amadé area. Ski amadé (626 km) is a shared pass over five regions that don't connect.
-    note: Lifts confirmed. Only a few OSM run names matched, so check how the page lists slopes.
-    batch: ski-amade-1
-
   - id: davosklosters
     name: Davos Klosters (Parsenn, Jakobshorn, Rinerhorn, Madrisa)
     country: Switzerland
@@ -662,21 +824,6 @@ resorts:
     status_url: https://www.serfaus-fiss-ladis.at/de/winterurlaub/skigebietsstatus-und-pistenplan
     names_matched: {lifts: 35/39, runs: 96/132}
     checked: 2026-12-25
-    batch: austria-1
-
-  - id: ischgl
-    name: Silvretta Arena Ischgl/Samnaun
-    country: Austria / Switzerland
-    run_km: 163
-    lifts: 47
-    osm: [relation/3508010]
-    website: https://www.ischgl.com/
-    platform: own-site
-    tier: B
-    status_url: https://www.ischgl.com/en/winter/silvretta-arena/open-facilities?type=slope
-    names_matched: {lifts: 12/47, runs: 3/22}
-    checked: 2026-12-25
-    note: Few OSM names matched; check whether the page lists everything.
     batch: austria-1
 
   - id: arosalenzerheide
@@ -720,7 +867,7 @@ resorts:
     names_matched: {lifts: 28/45, runs: 61/103}
     checked: 2026-12-25
     scope: "One: La Rosière and La Thuile are connected on one pass."
-    batch: france-4
+    batch: france-3
 
   - id: megeve
     name: Megève (Evasion Mont-Blanc)
@@ -735,38 +882,7 @@ resorts:
     names_matched: {lifts: 27/52, runs: 85/103}
     checked: 2026-12-25
     scope: "Separate from the other Evasion Mont Blanc areas (308 km together): shared pass, separate operators and status pages."
-    batch: france-3
-
-  - id: zillertalarena
-    name: Zillertal Arena
-    country: Austria
-    run_km: 125
-    lifts: 55
-    osm: [way/539189765]
-    website: https://www.zillertalarena.com/
-    platform: zillertal.at
-    tier: B
-    status_url:
-      - https://www.zillertal.at/en/lifts
-      - https://www.zillertalarena.com/winter/skigebiet/lifte-pisten/
-    names_matched: {lifts: 26/45, runs: 4/24}
-    checked: 2026-12-25
-    batch: zillertal-1
-
-  - id: silvrettamontafon
-    name: Silvretta Montafon
-    country: Austria
-    run_km: 124
-    lifts: 37
-    osm: [way/539421257]
-    website: https://www.silvretta-montafon.at
-    platform: own-site
-    tier: B
-    status_url: https://www.silvretta-montafon.at/en/info-service/lift-info
-    names_matched: {lifts: 24/37, runs: 3/29}
-    checked: 2026-12-25
-    note: Lifts confirmed; slopes not.
-    batch: austria-2
+    batch: france-2
 
   - id: winterpark
     name: Winter Park Resort
@@ -838,7 +954,7 @@ resorts:
     status_url: https://www.zillertal.at/en/lifts
     names_matched: {lifts: 21/44, runs: 25/67}
     checked: 2026-12-25
-    batch: zillertal-1
+    batch: austria-1
 
   - id: are
     name: Åre
@@ -916,7 +1032,7 @@ resorts:
     status_url: https://www.ok-bergbahnen.com/info-service/anlagen-pistenstatus/
     names_matched: {lifts: 29/45, runs: 62/89}
     checked: 2026-12-25
-    batch: austria-3
+    batch: austria-2
 
   - id: panorama
     name: Panorama Mountain Resort
@@ -1012,24 +1128,6 @@ resorts:
     names_matched: {lifts: 56/80, runs: 64/102}
     checked: 2026-12-25
     batch: skistar-1
-
-  - id: gastein
-    name: Ski Gastein (Schlossalm-Angertal-Stubnerkogel, Sportgastein, Graukogel)
-    country: Austria
-    run_km: 99
-    lifts: 29
-    osm: [relation/14367673, relation/14367674, relation/14367672]
-    website: https://www.skigastein.com/
-    platform: ski-amade
-    tier: B
-    status_url:
-      - https://www.skiamade.com/en/ski-areas/gastein/sportgastein/facilities
-      - https://www.skigastein.com/lifte-pisten-winter/
-    names_matched: {lifts: 17/25, runs: 25/38}
-    checked: 2026-12-25
-    scope: Separate Ski amadé area. Dorfgastein goes with Großarltal, which it connects to.
-    note: skiamade.com's Schlossalm page returned 404, so skigastein.com is the better source here.
-    batch: ski-amade-2
 
   - id: bigwhite
     name: Big White
@@ -1162,26 +1260,6 @@ resorts:
     checked: 2026-12-25
     batch: sun-valley-company-1
 
-  - id: snowspace
-    name: Snow Space Salzburg
-    country: Austria
-    run_km: 88
-    lifts: 47
-    osm: [relation/15072985]
-    website: https://www.snow-space.com/
-    platform: ski-amade
-    tier: B
-    status_url:
-      - https://www.skiamade.com/en/ski-areas/12-peaks-ski-region/flachau/facilities
-      - https://www.skiamade.com/en/ski-areas/12-peaks-ski-region/wagrain/facilities
-      - https://www.skiamade.com/en/ski-areas/12-peaks-ski-region/stjohann/facilities
-      - https://www.snow-space.com/openlifts
-    names_matched: {lifts: 27/44, runs: 35/87}
-    checked: 2026-12-25
-    scope: "Separate Ski amadé area: shares the pass, isn't connected to the others."
-    note: snow-space.com also lists the slopes.
-    batch: ski-amade-1
-
   - id: revelstoke
     name: Revelstoke Mountain Resort
     country: Canada
@@ -1290,23 +1368,7 @@ resorts:
     checked: 2026-12-25
     scope: "Separate Ski amadé area: shares the pass, isn't connected to the others."
     note: Lifts confirmed, slopes not. hochkoenig.at is another option.
-    batch: ski-amade-2
-
-  - id: hochzillertal
-    name: Hochzillertal-Hochfügen
-    country: Austria
-    run_km: 80
-    lifts: 34
-    osm: [relation/5675207]
-    website: https://www.hochfuegenski.com/
-    platform: zillertal.at
-    tier: B
-    status_url:
-      - https://www.zillertal.at/en/lifts
-      - https://www.hochfuegenski.com/am-berg/live-aktuelles/geoeffnete-lifte-pisten/
-    names_matched: {lifts: 24/35, runs: 27/32}
-    checked: 2026-12-25
-    batch: zillertal-1
+    batch: austria-1
 
   - id: sugarbush
     name: Sugarbush
@@ -1515,7 +1577,7 @@ resorts:
     status_url: https://www.skijuwel.com/en/winter/lifts-and-pistes
     names_matched: {lifts: 16/21, runs: 2/12}
     checked: 2026-12-25
-    batch: austria-3
+    batch: austria-2
 
   - id: abasin
     name: Arapahoe Basin
@@ -1530,22 +1592,6 @@ resorts:
     names_matched: {lifts_and_trails_in_feed: 9/155}
     checked: 2026-12-25
     batch: mtnpowder-2
-
-  - id: gurgl
-    name: Obergurgl-Hochgurgl
-    country: Austria
-    run_km: 66
-    lifts: 27
-    osm: [way/508236935]
-    website: https://www.gurgl.com/
-    platform: own-site
-    tier: B
-    status_url:
-      - https://www.gurgl.com/en/live-information/status?card=lifts
-      - https://www.gurgl.com/en/live-information/status?card=slopes
-    names_matched: {lifts: 14/24, runs: 7/17}
-    checked: 2026-12-25
-    batch: austria-2
 
   - id: corviglia
     name: St. Moritz - Corviglia
@@ -1843,26 +1889,7 @@ resorts:
     names_matched: {lifts: 22/34, runs: 31/42}
     checked: 2026-12-25
     note: N-PY runs other Pyrenees resorts too, all under 50 km, and one adapter may cover them.
-    batch: france-4
-
-  - id: grossarltal
-    name: Großarltal-Dorfgastein
-    country: Austria
-    run_km: 54
-    lifts: 20
-    osm: [way/341992395]
-    website: https://www.grossarltal.info/
-    platform: ski-amade
-    tier: B
-    status_url:
-      - https://www.skiamade.com/en/ski-areas/grossarltal/grossarl/facilities
-      - https://www.skiamade.com/en/ski-areas/gastein/dorfgastein/facilities
-      - https://www.grossarltal.info/de/winter/skiurlaub/aktueller-lift-pistenstatus.html
-    names_matched: {lifts: 7/20, runs: 28/38}
-    checked: 2026-12-25
-    scope: "Separate Ski amadé area: Großarltal and Dorfgastein are connected."
-    note: grossarltal.info also lists the slopes.
-    batch: ski-amade-2
+    batch: france-3
 
   - id: isola2000
     name: Isola 2000
@@ -1894,20 +1921,6 @@ resorts:
     note: Lifts only.
     batch: rest-of-world-1
 
-  - id: katschberg
-    name: Katschberg-Aineck
-    country: Austria
-    run_km: 52
-    lifts: 18
-    osm: [way/29188395]
-    website: https://www.katschi.at/
-    platform: own-site
-    tier: B
-    status_url: https://www.katschi.at/live-vom-berg
-    names_matched: {lifts: 14/19, runs: 28/36}
-    checked: 2026-12-25
-    batch: austria-2
-
   - id: lesauze
     name: Le Sauze - Super Sauze
     country: France
@@ -1920,7 +1933,7 @@ resorts:
     status_url: https://www.sauze.com/ski/bulletin-neige/
     names_matched: {lifts: 17/20, runs: 25/48}
     checked: 2026-12-25
-    batch: france-3
+    batch: france-2
 
   - id: massif
     name: Le Massif de Charlevoix
@@ -1948,7 +1961,7 @@ resorts:
     status_url: https://www.lesorres.com/infos-pratiques/infos-neige-et-ouverture-des-pistes
     names_matched: {lifts: 15/20, runs: 36/48}
     checked: 2026-12-25
-    batch: france-4
+    batch: france-3
 
   - id: paradiski
     name: Paradiski (La Plagne, Les Arcs, Peisey-Vallandry)
@@ -1971,12 +1984,13 @@ resorts:
     lifts: 92
     osm: [way/539407909]
     website: https://www.skiarlberg.at/
-    platform: intermaps (not used)
+    platform: intermaps
     tier: C
     status_url: unknown
+    names_matched: {lifts: 79/86, runs: 133/230}
     checked: 2026-12-25
     scope: "One: connected, one pass, one status page."
-    note: "https://www.skiarlberg.at/en/live-info/cable-cars-lifts shows the first 10 of about 85 lifts; the rest load through a table request that didn't answer a plain GET. Its Intermaps feed is disallowed by robots.txt. Worth a closer look: likely tier B."
+    note: The Intermaps feed (https://skiarlberg.intermaps.com/skiarlberg/data?lang=en) has every lift and run with a state, but no date, so we cannot tell whether it is current. It agreed with the 10 lifts on skiarlberg.at the same day, all open. Tier A if its states are seen to change.
 
   - id: bigsky
     name: Big Sky Resort
@@ -2203,19 +2217,6 @@ resorts:
     checked: 2026-12-25
     note: No per-lift or per-run states in the pages fetched from its site.
 
-  - id: gstaad
-    name: Gstaad (Zweisimmen-Saanenmöser-Schönried, Eggli-La Videmanette, Wispile)
-    country: Switzerland
-    run_km: 105
-    lifts: 31
-    osm: [way/665163885, way/665161040, way/665161895]
-    website: https://www.gstaad.ch/
-    platform: intermaps (not used)
-    tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Its own pages use the Intermaps feed "gstaad", which Intermaps' robots.txt disallows. No other source found.
-
   - id: lakelouise
     name: Lake Louise
     country: Canada
@@ -2294,19 +2295,6 @@ resorts:
     status_url: unknown
     checked: 2026-12-25
     note: No per-lift or per-run states in the pages fetched from its site.
-
-  - id: damuelsmellau
-    name: Damüls-Mellau-Faschina
-    country: Austria
-    run_km: 91
-    lifts: 31
-    osm: [relation/6940815]
-    website: https://www.damuels-mellau.at/
-    platform: intermaps (not used)
-    tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Its own pages use the Intermaps feed "damuels_mellau_faschina", which Intermaps' robots.txt disallows. No other source found.
 
   - id: rosakhutor
     name: Rosa Khutor
@@ -2762,12 +2750,12 @@ resorts:
     lifts: 74
     osm: [relation/18842423, relation/12276184]
     website: https://zugspitze.de/en/winter/skiarea/garmisch-classic
-    platform: intermaps (not used)
+    platform: intermaps
     tier: C
     status_url: unknown
     checked: 2026-12-25
     scope: "One: Garmisch-Classic and Zugspitze have one operator."
-    note: Its own pages use the Intermaps feed "zugspitzbahn_garmisch", which Intermaps' robots.txt disallows. No other source found.
+    note: The Intermaps feed (https://winter.intermaps.com/zugspitzbahn_garmisch/data?lang=en) covers Garmisch-Classic only, not the Zugspitze glacier, and was last updated the day before the check. Garmisch-Classic alone is 38 km.
 
   - id: timberline
     name: Timberline Lodge
