@@ -46,8 +46,8 @@ function village(raw: Record<string, string>, key: string, sector: string): Sour
 const adapter: StatusAdapter = {
   parse(raw) {
     const items = Object.entries(VILLAGES).flatMap(([key, sector]) => village(raw, key, sector));
-        const funSlope = items.filter((i) => i.source_id === 'B8' || i.source_id === 'B9');
-        if (new Set(funSlope.map((i) => i.status)).size > 1) for (const i of funSlope) i.status = 'unknown';
+    const funSlope = items.filter((i) => i.source_id === 'B8' || i.source_id === 'B9');
+    if (new Set(funSlope.map((i) => i.status)).size > 1) for (const i of funSlope) i.status = 'unknown';
     return items.map(({ source_id, ...item }) =>
       source_id && items.filter((i) => i.source_id === source_id).length === 1 ? { ...item, source_id } : item);
   },
