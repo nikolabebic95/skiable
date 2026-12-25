@@ -477,6 +477,11 @@ button {
   font-size: 18px;
   font-weight: 600;
 }
+.share-link {
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
 .steps li {
   margin: 8px 0;
   font-size: 18px;

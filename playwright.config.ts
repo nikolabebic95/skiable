@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // End-to-end checks against the production build (service worker included), on an Android Chrome
-// viewport (Chromium, Pixel 7) and an iPhone Safari viewport (WebKit, iPhone 14).
+// viewport (Chromium, Pixel 7) and an iPhone Safari viewport (WebKit, iPhone 14); links on a desktop too.
 // Needs local map data first: `npm start` (or `npm start -- --fixtures`) once.
 const PORT = 4173;
 
@@ -21,6 +21,7 @@ export default defineConfig({
   projects: [
     { name: 'android-pixel7', use: { ...devices['Pixel 7'] } },
     { name: 'iphone14-safari', use: { ...devices['iPhone 14'] } },
+    { name: 'desktop-chrome', use: { ...devices['Desktop Chrome'] }, testMatch: 'links.spec.ts' },
   ],
   webServer: {
     command: `npm run build && npx vite preview --port ${PORT} --strictPort`,

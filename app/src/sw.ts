@@ -7,8 +7,20 @@ import { META_CACHE } from './shared.ts';
 
 declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<{ url: string; revision: string | null }> };
 
-self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('install', (event) => {
+  void self.skipWaiting();
+  event.waitUntil(cacheResortIndex());
+});
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+
+/** The page asks for the resort index before this worker controls it, so a first visit alone wouldn't cache it. */
+async function cacheResortIndex(): Promise<void> {
+  try {
+    await networkFirst(new Request(new URL('data/resorts.json', self.registration.scope)));
+  } catch {
+    // The next visit caches it.
+  }
+}
 
 async function networkFirst(request: Request): Promise<Response> {
   const cache = await caches.open(META_CACHE);
@@ -34,4 +46,5 @@ self.addEventListener('fetch', (event) => {
 });
 
 cleanupOutdatedCaches();
-precacheAndRoute(self.__WB_MANIFEST);
+// Links to a place (`?resort=…`, `?at=…`) are the same page, whatever a chat app adds to them.
+precacheAndRoute(self.__WB_MANIFEST, { ignoreURLParametersMatching: [/.*/] });

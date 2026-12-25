@@ -29,7 +29,7 @@ If the change can be seen or tried in the app, leave a server running so Nikola 
 4. Check that the page loads and shows your change.
 5. Leave it running when you finish. The orchestrator stops it once the PR lands. Restart it if it dies while you're still working.
 
-In your report, give the full link, `http://localhost:<port>/`, and what to do there: the app has no links to a single resort, so say which resort to pick and what to look at.
+In your report, give a direct link for each thing to check, and say what to look at there: `http://localhost:<port>/?resort=<id>` for a resort, `http://localhost:<port>/?at=<latitude>,<longitude>,<zoom>` for a place such as a single lift (☰ → **Share this view** makes one). Write them as full, clickable links, not in backticks.
 
 ## Pull request
 
@@ -39,4 +39,4 @@ In your report, give the full link, `http://localhost:<port>/`, and what to do t
 - Keep the PR description very short: why the change is needed and what it does. End it with a line saying an AI assistant wrote it on Nikola's behalf.
 - Wait for the PR checks to pass, set `state: ready`, then report and stop.
 
-The report: the full PR link, the preview link and what to look at, what you verified, and anything Nikola should know before it lands.
+The report: the full PR link, the preview links and what to look at, what you verified, and anything Nikola should know before it lands.
