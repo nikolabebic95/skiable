@@ -1,5 +1,4 @@
-import type { StatusAdapter } from '../../scripts/lib/types.ts';
-import { parseDss } from '../_shared/opendatahub-dss.ts';
+import { dssAdapter } from '../_shared/opendatahub-dss.ts';
 
 const SECTORS = {
   '46': 'Passo Rolle',
@@ -8,8 +7,4 @@ const SECTORS = {
   '49': 'Prà delle Nasse',
 };
 
-const adapter: StatusAdapter = {
-  parse: (raw) => parseDss(raw.dss, 'sanmartino', { kinds: ['run', 'lift'], sectors: SECTORS, matchByNumber: true }),
-};
-
-export default adapter;
+export default dssAdapter({ where: (region) => region === '9', sectors: SECTORS });

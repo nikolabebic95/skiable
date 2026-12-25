@@ -107,6 +107,7 @@ function parseRun(it: IntermapsItem): SourceItem | undefined {
 const adapter: StatusAdapter = {
   parse: (raw, config) =>
     collectItems(readFeed(raw, 'intermaps', config.id), config.id, (it, kind) => (kind === 'lift' ? parseLift(it) : parseRun(it))),
+  updatedAt: (raw, config) => readFeed(raw, 'intermaps', config.id).lastUpdate,
 };
 
 export default adapter;

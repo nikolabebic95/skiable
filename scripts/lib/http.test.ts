@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchSource, PAGE_SEPARATOR, politeFetch } from './http.ts';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { fetchSource, PAGE_SEPARATOR, politeFetch, requestBudget } from './http.ts';
 import type { StatusSourceConfig } from './types.ts';
 
 const src: StatusSourceConfig = {
@@ -31,10 +31,72 @@ describe('fetchSource with paginate', () => {
   });
 
   it('returns the failing page as is, and refuses to stop silently at max_pages', async () => {
-    serve({ 'p=2': [200, 'hasMore'], 'p=3': [503, 'busy'] });
-    expect(await fetchSource(src, 0)).toMatchObject({ status: 503, body: 'busy' });
+    serve({ 'p=2': [200, 'hasMore'], 'p=3': [404, 'gone'] });
+    expect(await fetchSource(src, 0)).toMatchObject({ status: 404, body: 'gone' });
     serve({ 'p=2': [200, 'hasMore'], 'p=3': [200, 'hasMore'], 'p=4': [200, 'hasMore'] });
     await expect(fetchSource(src, 0)).rejects.toThrow(/max_pages/);
+  });
+});
+
+describe('a request that fails', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  const refused = () => new TypeError('fetch failed', {
+    cause: Object.assign(new AggregateError([new Error('connect ETIMEDOUT 192.0.2.1:443'), new Error('connect ENETUNREACH 2001:db8::1:443')], ''), { code: 'ETIMEDOUT' }),
+  });
+  const limited = (retryAfter?: string) => () => new Response('', { status: 429, headers: retryAfter ? { 'retry-after': retryAfter } : {} });
+
+  /** Answers the requests in turn, then OK, and returns what each caller got and when each request was sent. */
+  async function run(answers: (() => Response | Error)[], { requests = 1, minutes = 8 } = {}) {
+    const start = Date.now();
+    const times: number[] = [];
+    vi.stubGlobal('fetch', async () => {
+      times.push((Date.now() - start) / 1000);
+      const answer = answers.shift()?.() ?? new Response('ok');
+      if (answer instanceof Error) throw answer;
+      return answer;
+    });
+    const budget = requestBudget(8, minutes * 60_000);
+    const all = Promise.all(Array.from({ length: requests }, (_, i) =>
+      politeFetch({ url: `https://flaky.test/${i}` }, undefined, budget).then((r) => r.status, (e: Error) => e.message)));
+    await vi.runAllTimersAsync();
+    return { got: await all, times };
+  }
+
+  it('is tried again after a network error or a server error', async () => {
+    expect(await run([refused, () => new Response('', { status: 502 })])).toEqual({ got: [200], times: [0, 2, 7] });
+  });
+
+  it('gives up after three tries, says why, and tries the next request to that website once', async () => {
+    const { got, times } = await run(Array(4).fill(refused), { requests: 3 });
+    const why = 'fetch failed: connect ETIMEDOUT 192.0.2.1:443; connect ENETUNREACH 2001:db8::1:443';
+    expect(got).toEqual([`${why} (tried 3 times)`, why, 200]);
+    expect(times).toEqual([0, 2, 7, 7, 7]);
+  });
+
+  it('is not tried again when that would not help, or when the time for fetching would be up', async () => {
+    expect(await run([() => new Response('', { status: 404 })])).toEqual({ got: [404], times: [0] });
+    expect(await run([() => new DOMException('timed out', 'TimeoutError')])).toEqual({ got: ['timed out'], times: [0] });
+    expect((await run([refused], { minutes: 1 / 60 })).times).toEqual([0]);
+  });
+
+  it('waits as long as a rate limit asks when that is short', async () => {
+    expect(await run([limited('12')])).toEqual({ got: [200], times: [0, 12] });
+    expect(await run([limited(new Date(Date.now() + 20_000).toUTCString())])).toMatchObject({ got: [200], times: [0, expect.closeTo(20, -0.5)] });
+  });
+
+  it('leaves a rate limit without a time, or with a long one, for the next run', async () => {
+    expect(await run([limited()])).toEqual({ got: [429], times: [0] });
+    const { got, times } = await run([limited('600')], { requests: 2 });
+    expect(got).toEqual([429, expect.stringContaining('flaky.test asked to wait until')]);
+    expect(times).toEqual([0]);
   });
 });
 

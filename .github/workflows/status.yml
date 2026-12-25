@@ -65,6 +65,7 @@ jobs:
         run: |
           echo "Site data: ${{ steps.data.outputs.cache-matched-key }}" >> "$GITHUB_STEP_SUMMARY"
           jq -r '"| Resort | Status | Runs open | Lifts open | Matched runs / lifts |", "|---|---|---|---|---|", (.resorts[] | "| \(.resort) | \(if .ok then "ok" else "FAILED: " + (.error // "") end) | \(.counts.runs.open)/\(.counts.runs.total) | \(.counts.lifts.open)/\(.counts.lifts.total) | \(.counts.runs.matched) / \(.counts.lifts.matched) |")' app/public/status/index.json >> "$GITHUB_STEP_SUMMARY"
+          jq -r '[.resorts[] | select(.attention) | "- \(.resort): \(.attention)"] | if length > 0 then "\n**Needs attention**\n\n" + join("\n") else empty end' app/public/status/index.json >> "$GITHUB_STEP_SUMMARY"
 
       # Raw responses, normalized items and match report of this run, for debugging later. Anyone can download
       # this, and some websites echo request headers in their pages, so a status request must never carry a secret.

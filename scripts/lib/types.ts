@@ -68,6 +68,8 @@ export interface StatusSourceConfig {
   crawl_delay_seconds?: number;
   /** Supplementary source (e.g. an operating-hours page): when it fails, the adapter simply doesn't get it. */
   optional?: boolean;
+  /** For a response shared by several resorts: just this resort's part of it, to save as its fixture. */
+  fixture_url?: string;
 }
 
 /** Raw responses keyed by StatusSourceConfig.key. */
@@ -78,6 +80,8 @@ export interface StatusAdapter {
   parse(raw: RawResponses, config: ResortConfig): SourceItem[];
   /** Resort-wide operating hours the source publishes (pure, like parse); fetch-status picks today's. */
   hours?(raw: RawResponses, config: ResortConfig): HoursPeriod[];
+  /** When the source itself last changed, if it says so: ISO 8601, in the resort's local time when it has no offset. */
+  updatedAt?(raw: RawResponses, config: ResortConfig): string | undefined;
 }
 
 export interface ResortConfig {

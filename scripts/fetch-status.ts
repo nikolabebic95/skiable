@@ -11,6 +11,7 @@
 // or when its min_interval_minutes hasn't passed yet (so it is republished without fetching).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { inspect } from 'node:util';
 import { cliResorts, loadResort, PUBLIC_DIR, resortIds, RUNS_DIR } from './lib/resorts.ts';
 import { extensionFor, fetchSource, requestBudget, whenSiteIsFree, type FetchResult } from './lib/http.ts';
 import { indexByOsm, matchItems, reportToMarkdown, type MapFeature, type MatchReport } from './lib/match.ts';
@@ -106,6 +107,43 @@ export function resortHours(
   return derived ? { hours: [derived], hours_basis: 'derived' } : {};
 }
 
+const HOUR_MS = 3_600_000;
+const OLD_STATUS_MS = 3 * HOUR_MS;
+/** Some sources only change their time when a run or lift does, which can take over a day (Kronplatz: 27 h). */
+const FROZEN_SOURCE_MS = 48 * HOUR_MS;
+
+/** A source's own update time in ms; one without an offset is in the resort's timezone. NaN when it isn't a time. */
+export function sourceTime(time: string, timeZone: string): number {
+  if (/(Z|[+-]\d{2}:\d{2})$/.test(time)) return Date.parse(time);
+  const asUtc = Date.parse(`${time}Z`);
+  if (Number.isNaN(asUtc)) return NaN;
+  const offset = Date.parse(`${new Date(asUtc).toLocaleString('sv-SE', { timeZone }).replace(' ', 'T')}Z`) - Math.floor(asUtc / 1000) * 1000;
+  return asUtc - offset;
+}
+
+/** Why someone should look at this resort, if they should: its status is old, or its source seems frozen. */
+export function attention(status: ResortStatus, sourceUpdatedAt: number | undefined, now: number): string | undefined {
+  if (!status.ok) return 'has no good status';
+  const age = now - Date.parse(status.fetched_at);
+  if (age > OLD_STATUS_MS) return `last good status is ${Math.floor(age / HOUR_MS)} h old`;
+  const sourceAge = now - (sourceUpdatedAt ?? NaN);
+  if (sourceAge > FROZEN_SOURCE_MS) return `source last updated ${Math.floor(sourceAge / HOUR_MS)} h ago, may be frozen`;
+  return undefined;
+}
+
+function readSourceTime(config: ResortConfig, adapter: StatusAdapter, raw: RawResponses, log: Pick<Console, 'warn'>): number | undefined {
+  try {
+    const time = adapter.updatedAt?.(raw, config);
+    if (!time) return undefined;
+    const ms = sourceTime(time, config.timezone);
+    if (Number.isNaN(ms)) throw new Error(`"${time}" is not a time`);
+    return ms;
+  } catch (e) {
+    log.warn(`${config.id}: could not read the source's update time: ${(e as Error).message}`);
+    return undefined;
+  }
+}
+
 function emptyCounts(): ResortStatus['counts'] {
   return { runs: { total: 0, matched: 0, open: 0, closed: 0 }, lifts: { total: 0, matched: 0, open: 0, closed: 0 } };
 }
@@ -127,6 +165,8 @@ interface SummaryEntry {
   ok: boolean;
   fetched_at: string;
   error?: string;
+  /** Why someone should look at this resort. */
+  attention?: string;
   counts: ResortStatus['counts'];
 }
 
@@ -145,11 +185,11 @@ function resortLog() {
 
 export async function fetchStatus(
   ids: string[],
-  opts: { matchReport?: boolean; fixtures?: boolean; requestsAtOnce?: number; maxFetchMs?: number } = {},
+  opts: { matchReport?: boolean; fixtures?: boolean; requestsAtOnce?: number; maxFetchMs?: number; retryPausesMs?: number[] } = {},
 ) {
   // Past maxFetchMs, resorts that are still queued keep their last good status, so that a website with many resorts
   // that has stopped answering can't push the job past its time limit and block everyone's update.
-  const budget = requestBudget(opts.requestsAtOnce ?? 8, opts.maxFetchMs ?? 8 * 60_000);
+  const budget = requestBudget(opts.requestsAtOnce ?? 8, opts.maxFetchMs ?? 8 * 60_000, opts.retryPausesMs);
   const runId = new Date().toISOString().replace(/[:.]/g, '-');
   const runDir = join(RUNS_DIR, runId);
   const statusDir = join(PUBLIC_DIR, 'status');
@@ -163,6 +203,7 @@ export async function fetchStatus(
     let fetchedAt = new Date().toISOString();
     let status: ResortStatus;
     let ok = true;
+    let sourceUpdatedAt: number | undefined;
     try {
       const { config, adapter, overrides } = await loadResort(id);
       if (!opts.fixtures && !opts.matchReport && config.min_interval_minutes) {
@@ -196,6 +237,8 @@ export async function fetchStatus(
       const items = schedule ? withSchedule(adapter.parse(raw, config), scheduledItems(schedule, new Date(fetchedAt))) : adapter.parse(raw, config);
       writeFileSync(join(dir, 'normalized.json'), JSON.stringify(items, null, 1));
       const hours = resortHours(config, adapter, raw, items, new Date(fetchedAt), log);
+
+      if (!opts.fixtures) sourceUpdatedAt = readSourceTime(config, adapter, raw, log);
 
       const prev = await previousReport(id);
       const { entries, report } = matchItems(id, items, loadMapFeatures(id), overrides, prev);
@@ -232,7 +275,7 @@ export async function fetchStatus(
     } catch (e) {
       const msg = (e as Error).message;
       log.error(`${id}: FAILED: ${msg}`);
-      writeFileSync(join(dir, 'error.txt'), (e as Error).stack ?? msg);
+      writeFileSync(join(dir, 'error.txt'), inspect(e));
       ok = false;
       const kept = opts.fixtures ? null : carryForward(await previousStatus(id).catch(() => null), msg, fetchedAt);
       if (kept) log.error(`${id}: keeping last good status from ${kept.fetched_at}`);
@@ -240,7 +283,7 @@ export async function fetchStatus(
     }
     writeFileSync(join(statusDir, `${id}.json`), JSON.stringify(status));
     // The summary reports this run's outcome, even when an older good status is republished.
-    return { resort: id, ok, fetched_at: fetchedAt, error: status.error, counts: status.counts };
+    return { resort: id, ok, fetched_at: fetchedAt, error: status.error, attention: attention(status, sourceUpdatedAt, Date.now()), counts: status.counts };
   }
   // Every resort starts right away and waits its turn per website; the budget limits the requests, not the resorts.
   const summary = await Promise.all(
@@ -255,6 +298,8 @@ export async function fetchStatus(
   );
   writeFileSync(join(statusDir, 'index.json'), JSON.stringify({ generated_at: new Date().toISOString(), resorts: summary }, null, 1));
   writeFileSync(join(runDir, 'summary.json'), JSON.stringify(summary, null, 1));
+  const flagged = summary.filter((s) => s.attention);
+  if (flagged.length) console.warn(`Needs attention:\n${flagged.map((s) => `  ${s.resort}: ${s.attention}`).join('\n')}`);
   console.log(`Debug artifacts: ${runDir}`);
   return summary;
 }

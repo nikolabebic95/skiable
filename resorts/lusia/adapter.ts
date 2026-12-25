@@ -1,5 +1,4 @@
-import type { StatusAdapter } from '../../scripts/lib/types.ts';
-import { parseDss } from '../_shared/opendatahub-dss.ts';
+import { dssAdapter } from '../_shared/opendatahub-dss.ts';
 
 // One ski area over two of Dolomiti Superski's regions.
 const SECTORS = {
@@ -7,8 +6,4 @@ const SECTORS = {
   '67': 'Alpe Lusia',
 };
 
-const adapter: StatusAdapter = {
-  parse: (raw) => parseDss(raw.dss, 'lusia', { kinds: ['run', 'lift'], sectors: SECTORS, matchByNumber: true }),
-};
-
-export default adapter;
+export default dssAdapter({ where: (_, sector) => sector === '43' || sector === '67', sectors: SECTORS });

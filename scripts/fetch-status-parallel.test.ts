@@ -139,9 +139,10 @@ describe('fetching many resorts', () => {
     writeFileSync(statusFile('corrupt'), '{"ok":tr');
     const last = { resort: 'busy', ok: true, fetched_at: '2025-01-15T08:00:00Z', counts: {}, items: [], by_osm: {} };
     writeFileSync(statusFile('busy'), JSON.stringify(last));
-    const summary = await fetchStatus(ids);
+    const summary = await fetchStatus(ids, { retryPausesMs: [1, 1] });
     expect(summary.map((s) => [s.resort, s.ok])).toEqual([['down', false], ['busy', false], ['odd', false], ['corrupt', false], ['fine', true], ['next', false]]);
     expect(published('busy')).toMatchObject({ ...last, error: 'https://busy.test/: HTTP 503' });
+    expect(summary.map((s) => s.attention)).toEqual(['has no good status', expect.stringMatching(/^last good status is \d+ h old$/), ...Array(2).fill('has no good status'), undefined, 'has no good status']);
     expect(published('fine').items[0]).toMatchObject({ source_name: 'Run 1', status: 'open' });
     const at = lines.findIndex((l) => l.startsWith('busy: FAILED'));
     expect(lines[at + 1]).toBe('busy: keeping last good status from 2025-01-15T08:00:00Z');
