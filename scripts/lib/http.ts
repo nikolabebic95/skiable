@@ -110,7 +110,7 @@ function retryWait(result: FetchResult | undefined, error: unknown, pause: numbe
 /** One polite request: descriptive UA, timeout, a few tries, one at a time per website, the host's crawl delay if
  *  declared. It takes one of the budget's slots only once its website is free, so waiting never holds up other sites. */
 export async function politeFetch(
-  src: Pick<StatusSourceConfig, 'url' | 'method' | 'headers' | 'body' | 'crawl_delay_seconds'>,
+  src: Pick<StatusSourceConfig, 'url' | 'method' | 'headers' | 'body' | 'crawl_delay_seconds' | 'stop_at'>,
   timeoutMs = 30_000,
   budget = requestBudget(1, Infinity),
 ): Promise<FetchResult> {
@@ -157,8 +157,23 @@ function retryAfterMs(header: string | null): number | undefined {
   return Number.isNaN(ms) ? undefined : Math.max(0, ms);
 }
 
+/** The response up to the marker; the rest isn't downloaded. */
+async function readUntil(res: Response, marker: string): Promise<string> {
+  if (!res.body) return '';
+  const decoder = new TextDecoder();
+  let text = '';
+  // Leaving the loop early cancels the download.
+  for await (const chunk of res.body) {
+    const from = Math.max(0, text.length - marker.length);
+    text += decoder.decode(chunk, { stream: true });
+    const end = text.indexOf(marker, from);
+    if (end >= 0) return text.slice(0, end);
+  }
+  return text + decoder.decode();
+}
+
 async function request(
-  src: Pick<StatusSourceConfig, 'url' | 'method' | 'headers' | 'body'>,
+  src: Pick<StatusSourceConfig, 'url' | 'method' | 'headers' | 'body' | 'stop_at'>,
   timeoutMs: number,
 ): Promise<FetchResult> {
   const fetchedAt = new Date().toISOString();
@@ -169,7 +184,7 @@ async function request(
     signal: AbortSignal.timeout(timeoutMs),
     redirect: 'follow',
   });
-  const body = await res.text();
+  const body = src.stop_at && res.ok ? await readUntil(res, src.stop_at) : await res.text();
   return {
     url: src.url,
     status: res.status,

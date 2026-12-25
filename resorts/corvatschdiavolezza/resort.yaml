@@ -1,0 +1,21 @@
+id: corvatschdiavolezza
+name: Corvatsch-Furtschellas and Diavolezza-Lagalb
+country: CH
+timezone: Europe/Zurich
+website: https://www.corvatsch-diavolezza.ch
+bbox: [9.76, 46.4, 10.03, 46.49]
+center: [9.895, 46.445]
+zoom: 10.5
+ski_areas:
+  - relation/9056262
+  - relation/9061196
+status_sources:
+  - key: corvatsch
+    name: Infosnow (Corvatsch)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=42&tab=map-wi
+    stop_at: <svg
+  - key: diavolezza
+    name: Infosnow (Diavolezza-Lagalb)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=38&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-25

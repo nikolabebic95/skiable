@@ -1,0 +1,13 @@
+# Compared with where every lift and piste is drawn on the two Infosnow maps. The keys are ids on those maps: 5xx, 6xx, ….
+match:
+  "lift:567": [way/29174922] # Corvatsch D Mandra
+  "lift:680": [way/29389746] # Diavolezza A
+  "lift:687": [way/29389767] # Diavolezza G Lagalb
+  # Each mountain has a Ravulaunas.
+  "run:599": [way/29212064] # 15 Ravulaunas, Furtschellas
+  "run:663": [way/55888135] # 05 Ravulaunas, Diavolezza
+ignore:
+  "run:1884772": 2a Diavolezza Gletscher is not in OpenStreetMap
+  "run:1884661": 3 Sass Queder is not in OpenStreetMap
+  "run:3254": 31 Gletscherabfahrt is not in OpenStreetMap
+  "run:14902": 35 Diavolezza Challenge, a ski-touring route up, is not in OpenStreetMap

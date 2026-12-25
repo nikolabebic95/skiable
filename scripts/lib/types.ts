@@ -66,6 +66,8 @@ export interface StatusSourceConfig {
   paginate?: { from: number; more_marker: string; max_pages: number };
   /** The host's robots.txt Crawl-delay: requests to this host are spaced at least this far apart, across resorts. */
   crawl_delay_seconds?: number;
+  /** Stop downloading at this text, for a large page whose data comes first; the response ends just before it. */
+  stop_at?: string;
   /** Supplementary source (e.g. an operating-hours page): when it fails, the adapter simply doesn't get it. */
   optional?: boolean;
   /** For a response shared by several resorts: just this resort's part of it, to save as its fixture. */

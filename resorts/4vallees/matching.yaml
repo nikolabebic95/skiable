@@ -1,0 +1,57 @@
+# Compared with where every lift and piste is drawn on the Infosnow map.
+# Most pistes have no number there. id-<id> is the id on that map, for pistes that share a name.
+match:
+  "lift:Prarion-Tracouet": [way/29289944] # Prarion Telemixt
+  "lift:Tapis de Siviez": [way/1455910887] # The Siviez Magic Carpet
+  "lift:Thyon 2000": [way/1029551866] # the carpet there, which has no name
+  "lift:Tortin": [way/23153689] # the chairlift, not the cable car to Col des Gentianes
+  "lift:id-1980434": [way/239173783] # the platter; 207 is the chairlift
+  "lift:304": [way/47001795] # the carpet beside the Esserts platter, which has no name
+  "run:id-99": [way/1053564350, way/1455055836, way/23214318, way/911735423] # La Chaux, blue
+  "run:id-14227_1": [way/161326264] # Chaux, red: no name, drawn in the same place
+  "run:Gentianes": [way/354023421, way/446319353, way/354023423, way/696225604, way/973258503, way/23157562, way/446319371, way/354023416, way/23214320, way/911728621, way/446319346, way/973258502] # Gentianes - La Chaux
+  "run:Gentianes téléski": [way/135754699] # Gentianes, beside the platter
+  "run:Esserts": [way/28283143] # Les Esserts, blue
+  "run:Planards - Esserts": [way/303590047] # Les Esserts, red, down from Les Planards
+  "run:Croix-de-coeur - Planards": [way/910556929]
+  "run:Etablons": [way/213215499] # no name, drawn in the same place
+  "run:Taillay": [way/1366026471, way/1366032702, way/40891595] # Altiport, the blue piste along the Taillay chairlift
+  "run:Rouge": [way/23153651, way/1136752807, way/397808976] # Le Rouge
+  "run:Moulins": [way/47001958, way/314117025] # Les Moulins
+  "run:FIS - supérieure": [way/256281779] # FIS, down to Médran
+  "run:FIS - intermédiaire": [way/256281779] # FIS, down to Médran
+  "run:FIS - inférieure": [way/1359845983] # FIS, the lower end
+  "run:Piste des Profs": [way/24448833] # Les Profs
+  "run:id-100": [way/23214323, way/1053563775, way/23214324, way/23153669, way/256281778] # Lac, blue
+  "run:id-101": [way/23214325, way/23153667] # Chassoure - Lacs and Lac, red
+  "run:Mont Gelé-Chaux": [way/257012967] # Mt-Gelé - La Chaux
+  "run:Mont Gelé-Tortin (Grande Journée)": [way/28235365, way/911298246] # La Grande Journée
+  "run:Greppon Blanc 1 & 2, partie supérieure": [way/911838593, way/39525794, way/29272083, way/1571169682, way/49840091, way/144003893] # Greppon Blanc 1&2 sup.
+  "run:Greppon Blanc 1 & 2, partie inférieure": [way/31154000, way/1571169099, way/1578280335, way/1578280337, way/31154017] # Greppon Blanc 1&2 inf.
+  "run:Plan du Fou – Prarion": [way/683587711, way/761801229, way/761801234, way/912543979] # Plan du Fou - Fontaines, the black piste along the Prarion gondola
+  "run:Inalpe": [way/31727057] # no name, along the Inalpe platter
+  "run:JOC": [way/31153958] # La Joc
+  "run:Matze": [way/31728193] # no name, along the La Matze lift
+  "run:Trabanta": [way/544530679, way/31728088, way/49908461, way/49914652, way/49838649, way/544535247, way/164815003, way/49914607, way/544535243] # Trabanta
+  "run:Theytaz 2": [way/544535242, way/544535241] # Theytaz 2
+  "run:Otanes": [way/93354319] # les Ottanes
+  "run:Pasay": [way/27416152, way/257010023, way/28830975, way/28234728, way/255543780, way/255543758] # La Pasay
+  "run:Moneyeu": [way/130309764, way/1410953761, way/1410955440, way/1055020861, way/1055020860, way/28880868, way/1410955442, way/255543782] # Moneyeu
+  "run:62": [way/28234454, way/256810884, way/257010030, way/42981923, way/28234453] # Pissevache
+ignore:
+  "lift:53": "It isn't clear which of the carpets at Tracouet this is"
+  "lift:73": "A snow tube track, not a lift for skiers"
+  "run:id-12232": "The black Lacs piste is not in OpenStreetMap"
+  "run:Lacs II": "Lacs II is not in OpenStreetMap by name"
+  "run:Cabane": "Cabane is not in OpenStreetMap by name"
+  "run:Patiefray": "Patiefray is not in OpenStreetMap by name"
+  "run:Planards": "OpenStreetMap has one piste there, the blue Croix de coeur - Planards"
+  "run:Tournelle": "Tournelle is not in OpenStreetMap by name"
+  "run:Sud": "Sud is not in OpenStreetMap by name"
+  "run:Tropicale": "Tropicale is not in OpenStreetMap by name"
+  "run:Tsarbonné": "Tsarbonné is not in OpenStreetMap by name"
+  "run:Route de Médran": "Route de Médran is not in OpenStreetMap by name"
+  "run:Route du Marteau": "Route du Marteau is not in OpenStreetMap by name; the closest is a sledge run"
+  "run:Theytaz 1": "Theytaz 1 is not in OpenStreetMap by name"
+  "run:Greppon Blanc piste de liaison": "This link is not in OpenStreetMap by name"
+  "run:Tracouet - bas de piste": "This lower end is not in OpenStreetMap by name; it isn't the Tracouet - Prarion piste"

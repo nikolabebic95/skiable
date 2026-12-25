@@ -1,0 +1,15 @@
+# Compared with where every lift and piste is drawn on the Infosnow map.
+match:
+  "run:04b": [way/23517909] # Verbindung Chrüzböden: no name, drawn in the same place
+  "run:20a": [way/50894887] # Kanonenleitung: no name, drawn in the same place
+ignore:
+  "run:01a": Talabfahrt Tannenheim - Cafrida is not in OpenStreetMap; its 1a is another piste, higher up
+  "run:02a": The Verbindung is not in OpenStreetMap; its 2a is the Prodalp-Schnabel, 01b here
+  "run:13": Tannenbodenpiste is part of 14 in OpenStreetMap
+  "run:20c": Arvetal is not in OpenStreetMap
+  "run:21a": Umfahrung Grueb is not in OpenStreetMap
+  "run:24a": Galgnipiste is not in OpenStreetMap by name or number
+  "run:40a": Sächserpiste - Grueb, the link from 40 to 21, is not in OpenStreetMap
+  "run:43a": Verbindungspiste Zigerfurgglen-Panüöl is not in OpenStreetMap
+  "run:61": The practice area at Prodalp is not in OpenStreetMap
+  "run:62": The practice area at Tannenboden is not in OpenStreetMap

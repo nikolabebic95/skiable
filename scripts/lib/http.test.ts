@@ -38,6 +38,38 @@ describe('fetchSource with paginate', () => {
   });
 });
 
+describe('fetchSource with stop_at', () => {
+  /** A body in chunks, and how many of them were read. */
+  function stream(chunks: string[], status = 200) {
+    const sent: string[] = [];
+    const body = new ReadableStream<Uint8Array>(
+      {
+        pull(c) {
+          const chunk = chunks[sent.length];
+          if (chunk === undefined) return c.close();
+          sent.push(chunk);
+          c.enqueue(new TextEncoder().encode(chunk));
+        },
+      },
+      { highWaterMark: 0 },
+    );
+    vi.stubGlobal('fetch', async () => new Response(body, { status }));
+    return sent;
+  }
+  const page: StatusSourceConfig = { key: 'map', name: 'Map', url: 'https://example.test/map', stop_at: '<svg' };
+
+  it('reads up to the marker, even when it is split, and leaves the rest', async () => {
+    const sent = stream(['items é <s', 'vg><path/>', 'more', 'and more']);
+    expect((await fetchSource(page, 0)).body).toBe('items é ');
+    expect(sent).toHaveLength(2);
+  });
+
+  it('returns the whole page when the marker is missing', async () => {
+    stream(['items ', 'only']);
+    expect((await fetchSource(page, 0)).body).toBe('items only');
+  });
+});
+
 describe('a request that fails', () => {
   beforeEach(() => {
     vi.useFakeTimers();

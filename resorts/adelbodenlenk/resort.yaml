@@ -1,0 +1,16 @@
+id: adelbodenlenk
+name: Adelboden-Lenk
+country: CH
+timezone: Europe/Zurich
+website: https://www.adelboden-lenk.ch
+bbox: [7.45, 46.43, 7.57, 46.5]
+center: [7.510, 46.465]
+zoom: 12
+ski_areas:
+  - way/665124161
+status_sources:
+  - key: infosnow
+    name: Infosnow (Adelboden-Lenk)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=62&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-25

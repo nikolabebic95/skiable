@@ -1,0 +1,22 @@
+# Compared with where every lift and piste is drawn on the Infosnow map. The keys are ids on that map. The piste
+# numbers in OpenStreetMap here are those of hiking routes, so pistes are matched by name.
+match:
+  "lift:13238": [way/834714533] # 3 Rotsé
+  "lift:13241": [way/470416613] # 4 Forêt
+  "lift:13243": [way/51106126] # 5 Tignousa, not the funicular to Tignousa
+  "lift:13250": [way/50171956] # 13 Etables
+  "run:13284": [way/939263722] # 4 Ecole
+  "run:13888": [way/50538658, way/50538659] # 5 Sources
+  "run:7 Piste de luge": [way/50171954, way/1019461366] # La Luge
+  "run:13870": [way/397745491, way/50171955, way/50171957] # 8 Tza
+  "run:10 Digue": [way/1019461368]
+  "run:13867": [way/1019461367] # 11 Cabane Illhorn, blue like OpenStreetMap's L'Illhorn; the red one is 27
+  "run:13877_1": [way/1149941984, way/116611352, way/1148313889, way/1148313890] # 15 Forêt
+  "run:13285_3": [way/50538653, way/1019461382, way/1019461383] # 19 Col
+  "run:13290": [way/65785323, way/65785356, way/70684354, way/81631187, way/28092561] # 21 Prilet
+  "run:13871": [way/50538670, way/50171958, way/50538675] # 23 Tsapé
+  "run:13873_1": [way/50538669, way/50538676] # 25 Crêt de la Motte: "Grande Remointze", drawn in the same place
+  "run:14270": [way/65785293, way/1004250337] # 31 Rouge de l'Epaule: no name, drawn in the same place
+  "run:13894": [way/939263718] # 36 Itinéraire Tsapé
+  "run:16534": [way/1149923934] # 38 Itinéraire La Caille: no name, drawn in the same place
+  "run:13886": [way/51572136, way/1551951725, way/109341738] # 39 Itinéraire Le Poyo

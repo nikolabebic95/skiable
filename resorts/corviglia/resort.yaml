@@ -1,0 +1,16 @@
+id: corviglia
+name: St. Moritz - Corviglia
+country: CH
+timezone: Europe/Zurich
+website: https://www.mountains.ch
+bbox: [9.77, 46.47, 9.88, 46.55]
+center: [9.825, 46.510]
+zoom: 12
+ski_areas:
+  - relation/9061197
+status_sources:
+  - key: infosnow
+    name: Infosnow (Corviglia)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=41&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-25

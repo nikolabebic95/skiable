@@ -1,0 +1,16 @@
+id: saintlucchandolin
+name: Saint-Luc - Chandolin
+country: CH
+timezone: Europe/Zurich
+website: https://www.anniviers.ch
+bbox: [7.58, 46.2, 7.67, 46.27]
+center: [7.625, 46.235]
+zoom: 12
+ski_areas:
+  - relation/5976698
+status_sources:
+  - key: infosnow
+    name: Infosnow (St-Luc/Chandolin)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=176&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-25

@@ -1,0 +1,15 @@
+# Compared with where every lift and piste is drawn on the Infosnow map.
+match:
+  "lift:St.Moritz Bad – Signal": [way/30050051]
+  "lift:B": [way/1531436253, way/1531436252, way/28181416, way/28181418, way/1004956065, way/211200439]
+  "lift:G": [way/337486972] # not H, which has almost the same name
+  "lift:J": [way/472167100]
+  "lift:T": [way/337484536] # Ponylift Marguns in OpenStreetMap, drawn in the same place
+  "lift:X": [way/209032964] # Quartas, Provulèr in OpenStreetMap
+  "lift:Z": [way/514187814]
+  "run:07": [way/158400152, way/55888130] # not Mountys Abenteuerpiste
+ignore:
+  "lift:Muottas Muragl": A separate area, not connected
+  "lift:O": Runzöl, a magic carpet, is not in OpenStreetMap
+  "run:Giamba Run": Not in OpenStreetMap
+  "run:23": Zöllner is not in OpenStreetMap
