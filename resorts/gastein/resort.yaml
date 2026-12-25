@@ -1,0 +1,19 @@
+id: gastein
+name: Ski Gastein
+country: AT
+timezone: Europe/Vienna
+website: https://www.skigastein.com
+bbox: [13.044, 47.052, 13.169, 47.171]
+center: [13.1, 47.115]
+zoom: 11.5
+ski_areas:
+  - relation/14367673 # Schlossalm, Angertal, Stubnerkogel
+  - relation/14367674
+  - relation/14367672
+# The Intermaps feed (winter.intermaps.com/ski_gastein) has the same data, but on 2026-12-25 it still had the
+# Schlosshochalm lift open when this page had it closed.
+status_sources:
+  - key: status
+    name: Ski Gastein – Lifts & slopes
+    url: https://www.skigastein.com/en/lifts-ski-runs-winter/
+matching_last_verified: 2026-12-25

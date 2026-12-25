@@ -1,0 +1,16 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- gastein <text>).
+# Checked 2026-12-25.
+match:
+  "lift:Buchebenlift": [way/448912799]
+  "lift:Jungeralm": [way/48974093]
+  "lift:Graukogelbahn I": [way/443576005]
+  "lift:Graukogelbahn II": [way/187922256]
+
+ignore:
+  "run:S1b": "isn't in OpenStreetMap; S1, S1a and S5 are all named Schideck there"
+  "run:Skiroute 1 - Golden Powder": "not identifiable in OpenStreetMap"
+  "run:Skiroute 2 - Golden Rush": "not identifiable in OpenStreetMap"
+  "run:Skiroute 3 - Golden Ride": "not identifiable in OpenStreetMap"
+
+# No status in the source: the runs on Graukogel (B1-B5), Bellevuealm, Reichebenlift and Übungslift Rossalm.

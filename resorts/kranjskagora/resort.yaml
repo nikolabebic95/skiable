@@ -1,0 +1,15 @@
+id: kranjskagora
+name: Kranjska Gora
+country: SI
+timezone: Europe/Ljubljana
+website: https://www.ski-kranjska-gora.com
+bbox: [13.71, 46.465, 13.79, 46.50]
+center: [13.755, 46.483]
+zoom: 13.3
+ski_areas:
+  - way/477747650
+status_sources:
+  - key: status
+    name: Kranjska Gora – Lifts and slopes
+    url: https://www.ski-kranjska-gora.com/en/winter/lifts-and-slopes
+matching_last_verified: 2026-12-25
