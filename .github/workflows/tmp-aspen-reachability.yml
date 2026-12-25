@@ -1,0 +1,27 @@
+name: Temporary - Aspen reachability
+
+on:
+  push:
+    branches: [agents/add-aspen-snowmass-resort]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Request each feed once
+        run: |
+          ua='Skiable/1.0 (personal ski map; status checked at most every 10 min; +https://github.com/nikolabebic95/skiable)'
+          base=https://www.aspensnowmass.com/AspenSnowmass
+          for m in Snowmass AspenMountain AspenHighlands Buttermilk; do
+            for u in "$base/LiftStatus/Feed?mountain=$m&areas=&isSummer=False" "$base/GroomingReport/Feed?mountain=$m"; do
+              echo "== $u"
+              curl -sS -A "$ua" -H 'Accept-Language: en,de;q=0.8' -o body -w '%{http_code} %{content_type} %{size_download}\n' "$u" || true
+              head -c 300 body || true
+              echo
+              sleep 2
+            done
+          done
