@@ -1,0 +1,3696 @@
+{"TotalResults":125,"TotalPages":1,"CurrentPage":1,"PreviousPage":null,"NextPage":null,"Seed":null,"Items":[{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215834",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "11",
+  "Detail.en.Title": "5 Torri",
+  "Detail.it.Title": "5 Torri",
+  "Mapping.dss": {
+    "pid": "215834",
+    "rid": "10275",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-16T08:20:25.9664287+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_218",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "5",
+  "Detail.en.Title": "5 Torri",
+  "Detail.it.Title": "Averau",
+  "Mapping.dss": {
+    "pid": "218",
+    "rid": "3882",
+    "capacity": "2",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "7",
+    "lifttype_rid": "7",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1",
+    "capacity_per_hour": "1200"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-02T18:00:11.8231074+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_217",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "4",
+  "Detail.en.Title": "5 Torri",
+  "Detail.it.Title": "5 Torri",
+  "Mapping.dss": {
+    "pid": "217",
+    "rid": "3855",
+    "capacity": "4",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "5",
+    "lifttype_rid": "21",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1",
+    "capacity_per_hour": "2200",
+    "summercard_points_up": "152",
+    "summercard_points_down": "124",
+    "summercard_points_roundtrip": "261"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:30:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    },
+    {
+      "Stop": "2026-10-11T00:00:00",
+      "Type": "1",
+      "Start": "2026-06-06T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "17:00:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-24T12:00:12.2238802+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_76378594",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "",
+  "Detail.en.Title": "5 Torri - Averau",
+  "Detail.it.Title": "5 Torri - Averau",
+  "Mapping.dss": {
+    "pid": "76378594",
+    "rid": "76378592",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "true",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:38.3242645+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_258",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "84",
+  "Detail.en.Title": "Ansiei",
+  "Detail.it.Title": "Ansiei",
+  "Mapping.dss": {
+    "pid": "258",
+    "rid": "46",
+    "capacity": "1",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "66",
+    "lifttype_rid": "9",
+    "skiresort_pid": "57",
+    "skiresort_rid": "8",
+    "capacity_per_hour": "720"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-03-14T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-24T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:00:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-24T06:00:20.3210315+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215838",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "89",
+  "Detail.en.Title": "Antelao",
+  "Detail.it.Title": "Antelao",
+  "Mapping.dss": {
+    "pid": "215838",
+    "rid": "10780",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:31.779469+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215840",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "1",
+  "Detail.en.Title": "Armentarola",
+  "Detail.it.Title": "Armentarola",
+  "Mapping.dss": {
+    "pid": "215840",
+    "rid": "10244",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-26T16:20:32.0471682+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_219",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "",
+  "Detail.en.Title": "Armentarola-Passo Falzarego",
+  "Detail.it.Title": "Armentarola-Passo Falzarego",
+  "Mapping.dss": {
+    "pid": "219",
+    "rid": "582",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "lifttype_rid": "14",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-02T18:00:11.8809718+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215836",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "95",
+  "Detail.en.Title": "A. Tomba",
+  "Detail.it.Title": "A. Tomba",
+  "Mapping.dss": {
+    "pid": "215836",
+    "rid": "10260",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "57",
+    "skiresort_rid": "8"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:31.7258366+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215841",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "9",
+  "Detail.en.Title": "Averau",
+  "Detail.it.Title": "Averau",
+  "Mapping.dss": {
+    "pid": "215841",
+    "rid": "10217",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-09T14:20:43.6724444+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_221",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "16",
+  "Detail.en.Title": "Baby Socrepes",
+  "Detail.it.Title": "Baby Socrepes",
+  "Mapping.dss": {
+    "pid": "221",
+    "rid": "3856",
+    "capacity": "2",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "14",
+    "lifttype_rid": "7",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2",
+    "capacity_per_hour": "1200"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-06T09:00:07.1063602+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215843",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "83",
+  "Detail.en.Title": "Bianca",
+  "Detail.it.Title": "Bianca",
+  "Mapping.dss": {
+    "pid": "215843",
+    "rid": "10595",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:31.8316549+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215844",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "66",
+  "Detail.en.Title": "Bigontina",
+  "Detail.it.Title": "Bigontina",
+  "Mapping.dss": {
+    "pid": "215844",
+    "rid": "10626",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:31.5994349+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215845",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "88",
+  "Detail.en.Title": "Brosolàs",
+  "Detail.it.Title": "Brosolàs",
+  "Mapping.dss": {
+    "pid": "215845",
+    "rid": "10306",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:31.8852079+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215846",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "46",
+  "Detail.en.Title": "Busc",
+  "Detail.it.Title": "Bus Tofana",
+  "Mapping.dss": {
+    "pid": "215846",
+    "rid": "10635",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-07T08:20:19.8023972+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215848",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "34",
+  "Detail.en.Title": "Cacciatori",
+  "Detail.it.Title": "Cacciatori",
+  "Mapping.dss": {
+    "pid": "215848",
+    "rid": "10791",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:31.8387756+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_30683525",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "47",
+  "Detail.en.Title": "Cacciatori",
+  "Detail.it.Title": "Cacciatori",
+  "Mapping.dss": {
+    "pid": "30683525",
+    "rid": "10791",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:37.9046903+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_231",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "29",
+  "Detail.en.Title": "Cacciatori",
+  "Detail.it.Title": "Cacciatori",
+  "Mapping.dss": {
+    "pid": "231",
+    "rid": "3858",
+    "capacity": "2",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "32",
+    "lifttype_rid": "7",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2",
+    "capacity_per_hour": "1200"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-04T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "15:30:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-05T09:00:07.6359391+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_13503193",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "",
+  "Detail.en.Title": "Campo scuola Ansiei",
+  "Detail.it.Title": "Campo scuola Ansiei",
+  "Mapping.dss": {
+    "pid": "13503193",
+    "rid": "0",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "57",
+    "skiresort_rid": "8"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:31.4150189+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215849",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "",
+  "Detail.en.Title": "Campo Scuola Socrepes",
+  "Detail.it.Title": "Campo Scuola Socrepes",
+  "Mapping.dss": {
+    "pid": "215849",
+    "rid": "10158",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-03T16:21:29.0927045+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215850",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "48",
+  "Detail.en.Title": "Canalini 1",
+  "Detail.it.Title": "Canalini 1",
+  "Mapping.dss": {
+    "pid": "215850",
+    "rid": "10740",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:31.9900275+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215847",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "48",
+  "Detail.en.Title": "Canalini 2",
+  "Detail.it.Title": "Canalini 2",
+  "Mapping.dss": {
+    "pid": "215847",
+    "rid": "13455",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:31.7765797+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215852",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "32",
+  "Detail.en.Title": "Canalone",
+  "Detail.it.Title": "Canalone",
+  "Mapping.dss": {
+    "pid": "215852",
+    "rid": "10733",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-07T08:20:19.9114344+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215853",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "63",
+  "Detail.en.Title": "Canalone Franchetti",
+  "Detail.it.Title": "Canalone Franchetti",
+  "Mapping.dss": {
+    "pid": "215853",
+    "rid": "10689",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-24T08:20:30.4741453+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215855",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "36",
+  "Detail.en.Title": "Caprioli",
+  "Detail.it.Title": "Caprioli",
+  "Mapping.dss": {
+    "pid": "215855",
+    "rid": "10543",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-14T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-14T10:20:55.5327275+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215856",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "86",
+  "Detail.en.Title": "Caprioli 1",
+  "Detail.it.Title": "Caprioli 1",
+  "Mapping.dss": {
+    "pid": "215856",
+    "rid": "10132",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:32.1045252+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215858",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "85",
+  "Detail.en.Title": "Ciastèl",
+  "Detail.it.Title": "Ciastèl",
+  "Mapping.dss": {
+    "pid": "215858",
+    "rid": "10438",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:32.1496644+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215859",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "75",
+  "Detail.en.Title": "Col de Varda",
+  "Detail.it.Title": "Col de Varda",
+  "Mapping.dss": {
+    "pid": "215859",
+    "rid": "10476",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "101",
+    "skiresort_rid": "6"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-22T10:21:07.3241783+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215860",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "41",
+  "Detail.en.Title": "Col Druscié A",
+  "Detail.it.Title": "Col Druscié A",
+  "Mapping.dss": {
+    "pid": "215860",
+    "rid": "10692",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-03T16:21:29.1424218+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215861",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "40",
+  "Detail.en.Title": "Col Drusciè B",
+  "Detail.it.Title": "Col Drusciè B",
+  "Mapping.dss": {
+    "pid": "215861",
+    "rid": "10804",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-19T08:20:12.4873535+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_229",
+  "IsOpen": false,
+  "Active": false,
+  "Number": "26",
+  "Detail.en.Title": "Col Drusciè /Ra Valles",
+  "Detail.it.Title": "Col Drusciè /Ra Valles",
+  "Mapping.dss": {
+    "pid": "229",
+    "rid": "3891",
+    "capacity": "80",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "27",
+    "lifttype_rid": "1",
+    "skiresort_pid": "100",
+    "skiresort_rid": "5",
+    "capacity_per_hour": "1100",
+    "summercard_points_up": "120",
+    "summercard_points_down": "98",
+    "summercard_points_roundtrip": "218"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-04T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:00:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    },
+    {
+      "Stop": "2026-09-27T00:00:00",
+      "Type": "1",
+      "Start": "2026-06-13T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "17:00:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-17T10:00:33.2639193+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_216",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "3",
+  "Detail.en.Title": "Col Gallina",
+  "Detail.it.Title": "Col Gallina",
+  "Mapping.dss": {
+    "pid": "216",
+    "rid": "3883",
+    "capacity": "1",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "4",
+    "lifttype_rid": "9",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1",
+    "capacity_per_hour": "900"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-05-02T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-26T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:30:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-25T12:00:09.7118515+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215862",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "5",
+  "Detail.en.Title": "Col Gallina",
+  "Detail.it.Title": "Col Gallina",
+  "Mapping.dss": {
+    "pid": "215862",
+    "rid": "10776",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-26T16:20:32.186029+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_76378592",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "",
+  "Detail.en.Title": "Collegamento Col Gallina-Lagazuoi",
+  "Detail.it.Title": "Collegamento Col Gallina-Lagazuoi",
+  "Mapping.dss": {
+    "pid": "76378592",
+    "rid": "76378592",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:38.1235362+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215864",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "29",
+  "Detail.en.Title": "Col Tarón",
+  "Detail.it.Title": "Col Tarón",
+  "Mapping.dss": {
+    "pid": "215864",
+    "rid": "10872",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-03T16:21:29.2318632+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_228",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "25",
+  "Detail.en.Title": "Cortina - Col Drusciè",
+  "Detail.it.Title": "Cortina - Colfiere - Col Drusciè",
+  "Mapping.dss": {
+    "pid": "228",
+    "rid": "3889",
+    "capacity": "70",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "24",
+    "lifttype_rid": "3",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2",
+    "capacity_per_hour": "1100",
+    "summercard_points_up": "170",
+    "summercard_points_down": "169",
+    "summercard_points_roundtrip": "250"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-04T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:40:00",
+          "Start": "08:15:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    },
+    {
+      "Stop": "2026-09-27T00:00:00",
+      "Type": "1",
+      "Start": "2026-06-13T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "17:10:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-10T10:00:09.6789657+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215869",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "19",
+  "Detail.en.Title": "Costón del Falco",
+  "Detail.it.Title": "Costón del Falco",
+  "Mapping.dss": {
+    "pid": "215869",
+    "rid": "10916",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-17T18:20:16.5998784+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215871",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "71",
+  "Detail.en.Title": "Creste Bianche",
+  "Detail.it.Title": "Creste Bianche",
+  "Mapping.dss": {
+    "pid": "215871",
+    "rid": "10736",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "100",
+    "skiresort_rid": "5"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:32.3831662+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_260",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "8",
+  "Detail.en.Title": "Croda Negra",
+  "Detail.it.Title": "Croda Negra",
+  "Mapping.dss": {
+    "pid": "260",
+    "rid": "3861",
+    "capacity": "2",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "69",
+    "lifttype_rid": "7",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1",
+    "capacity_per_hour": "1192"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-02T18:00:13.3779317+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_1703176754",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "",
+  "Detail.en.Title": "Donarié",
+  "Detail.it.Title": "Prati",
+  "Mapping.dss": {
+    "pid": "1703176754",
+    "rid": "10506",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-03-14T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-14T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-18T16:20:15.4690157+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215872",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "87",
+  "Detail.en.Title": "Donarié",
+  "Detail.it.Title": "Donarié",
+  "Mapping.dss": {
+    "pid": "215872",
+    "rid": "10506",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-03-14T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-22T08:21:18.0135549+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_252",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "71",
+  "Detail.en.Title": "Donariè",
+  "Detail.it.Title": "Donariè",
+  "Mapping.dss": {
+    "pid": "252",
+    "rid": "3884",
+    "capacity": "1",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "57",
+    "lifttype_rid": "9",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7",
+    "capacity_per_hour": "720"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-03-14T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:30:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-22T10:00:23.8203754+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_226",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "22",
+  "Detail.en.Title": "Duca D'Aosta/Pomedes",
+  "Detail.it.Title": "Duca D'Aosta/Pomedes",
+  "Mapping.dss": {
+    "pid": "226",
+    "rid": "3859",
+    "capacity": "3",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "22",
+    "lifttype_rid": "8",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2",
+    "capacity_per_hour": "1800",
+    "summercard_points_up": "88",
+    "summercard_points_down": "72",
+    "summercard_points_roundtrip": "150"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-05T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-04T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:15:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    },
+    {
+      "Stop": "2026-09-13T00:00:00",
+      "Type": "1",
+      "Start": "2026-06-27T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:50:00",
+          "Start": "08:45:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-04T06:00:08.9741988+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215873",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "60",
+  "Detail.en.Title": "Faloria Normale",
+  "Detail.it.Title": "Faloria Normale",
+  "Mapping.dss": {
+    "pid": "215873",
+    "rid": "10467",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-05-02T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-05T08:21:22.8225014+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215874",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "4",
+  "Detail.en.Title": "Falzarego",
+  "Detail.it.Title": "Falzarego",
+  "Mapping.dss": {
+    "pid": "215874",
+    "rid": "10879",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-05-02T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-26T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-25T12:20:20.2238201+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_215",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "2",
+  "Detail.en.Title": "Falzarego",
+  "Detail.it.Title": "Falzarego",
+  "Mapping.dss": {
+    "pid": "215",
+    "rid": "3860",
+    "capacity": "3",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "3",
+    "lifttype_rid": "8",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1",
+    "capacity_per_hour": "1800"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-05-02T00:00:00",
+      "Type": "1",
+      "Start": "2026-11-27T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:30:00",
+          "Start": "08:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-19T10:00:06.3099973+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215868",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "8",
+  "Detail.en.Title": "Falzarego Bai de Dones",
+  "Detail.it.Title": "Falzarego Bai de Dones",
+  "Mapping.dss": {
+    "pid": "215868",
+    "rid": "10707",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-26T16:20:32.2355362+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_214",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "1",
+  "Detail.en.Title": "Falzarego - Lagazuoi",
+  "Detail.it.Title": "Falzarego - Lagazuoi",
+  "Mapping.dss": {
+    "pid": "214",
+    "rid": "3892",
+    "capacity": "50",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "1",
+    "lifttype_rid": "1",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1",
+    "capacity_per_hour": "850",
+    "summercard_points_up": "152",
+    "summercard_points_down": "124",
+    "summercard_points_roundtrip": "276"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-23T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:30:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    },
+    {
+      "Stop": "2026-10-18T00:00:00",
+      "Type": "1",
+      "Start": "2026-06-06T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:40:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-25T10:00:33.8891998+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_259",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "7",
+  "Detail.en.Title": "Fedare",
+  "Detail.it.Title": "Fedare",
+  "Mapping.dss": {
+    "pid": "259",
+    "rid": "3862",
+    "capacity": "2",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "9",
+    "lifttype_rid": "7",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1",
+    "capacity_per_hour": "700",
+    "summercard_points_up": "140",
+    "summercard_points_down": "114",
+    "summercard_points_roundtrip": "242"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2026-09-13T00:00:00",
+      "Type": "1",
+      "Start": "2026-07-18T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:45:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-02T18:00:13.3232799+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215875",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "97",
+  "Detail.en.Title": "Fedo",
+  "Detail.it.Title": "Fedo",
+  "Mapping.dss": {
+    "pid": "215875",
+    "rid": "10137",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "57",
+    "skiresort_rid": "8"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:33.2599361+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215876",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "51",
+  "Detail.en.Title": "Forcella Rossa",
+  "Detail.it.Title": "Forcella Rossa",
+  "Mapping.dss": {
+    "pid": "215876",
+    "rid": "10750",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:32.4769525+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_243",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "51",
+  "Detail.en.Title": "Funivia Faloria",
+  "Detail.it.Title": "Funivia Faloria",
+  "Mapping.dss": {
+    "pid": "243",
+    "rid": "3890",
+    "capacity": "45",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "40",
+    "lifttype_rid": "1",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4",
+    "capacity_per_hour": "600",
+    "summercard_points_up": "210",
+    "summercard_points_down": "182",
+    "summercard_points_roundtrip": "270"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-05-02T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:20:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    },
+    {
+      "Stop": "2026-09-20T00:00:00",
+      "Type": "1",
+      "Start": "2026-07-11T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:20:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-25T12:00:09.9951533+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_1762184646",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "15",
+  "Detail.en.Title": "Lacedel-Socrepes",
+  "Detail.it.Title": "Lacedel-Socrepes",
+  "Mapping.dss": {
+    "pid": "1762184646",
+    "rid": "0",
+    "capacity": "10",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "15",
+    "lifttype_rid": "3",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2",
+    "capacity_per_hour": "3000",
+    "summercard_points_up": "89",
+    "summercard_points_down": "72",
+    "summercard_points_roundtrip": "160"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-05T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-04T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:30:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    },
+    {
+      "Stop": "2026-09-13T00:00:00",
+      "Type": "1",
+      "Start": "2026-06-20T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "17:30:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-04T06:00:08.8724556+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215881",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "2",
+  "Detail.en.Title": "Lagazuoi",
+  "Detail.it.Title": "Lagazuoi",
+  "Mapping.dss": {
+    "pid": "215881",
+    "rid": "10863",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-26T16:20:32.3486775+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215879",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "76",
+  "Detail.en.Title": "La Pala",
+  "Detail.it.Title": "La Pala",
+  "Mapping.dss": {
+    "pid": "215879",
+    "rid": "10219",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "101",
+    "skiresort_rid": "6"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-22T10:21:07.4399845+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215883",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "7",
+  "Detail.en.Title": "Limedes",
+  "Detail.it.Title": "Limedes",
+  "Mapping.dss": {
+    "pid": "215883",
+    "rid": "10188",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-12T08:20:12.7560886+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215902",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "14",
+  "Detail.en.Title": "Lino Lacedelli",
+  "Detail.it.Title": "Lino Lacedelli",
+  "Mapping.dss": {
+    "pid": "215902",
+    "rid": "10884",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-05T08:21:22.8727985+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215884",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "78",
+  "Detail.en.Title": "Loita",
+  "Detail.it.Title": "Loita",
+  "Mapping.dss": {
+    "pid": "215884",
+    "rid": "10754",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "101",
+    "skiresort_rid": "6"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:33.5618534+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_251",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "62",
+  "Detail.en.Title": "Loita",
+  "Detail.it.Title": "Loita",
+  "Mapping.dss": {
+    "pid": "251",
+    "rid": "3888",
+    "capacity": "1",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "56",
+    "lifttype_rid": "9",
+    "skiresort_pid": "101",
+    "skiresort_rid": "6",
+    "capacity_per_hour": "720"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-02T18:00:13.043259+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_257",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "82",
+  "Detail.en.Title": "Malón",
+  "Detail.it.Title": "Malón",
+  "Mapping.dss": {
+    "pid": "257",
+    "rid": "0",
+    "capacity": "2",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "65",
+    "lifttype_rid": "7",
+    "skiresort_pid": "57",
+    "skiresort_rid": "8",
+    "capacity_per_hour": "1200"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-03-14T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-24T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:00:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-25T06:01:48.1585271+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215885",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "94",
+  "Detail.en.Title": "Malón",
+  "Detail.it.Title": "Malón",
+  "Mapping.dss": {
+    "pid": "215885",
+    "rid": "10389",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "57",
+    "skiresort_rid": "8"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:33.6197961+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215886",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "77",
+  "Detail.en.Title": "Mazzorana",
+  "Detail.it.Title": "Mazzorana",
+  "Mapping.dss": {
+    "pid": "215886",
+    "rid": "10851",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "101",
+    "skiresort_rid": "6"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-24T08:20:30.5402468+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_250",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "61",
+  "Detail.en.Title": "Misurina - Col de Varda",
+  "Detail.it.Title": "Misurina - Col de Varda",
+  "Mapping.dss": {
+    "pid": "250",
+    "rid": "3878",
+    "capacity": "2",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "54",
+    "lifttype_rid": "7",
+    "skiresort_pid": "101",
+    "skiresort_rid": "6",
+    "capacity_per_hour": "1200"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-22T10:00:23.7521588+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215888",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "67",
+  "Detail.en.Title": "Monti",
+  "Detail.it.Title": "Monti/Zardini",
+  "Mapping.dss": {
+    "pid": "215888",
+    "rid": "10827",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-21T08:20:15.2060145+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215889",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "43",
+  "Detail.en.Title": "Muro de Ra Cioures",
+  "Detail.it.Title": "Muro de Ra Cioures",
+  "Mapping.dss": {
+    "pid": "215889",
+    "rid": "10207",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-03T16:21:29.286219+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215891",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "90",
+  "Detail.en.Title": "Nuvolau",
+  "Detail.it.Title": "Nuvolau",
+  "Mapping.dss": {
+    "pid": "215891",
+    "rid": "10786",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:32.6237652+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_220",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "14",
+  "Detail.en.Title": "Olimpia",
+  "Detail.it.Title": "Olimpia",
+  "Mapping.dss": {
+    "pid": "220",
+    "rid": "3866",
+    "capacity": "4",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "13",
+    "lifttype_rid": "16",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2",
+    "capacity_per_hour": "2400"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-18T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:30:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-17T18:00:06.1270562+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215894",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "21",
+  "Detail.en.Title": "Olympia  Pocol",
+  "Detail.it.Title": "Olimpia  Pocol",
+  "Mapping.dss": {
+    "pid": "215894",
+    "rid": "10536",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:32.7458539+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215892",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "35",
+  "Detail.en.Title": "Olympia - Stratofana (pista Schuss)",
+  "Detail.it.Title": "Olympia - Stratofana Olimpica  (pista Schuss)",
+  "Mapping.dss": {
+    "pid": "215892",
+    "rid": "10682",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:32.6959871+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215897",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "6",
+  "Detail.en.Title": "Ovest",
+  "Detail.it.Title": "Ovest",
+  "Mapping.dss": {
+    "pid": "215897",
+    "rid": "10775",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-05-02T00:00:00",
+      "Type": "1",
+      "Start": "2026-11-27T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-09T10:20:15.4747471+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_246",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "59",
+  "Detail.en.Title": "Padeon",
+  "Detail.it.Title": "Padeon",
+  "Mapping.dss": {
+    "pid": "246",
+    "rid": "3870",
+    "capacity": "4",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "53",
+    "lifttype_rid": "16",
+    "skiresort_pid": "100",
+    "skiresort_rid": "5",
+    "capacity_per_hour": "2160"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-25T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:00:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-25T06:01:42.086317+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215898",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "70",
+  "Detail.en.Title": "Padeón",
+  "Detail.it.Title": "Padeón",
+  "Mapping.dss": {
+    "pid": "215898",
+    "rid": "10184",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "100",
+    "skiresort_rid": "5"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:32.8380097+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_1796635792",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "26",
+  "Detail.en.Title": "Pian Ra Valles",
+  "Detail.it.Title": "Col Drusciè - Ra valles",
+  "Mapping.dss": {
+    "pid": "1796635792",
+    "rid": "3869",
+    "capacity": "4",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "27",
+    "lifttype_rid": "1",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2",
+    "capacity_per_hour": "1530"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-07T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "15:30:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-24T12:00:11.7370614+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215899",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "49",
+  "Detail.en.Title": "Pian Ra Valles",
+  "Detail.it.Title": "Pian Ra Valles",
+  "Mapping.dss": {
+    "pid": "215899",
+    "rid": "10361",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-07T08:20:20.0278356+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_230",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "28",
+  "Detail.en.Title": "Pian Ra Valles",
+  "Detail.it.Title": "Pian Ra Valles -Bus Tofana",
+  "Mapping.dss": {
+    "pid": "230",
+    "rid": "3869",
+    "capacity": "4",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "31",
+    "lifttype_rid": "21",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2",
+    "capacity_per_hour": "1530"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-07T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "15:30:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-25T08:00:13.3600055+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_225",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "21",
+  "Detail.en.Title": "Piè Tofana - Duca d'Aosta",
+  "Detail.it.Title": "Piè Tofana - Duca d'Aosta",
+  "Mapping.dss": {
+    "pid": "225",
+    "rid": "3873",
+    "capacity": "4",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "20",
+    "lifttype_rid": "16",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2",
+    "capacity_per_hour": "2400",
+    "summercard_points_up": "88",
+    "summercard_points_down": "72",
+    "summercard_points_roundtrip": "160"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-05T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-04T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:30:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    },
+    {
+      "Stop": "2026-09-13T00:00:00",
+      "Type": "1",
+      "Start": "2026-06-27T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "17:00:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-04T06:00:08.9239523+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215901",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "10",
+  "Detail.en.Title": "Potor",
+  "Detail.it.Title": "Potor",
+  "Mapping.dss": {
+    "pid": "215901",
+    "rid": "10884",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-26T16:20:32.4901213+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215900",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "93",
+  "Detail.en.Title": "Raccordo Follina",
+  "Detail.it.Title": "Raccordo Follina",
+  "Mapping.dss": {
+    "pid": "215900",
+    "rid": "10522",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "57",
+    "skiresort_rid": "8"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:32.9288985+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215903",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "91",
+  "Detail.en.Title": "Raccordo Nuvolau",
+  "Detail.it.Title": "Raccordo Nuvolau",
+  "Mapping.dss": {
+    "pid": "215903",
+    "rid": "10409",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:34.9794067+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215904",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "42",
+  "Detail.en.Title": "Raccordo Piè Tofana",
+  "Detail.it.Title": "Raccordo Piè Tofana",
+  "Mapping.dss": {
+    "pid": "215904",
+    "rid": "10284",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-03T16:21:29.421094+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_4032099",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "",
+  "Detail.en.Title": "connection slope tondi slittone",
+  "Detail.it.Title": "raccordo tondi slittone",
+  "Mapping.dss": {
+    "pid": "4032099",
+    "rid": "0",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "true",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-24T10:20:21.344072+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_1673337767",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "52",
+  "Detail.en.Title": "Ra Stradéla",
+  "Detail.it.Title": "Ra Stradéla",
+  "Mapping.dss": {
+    "pid": "1673337767",
+    "rid": "0",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-07T08:20:19.7118746+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_235",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "27",
+  "Detail.en.Title": "Ra Valles/Cima Tofana",
+  "Detail.it.Title": "Ra Valles/Cima Tofana",
+  "Mapping.dss": {
+    "pid": "235",
+    "rid": "5953",
+    "capacity": "50",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "29",
+    "lifttype_rid": "1",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2",
+    "capacity_per_hour": "650",
+    "summercard_points_up": "120",
+    "summercard_points_down": "98",
+    "summercard_points_roundtrip": "218"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2026-09-27T00:00:00",
+      "Type": "1",
+      "Start": "2026-06-18T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:50:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-02T18:00:12.5096292+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215905",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "26",
+  "Detail.en.Title": "Redoncè",
+  "Detail.it.Title": "Redoncè",
+  "Mapping.dss": {
+    "pid": "215905",
+    "rid": "10258",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-17T18:20:16.67184+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215907",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "73",
+  "Detail.en.Title": "Rio Gere",
+  "Detail.it.Title": "Rio Gere",
+  "Mapping.dss": {
+    "pid": "215907",
+    "rid": "10492",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "100",
+    "skiresort_rid": "5"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-22T08:21:18.076267+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_244",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "55",
+  "Detail.en.Title": "Rio Gere - Pian de Ra Bigontina",
+  "Detail.it.Title": "Rio Gere - Pian de Ra Bigontina",
+  "Mapping.dss": {
+    "pid": "244",
+    "rid": "3876",
+    "capacity": "3",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "44",
+    "lifttype_rid": "8",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4",
+    "capacity_per_hour": "1420"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-05-02T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "15:45:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-22T10:00:23.6120172+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215908",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "",
+  "Detail.en.Title": "Rio Gere - Pian de Ra Bigontina",
+  "Detail.it.Title": "Rio Gere - Pian de Ra Bigontina",
+  "Mapping.dss": {
+    "pid": "215908",
+    "rid": "10640",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-24T00:20:32.3925114+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_247",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "57",
+  "Detail.en.Title": "Rio Gere/Son Forca",
+  "Detail.it.Title": "Rio Gere/Son Forca",
+  "Mapping.dss": {
+    "pid": "247",
+    "rid": "3870",
+    "capacity": "4",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "47",
+    "lifttype_rid": "21",
+    "skiresort_pid": "100",
+    "skiresort_rid": "5",
+    "capacity_per_hour": "1200",
+    "summercard_points_up": "136",
+    "summercard_points_down": "111",
+    "summercard_points_roundtrip": "220"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2026-09-20T00:00:00",
+      "Type": "1",
+      "Start": "2026-06-20T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:30:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-22T10:00:23.6702817+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215909",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "27",
+  "Detail.en.Title": "Roncato",
+  "Detail.it.Title": "Roncato",
+  "Mapping.dss": {
+    "pid": "215909",
+    "rid": "10321",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-03T16:21:29.471742+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_1767515762",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "22",
+  "Detail.en.Title": "Rosà",
+  "Detail.it.Title": "Prati",
+  "Mapping.dss": {
+    "pid": "1767515762",
+    "rid": "10133",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:31.6000525+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215911",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "23",
+  "Detail.en.Title": "Rosà",
+  "Detail.it.Title": "Rosà",
+  "Mapping.dss": {
+    "pid": "215911",
+    "rid": "10133",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:33.1878+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_254",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "73",
+  "Detail.en.Title": "San Marco",
+  "Detail.it.Title": "San Marco",
+  "Mapping.dss": {
+    "pid": "254",
+    "rid": "3874",
+    "capacity": "2",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "59",
+    "lifttype_rid": "7",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7",
+    "capacity_per_hour": "1200"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-25T08:00:13.5044179+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215912",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "28",
+  "Detail.en.Title": "San Zan",
+  "Detail.it.Title": "San Zan",
+  "Mapping.dss": {
+    "pid": "215912",
+    "rid": "10532",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:33.2347503+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_241",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "52",
+  "Detail.en.Title": "Sciovia Tondi di Faloria",
+  "Detail.it.Title": "Sciovia Tondi di Faloria",
+  "Mapping.dss": {
+    "pid": "241",
+    "rid": "3887",
+    "capacity": "1",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "42",
+    "lifttype_rid": "9",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4",
+    "capacity_per_hour": "900"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-05-02T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:00:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-25T10:00:33.9445425+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215913",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "12",
+  "Detail.en.Title": "Scoiattoli",
+  "Detail.it.Title": "Scoiattoli",
+  "Mapping.dss": {
+    "pid": "215913",
+    "rid": "10395",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:35.8916906+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_76378593",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "",
+  "Detail.en.Title": "Scoiattoli bassa",
+  "Detail.it.Title": "Scoiattoli bassa",
+  "Mapping.dss": {
+    "pid": "76378593",
+    "rid": "76378592",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "true",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:38.2182521+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_27039414",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "68",
+  "Detail.en.Title": "Scoiattolo",
+  "Detail.it.Title": "Scoiattolo",
+  "Mapping.dss": {
+    "pid": "27039414",
+    "rid": "0",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:37.7087684+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_245",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "56",
+  "Detail.en.Title": "Seggiovia Pian de Ra Bigontina",
+  "Detail.it.Title": "Seggiovia Pian de Ra Bigontina",
+  "Mapping.dss": {
+    "pid": "245",
+    "rid": "3868",
+    "capacity": "4",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "46",
+    "lifttype_rid": "16",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4",
+    "capacity_per_hour": "2200"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-05-02T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:00:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-05T06:00:10.8523088+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215914",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "82",
+  "Detail.en.Title": "Serpentina",
+  "Detail.it.Title": "Serpentina",
+  "Mapping.dss": {
+    "pid": "215914",
+    "rid": "10399",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-03-14T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-25T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-25T08:20:14.4016229+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215915",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "92",
+  "Detail.en.Title": "Skiweg Croda Negra",
+  "Detail.it.Title": "Skiweg Croda Negra",
+  "Mapping.dss": {
+    "pid": "215915",
+    "rid": "10559",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:33.3227777+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_793997110",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "85",
+  "Detail.en.Title": "Skyline Cortina",
+  "Detail.it.Title": "Cortina Skyline",
+  "Mapping.dss": {
+    "pid": "793997110",
+    "rid": "79399718",
+    "capacity": "10",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "77",
+    "lifttype_rid": "3",
+    "skiresort_pid": "82",
+    "skiresort_rid": "1",
+    "capacity_per_hour": "1800",
+    "summercard_points_up": "152",
+    "summercard_points_down": "124",
+    "summercard_points_roundtrip": "220"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2026-09-06T00:00:00",
+      "Type": "1",
+      "Start": "2026-06-27T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "17:00:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-19T08:00:05.4118047+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215916",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "65",
+  "Detail.en.Title": "Slittone",
+  "Detail.it.Title": "Slittone",
+  "Mapping.dss": {
+    "pid": "215916",
+    "rid": "10082",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-21T08:20:15.2563524+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215917",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "25",
+  "Detail.en.Title": "Socrepes",
+  "Detail.it.Title": "Socrepes",
+  "Mapping.dss": {
+    "pid": "215917",
+    "rid": "10864",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-03T16:21:29.5209058+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215918",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "72",
+  "Detail.en.Title": "Son Forca",
+  "Detail.it.Title": "Son Forca",
+  "Mapping.dss": {
+    "pid": "215918",
+    "rid": "10098",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "100",
+    "skiresort_rid": "5"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-04-04T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-25T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-25T06:20:25.8503121+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_40320912",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "",
+  "Detail.en.Title": "connection son forca - padeon",
+  "Detail.it.Title": "son forca - padeon",
+  "Mapping.dss": {
+    "pid": "40320912",
+    "rid": "0",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "true",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-16T16:25:18.2290457+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215895",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "35",
+  "Detail.en.Title": "Stratofana Olimpica (Schuss)",
+  "Detail.it.Title": "Olympia - Stratofana Olimpica",
+  "Mapping.dss": {
+    "pid": "215895",
+    "rid": "10678",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-03T16:21:29.3296795+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215921",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "64",
+  "Detail.en.Title": "Stratondi",
+  "Detail.it.Title": "Stratondi",
+  "Mapping.dss": {
+    "pid": "215921",
+    "rid": "10551",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-22T08:21:18.1452086+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_1681714202",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "45",
+  "Detail.en.Title": "Stries",
+  "Detail.it.Title": "Skiweg Rumerlo",
+  "Mapping.dss": {
+    "pid": "1681714202",
+    "rid": "10865",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:31.0133765+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215922",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "44",
+  "Detail.en.Title": "Stries",
+  "Detail.it.Title": "Stries",
+  "Mapping.dss": {
+    "pid": "215922",
+    "rid": "10865",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:36.9201091+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215923",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "96",
+  "Detail.en.Title": "Taiarezze",
+  "Detail.it.Title": "Taiarezze",
+  "Mapping.dss": {
+    "pid": "215923",
+    "rid": "10146",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "57",
+    "skiresort_rid": "8"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:33.4820004+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_255",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "80",
+  "Detail.en.Title": "Taiarezze/Malon",
+  "Detail.it.Title": "Taiarezze/Malon",
+  "Mapping.dss": {
+    "pid": "255",
+    "rid": "255",
+    "capacity": "4",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "61",
+    "lifttype_rid": "16",
+    "skiresort_pid": "57",
+    "skiresort_rid": "8",
+    "capacity_per_hour": "1200",
+    "summercard_points_up": "80",
+    "summercard_points_down": "65",
+    "summercard_points_roundtrip": "110"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-03-14T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-24T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:00:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    },
+    {
+      "Stop": "2026-09-13T00:00:00",
+      "Type": "1",
+      "Start": "2026-05-30T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "18:00:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-24T06:00:20.2017192+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215924",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "84",
+  "Detail.en.Title": "Tambres",
+  "Detail.it.Title": "Tambres",
+  "Mapping.dss": {
+    "pid": "215924",
+    "rid": "10124",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-03-14T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-13T12:20:54.8258463+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_1669905897",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "72",
+  "Detail.en.Title": "Tambres",
+  "Detail.it.Title": "Tambres",
+  "Mapping.dss": {
+    "pid": "1669905897",
+    "rid": "3877",
+    "capacity": "3",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "58",
+    "lifttype_rid": "8",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7",
+    "capacity_per_hour": "1800"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-03-14T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:30:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-21T08:00:09.495934+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215925",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "",
+  "Detail.en.Title": "Tambres 2",
+  "Detail.it.Title": "Tambres 2",
+  "Mapping.dss": {
+    "pid": "215925",
+    "rid": "10209",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "56",
+    "skiresort_rid": "7"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-03-14T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-06T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-13T12:20:54.9378549+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_224",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "19",
+  "Detail.en.Title": "Tofana Express",
+  "Detail.it.Title": "Tofana Express",
+  "Mapping.dss": {
+    "pid": "224",
+    "rid": "3872",
+    "capacity": "6",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "68",
+    "lifttype_rid": "17",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2",
+    "capacity_per_hour": "2200",
+    "summercard_points_up": "88",
+    "summercard_points_down": "72",
+    "summercard_points_roundtrip": "150"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2026-09-13T00:00:00",
+      "Type": "1",
+      "Start": "2026-06-20T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "17:30:00",
+          "Start": "09:00:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Sommersaison",
+        "en": "summerseason",
+        "it": "stagioneestiva"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-04T12:00:22.587705+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215927",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "38",
+  "Detail.en.Title": "Tofanina",
+  "Detail.it.Title": "Tofanina",
+  "Mapping.dss": {
+    "pid": "215927",
+    "rid": "10528",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-01T20:20:24.5966773+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215928",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "61",
+  "Detail.en.Title": "Tondi Normale",
+  "Detail.it.Title": "Tondi Normale",
+  "Mapping.dss": {
+    "pid": "215928",
+    "rid": "10250",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-05-02T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": null,
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-05T08:21:22.9693907+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215929",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "31",
+  "Detail.en.Title": "Valón",
+  "Detail.it.Title": "Valón",
+  "Mapping.dss": {
+    "pid": "215929",
+    "rid": "10765",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-03T16:21:29.5611267+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_29007331",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "50",
+  "Detail.en.Title": "Variante Pian Ra Valles",
+  "Detail.it.Title": "Variante Pian Ra Valles",
+  "Mapping.dss": {
+    "pid": "29007331",
+    "rid": "13451",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-22T10:21:07.5839441+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_1673337769",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "",
+  "Detail.en.Title": "connection Pocol Socrepes",
+  "Detail.it.Title": "collegamento Pocol Socrepes",
+  "Mapping.dss": {
+    "pid": "1673337769",
+    "rid": "0",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-11-27T12:20:31.4715945+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_1771490254",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "37",
+  "Detail.en.Title": "Vertigine Bianca",
+  "Detail.it.Title": "Labirinti",
+  "Mapping.dss": {
+    "pid": "1771490254",
+    "rid": "10413",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:31.1950359+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215930",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "33",
+  "Detail.en.Title": "Vertigine Bianca",
+  "Detail.it.Title": "Vertigine Bianca",
+  "Mapping.dss": {
+    "pid": "215930",
+    "rid": "10413",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "83",
+    "skiresort_rid": "2"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-10-09T20:23:37.4797799+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215932",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "62",
+  "Detail.en.Title": "Vitelli",
+  "Detail.it.Title": "Vitelli",
+  "Mapping.dss": {
+    "pid": "215932",
+    "rid": "10381",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-24T08:20:30.657348+00:00",
+  "SyncSourceInterface": "dssslopebase"
+},{
+  "Id": "urn:odhactivitypoi:dss:lift:1_242",
+  "IsOpen": false,
+  "Active": true,
+  "Number": "54",
+  "Detail.en.Title": "Vitelli",
+  "Detail.it.Title": "Vitelli",
+  "Mapping.dss": {
+    "pid": "242",
+    "rid": "3875",
+    "capacity": "4",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "datacenterId": "43",
+    "lifttype_rid": "16",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4",
+    "capacity_per_hour": "2200"
+  },
+  "OperationSchedule": [
+    {
+      "Stop": "2027-05-02T00:00:00",
+      "Type": "1",
+      "Start": "2026-12-05T00:00:00",
+      "OperationScheduleTime": [
+        {
+          "End": "16:10:00",
+          "Start": "08:30:00",
+          "State": 0,
+          "Friday": true,
+          "Monday": true,
+          "Sunday": true,
+          "Tuesday": true,
+          "Saturday": true,
+          "Thursday": true,
+          "Timecode": 1,
+          "Thuresday": true,
+          "Wednesday": true
+        }
+      ],
+      "OperationscheduleName": {
+        "de": "Wintersaison",
+        "en": "winterseason",
+        "it": "stagioneinvernale"
+      }
+    }
+  ],
+  "_Meta.LastUpdate": "2026-12-25T10:00:33.9960971+00:00",
+  "SyncSourceInterface": "dssliftbase"
+},{
+  "Id": "urn:odhactivitypoi:dss:slope:1_215931",
+  "IsOpen": true,
+  "Active": true,
+  "Number": "62",
+  "Detail.en.Title": "Vitelli Bassa",
+  "Detail.it.Title": "Vitelli Bassa",
+  "Mapping.dss": {
+    "pid": "215931",
+    "rid": "10743",
+    "regionId": "1",
+    "skiarea_rid": "1",
+    "onlyForExport": "false",
+    "skiresort_pid": "99",
+    "skiresort_rid": "4"
+  },
+  "OperationSchedule": [],
+  "_Meta.LastUpdate": "2026-12-24T08:20:30.5959162+00:00",
+  "SyncSourceInterface": "dssslopebase"
+}]}

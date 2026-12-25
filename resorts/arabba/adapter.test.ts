@@ -4,15 +4,23 @@ import { loadFixtures } from '../../scripts/lib/fixtures.ts';
 import { loadResortConfig } from '../../scripts/lib/resorts.ts';
 
 const config = loadResortConfig('arabba');
-const items = adapter.parse(loadFixtures('arabba'), config);
+const all = adapter.parse(loadFixtures('arabba'), config);
 
 describe('arabba adapter', () => {
   it("parses Arabba's and the Marmolada's lifts from the all-valleys lift page", () => {
+    const items = all.filter((i) => i.kind === 'lift');
     expect(items).toHaveLength(22);
-    expect(items.every((i) => i.kind === 'lift')).toBe(true);
     expect(items.filter((i) => i.sector === 'Arabba').map((i) => i.status).filter((s) => s === 'open')).toHaveLength(14);
     expect(items.filter((i) => i.sector === 'Marmolada').every((i) => i.status === 'closed')).toBe(true);
     expect(items[0]).toMatchObject({ source_name: 'Porta Vescovo', status: 'open', raw_status: 'no. 1; icon-check text-success' });
+  });
+
+  it('takes only the slopes from Open Data Hub, without numbers that would match other valleys\' pistes', () => {
+    const runs = all.filter((i) => i.kind === 'run');
+    expect(runs).toHaveLength(38);
+    expect(runs.filter((i) => i.status === 'open')).toHaveLength(31);
+    expect(runs.find((i) => i.source_name === 'Burz')).toMatchObject({ status: 'closed', sector: 'Arabba' });
+    expect(runs.filter((i) => i.source_id).map((i) => i.source_id)).toEqual(['26 Rientro (Arabba)', '38 Rientro (Arabba)']);
   });
 
   it('throws when the page or a sector is missing', () => {
