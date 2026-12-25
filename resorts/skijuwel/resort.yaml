@@ -1,0 +1,19 @@
+id: skijuwel
+name: Ski Juwel Alpbachtal Wildschönau
+country: AT
+timezone: Europe/Vienna
+website: https://www.skijuwel.com
+bbox: [11.85, 47.34, 12.13, 47.46]
+center: [12.0, 47.4]
+zoom: 11.5
+ski_areas:
+  - relation/14300493 # Alpbach (Wiedersberger Horn) and Auffach (Schatzberg)
+  - way/642535055 # Reith im Alpbachtal (Reither Kogel)
+  - way/642536248 # Niederau (Markbachjoch)
+  - relation/14300495 # Oberau
+  - relation/14300494 # Oberau-Roggenboden (Riedmann lifts)
+status_sources:
+  - key: status
+    name: Ski Juwel – Lifts & pistes
+    url: https://www.skijuwel.com/en/winter/lifts-and-pistes
+matching_last_verified: 2026-12-25

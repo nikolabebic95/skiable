@@ -1,0 +1,43 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_hochkoenig or source_name>". Values: OpenStreetMap hochkoenigs (npm run find -- hochkoenig <text>).
+# hochkoenigs claimed by overrhochkoeniges are never handed out automatically, so an overrhochkoenige lists every hochkoenig of its item.
+# Verified against OpenSkiData 2026-12-25, by name, number, length, drop and which lift a run starts or ends at.
+match:
+  # The status page writes "...bahn" for lifts OpenStreetMap names without it.
+  lift:Schönangerbahn: [way/30783677]
+  lift:Abergalmbahn: [way/30783679]
+  lift:Schwarzeckalmbahn: [way/30783674]
+  lift:Hochmaisbahn: [way/144064175]
+  lift:Dacheggbahn: [way/30783688]
+  lift:Zachhofalmbahn: [way/30783686]
+  lift:Bürglalmbahn: [way/124904830]
+  lift:Karbachalmbahn: [way/31990725]
+  lift:Fellersbachbahn: [way/31990674]
+  # Two runs down from Schneeberg with the same name, told apart by their number (1 easy, 2 intermediate).
+  run:1 Schneebergabfahrt: [way/144068778, way/144068781, way/144068776, way/72921928, way/100703763, way/1283858390, way/144068780, way/72921930, way/144068762, way/144068765, way/133534781, way/133534798]
+  run:2 Schneebergabfahrt: [way/32015974, way/72921949, way/100703765, way/133534794]
+  # way/706161053 is named "Familienabfahrt Aberg" but has no number.
+  run:10: [way/30833288, way/706161050, way/549232335, way/30833083, way/726782236, way/833354423, way/833356242, way/634231825, way/706161051, way/449362412, way/455036722, way/706161053]
+  # way/32019053 is where 29 and 30 run together; it carries both names but only number 30.
+  run:29: [way/100703766, way/32016313, way/199398082, way/32019053]
+  run:30: [way/100703771, way/32019053]
+  run:23 Karliftabfahrt oberer Teil: [way/30833421]
+  run:Übungslift Hintermoos: [way/30802288, way/30802294]
+  run:Liebenauabfahrten: [way/199398077, way/199398079, way/199398084]
+  run:Abfahrt Zachhof-Babylift: [way/449528447, way/32003256]
+  # "Skiweg Zachhof Babylift": 494 m with a 42 m drop. The page gives Dorf 580 m and 45 m, Zufahrt 1200 m and 135 m.
+  run:Skiweg Zachhof-Babylift-Dorf: [way/199398073]
+  # "Übungswiese Mahdlift", at the Arthurhaus; both are 200 m long.
+  run:Übungswiese Arturhaus - Hochkeil: [way/449366961]
+  # "Skiweg ins Zentrum", from the Karbachalm valley station to the centre of Mühlbach.
+  run:Skiweg Mühlbach: [way/642546121]
+ignore:
+  lift:Übungslift Hinterreit: 80 m baby lift, not in OpenStreetMap
+  lift:Zauberteppich Zachhof Babylift: magic carpet, not in OpenStreetMap
+  # OpenStreetMap's "Skiweg Wastlhöhe" ways carry number 14a. With "Skiweg Bürglalm" they make one 4.8 km track, the
+  # length the page gives for 14a, so they show the status of 14a.
+  run:Skiweg Wastlhöhe: which 800 m of the ski track are meant can't be told; the ways of that name are part of 14a
+  run:Skiweg Zachhof-Babylift-Zufahrt: 1200 m track, no such way in OpenStreetMap
+  run:14b: no way with this number or name in OpenStreetMap
+  run:Umfahrung Zachhofalm Steilhang: no way with this name in OpenStreetMap
+  run:1 Karbachalmabfahrt: no way with this name in OpenStreetMap, where every easy 1 near the Karbachalm is named Schneebergabfahrt
