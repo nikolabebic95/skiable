@@ -78,6 +78,9 @@ export interface StatusAdapter {
   parse(raw: RawResponses, config: ResortConfig): SourceItem[];
   /** Resort-wide operating hours the source publishes (pure, like parse); fetch-status picks today's. */
   hours?(raw: RawResponses, config: ResortConfig): HoursPeriod[];
+  /** When the source says it was last updated (pure, like parse). The status is as old as that, however recently it was
+   *  fetched, so a source that is stuck shows its real age in the app. */
+  updatedAt?(raw: RawResponses, config: ResortConfig): Date;
 }
 
 export interface ResortConfig {

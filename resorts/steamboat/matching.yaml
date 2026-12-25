@@ -1,0 +1,18 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+match:
+  # One line on the map carries both names where they run together
+  "run:Short Cut": [way/144866027]
+  "run:Giggle Gulch": [way/252080849]
+  # Lifts
+  "lift:Wild Blue Gondola Lower": [way/1519954196]
+  "lift:Wild Blue Gondola Upper": [way/1208385225]
+  "lift:Buckaroo Carpet": [way/144863541]
+
+ignore:
+  # Unclear which one it is
+  "lift:Bonanza": "the map has one unnamed carpet at Greenhorn Ranch, which could be this one or Easy Rider"
+  "lift:Easy Rider": "the map has one unnamed carpet at Greenhorn Ranch, which could be this one or Bonanza"
+  # Nothing on the map with that name
+  "run:Bashor": "not in OpenStreetMap"
+  "run:Crowtrack": "not in OpenStreetMap"
+  "run:Kit": "not in OpenStreetMap"

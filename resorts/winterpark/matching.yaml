@@ -1,0 +1,48 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+# Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
+match:
+  # Village Way from the top down: six stretches in the feed, three on the map
+  "run:Village Way - Bowl": [way/216511176] # the only blue one
+  "run:Village Way - Switchyard": [way/1344657381, way/107391903, way/1344657380]
+  "run:Village Way - Switchyard to Mountain Road": [way/1344657381, way/107391903, way/1344657380]
+  "run:Village Way - Mountain Road": [way/1587015966, way/1587015967, way/107391923, way/1581319883, way/442937148]
+  "run:Village Way - Tunnel to Parkway": [way/1587015966, way/1587015967, way/107391923, way/1581319883, way/442937148]
+  "run:Village Way - Parkway Bypass": [way/1587015966, way/1587015967, way/107391923, way/1581319883, way/442937148]
+  # Green above blue, as in the feed
+  "run:March Hare Upper": [way/107391968]
+  "run:March Hare": [way/442937146]
+  "run:Wild Spur Trail Upper": [way/377599487]
+  "run:Wild Spur Trail Lower": [way/377599489]
+  # Named a little differently on the map
+  "run:Parkway": [way/377599453] # Upper Parkway; Lower Parkway is another run in the feed
+  "run:Corridor Mary Jane to Winter Park": [way/778411770]
+  "run:Baldys Chute": [way/1454809841]
+  "run:Jeffs Chute": [way/1454809842]
+  "run:100s": [way/1046554059]
+  # Terrain parks, which are not matched by name
+  "run:Ambush": [way/377599458]
+  "run:Ashcat": [way/377599444]
+  "run:Rail Yard®, including Halfpipe": [way/377599445, way/1046955357]
+  "run:Re-railer": [way/1046955356]
+  # Lifts
+  "lift:Gondola": [way/31145982]
+  "lift:Cabriolet": [way/72608831]
+
+ignore:
+  # Part of another item
+  "run:Turnpike - Parkway Bypass": "not drawn separately; Turnpike is another run in the feed"
+  "run:Roundhouse Upper": "not drawn separately; Roundhouse is another run in the feed"
+  "run:Roundhouse Face": "not drawn separately; Roundhouse is another run in the feed"
+  "run:Lower Railyard": "not drawn separately; Rail Yard is another run in the feed"
+  "lift:Wild Spur Express Mid-Way Station": "a station of Wild Spur Express, which the feed lists too"
+  # Nothing on the map with that name
+  "run:Sorensen Park": "not in OpenStreetMap"
+  "run:Bouncer": "not in OpenStreetMap"
+  "run:Gangway": "not in OpenStreetMap"
+  "run:Starter Park": "not in OpenStreetMap"
+  "run:Freeriders": "not in OpenStreetMap"
+  "run:Iron Horse Trail": "not in OpenStreetMap"
+  "run:Pony Express Trail": "not in OpenStreetMap"
+  "run:Jelly Roll": "not in OpenStreetMap"
+  "run:Jelly Roll Glades": "not in OpenStreetMap"
+  "lift:Cirque Sled": "not in OpenStreetMap"
