@@ -15,6 +15,7 @@ interface Item {
 }
 interface Trail extends Item {
   Difficulty?: string;
+  Touring?: string;
   Nordic?: string;
 }
 interface Lift extends Item {
@@ -53,7 +54,6 @@ const STATES: Record<string, Reading> = {
   weather_hold: { status: 'closed', basis: 'on hold because of the weather' },
   wind_closure: { status: 'closed', basis: 'closed because of wind' },
   delayed: { status: 'closed', basis: 'opening delayed' },
-  pending_mitigation: { status: 'closed', basis: 'closed until avalanche control is done' },
   closed_race_in_progress: { status: 'closed', basis: 'closed for a race or event' },
   open_ski_school_only: SCHOOL_ONLY,
   open_ski_ride_school_only: SCHOOL_ONLY,
@@ -61,7 +61,6 @@ const STATES: Record<string, Reading> = {
   anticipated_weather_impact: { status: 'unknown', basis: 'may not open because of the weather' },
 };
 
-// Not the Touring flag: that's on ordinary runs where walking up is allowed (Crystal's Quicksilver).
 const NOT_A_RUN = /snowshoe|uphill/i;
 const CARPET = /carpet/i;
 
@@ -120,7 +119,7 @@ export function mtnPowderAdapter(options: MtnPowderOptions = {}) {
 
       const trails = feed.MountainAreas.filter((a) => !skipAreas?.test(a.Name))
         .flatMap((a) => (a.Trails ?? []).map((t) => ({ ...t, Name: clean(t.Name), area: clean(a.Name) })))
-        .filter((t) => t.Nordic !== 'Yes' && !NOT_A_RUN.test(t.Difficulty ?? ''));
+        .filter((t) => t.Touring !== 'Yes' && t.Nordic !== 'Yes' && !NOT_A_RUN.test(t.Difficulty ?? ''));
       // Different runs can share a name; the area tells them apart.
       const areasOf = new Map<string, Set<string>>();
       for (const t of trails) areasOf.set(t.Name, (areasOf.get(t.Name) ?? new Set()).add(t.area));
