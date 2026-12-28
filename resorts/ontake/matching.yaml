@@ -1,0 +1,22 @@
+# Checked with the numbers on the official course map. No course has its name in OpenStreetMap.
+match:
+  "lift:A": [way/305239066] # カラマツペア
+  "lift:B": [way/305237662] # 第5クワッド
+  "lift:C": [way/305237661] # 第7クワッド
+  "run:3": [way/453548863, way/453548866] # エキスパート
+  "run:4": [way/453548862, way/453548865, way/453548861] # セントラル
+  "run:5": [way/112764839] # パノラマA
+  "run:6": [way/112764626] # パノラマB
+  "run:7": [way/112765268] # パノラマC
+  "run:8": [way/453548868] # カラマツアベニュー
+  "run:9": [way/1140794233] # 4B
+  "run:10": [way/453548867] # ファミリー
+ignore:
+  "run:1": "the map has one line for this and パラダイス, and they can differ" # 三笠ウィング
+  "run:2": "the map has one line for this and 三笠ウィング, and they can differ" # パラダイス
+  "run:11": "only part of a longer line in OpenStreetMap that also follows the other パノラマ courses" # パノラマD
+  "run:12": "not in OpenStreetMap" # ハードウッズ
+  "run:13": "not in OpenStreetMap" # ミドルウッズ
+  "run:14": "not in OpenStreetMap" # ライトウッズ
+  "run:15": "OpenStreetMap has three lines here, and it's unclear which are the two courses" # チャンピオン沢
+  "run:16": "OpenStreetMap has three lines here, and it's unclear which are the two courses" # チャンピオン尾根

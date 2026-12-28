@@ -1,0 +1,16 @@
+id: ozeiwakura
+name: Oze Iwakura
+country: JP
+timezone: Asia/Tokyo
+website: https://www.oze-iwakura.co.jp/ski/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [139.191, 36.810, 139.225, 36.834]
+center: [139.208, 36.822]
+zoom: 14
+ski_areas:
+  - way/911279403 # ホワイトワールド尾瀬岩鞍
+status_sources:
+  - key: official
+    name: Oze Iwakura lift and course status
+    url: https://www.oze-iwakura.co.jp/ski/slopeguide/today/
+matching_last_verified: 2026-12-28
