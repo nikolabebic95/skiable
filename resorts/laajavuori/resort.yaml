@@ -1,0 +1,17 @@
+id: laajavuori
+name: Laajavuori
+country: FI
+timezone: Europe/Helsinki
+website: https://laajis.fi
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [25.670, 62.253, 25.700, 62.262]
+center: [25.685, 62.257]
+zoom: 14
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - skimap.org/14299
+status_sources:
+  - key: official
+    name: Laajis slopes and lifts
+    url: https://laajis.fi/rinneinfo/
+matching_last_verified: 2026-12-28

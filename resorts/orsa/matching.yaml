@@ -1,0 +1,13 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24.
+match:
+  "lift:Mellan ankarlift": [way/103455970]
+  "lift:Mellan knapplift": [way/103455944]
+  "lift:Skidskoleliften": [way/103455947] # "Skidskolan" on the map
+  "lift:Skidbandet": [way/1572031343] # the only magic carpet, without a name
+  "run:Snowpark": [way/1572031351, way/1572031357]
+  # By name this would also take the off-piste areas and Ravinen
+  "run:Biffen - Offpist": [way/1572031339, way/1572031352]
+
+ignore:
+  "lift:Skidkarusellen": "a ski carousel, not in OpenStreetMap"
+  "run:Slingan": "new course this winter; it stands where OpenStreetMap has 13 Norrskenet, which may be the old one"

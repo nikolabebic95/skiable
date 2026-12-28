@@ -1,0 +1,21 @@
+# Matched by position and number on the piste map on eboshi.co.jp (OpenSkiData 2026-12-24). The first Ishiko and
+# Dynamic lifts (way/481830387, way/481830382) are gone from the resort's map: no status.
+match:
+  "lift:ゴンドラ": [way/481830385] # Gondola
+  "lift:クワッドリフト": [way/481830381] # Quad
+  "lift:石子リフト": [way/481830386] # Ishiko
+  "lift:かもしかリフト": [way/481830388] # Kamoshika
+  "lift:ダイナミックリフト": [way/481830383] # Dynamic
+  "lift:ジャンボリフト": [way/481830384] # Jumbo
+  "run:ダイナミックコース": [way/481830380, way/481830379] # Dynamic
+  "run:ダイナミックコース1-2": [way/481830356]
+  "run:ダイナミックコース1-3": [way/481830371]
+  "run:チャレンジコース": [way/481830370] # Challenge
+  "run:かもしかコース": [way/481830360] # Kamoshika
+  "run:石子ゲレンデ": [way/481830355] # Ishiko
+  "run:マイペースコース": [way/481830376, way/481830377] # My Pace
+  "run:パノラマコース": [way/481830375] # Panorama
+  "run:ジャンボコース": [way/481830364] # Jumbo
+  "run:ファミリーゲレンデ": [way/481830373] # Family
+  "run:高原ゲレンデ": [way/481830358] # Kogen
+  "run:ネイチャーゾーン": [way/481830365] # Nature Zone
