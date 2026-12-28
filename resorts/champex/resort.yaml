@@ -1,0 +1,16 @@
+id: champex
+name: Champex
+country: CH
+timezone: Europe/Zurich
+website: https://www.saint-bernard.ch/
+bbox: [7.07, 46.017, 7.123, 46.036]
+center: [7.097, 46.027]
+zoom: 12.5
+ski_areas:
+  - way/1449656646
+status_sources:
+  - key: infosnow
+    name: Infosnow (Pays du Saint-Bernard)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&pid=83&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

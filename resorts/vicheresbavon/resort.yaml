@@ -1,0 +1,17 @@
+id: vicheresbavon
+name: Vichères-Bavon
+country: CH
+timezone: Europe/Zurich
+website: https://www.saint-bernard.ch/
+bbox: [7.139, 45.953, 7.216, 46.003]
+center: [7.178, 45.978]
+zoom: 12
+ski_areas:
+  - way/1226395364
+  - way/1227291083
+status_sources:
+  - key: infosnow
+    name: Infosnow (Pays du Saint-Bernard)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&pid=83&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28
