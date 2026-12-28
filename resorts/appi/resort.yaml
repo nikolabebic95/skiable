@@ -1,0 +1,16 @@
+id: appi
+name: Appi Kogen
+country: JP
+timezone: Asia/Tokyo
+website: https://www.appi.co.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.937, 39.970, 140.990, 40.005]
+center: [140.963, 39.987]
+zoom: 13
+ski_areas:
+  - way/1087368359
+status_sources:
+  - key: official
+    name: Appi Kogen course and lift status
+    url: https://www.appi.co.jp/snow-mountain-resort/info/
+matching_last_verified: 2026-12-28

@@ -1,0 +1,54 @@
+# Checked by name against the lines on the map (OpenSkiData 2026-12-24). Most slopes have no name there; those are matched
+# only to the lines right beside the lift that the slope is named after or belongs to.
+match:
+  "lift:1": [way/309920452] # 蔵王ロープウェイ山麓線
+  "lift:2": [way/309920444] # 蔵王ロープウェイ山頂線
+  "lift:3": [way/192598429] # 蔵王中央ロープウェイ
+  "lift:4": [way/192598428] # スカイケーブル
+  "lift:5": [way/309920431] # 温泉第1ペア
+  "lift:6": [way/309920430] # 温泉第2クワット
+  "lift:7": [way/309920429] # 温泉第3パラレルAB
+  "lift:8": [way/27086489, way/27086492] # 竜山ペア
+  "lift:12": [way/309920438] # 中央第2ペアAB
+  "lift:14": [way/309920437] # 中央第1ペアAB
+  "lift:16": [way/309920439] # 片貝トリプル
+  "lift:17": [way/309920443] # 蔵王パラダイスペアA・B
+  "lift:20": [way/309920441] # 菖蒲沼第2ペア
+  "lift:22": [way/309920445] # ユートピア第2ペア
+  "lift:27": [way/309920459] # アストリア第2ペア
+  "lift:28": [way/309920460] # アストリア第3ペア
+  "lift:29": [way/309920433] # サンライズペア
+  "lift:30": [way/309920435] # 中森第2ペア
+  "lift:31": [way/309920434] # 中森第1トリプル
+  "lift:32": [way/309920436] # 蔵王国体ペア
+  "lift:33": [way/309920440] # 見返りペア
+  "lift:35": [way/310636838] # ダイヤモンド第2ペア
+  "lift:37": [way/309920432] # 温泉第4クワット
+  "lift:38": [way/309920450] # 大森クワトロ
+  "lift:39": [way/309920447] # 黒姫第1クワトロ
+  "run:横倉ゲレンデ": [way/888270062, way/888270063, way/888270064, way/888270065]
+  "run:大森ゲレンデ": [way/488304998, way/488305008]
+  "run:大森ジャイアントコース": [way/488305001]
+  "run:高鳥コース": [way/488304961]
+  "run:上の台ゲレンデ": [way/1243422780]
+  "run:ハーネンカムCコース": [way/488304968]
+  "run:竜山ゲレンデ": [way/27089380, way/27089384, way/888270030, way/888270032]
+  "run:サンライズゲレンデ": [way/488304974, way/488304975, way/488304977]
+  "run:中森ゲレンデ": [way/888270036, way/888270037, way/888270038]
+  "run:ユートピアゲレンデ": [way/888270056, way/888270057, way/888270058]
+  "run:黒姫スーパージャイアントコース": [way/488305010, way/488305011]
+  "run:黒姫コネクションコース": [way/488305004]
+  "run:中央ゲレンデ": [way/888270045, way/888270046, way/888270047, way/888270048, way/888270049, way/888270050, way/888270051]
+  "run:ダイヤモンドバレーゲレンデ": [way/482960371, way/888270041, way/888270043, way/888270044]
+  "run:パラダイス迂回コース": [way/488304990]
+  "run:連絡コース": [way/488304989]
+  "run:菖蒲沼ゲレンデ": [way/482963815, way/888270055]
+  "run:大平コース": [way/488304978, way/488304979]
+ignore:
+  "lift:23": "the map has a first and a second Yokokura pair lift, and the source only one" # 横倉ペア
+  "run:ハーネンカムA・Bコース": "can't tell which line on the map it is"
+  "run:百万人ゲレンデ": "can't tell which line on the map it is"
+  "run:黒姫ゲレンデ": "can't tell which line on the map it is"
+  "run:パラダイスゲレンデ": "not on the map"
+  "run:ザンゲ坂コース": "the map has both names on two lines, and the courses can differ"
+  "run:樹氷原コース": "the map has both names on two lines, and the courses can differ"
