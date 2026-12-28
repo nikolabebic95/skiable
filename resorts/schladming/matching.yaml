@@ -1,0 +1,162 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place or would get wrong.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- schladming <text>).
+# Checked 2026-12-25.
+# Every mountain numbers its runs from 1, so the ids are "<area>: <name>" and nearly everything is matched here.
+match:
+  "run:fageralm: 1 Forstau, Talabfahrt": [way/450682444, way/196680350]
+  "run:fageralm: 1a Talabfahrt, Skiweg": [way/470069228]
+  "run:fageralm: 2 Jägerlift-Abfahrt": [way/196680331, way/196680330]
+  "run:fageralm: 2a Jägerlift-Skiweg": [way/196680329]
+  "run:fageralm: 3 Vorderfager I": [way/196680343]
+  "run:fageralm: 3a Vorderfager II": [way/48055992]
+  "run:fageralm: 4 Mitterfager": [way/196680333]
+  "run:fageralm: 5 Hinterfager": [way/48055900]
+  "run:fageralm: 6 Hüttenabfahrt": [way/196680327]
+  "run:fageralm: 7 permanente Rennstrecke": [way/54035116]
+  "lift:fageralm: Fageralmbahn (Fageralm)": [way/1311583819]
+  "lift:fageralm: Übungslift": [way/464531212]
+  "run:galsterberg: Talabfahrt (medium)": [way/128293194]
+  "run:galsterberg: Talabfahrt (easy)": [relation/6009479, way/400303484, way/400303486, way/400303456, way/407293467, way/407300036, way/407300040, way/400303455, way/400303470, way/407293458, way/984861016]
+  "run:galsterberg: Talabfahrt Mauthang": [way/407300039]
+  "run:galsterberg: Vorderkar": [way/93194539, way/93194537, way/400303476, way/93194535]
+  "run:galsterberg: FIS-Vorderkar-Abfahrt": [way/400303473]
+  "run:galsterberg: Häuslrücken": [way/400303480]
+  "run:galsterberg: Maresihang": [way/400303479]
+  "run:galsterberg: Tellerlift": [way/400303481]
+  "run:galsterberg: Trainingspiste": [way/400303463]
+  "lift:galsterberg: Gondel EUB Galsterbergalm": [way/31660796]
+  "lift:galsterberg: Gipfelbahn Vorderkar": [way/31660798]
+  "lift:galsterberg: Tellerlift": [way/207793908]
+  "run:hauser-kaibling: FIS-Abfahrt": [way/32654790]
+  "run:hauser-kaibling: FIS-Talabfahrt": [way/1474119121, way/449605637, way/32654782]
+  "run:hauser-kaibling: Skiweg Markt Haus": [way/1350751251, way/198970325, way/198970326]
+  "run:hauser-kaibling: Ennslingalm-Abfahrt": [way/32654807]
+  "run:hauser-kaibling: Prenner-Talabfahrt": [way/449607530, way/32654784]
+  "run:hauser-kaibling: Skiweg Ennsling": [way/1355829640]
+  "run:hauser-kaibling: Höfi-Abfahrt (medium)": [way/32654801]
+  "run:hauser-kaibling: Höfi-Abfahrt (easy)": [way/32654800]
+  "run:hauser-kaibling: Skiweg Höfi-Express": [way/32654788]
+  "run:hauser-kaibling: Skiweg Seilbahn": [way/147993039]
+  "run:hauser-kaibling: Skiweg Prenner-Talabfahrt": [way/198970322, way/1043464590, way/1023628373]
+  "run:hauser-kaibling: Weltcup-Abfahrt (medium)": [way/147993043]
+  "run:hauser-kaibling: Weltcup-Abfahrt (easy)": [way/32654808, way/147993067]
+  "run:hauser-kaibling: Die Schönste (easy)": [way/389288018, way/198963056, way/1126490391, way/1126524403]
+  "run:hauser-kaibling: Die Schönste (hard)": [way/147948709, way/1591321116]
+  "run:hauser-kaibling: Skiweg Kaiblingalm": [way/32654796, way/1591332778]
+  "run:hauser-kaibling: Panorama-Abfahrt": [way/32654797]
+  "run:hauser-kaibling: Kaiblingalm-Abfahrt": [way/32654814, way/1126524409, way/147948712]
+  "run:hauser-kaibling: Osthang": [way/198970296]
+  "lift:hauser-kaibling: 8-Seater-Gondola Hauser Kaibling": [way/32654778]
+  "lift:hauser-kaibling: Tauern-Seilbahn": [way/41773492]
+  "lift:hauser-kaibling: Senderbahn Hauser Kaibling": [way/32654817]
+  "lift:hauser-kaibling: Wollis button lift": [way/1011496110]
+  "lift:hauser-kaibling: Übungslift": [way/256436184]
+  "lift:hauser-kaibling: Gipfelbahn": [way/32654798]
+  "run:hochwurzen: 31 FIS-Abfahrt": [way/82261474, way/91414568]
+  "run:hochwurzen: 32 Sepp Walcher-Abfahrt": [way/385256122, way/385256121]
+  "run:hochwurzen: 33 Ostabfahrt": [way/91414482]
+  "run:hochwurzen: 34 Verbindungsabfahrt": [way/1330124353, way/91414498, way/147250728]
+  "run:hochwurzen: 35 Mittelabfahrt": [way/450680025, way/450680024]
+  "run:hochwurzen: 36 Primpsabfahrt": [way/91414545]
+  "run:hochwurzen: 37 Rohrmooser-Plateau": [way/1442980230, way/91486803, way/1442980231, way/91486808, way/1330124352, way/91486809, way/847406908, way/323759070]
+  "run:hochwurzen: 37 Abfahrt bis Schladming": [way/847406905]
+  "run:hochwurzen: 38 Golden Line": [way/204981038, way/386960939, way/91486806]
+  "run:hochwurzen: 40 Abfahrt Pichl": [way/144844041, way/1111089141, way/577860772, way/577860771, way/1111089140, way/569745430, way/569745429]
+  "run:hochwurzen: 41 Obertalabfahrt": [way/385256123, way/92335799]
+  "run:hochwurzen: 42 Rohrmooser Weide": [way/92335801]
+  "lift:hochwurzen: Hochwurzen I": [way/51566461]
+  "lift:hochwurzen: Hochwurzen II": [way/51510455]
+  "run:planai: 1 WM Herrenstrecke oben": [way/32679079, way/1006302007, way/32679053, way/32679054, way/1469740350, way/1586879898, way/386942983]
+  "run:planai: 1 WM Herrenstrecke unten": [way/32679057]
+  "run:planai: WM Startstrecke": [way/32679052]
+  "run:planai: 2 WM Damenstrecke oben": [way/996236731]
+  "run:planai: 2 WM Damenstrecke mitte": [way/1586879899, way/450680028, way/450680027, way/198970327]
+  "run:planai: 2 WM Damenstrecke unten": [way/134583833, way/680880337, way/1005087215]
+  "run:planai: 3 Streicherabfahrt": [way/996236730, way/450680026]
+  "run:planai: 3a Wieslechnerwiese": [way/198970313, way/198970324, way/198970311]
+  "run:planai: 4 Kraiterabfahrt": [way/32679092]
+  "run:planai: 5 Lärchkogelabfahrt": [way/1586879897, way/32679088, way/663945279]
+  "run:planai: 6 Jagerabfahrt": [way/450680031, way/32679096, way/577593462, way/577593459]
+  "run:planai: 6a Skiweg zur Jagerabfahrt": [way/198970328, way/198970329, way/1583795215]
+  "run:planai: 7 Märchenwieseabfahrt": [way/386942984, way/1583795210, way/450504640, way/1583795211]
+  "run:planai: 7a Rittiserhang": [way/1006302005, way/152131431, way/1583795209]
+  "run:planai: 8 Weitmoosabfahrt": [way/50344586, way/32679038, way/386959078, way/32679104]
+  "run:planai: 8a Weitmoosmittelabfahrt": [way/1584467984, way/32679045, way/32679042, way/1006302004, way/1584467983, way/32679043]
+  "run:planai: 8b Lärchkogel Südabfahrt": [way/1583795208, way/142430639]
+  "run:planai: 9 Burgstallalmabfahrt": [way/450504637, way/1005181220, way/32679063]
+  "run:planai: 9a Burgstallalm Ostabfahrt": [way/32679066]
+  "run:planai: 10 Mitterhausabfahrt": [way/450504638, way/198963074, way/674133293, way/450504639]
+  "run:planai: 11 Sonneckabfahrt": [way/577598210, way/1390978735, relation/15090308]
+  "run:planai: 12 Skiroute Burgstallalm": [way/32679075, way/287922079, way/847325350]
+  "run:planai: 13 Skiroute Mitterhaus": [way/450504641]
+  "lift:planai: Planai West": [way/32679097, way/326893907]
+  "lift:planai: Mitterhausalm I": [way/1381047520]
+  "run:ramsau: Rittisberg Märchenabfahrt": [way/316499862, way/1021664245, way/1479434113, way/1021664853, way/385815907, way/194525974, way/1183896341, way/319291101, way/1021664247, way/1021664249, way/1021666294, way/1021666295]
+  "run:ramsau: Rittisberg Nordabfahrt (2)": [way/38482188]
+  "run:ramsau: Rittislift (4)": [way/1021664248, way/320297321, way/266819688]
+  "run:ramsau: Drachenlift 1": [way/95788081]
+  "run:ramsau: Drachenlift 2": [way/668544170]
+  "run:ramsau: Kalilift": [way/681152882]
+  "run:ramsau: Zauberlift": [way/54932157]
+  "run:ramsau: Bergkristall.-Lift": [way/668544168]
+  "run:ramsau: Schneemandl-Lift": [way/668544166]
+  "lift:ramsau: 10er Gondelbahn Rittisberg": [way/35552713]
+  "lift:ramsau: Bergkristall-Lift": [way/463150876]
+  "run:reiteralm: Gasselhöhe Abfahrt, Weltcupstrecke": [way/266850748, way/450683811, way/197541414]
+  "run:reiteralm: 1a Gleiming-Talabfahrt": [way/197541351, way/48041405]
+  "run:reiteralm: 2 Reiteralm-Abfahrt": [way/197541390]
+  "run:reiteralm: 2 Hahn'l Steilhang": [way/48003103]
+  "run:reiteralm: 2a Pichl Talabfahrt": [way/455044788, way/456994205, way/197541389]
+  "run:reiteralm: 3 Muldenlift-Abfahrt": [way/48000172, way/198963076]
+  "run:reiteralm: 3a Gasselhöhe Steilhang": [way/48003081]
+  "run:reiteralm: 4 Finale Grande über Schnepfen": [way/48041431]
+  "run:reiteralm: 4 Finale Grande - Talabfahrt": [way/48041441]
+  "run:reiteralm: 4 Skiweg Finale Grande": [way/197541394]
+  "run:reiteralm: 4 Finale Grande Steilhang": [way/91605282]
+  "run:reiteralm: 5 Holzer Abfahrt": [way/206998797, way/197541355, way/206998798]
+  "run:reiteralm: 6 Schober Abfahrt": [way/196755672, way/24271038]
+  "run:reiteralm: 7 Haseckpiste": [way/197541352]
+  "run:reiteralm: 8 Übungsgelände": [way/91254457, way/91254459]
+  "run:reiteralm: 9 Kinderland": [way/196987620]
+  "run:reiteralm: 24a Rauner Skiweg": [way/197541396]
+  "run:reiteralm: 25 Preunegg Abfahrt": [way/94172472]
+  "run:reiteralm: 25a Skiweg Bänklinger zu Preunegg Jet Talstation": [way/456994214]
+  "run:reiteralm: S Skiweg Reiteralmabfahrt zur Weltcupstrecke Gasselhöhe": [way/456994229]
+  "run:reiteralm: S Skiweg Holzerabfahrt zu Seppn Jet": [way/197541395]
+  "run:reiteralm: S Skiweg zum Preunegg Jet ab Pichl Talabfahrt": [way/456994230]
+  "lift:reiteralm: Preunegg Jet, 8er Gondelbahn": [way/90590135]
+  "lift:reiteralm: Silver Jet, 8er Seilbahn (Reiteralm)": [way/37600517]
+  "lift:reiteralm: Gasselhöhebahn II, 6er SB mit Bubbles (Reiteralm)": [way/37600588]
+  "lift:reiteralm: Sepp'n Jet, 4er SB mit Bubbles (Reiteralm)": [way/38537151]
+  "lift:reiteralm: DSL Reiteralm I (Reiteralm)": [way/38537124]
+  "lift:reiteralm: Übungslift Reiteralm": [way/91254456]
+  "lift:reiteralm: Übungswiese": [way/196987618]
+
+ignore:
+  "run:fageralm: 8 Übungsgelände": "not in OpenStreetMap"
+  "run:fageralm: Boardercross": "not a run"
+  "run:fageralm: Luna Loop": "unclear which of OpenStreetMap's children's runs it is"
+  "run:fageralm: Funny Fox": "unclear which of OpenStreetMap's children's runs it is"
+  "run:fageralm: Chilly Joe": "unclear which of OpenStreetMap's children's runs it is"
+  "run:galsterberg: Leichte Umfahrung Mauthang": "OpenStreetMap doesn't separate it from the easy Talabfahrt"
+  "run:galsterberg: Vorderkarabfahrt": "OpenStreetMap has the Trainingspiste as 10"
+  "run:galsterberg: Skiweg Berg Tellerlift - Vorderkar": "unnamed in OpenStreetMap"
+  "run:galsterberg: Skiweg Vorderkar - Berg Tellerlift": "unnamed in OpenStreetMap"
+  "run:galsterberg: Skiweg Bottinghaus-Talabfahrt": "unnamed in OpenStreetMap"
+  "run:hauser-kaibling: Wollis Piste": "not in OpenStreetMap"
+  "run:hauser-kaibling: Blöckis Piste": "not in OpenStreetMap"
+  "run:hauser-kaibling: Wollis Waldweg": "not in OpenStreetMap"
+  "lift:hauser-kaibling: Blöckis magic carpet": "not in OpenStreetMap"
+  "lift:hauser-kaibling: Weidas magic carpet": "not in OpenStreetMap"
+  "lift:hauser-kaibling: Lockis magic carpet": "not in OpenStreetMap"
+  "run:hochwurzen: 33 Waldfriedenhang": "not in OpenStreetMap"
+  "run:hochwurzen: 43 Skiroute Untertal": "not in OpenStreetMap"
+  "run:hochwurzen: Skiweg Prenner-FIS": "belongs to Hauser Kaibling; not in OpenStreetMap"
+  "run:ramsau: Nachtloipe (2)": "a cross-country track"
+  "run:ramsau: Nachtloipe (17)": "a cross-country track"
+  "run:reiteralm: 12 Almweg": "OpenStreetMap has the Haseckpiste as 12"
+  "run:reiteralm: 8 Übungsgelände - Bereich Haseck Abfahrt": "OpenStreetMap's two runs numbered 8 are both at the Übungslift"
+
+# Ramsau names its practice slopes after their lifts; in OpenStreetMap they are unnamed, matched by running from the
+# lift's top to its bottom station.
+# No status in the source: Mitterhausalm II, WM Shuttle, Ramsau's run 3 and the unnamed connections.
