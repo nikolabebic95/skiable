@@ -1,0 +1,16 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the piste map on the status page. No lift has a name on the map.
+match:
+  "lift:Sølv Ekspressen": [way/28350413] # the only chairlift
+  "lift:Tre`er Heisen": [way/28579068] # the T-bar, on the right of the two going up
+  "lift:Ener Heisen": [way/261601103] # the J-bar, on the left
+  "lift:Familieheisen": [way/377440326]
+  "run:Familie Området": [way/377751008] # Familiebakken
+  "run:Kongsberg Parken": [way/749138311, way/749138310]
+  # Upper and lower parts are one line on the map and share it; it shows open when one of them is
+  "run:Øvre Konningen": [way/28350410]
+  "run:Nedre Konningen": [way/28350410]
+  "run:Øvre Ormen Lange": [way/31181135]
+  "run:Nedre Ormen Lange": [way/31181135]
+
+ignore:
+  "lift:Skibånd": "the piste map has two carpets called Skibånd, at the bottom and at the top; the page has one state"

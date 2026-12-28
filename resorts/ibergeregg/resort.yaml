@@ -1,0 +1,17 @@
+id: ibergeregg
+name: Ibergeregg
+country: CH
+timezone: Europe/Zurich
+website: https://www.mythenregion.ch/
+bbox: [8.706, 46.981, 8.746, 47.029]
+center: [8.727, 47.013]
+zoom: 13
+ski_areas:
+  - way/1456249367
+  - way/1456249421
+status_sources:
+  # One page for Ibergeregg, Brunni-Holzegg and Brunni-Haggenegg; ../_shared/mythenregion.ts says what belongs to which.
+  - key: mythenregion
+    name: Mythenregion
+    url: https://www.mythenregion.ch/winter/info/anlagenbericht/
+matching_last_verified: 2026-12-28

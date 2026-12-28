@@ -1,0 +1,23 @@
+document.getElementById('infosnowContainer').innerHTML='<div class="isBox">
+<div class="isBreakBox"><div id="isCBoxTit68_-6" class="isH1">Saison / Betriebszeiten</div><div class="isCBox" id="isCBox68_-6"><div class="isC_NF">
+<div>18.12.2026 - 14.03.2027: Täglicher Betrieb (Hauptsaison)</div>
+<div>Betriebszeiten:</div>
+<div>Mo - So : 09:30 - 16:00 Uhr</div>
+<div>Mo-Sa 09.30-16.00So 09.00-16.00</div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit68_1" class="isH1">Anlagen (3/4 offen)</div><div class="isCBox" id="isCBox68_1"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/10.svg" title="Luftseilbahn" /><div class="isTxt">A • Rhäzüns-Feldis</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/4.svg" title="Sesselbahn - 2 Personen" /><div class="isTxt">B • Feldis-Mutta</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/1.svg" title="Ponylift" /><div class="isTxt">C • Ponylift Sterna</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" title="Skilift" /><div class="isTxt">D • Tellerlift Mutta</div></div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit68_2" class="isH1">Pisten (2/7 offen)</div><div class="isCBox" id="isCBox68_2"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" title="Skipiste - rot" /><div class="isTxt">1 • Retga (2.8 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/2.svg" title="in Vorbereitung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/15.svg" title="Skipiste - schwarz" /><div class="isTxt">2 • Tom Dooley (1.6 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" title="Skipiste - rot" /><div class="isTxt">3 • Nordpiste Stavel Sut (3.4 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/15.svg" title="Skipiste - schwarz" /><div class="isTxt">4 • Nordpiste Drosa (1.0 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/16.svg" title="Skipiste - gelb" /><div class="isTxt">5 • Freeride Crest aua freda (1.0 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" title="Skipiste - rot" /><div class="isTxt">6 • Dorf (1.2 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" title="Skipiste - blau" /><div class="isTxt">7 • Pinocchio Sterna (0.2 km)</div></div>
+</div></div></div>
+<div class="isD">Letzte Änderung: 28.12.2026 19:35 Uhr</div></div>';

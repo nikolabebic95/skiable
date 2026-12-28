@@ -1,0 +1,17 @@
+id: kungsberget
+name: Kungsberget
+country: SE
+timezone: Europe/Stockholm
+website: https://www.kungsberget.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [16.47, 60.737, 16.523, 60.77]
+center: [16.497, 60.753]
+zoom: 13.5
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1303064789
+status_sources:
+  - key: official
+    name: Kungsberget slopes and lifts
+    url: https://www.kungsberget.se/skidakning-i-kungsberget/backar-och-vader/
+matching_last_verified: 2026-12-28

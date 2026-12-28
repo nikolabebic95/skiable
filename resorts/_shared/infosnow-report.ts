@@ -27,13 +27,14 @@ function report(raw: RawResponses, config: ResortConfig) {
   return { $, box: (n: number) => $(`[id="isCBox${station}_${n}"]`) };
 }
 
-function readItems(raw: RawResponses, config: ResortConfig): SourceItem[] {
+function readItems(raw: RawResponses, config: ResortConfig, runSymbols: number[]): SourceItem[] {
   const { $, box } = report(raw, config);
   return BOXES.flatMap(([kind, n]) => {
     const items = box(n).find('.isRec').toArray().flatMap((rec): (SourceItem & { number?: string })[] => {
       const icon = (pattern: RegExp) => $(rec).children('img.isIco').toArray().map((i) => pattern.exec(i.attribs.src ?? '')?.[1]).find(Boolean);
       // The lifts' box also has tubing and night skiing.
-      if (KINDS[icon(/\/color\/(\d+)/) ?? ''] !== kind) return [];
+      const symbol = icon(/\/color\/(\d+)/) ?? '';
+      if (KINDS[symbol] !== kind && !(kind === 'run' && runSymbols.includes(Number(symbol)))) return [];
       const [, number, rest] = /^(?:(\S+) • ?)?(.*)$/.exec(clean($(rec).children('.isTxt').text()))!;
       // Splügen repeats the number in the name: "1 • (1) Talpiste".
       const name = rest.replace(/ ?\([\d.,]+ k?m\)$/, '').replace(/^\((\S+)\) /, (all, n) => (n === number ? '' : all));
@@ -46,17 +47,19 @@ function readItems(raw: RawResponses, config: ResortConfig): SourceItem[] {
   });
 }
 
-/** The adapter for a resort whose `infosnow` source is Infosnow's report. */
-export function infosnowReportAdapter() {
+/** The adapter for a resort whose `infosnow` source is Infosnow's report. `runSymbols` are symbols that aren't a run's, but
+ *  stand for one in this station's list of pistes. */
+export function infosnowReportAdapter({ runSymbols = [] }: { runSymbols?: number[] } = {}) {
   return {
     parse(raw, config) {
-      const items = readItems(raw, config);
+      const items = readItems(raw, config, runSymbols);
       for (const kind of ['lift', 'run']) {
         if (!items.some((i) => i.kind === kind)) throw new Error(`${config.id}: no ${kind}s in the "${KEY}" response`);
       }
       return items;
     },
     // "19.12.2026 - 14.03.2027: Winter", then "Mo - So : 08:30 - 16:30 Uhr". Hours for some weekdays only are left out.
+    // In French there are no weekdays: "Heures d'exploitation: 09:00 Heure jusqu'à 16:30 Heure".
     hours(raw, config) {
       const { $, box } = report(raw, config);
       let season: Pick<HoursPeriod, 'from' | 'to'> = {};
@@ -64,7 +67,8 @@ export function infosnowReportAdapter() {
         const text = clean($(div).text());
         const dates = /^(\d+\.\d+\.\d{4}) - (\d+\.\d+\.\d{4})/.exec(text);
         if (dates) season = { from: parseDate(dates[1]), to: parseDate(dates[2]) };
-        const hours = /^Mo - So ?:/.test(text) ? parseTimeRange(text) : undefined;
+        const french = /^Heures d'exploitation: (\d+:\d+) Heure jusqu'à (\d+:\d+)/.exec(text);
+        const hours = french ? parseTimeRange(`${french[1]} - ${french[2]}`) : /^Mo - So ?:/.test(text) ? parseTimeRange(text) : undefined;
         return hours ? [{ ...hours, ...season }] : [];
       });
     },
