@@ -1,0 +1,26 @@
+# Checked against each item's name and number in the source, the resort's piste map and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# 1 and 17 share the first piece below the top, which is listed under 17 only: its line goes on down to Plattja, so it would show open with 1.
+# Without status because the piste map gives them no number: Bärgji 2 down to its bottom station (way/482094359), the links to it from
+# Paradiesli (way/1019792777), and the lines and magic carpets of the family park, Talentschmiede and snow park at Hannigalp.
+match:
+  "lift:A": [way/50759246] # Grächen-Hannigalp
+  "lift:Bärgji 1 Sektion": [way/50759245] # C, like the next one
+  "lift:Bärgji 2 Sektion": [way/1018458208]
+  "lift:D": [way/50847710] # Paradiesli
+  "lift:E": [way/100615556] # Furggen 1
+  "lift:F": [way/50759250] # Furggen 2
+  "lift:G1": [way/50759247] # Härdera 1
+  "lift:G2": [way/50759248] # Härdera 2
+  "lift:M": [way/50759244, way/1018458207] # Stafel-Seetalhorn, both sections
+  "lift:O": [way/941403276] # Plattja
+  "run:1": [way/1019954141, way/1019954142, way/116235270, way/482094350, way/482094351] # Seetalhorn-Stafel, with the variants along the lower lift
+  "run:2": [way/302965163, way/482094354] # Stafel-Hannigalp
+  "run:3": [way/255403576] # Hannigalp-Grächen
+  "run:4": [way/1019792775, way/751003268, way/1019957789] # Hannigalp-Paradiesli
+  "run:5": [way/482094358] # Paradiesli-Bärgji
+  "run:6": [way/482094362, way/482094363] # Paradiesli
+  "run:7": [way/791858677, way/482094355] # kl. Furggen-Waldtola
+  "run:9": [way/1127487815, way/482094353] # Furggen-Hannigalp
+  "run:11": [way/482094347] # Härdera
+  "run:12": [way/482094357, way/302965134, way/1448233471, way/482094352] # Furggen-Stafel
+  "run:17": [way/302965151, way/1448241005, way/1448241004, way/1019954138, way/1019954135, way/1019954136, way/1019954137] # Seetalhorn-Durlochhorn-Plattja
