@@ -1,0 +1,32 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Some pieces of run carry two OpenStreetMap ways where runs meet, so a run found by name also takes its neighbour's way.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- devoluy <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+match:
+  "lift:TK du Roc": [way/733020272]
+  "lift:TK Loup": [way/733020273]
+  "lift:Tapis D-Izzy Land (JOUE DU LOUP)": [way/251538878]
+  "lift:TSD Festoure": [way/116644827]
+  "lift:TSD Sommarel": [way/251538298]
+  "lift:TSF Génépy": [way/567772245]
+  "lift:TK Veaux": [way/201909002]
+  "lift:TC Jas": [way/1594701289]
+  "lift:TK Cros": [way/251536838]
+  "run:Casses": [way/272290771] # "Les Casses"
+  "run:Mur": [way/253195732] # "Le Mur"
+  # Without the neighbour's way.
+  "run:Cabri": [way/251698239]
+  "run:Ourson": [way/251697833]
+  "run:Aurouze": [way/567883813]
+  "run:Chaumettes": [way/761268366, way/253195723, way/253195722]
+  "run:Sommarel": [way/253195707, way/253195712]
+  "run:Draille": [way/253195735, way/253195730, way/253195731]
+  "run:Jonction Super": [way/567887635]
+  "run:Sapins": [way/568233400]
+ignore:
+  "lift:Tapis D-Izzy Land (SUPERDEVOLUY)": the only carpet there in OpenStreetMap is the ski school's
+  "run:D-Izzy Land (JOUE DU LOUP)": beginners' area; not in OpenStreetMap as a run of this name
+  "run:D-Izzy Land (SUPERDEVOLUY)": beginners' area; not in OpenStreetMap as a run of this name
+  "run:Fontettes": not in OpenStreetMap under this name; La Gaudy runs beside the lift
+  "run:Epervier": not in OpenStreetMap under this name
+  "run:Mélèze": a red run in Sommarel; OpenStreetMap's Mélèzes is a blue one at La Joue du Loup

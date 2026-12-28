@@ -1,0 +1,22 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- isola2000 <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+match:
+  "lift:TSF LOMBARDE": [way/23079475]
+  "lift:TK FRONT DE NEIGE": [way/23079738]
+  "lift:TAPIS FRONT DE NEIGE": [way/1288861171, way/1288861170] # two carpets side by side
+  "lift:TK PARCS": [way/31348917]
+  "lift:TSD VALETTE": [way/23079742]
+  "lift:TSF MENE": [way/23082026]
+  "lift:TSF MERLIER": [way/23082053]
+  "lift:TSF SISTRON": [way/23082138]
+  "run:FRONT DE NEIGE": [way/1288861172]
+  "run:BAISSE CABANE": [way/23100374] # "Cabane"
+  "run:COLONEL CUGGIA": [way/767402347] # "Cuggia"
+  "run:PISTE A GEANTS": [way/1201445262] # "Géant"
+  "run:BARTAVELLE": [way/767398360, way/767398361] # Haut and Bas
+  "run:SUPER VALLON": [way/31398311, way/767401019]
+ignore:
+  "run:ACCES CHALETS MERCANTOUR": not in OpenStreetMap under this name
+  "run:PISTE DE COMPETITION": not in OpenStreetMap under this name
+  "run:LEVANT": a green run; OpenStreetMap's Levant is an off-piste one above the Grande Combe

@@ -1,0 +1,18 @@
+id: devoluy
+name: Dévoluy
+country: FR
+timezone: Europe/Paris
+website: https://www.ledevoluy.com/hiver/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [5.872, 44.631, 5.942, 44.698]
+center: [5.905, 44.665]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/8012984
+# The bulletin the official site embeds. isSoir=false: not the evening forecast.
+status_sources:
+  - key: lumiplan
+    name: Dévoluy – Bulletin (lumiplan.pro)
+    url: https://bulletinv3.lumiplan.pro/bulletin.php?station=super-devoluy&lang=fr&isSoir=false
+matching_last_verified: 2026-12-28
