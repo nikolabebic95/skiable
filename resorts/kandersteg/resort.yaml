@@ -1,0 +1,15 @@
+id: kandersteg
+name: Kandersteg
+country: CH
+timezone: Europe/Zurich
+website: https://www.oeschinensee.ch/
+bbox: [7.679, 46.49, 7.718, 46.507]
+center: [7.698, 46.499]
+zoom: 13
+ski_areas:
+  - way/1227110570
+status_sources:
+  - key: official
+    name: Gondelbahn Kandersteg-Oeschinensee
+    url: https://www.oeschinensee.ch/live/
+matching_last_verified: 2026-12-28

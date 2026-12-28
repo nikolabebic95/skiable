@@ -1,0 +1,23 @@
+# Checked against each item's name and number in the source, the lines the resort's own map draws for its runs, and the lines on our map
+# (OpenSkiData as extracted 2026-12-28). The resort's map draws no line for 6 and 10: 10 is what runs down along the Chlus lift, and 6
+# the only way down to the Gartenwald lift's bottom that is left besides 7, 8 and 9.
+# Without status: the link from the Ebenalp to the Chlus lift (way/1421617517) and other short ones, which the source doesn't number.
+match:
+  "lift:Seilbahn": [way/25204305]
+  "lift:Skilift Gartenwald": [way/118972536]
+  "lift:Übungsplatz Ebenalp": [way/668057392]
+  "lift:Skilift Chlus": [way/121705853]
+  "lift:Skilift Horn": [way/329341356]
+  "lift:Kinderland Horn": [way/668057387]
+  "run:1": [way/1416949830, way/1416949831, way/1416949832] # Horn: the easy lower half
+  "run:2": [way/1416949833, way/1416949834] # KB-Piste: north-west of the lift, where the Talabfahrt comes in
+  "run:3": [way/1416949829] # Heidi & Gigi Piste: south-east of the lift
+  "run:5": [way/1421617528] # Talabfahrt
+  "run:6": [way/1421617520] # Gartenwald
+  "run:7": [way/1421617525] # Schneise
+  "run:8": [way/1421617526] # Ebenalp
+  "run:9": [way/1421617519] # Gartenhüsli
+  "run:10": [way/1421617518, way/1421617522, way/1421617523, way/1421617524] # Chlus
+ignore:
+  "lift:Beginner Funpark Horn": not on the map
+  "run:4": not on the map (Obere Eugst, a variant of the Talabfahrt)
