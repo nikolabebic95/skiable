@@ -1,0 +1,19 @@
+id: copper
+name: Copper Mountain
+country: US
+timezone: America/Denver
+website: https://www.coppercolorado.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-106.195, 39.45, -106.131, 39.506]
+center: [-106.163, 39.481]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/531005986 # Copper Mountain
+# The list the official lift and trail report loads its table from (no key). Each lift and trail has the time it was
+# last edited. See resorts/_shared/powdr.ts.
+status_sources:
+  - key: official
+    name: Copper Mountain lift and trail report (coppercolorado.com)
+    url: https://api.coppercolorado.com/api/v1/dor/lift-trail-report
+matching_last_verified: 2026-12-28
