@@ -771,13 +771,12 @@ resorts:
     lifts: 85
     osm: [relation/5993384]
     website: https://www.lessaisies.com/
-    platform: lumiplan-bulletin
+    platform: lumiplay
     tier: B
-    status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=les-saisies&lang=fr
-    names_matched: {lifts: 36/80, runs: 64/233}
-    checked: 2026-12-25
+    status_url: https://lumiplay.link/interactive-map/espace-diamant/fr
+    checked: 2026-12-28
     scope: "One: connected and on one pass, though the operators report separately."
-    note: This bulletin covers Les Saisies only. No bulletin found yet for Crest-Voland, Praz-sur-Arly, Notre-Dame-de-Bellecombe or Flumet.
+    note: Built with resorts/_shared/lumiplay.ts, which covers all five stations.
     batch: lumiplan-2
 
   - id: deervalley
@@ -1197,10 +1196,10 @@ resorts:
     website: https://www.laclusaz.com/
     platform: lumiplan-bulletin
     tier: B
-    status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=la-clusaz&lang=fr
-    names_matched: {lifts: 36/50, runs: 40/79}
-    checked: 2026-12-25
+    status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=manigod&lang=fr&isSoir=false
+    checked: 2026-12-28
     batch: lumiplan-2
+    note: Built with resorts/_shared/lumiplan.ts. Manigod's bulletin also has all of La Clusaz.
 
   - id: sunshine
     name: Banff Sunshine Village
@@ -1361,10 +1360,10 @@ resorts:
     status_url:
       - https://bulletinv3.lumiplan.pro/bulletin.php?station=portes-du-mont-blanc&lang=fr
       - https://www.combloux.com/profiter/ski/info-pistes/ouverture-pistes/
-    names_matched: {lifts: 12/28, runs: 42/87}
-    checked: 2026-12-25
+    checked: 2026-12-28
     scope: "Separate Evasion Mont Blanc area: shared pass, own operator and status page."
     batch: lumiplan-2
+    note: Built with resorts/_shared/lumiplan.ts from the first address, with isSoir=false.
 
   - id: hochkoenig
     name: Hochkönig
