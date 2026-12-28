@@ -2009,9 +2009,9 @@ resorts:
     website: https://bigskyresort.com
     platform: boyne
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+    status_url: https://www.bigskyresort.com/api/reportpal?resortName=bs&useReportPal=true
+    checked: 2026-12-28
+    note: Built with the shared Boyne adapter from the data behind the site's report page. Boyne's terms forbid scraping; built by Nikola's decision of 2026-12-28.
 
   - id: vialattea
     name: Vialattea (Sestriere, Sauze d'Oulx, Sansicario, Claviere)
@@ -2353,9 +2353,9 @@ resorts:
     website: https://www.sundayriver.com/
     platform: boyne
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+    status_url: https://www.sundayriver.com/api/reportpal?resortName=sr&useReportPal=true
+    checked: 2026-12-28
+    note: Built with the shared Boyne adapter from the data behind the site's report page. Boyne's terms forbid scraping; built by Nikola's decision of 2026-12-28.
 
   - id: purgatory
     name: Purgatory
@@ -2379,9 +2379,9 @@ resorts:
     website: https://www.sugarloaf.com/
     platform: boyne
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+    status_url: https://www.sugarloaf.com/api/reportpal?resortName=sl&useReportPal=true
+    checked: 2026-12-28
+    note: Built with the shared Boyne adapter from the data behind the site's report page. Boyne's terms forbid scraping; built by Nikola's decision of 2026-12-28.
 
   - id: cransmontana
     name: Crans-Montana
@@ -2602,10 +2602,10 @@ resorts:
     website: https://www.summitatsnoqualmie.com/
     platform: boyne
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    status_url: https://www.summitatsnoqualmie.com/api/reportpal?resortName=ss&useReportPal=true
+    checked: 2026-12-28
     scope: "One: several base areas, one operator and ticket."
-    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+    note: Built with the shared Boyne adapter from the data behind the site's report page. Boyne's terms forbid scraping; built by Nikola's decision of 2026-12-28. Compared only while everything was still closed.
 
   - id: ahrntal
     name: Skiworld Ahrntal (Klausberg, Speikboden)
@@ -2892,9 +2892,9 @@ resorts:
     website: https://www.loonmtn.com/
     platform: boyne
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+    status_url: https://www.loonmtn.com/api/reportpal?resortName=lm&useReportPal=true
+    checked: 2026-12-28
+    note: Built with the shared Boyne adapter from the data behind the site's report page. Boyne's terms forbid scraping; built by Nikola's decision of 2026-12-28.
 
   - id: whistler
     name: Whistler Blackcomb
