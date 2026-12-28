@@ -1,0 +1,63 @@
+document.getElementById('infosnowContainer').innerHTML='<div class="isBox">
+<div class="isBreakBox"><div id="isCBoxTit228_-6" class="isH1">Saison / Betriebszeiten</div><div class="isCBox" id="isCBox228_-6"><div class="isC_NF">
+<div>19.12.2026 - 14.03.2027:</div>
+<div>Betriebszeiten:</div>
+<div>Mo - So : 08:30 - 16:30 Uhr</div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit228_1" class="isH1">Anlagen (1/6 offen)</div><div class="isCBox" id="isCBox228_1"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/2.svg" title="in Vorbereitung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/4.svg" /><div class="isTxt">A • Sesselbahn Riggisalp</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/6.svg" /><div class="isTxt">B • Sesselbahn Kaiseregg</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" /><div class="isTxt">C • Skilift Riggisalpboden</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" /><div class="isTxt">D • Trainerlift</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/2.svg" title="in Vorbereitung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/58.svg" /><div class="isTxt">E • Skischulgelände</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/2.svg" title="in Vorbereitung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/58.svg" /><div class="isTxt">F • Drachenland</div></div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit228_2" class="isH1">Pisten (geschlossen)</div><div class="isCBox" id="isCBox228_2"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/64.svg" /><div class="isTxt">Nachtskifahren Do/Fr 18:00 bis 20:30</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/2.svg" title="in Vorbereitung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">1 • Riggisalp blau <span style="white-space:nowrap;">(4.0 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">2 • Riggisalp rot oben <span style="white-space:nowrap;">(3.5 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">3 • Riggisalp rot unten -  FIS-Piste <span style="white-space:nowrap;">(1.0 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">4 • Trainerliftpiste <span style="white-space:nowrap;">(0.5 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/2.svg" title="in Vorbereitung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">5 • Bodenlift-Piste <span style="white-space:nowrap;">(2.0 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/2.svg" title="in Vorbereitung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">6 • Piste Oberweg <span style="white-space:nowrap;">(0.9 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">7 • Kaiseregg blau <span style="white-space:nowrap;">(3.0 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">8 • Kaiseregg rot <span style="white-space:nowrap;">(2.0 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/18.svg" /><div class="isTxt">9 • Kaiseregg schwarz <span style="white-space:nowrap;">(3.0 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/2.svg" title="in Vorbereitung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">10 • Skischulgelände <span style="white-space:nowrap;">(0.1 km)</span></div></div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit395_1" class="isH1">Anlagen (geschlossen)</div><div class="isCBox" id="isCBox395_1"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" /><div class="isTxt">Hapfere (Flachismatt)</div></div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit311_1" class="isH1">Anlagen (3/3 offen)</div><div class="isCBox" id="isCBox311_1"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" /><div class="isTxt">Länggrätli</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" /><div class="isTxt">Chüeberg</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/24.svg" /><div class="isTxt">Pinocchio (Kinderland)</div></div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit311_2" class="isH1">Pisten</div><div class="isCBox" id="isCBox311_2"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">Läng­grätli links</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">Läng­grätli rechts</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">Chüeberg links</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">Chüeberg rechts</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">Pinocchio</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">Länggrätli links</div></div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit310_-6" class="isH1">Saison</div><div class="isCBox" id="isCBox310_-6"><div class="isC_NF">
+<div>28.11.2026 - 04.04.2027:</div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit310_1" class="isH1">Anlagen (1/3 offen)</div><div class="isCBox" id="isCBox310_1"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" /><div class="isTxt">Skilift Selital</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" /><div class="isTxt">Skilift Gägger Selital</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/58.svg" /><div class="isTxt">Zauberteppich Selital</div></div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit310_2" class="isH1">Pisten</div><div class="isCBox" id="isCBox310_2"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">Selital <span style="white-space:nowrap;">(1.1 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/17.svg" /><div class="isTxt">Vorderes Selital <span style="white-space:nowrap;">(1.1 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">Rot <span style="white-space:nowrap;">(0.8 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">Mitteleinstieg Gägger <span style="white-space:nowrap;">(0.9 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">Tal Nord <span style="white-space:nowrap;">(1.1 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">Tal Süd <span style="white-space:nowrap;">(1.1 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/15.svg" /><div class="isTxt">Schwarz <span style="white-space:nowrap;">(1.1 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/17.svg" /><div class="isTxt">Hinteres Selital <span style="white-space:nowrap;">(2.5 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/0.svg" title="keine Meldung" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">Chrigeler <span style="white-space:nowrap;">(0.4 km)</span></div></div>
+</div></div></div>
+<div class="isD">Letzte Änderung: 28.12.2026 21:45 Uhr</div></div>';
