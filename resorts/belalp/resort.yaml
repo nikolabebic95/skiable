@@ -1,0 +1,16 @@
+id: belalp
+name: Belalp
+country: CH
+timezone: Europe/Zurich
+website: https://www.belalp.ch/
+bbox: [7.95, 46.35, 8.015, 46.415]
+center: [7.982, 46.383]
+zoom: 12.5
+ski_areas:
+  - relation/15310559
+status_sources:
+  - key: infosnow
+    name: Infosnow (Belalp)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=54&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

@@ -1,0 +1,16 @@
+id: klewenalp
+name: Klewenalp-Stockhütte
+country: CH
+timezone: Europe/Zurich
+website: https://www.klewenalp.ch/
+bbox: [8.458, 46.905, 8.545, 46.975]
+center: [8.502, 46.94]
+zoom: 12
+ski_areas:
+  - way/1225716833
+status_sources:
+  - key: infosnow
+    name: Infosnow (Klewenalp-Stockhütte)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=64&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

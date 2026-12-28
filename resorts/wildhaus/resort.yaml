@@ -1,0 +1,16 @@
+id: wildhaus
+name: Wildhaus
+country: CH
+timezone: Europe/Zurich
+website: https://www.wildhaus.ch/
+bbox: [9.32, 47.15, 9.445, 47.21]
+center: [9.383, 47.18]
+zoom: 12
+ski_areas:
+  - relation/12018854
+status_sources:
+  - key: infosnow
+    name: Infosnow (Wildhaus)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=76&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

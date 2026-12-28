@@ -1,0 +1,9 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+match:
+  "lift:Zauberteppich Sent": [way/52829691]
+  "lift:K": [way/1024353591]
+  "lift:L": [way/96181551]
+  "lift:M": [way/96181556]
+ignore:
+  "lift:Familienlift Tarasp": "not in OpenStreetMap"
+  "lift:Zauberteppich Ftan": "not in OpenStreetMap"

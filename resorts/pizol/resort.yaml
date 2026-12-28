@@ -1,0 +1,16 @@
+id: pizol
+name: Pizol
+country: CH
+timezone: Europe/Zurich
+website: https://pizol.com/
+bbox: [9.4, 46.97, 9.485, 47.04]
+center: [9.442, 47.005]
+zoom: 12
+ski_areas:
+  - relation/9051527
+status_sources:
+  - key: infosnow
+    name: Infosnow (Pizol)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=47&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28
