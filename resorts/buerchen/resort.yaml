@@ -1,0 +1,16 @@
+id: buerchen
+name: Bürchen-Törbel
+country: CH
+timezone: Europe/Zurich
+website: https://www.moosalpregion.ch/
+bbox: [7.807, 46.228, 7.843, 46.288]
+center: [7.825, 46.258]
+zoom: 12.5
+ski_areas:
+  - relation/9142701
+status_sources:
+  - key: infosnow
+    name: Infosnow (Bürchen-Törbel)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=268&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

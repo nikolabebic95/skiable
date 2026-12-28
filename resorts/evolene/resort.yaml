@@ -1,0 +1,18 @@
+id: evolene
+name: Evolène-Arolla-La Forclaz
+country: CH
+timezone: Europe/Zurich
+website: https://www.evolene-region.ch/
+bbox: [7.42, 46.005, 7.545, 46.137]
+center: [7.482, 46.071]
+zoom: 11.5
+ski_areas:
+  - way/1226461740
+  - relation/19357160
+  - way/1227110982
+status_sources:
+  - key: infosnow
+    name: Infosnow (Evolène, Arolla, La Forclaz)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=63&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28
