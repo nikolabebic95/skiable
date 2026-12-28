@@ -1,0 +1,26 @@
+document.getElementById('infosnowContainer').innerHTML='<div class="isBox">
+<div class="isBreakBox"><div id="isCBoxTit84_-6" class="isH1">Saison / Betriebszeiten</div><div class="isCBox" id="isCBox84_-6"><div class="isC_NF">
+<div>23.12.2026 - 29.03.2027:</div>
+<div>Betriebszeiten:</div>
+<div>Mo - So : 09:00 - 16:00 Uhr</div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit84_1" class="isH1">Anlagen (4/4 offen)</div><div class="isCBox" id="isCBox84_1"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" /><div class="isTxt">A • Tschappina</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" /><div class="isTxt">B • Lüsch 1</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" /><div class="isTxt">C • Lüsch 2</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" /><div class="isTxt">C • Oberurmein</div></div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit84_2" class="isH1">Pisten (5/11 offen)</div><div class="isCBox" id="isCBox84_2"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">1 • Lüsch-Obergmeind Süd 1</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">2 • Lüsch-Obergmeind Süd 2</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">3 • Lüsch-Obergmeind Ost <span style="white-space:nowrap;">(1.5 km)</span></div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">4 • Traverse Rascheins-Obergmeind</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">5 • Obergmeind-Obertschappina</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">6 • Verbindung Obergmeind-Oberurmein</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">7 • Kalberweid</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">8 • Rascheins-Oberurmein 1</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">9 • Rascheins-Oberurmein 2</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">10 • Verbindung Rascheins-Obergmeind</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">11 • Heimabfahrt von Oberurmein bis Urmein/Flerden</div></div>
+</div></div></div>
+<div class="isD">Letzte Änderung: 28.12.2026 08:06 Uhr</div></div>';

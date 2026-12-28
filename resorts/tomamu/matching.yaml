@@ -1,0 +1,38 @@
+# Matched by name against the map (OpenSkiData 2026-12-24). Many runs are there twice, as a line
+# and as an area; the areas follow the line.
+match:
+  "lift:unkai": [way/303766870] # Unkai Gondola
+  "lift:express": [way/441164004] # Tomamu Express
+  "lift:romance": [way/441161653] # Romance Chair
+  "lift:powder": [way/441164003] # Powder Express
+  "lift:tower": [way/441157575] # Tower Express
+  "lift:nipo": [way/441161650] # Nipo Chair
+  "run:c01": [way/441167464, way/913279892] # Dragon Ridge
+  "run:c02": [way/912892836, way/913279893] # The Glory
+  "run:c03": [way/912892838, way/913279896] # Short Story
+  "run:c04": [way/912892849, way/913062093] # No Gravity
+  "run:c05": [way/912892850, way/913062094] # North Star
+  "run:c06": [way/912892847, way/913062079] # Silky Way
+  "run:c07": [way/912892848] # Natural Terrain
+  "run:c08": [way/912892845, way/1059466156] # Panorama Ridge
+  "run:c09": [way/441166253, way/1059466157] # Platinum Bell
+  "run:c10": [way/441167463, way/1059466155] # Silver Bell
+  "run:c11": [way/912892837, way/913279897] # Aspen Bahn
+  "run:c12": [way/912892841, way/913062113] # Knaster
+  "run:c13": [way/912892839, way/1059466159] # Twisting Forest
+  "run:c14": [way/441164002, way/913062112] # Exhibition
+  "run:c15": [way/441164388, way/913062114] # Highway Coaster
+  "run:c16": [way/912892842, way/913062115] # Beginner's Choice
+  "run:c17": [way/921870263] # Forest Maze
+  "run:c18": [way/327229202, way/913062085] # Grand Prix Z
+  "run:c19": [way/922436137, way/922436138] # Gemini
+  "run:c20": [way/912882831, way/913062099] # Venus
+  "run:c21": [way/912892853] # Road to Gondola
+  "run:c22": [way/327228180, way/913062103] # Moonshine
+  "run:c23": [way/327228181, way/913062101, way/913062102] # Sunshine
+  "run:c24": [way/327228176, way/913062083, way/913062107] # Hello Nipo
+  "run:c25": [way/327229203, way/913062082] # Freeway
+  "run:c26": [way/922436140, way/922436139] # Bird Watcher
+  "run:c27": [way/912882840] # Hotalu Street
+  "run:c28": [way/912882835] # Fairy Woods
+  "run:c29": [way/912882839] # Pine Road

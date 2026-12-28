@@ -1,0 +1,16 @@
+id: spluegen
+name: Splügen-Tambo
+country: CH
+timezone: Europe/Zurich
+website: https://www.spluegen.ch/
+bbox: [9.302, 46.516, 9.334, 46.552]
+center: [9.318, 46.534]
+zoom: 13
+ski_areas:
+  - relation/8993452
+status_sources:
+  - key: infosnow
+    name: Infosnow (Bergbahnen Splügen-Tambo)
+    url: https://infosnow.ch/web-js/?type=ajax&lang=de&saison=1&xid=86
+    page_url: https://www.spluegen.ch/bergbahnen/status/
+matching_last_verified: 2026-12-28

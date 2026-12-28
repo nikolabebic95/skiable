@@ -1,0 +1,19 @@
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# OpenStreetMap's runs have no names or numbers here, so they were told apart by the places the source names them after and the lines on the resort's piste map.
+match:
+  "lift:A": [way/334774170] # Tschappina
+  "lift:B": [way/334774604] # Lüsch 1
+  "lift:Lüsch 2": [way/129367866] # C, like Oberurmein
+  "lift:Oberurmein": [way/38415022]
+  "run:3": [way/642730747] # Lüsch-Obergmeind Ost
+  "run:5": [way/642730743] # Obergmeind-Obertschappina
+  "run:6": [way/642730744] # Verbindung Obergmeind-Oberurmein
+  "run:8": [way/642730745, way/942641729] # Rascheins-Oberurmein 1
+  "run:9": [way/642730740] # Rascheins-Oberurmein 2
+  "run:11": [way/642730739, way/642730738, way/642730737] # Heimabfahrt
+ignore:
+  "run:1": "Süd 1 and 2 are two unnamed lines south of the lifts, and nothing says which is which"
+  "run:2": see 1
+  "run:4": "4 and 10 both go from Rascheins to Obergmeind; the map has one line there, and nothing says which it is"
+  "run:10": see 4
+  "run:7": nothing says which of the unnamed lines is Kalberweid

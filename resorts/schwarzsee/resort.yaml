@@ -1,0 +1,16 @@
+id: schwarzsee
+name: Schwarzsee
+country: CH
+timezone: Europe/Zurich
+website: https://kaisereggbahnen-schwarzsee.ch/
+bbox: [7.284, 46.644, 7.320, 46.672]
+center: [7.302, 46.658]
+zoom: 13
+ski_areas:
+  - relation/9363436
+status_sources:
+  - key: infosnow
+    name: Infosnow (Kaisereggbahnen Schwarzsee)
+    url: https://www.infosnow.ch/~apgmontagne/?type=ajax&tab=web-wi-js&lang=de&id=228&saison=1
+    page_url: https://kaisereggbahnen-schwarzsee.ch/pistenberichte/
+matching_last_verified: 2026-12-28

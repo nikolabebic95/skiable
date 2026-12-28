@@ -1,0 +1,33 @@
+# The map (OpenSkiData 2026-12-24) has almost no names here, so these were identified by position,
+# difficulty and length on the resort's piste map (gerenndemapu.jpg, December 2026).
+match:
+  "lift:panorama-センタークワッド": [way/613656069] # Center Quad
+  "lift:panorama-ファミリーリフト": [way/613656070] # Family
+  "lift:panorama-第1ペアリフト": [way/613656071] # Panorama No. 1
+  "lift:panorama-第2ペアリフト": [way/871518223] # Panorama No. 2
+  "lift:shimokura-第1トリプルリフト": [way/613656066] # Shimokura No. 1
+  "lift:shimokura-第2ペアリフト": [way/613656067] # Shimokura No. 2
+  "lift:shimokura-第3ペアリフト": [way/613656068] # Shimokura No. 3
+  "run:panorama-パノラマAコース": [way/871518226, way/871518225] # Panorama A
+  "run:panorama-パノラマBコース": [way/871518228] # Panorama B
+  "run:panorama-パノラマCコース": [way/871518224] # Panorama C
+  "run:panorama-コニーデAコース": [way/871518227, way/871518222] # Conide A
+  "run:panorama-コニーデBコース": [way/871518219] # Conide B
+  "run:panorama-ファミリーコース": [way/871518231] # Family
+  "run:shimokura-シルキーコース": [way/871517221, way/871517222] # Silky, upper part; the rest is one line with Silky Powder
+  "run:shimokura-ホワイトコース": [way/871517217] # White, above the steep part and its detour
+  "run:shimokura-ダイヤモンドコース": [way/871517218] # Diamond
+  "run:shimokura-グリーンBコース": [way/871517212] # Green B
+ignore:
+  "run:panorama-コニーデCコース": "not on the resort's piste map, so not identified" # Conide C
+  "run:panorama-ビギナーパーク": "beginner area, not on the map"
+  "run:panorama-ウインターランド": "snow play area, not a run"
+  "run:shimokura-シルキーパウダーコース": "one line with the end of Silky on the map" # Silky Powder
+  "run:shimokura-グリーンAコース": "one line with the detour above it on the map" # Green A
+  "run:shimokura-グリーンCコース": "one line with the connecting trail on the map" # Green C
+  "run:shimokura-ツリーランエリア FUN": "tree-run area, not on the map"
+  "run:shimokura-ツリーランエリア FUN+": "tree-run area, not on the map"
+  "run:shimokura-ツリーランエリア CRUISE": "tree-run area, not on the map"
+  "run:shimokura-ツリーランエリア CASCADE": "tree-run area, not on the map"
+  "run:shimokura-ツリーランエリア EDGE": "tree-run area, not on the map"
+  "run:shimokura-ツリーランエリア DROP": "tree-run area, not on the map"

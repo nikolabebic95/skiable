@@ -1,0 +1,16 @@
+id: elm
+name: Elm
+country: CH
+timezone: Europe/Zurich
+website: https://sportbahnenelm.ch/
+bbox: [9.126, 46.905, 9.171, 46.936]
+center: [9.149, 46.921]
+zoom: 13
+ski_areas:
+  - relation/9051526
+status_sources:
+  - key: infosnow
+    name: Infosnow (Sportbahnen Elm)
+    url: https://www.infosnow.ch/~apgmontagne/?type=ajax&tab=web-wi-js&lang=de&id=65&saison=1
+    page_url: https://sportbahnenelm.ch/de/sportbahnen-elm/live-status.html
+matching_last_verified: 2026-12-28

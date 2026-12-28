@@ -1,0 +1,26 @@
+document.getElementById('infosnowContainer').innerHTML='<div class="isBox">
+<div class="isBreakBox"><div id="isCBoxTit400_-6" class="isH1">Saison / Betriebszeiten</div><div class="isCBox" id="isCBox400_-6"><div class="isC_NF">
+<div>24.12.2026 - 14.03.2027:</div>
+<div>Betriebszeiten:</div>
+<div>Mo - So : 09:00 - 15:50 Uhr</div>
+<div>24.12.2026 - 14.03.2027:</div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit400_1" class="isH1">Anlagen (4/4 offen)</div><div class="isCBox" id="isCBox400_1"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/1.svg" /><div class="isTxt">Kinderskilift</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" /><div class="isTxt">Alp Sarn</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/4.svg" /><div class="isTxt">Lescha-Dultschegnas</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/58.svg" /><div class="isTxt">Zauberteppich</div></div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit400_2" class="isH1">Pisten (5/10 offen)</div><div class="isCBox" id="isCBox400_2"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">Parsiras</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">Stivetta</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">Combras</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">Stafel</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/18.svg" /><div class="isTxt">Rüs</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">Älplipiste</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">Blaue Piste</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" /><div class="isTxt">Cuolumbass</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">Plattas</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" /><div class="isTxt">Waldpiste</div></div>
+</div></div></div>
+<div class="isD">Letzte Änderung: 28.12.2026 11:48 Uhr</div></div>';

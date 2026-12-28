@@ -1,0 +1,37 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24. The doubles were told apart by where they stand.
+match:
+  "lift:Beckasin Norr": [way/848541609]
+  "lift:Beckasin Syd": [way/222539736]
+  "lift:Falken Norr": [way/222539742]
+  "lift:Falken Syd": [way/222539732]
+  "lift:Gondol Sälen": [way/1528604230, way/842853789] # two sections on the map
+  # Snow parks
+  "run:36": [way/1249128182, way/1249128177]
+  "run:37": [way/1249128181, way/1249128176]
+  "run:38": [way/1249128183]
+  "run:39": [way/1249128180, way/1262985201]
+  "run:41": [way/1482663118, way/1482663117]
+  "run:7": [way/842879687, way/848664464, way/1248895395, way/1248895396]
+  # Pieces without their number on the map
+  "run:12": [way/1587023299, way/847263362, way/1249128171]
+  "run:28": [way/842879685, way/1262985219, way/1249128191, way/1248895397, way/222617260, way/1248895386]
+  "run:29": [way/1248895398, way/1248895399, way/1249128185]
+  "run:S14": [way/1249128192, way/1249128193]
+
+ignore:
+  "run:10": "not in OpenStreetMap"
+  "run:S01": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S02": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S03": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S04": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S05": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S06": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S07": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S08": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S09": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S10": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S11": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S12": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S13": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S15": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S16": "ski-in/out road; not in OpenStreetMap, or without a clear name"

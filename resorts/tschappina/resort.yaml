@@ -1,0 +1,16 @@
+id: tschappina
+name: Tschappina
+country: CH
+timezone: Europe/Zurich
+website: https://www.skilifte-tschappina.ch/
+bbox: [9.342, 46.685, 9.417, 46.705]
+center: [9.380, 46.695]
+zoom: 13
+ski_areas:
+  - relation/8906622
+status_sources:
+  - key: infosnow
+    name: Infosnow (Skilifte Tschappina)
+    url: https://infosnow.ch/web-js/?type=ajax&lang=de&saison=1&xid=84
+    page_url: https://viamala.ch/informieren/aktuelles/wintersportberichte/tschappina-heinzenberg.html
+matching_last_verified: 2026-12-28

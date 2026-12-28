@@ -1,0 +1,16 @@
+id: kamui
+name: Kamui Ski Links
+country: JP
+timezone: Asia/Tokyo
+website: https://www.kamui-skilinks.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [142.182, 43.688, 142.217, 43.713]
+center: [142.200, 43.701]
+zoom: 13
+ski_areas:
+  - way/479915906
+status_sources:
+  - key: official
+    name: Kamui Ski Links lift and course status
+    url: https://www.kamui-skilinks.com/today/
+matching_last_verified: 2026-12-28
