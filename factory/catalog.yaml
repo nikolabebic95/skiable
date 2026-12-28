@@ -1981,10 +1981,10 @@ resorts:
     website: https://paradiski.com/
     platform: lumiplay
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    status_url: https://lumiplay.link/interactive-map/Paradiski/fr
+    checked: 2026-12-29
     scope: "One: La Plagne and Les Arcs are linked by the Vanoise Express and sold as one area."
-    note: The Lumiplay map has no status in its HTML, and the resort pages fetched have none either.
+    note: Built with the shared Lumiplay adapter (map Paradiski).
 
   - id: skiarlberg
     name: Ski Arlberg
@@ -2049,11 +2049,11 @@ resorts:
     lifts: 69
     osm: [relation/5994258]
     website: https://www.flaine.com/
-    platform: lumiplay
+    platform: own
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: flaine.com links a Lumiplay report with no status in its HTML. grand-massif.com only gives season dates.
+    status_url: https://www.grand-massif.com/infos-ouverture-pistes/
+    checked: 2026-12-29
+    note: "Built with its own adapter: the site loads its opening lists per station. Only Flaine has a Lumiplay report."
 
   - id: alpedhuez
     name: Alpe d'Huez Grand Domaine
@@ -2155,9 +2155,9 @@ resorts:
     website: https://www.valloire.com/
     platform: lumiplay
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: The Lumiplay map has no status in its HTML, and the resort pages fetched have none either.
+    status_url: https://lumiplay.link/interactive-map/valmeinier-valloire/fr
+    checked: 2026-12-29
+    note: Built with the shared Lumiplay adapter (map valmeinier-valloire).
 
   - id: jungfrau
     name: Jungfrau Region (Grindelwald-Wengen, Grindelwald-First)

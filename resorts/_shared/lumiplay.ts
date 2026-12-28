@@ -15,6 +15,7 @@
 //   CLOSED, CLOSED_CONTEST              -> closed
 //   OUT_OF_PERIOD*                      -> closed
 //   NONE, OPEN_DOWNHILL_ONLY, any other -> unknown
+// Some resorts leave a run OPEN and only say in its message that part of it is closed.
 //
 // Neither file says when the states were last changed; their Last-Modified is only when the server built them.
 import type { ItemKind, ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
@@ -26,7 +27,7 @@ interface Period {
   endTime: string;
 }
 interface States {
-  items: { id: number; openingStatus?: string; openingTimesReal?: Period[] }[];
+  items: { id: number; openingStatus?: string; message?: { content?: string }; openingTimesReal?: Period[] }[];
 }
 interface Names {
   items: { data: { id: number; name: string; type: string; trailType?: string; trailLevel?: string; liftType?: string; openingTimesTheoretic?: Period[] } }[];
@@ -48,6 +49,7 @@ const STATES: [RegExp, { status: ItemStatus; basis?: string }][] = [
 export function lumiplayState(state: string): { status: ItemStatus; basis?: string } {
   return STATES.find(([pattern]) => pattern.test(state))?.[1] ?? { status: 'unknown' };
 }
+const PARTLY = /parti\w*l\w*\s+(ouvert|open)|en partie (haute|basse) uniquement/i;
 /** Mogul pistes have a type of their own. */
 const PISTES = new Set(['DOWNHILL_SKIING', 'BUMP_TRAIL']);
 
@@ -85,7 +87,7 @@ export function lumiplayAdapter() {
             item: {
               kind,
               source_name: data.name.trim(),
-              ...lumiplayState(state),
+              ...lumiplayState(state === 'OPEN' && PARTLY.test(now?.message?.content ?? '') ? 'OPEN_PARTIAL' : state),
               raw_status: state,
               sector: station.name,
               ...(hours && { hours }),
