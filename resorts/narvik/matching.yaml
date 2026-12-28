@@ -1,0 +1,32 @@
+# Checked against the newest piste map (https://fnugg.no/content/uploads/sites/7/2026/11/Narvik-Ski-Map-1.jpg).
+# The numbers in OpenStreetMap are partly from older maps, so all runs are given here by hand.
+# Fnugg has E and F the other way round than the map; the names count.
+match:
+  "lift:A": [way/1095555846] # Kalvetråkket
+  "lift:B": [way/83872187] # Byheisen
+  "lift:C": [way/83872191] # Puddertransporten
+  "lift:D": [way/83872189] # Nordlysheisen
+  "lift:E": [way/1459360310] # Linken Express
+  "lift:F": [way/929328412] # Narvik Gondol
+  "run:1": [way/106938091] # Bybakken, before Førstebakken
+  "run:2": [way/106938014] # Holstkleiva
+  "run:3": [way/1095555854] # Snaua
+  "run:4": [way/1095555851, way/929217346, way/1095555848] # Dronningløypa
+  "run:5": [way/1095555855] # Linkenløypa
+  "run:7": [way/107881830, way/1095555852] # Utforløypa
+  "run:8": [way/106938010] # Familiebakken, with the part of Krysningssporet above it
+  "run:10": [way/107881815] # Lyngen Flow, Black Kid in OpenStreetMap
+  "run:13": [way/103929394] # Fjellveien
+  "run:17": [way/1095555847] # Teknikern, 23 on the map; only the lower part is clear
+ignore:
+  "run:6": "OpenStreetMap has it in one line with Familiebakken"
+  "run:9": "not in OpenStreetMap"
+  "run:11": "not in OpenStreetMap"
+  "run:12": "not on the piste map"
+  "run:14": "unclear which line it is in OpenStreetMap; the piste map has another name for 14"
+  "run:15": "unclear which of the lines at Kalvetråkket it is"
+  "run:16": "unclear which of the lines at Kalvetråkket it is"
+  "run:19": "not in OpenStreetMap"
+  "run:20": "not in OpenStreetMap"
+  "run:21": "not in OpenStreetMap"
+  "run:22": "not in OpenStreetMap"
