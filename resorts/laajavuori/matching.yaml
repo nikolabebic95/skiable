@@ -1,0 +1,23 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the resort's own map.
+# The children's park way/1012429785 has no status.
+match:
+  "lift:Eturin ankkuri 1": [way/93938184]
+  "lift:Eturin ankkuri 2": [way/32348617]
+  "lift:Takarinteen ankkuri": [way/32348618]
+  "lift:Lumimaan sompa": [way/440196831]
+  "lift:Lumimaan Mattohissi": [way/1010769901]
+  "lift:Kilparinteen ankkuri": [way/81688635]
+  "run:Eturi": [way/94750872]
+  "run:Auris": [way/94750870, way/150546023] # the lower part is shared with Pateri
+  "run:Pateri": [way/150546024, way/150546023]
+  "run:Banaani": [way/1010769909]
+  "run:Pikkuri": [way/1010769908]
+  "run:Kilparinne": [way/140568790]
+  "run:Länkkäri": [way/94750868]
+  "run:Takarinne": [way/94750869]
+  "run:Killeri": [way/440196830]
+  "run:Koukkari I": [way/151562585]
+  "run:Koukkari II": [way/1013460359]
+  "run:Wild West": [way/1010769911]
+  "run:Auriksen Ränni": [way/652460297]
+  "run:FIS-kumpareet": [way/1012429786]

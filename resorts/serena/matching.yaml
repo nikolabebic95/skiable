@@ -1,0 +1,22 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the resort's own map.
+# On the resort's map, seen from the bottom in the east, lifts 1 and 2 are the southern pair and 3 and 4 the northern one.
+# The snow park way/672356204 lies across 3a and 3b and has no status.
+match:
+  "lift:1": [way/263248656]
+  "lift:2": [way/25797118]
+  "lift:3": [way/263248628]
+  "lift:4": [way/25797120]
+  "lift:A": [way/986919531]
+  "run:1": [way/292192379, way/461227840, way/672356202]
+  "run:2": [way/672356178, way/672356203]
+  "run:3a": [way/672356185]
+  "run:3b": [way/672356169]
+  "run:4a": [way/672356158, way/672356193]
+  "run:A": [way/986919532]
+
+ignore:
+  "lift:B": "not on our map"
+  "lift:C": "not on our map"
+  "run:4b": "not on our map"
+  "run:B": "not on our map"
+  "run:C": "not on our map"
