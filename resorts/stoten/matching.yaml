@@ -1,0 +1,34 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24. The page reports long slopes in parts; the top is in the south.
+match:
+  "run:World Cup, övre": [way/51034392, way/1588235095]
+  "run:World Cup, mitten": [way/623050623, way/1588235096]
+  "run:World Cup, nedre": [way/623050626, relation/22726932]
+  "run:Halkotrikken, övre": [way/1498416441, relation/22735590]
+  "run:Halkotrikken, nedre": [way/1589784212, relation/22735589]
+  "run:Näcken, övre": [way/1588235090, way/49927172]
+  "run:Näcken, nedre": [way/1588235091, way/49927175]
+  # Parts that are one line on the map share it; it shows open when one of them is
+  "run:Björnen, övre": [way/1589747584, relation/22735585]
+  "run:Björnen, mitten": [way/1589747582, relation/22726933]
+  "run:Björnen, nedre": [way/1589747582, relation/22726933]
+  "run:Parallellen, övre": [way/623050619, way/1588235093]
+  "run:Parallellen, mitten": [way/623050619, way/1588235093]
+  "run:Parallellen, nedre": [way/623050600, way/1588235094]
+  "run:Mormors Störtlopp, övre": [way/1589816863, relation/22739824]
+  "run:Mormors Störtlopp, nedre": [way/1589816863, relation/22739824]
+  "run:Älvan övre": [way/807887767, way/1588194513]
+  "run:Älvan nedre": [way/807887767, way/1588194513]
+  "run:Losvängen, övre": [way/807882820, relation/22726931]
+  "run:Losvängen, nedre": [way/807882820, relation/22726931]
+  # Pieces with a name but no number on the map
+  "run:25": [way/1498416435, way/1589816891, way/1589816892, way/807887761]
+  "run:19": [way/1589747573, way/807882826, way/807882827, way/1589747571]
+  "lift:World Cup Express": [way/49875880] # "WC Express" on the map
+  "lift:Solliften": [way/261331814] # "Sollitften" on the map
+
+ignore:
+  "lift:Trippelliften 1": "OpenStreetMap has three lines called Trippelliften side by side, without numbers"
+  "lift:Trippelliften 2": "OpenStreetMap has three lines called Trippelliften side by side, without numbers"
+  "lift:Dubbelliften 1": "OpenStreetMap has two lines called Dubbelliften side by side, without numbers"
+  "lift:Dubbelliften 2": "OpenStreetMap has two lines called Dubbelliften side by side, without numbers"
+  "lift:Snurris": "not in OpenStreetMap"

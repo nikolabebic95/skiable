@@ -1,0 +1,18 @@
+id: stoten
+name: Stöten
+country: SE
+timezone: Europe/Stockholm
+website: https://www.stoten.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.85, 61.24, 12.93, 61.3]
+center: [12.892, 61.270]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1243554890
+# The lifts are closed on this page once they stop for the day; the slopes keep their state.
+status_sources:
+  - key: official
+    name: Stöten slopes and lifts
+    url: https://www.stoten.se/backar-vader/
+matching_last_verified: 2026-12-28

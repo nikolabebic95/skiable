@@ -1,0 +1,67 @@
+id: klappen
+name: Kläppen
+country: SE
+timezone: Europe/Stockholm
+website: https://www.klappen.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [13.31, 60.975, 13.42, 61.055]
+center: [13.362, 61.030]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1486141433
+status_sources:
+  - key: official
+    name: Kläppen today
+    url: https://www.klappen.se/klappen-idag/
+matching_last_verified: 2026-12-28
+# The status page has no hours. After 4 April only some lifts run, on some days; that isn't here.
+hours:
+  source:
+    name: Kläppen lift hours
+    url: https://www.klappen.se/om-klappen/oppettider/liftarnas/
+  periods:
+    - { from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "18:00", note: "many lifts close at 15:30" }
+    - { item: Beckasin Norr, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "18:00" }
+    - { item: Beckasin Syd, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "18:00" }
+    - { item: Gondol Sälen, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "18:00" }
+    - { item: Ripan Syd, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "18:00" }
+    - { item: Ärlan, from: 2026-12-11, to: 2027-02-07, opens: "10:00", closes: "18:00" }
+    - { item: Duvan, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "15:30" }
+    - { item: Falken Norr, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "15:30" }
+    - { item: Falken Syd, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "15:30" }
+    - { item: Höken, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "15:30" }
+    - { item: Lommen, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "15:30" }
+    - { item: Orren, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "15:30" }
+    - { item: Sparven, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "15:30" }
+    - { item: Tjädern, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "15:30" }
+    - { item: Ugglan, from: 2026-12-11, to: 2027-02-07, opens: "09:00", closes: "15:30" }
+    - { item: Ripan Norr, from: 2026-12-11, to: 2027-02-07, opens: "10:00", closes: "15:30" }
+    - { item: Örnen, from: 2026-12-11, to: 2027-02-07, opens: "10:00", closes: "15:30" }
+    - { item: Gladan, from: 2026-12-11, to: 2026-12-20, opens: "09:00", closes: "15:30" }
+    - { item: Gladan, from: 2026-12-21, to: 2027-01-09, opens: "09:00", closes: "18:00" }
+    - { item: Uven, from: 2026-12-21, to: 2027-01-09, opens: "09:00", closes: "15:30" }
+    - { item: Gladan, from: 2027-01-10, to: 2027-02-07, opens: "09:00", closes: "15:30" }
+    - { from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "18:00", note: "many lifts close at 16:30" }
+    - { item: Beckasin Norr, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "18:00" }
+    - { item: Beckasin Syd, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "18:00" }
+    - { item: Gondol Sälen, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "18:00" }
+    - { item: Ripan Syd, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "18:00" }
+    - { item: Ärlan, from: 2027-02-08, to: 2027-04-04, opens: "10:00", closes: "18:00" }
+    - { item: Duvan, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "16:30" }
+    - { item: Falken Norr, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "16:30" }
+    - { item: Falken Syd, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "16:30" }
+    - { item: Höken, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "16:30" }
+    - { item: Lommen, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "16:30" }
+    - { item: Orren, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "16:30" }
+    - { item: Sparven, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "16:30" }
+    - { item: Tjädern, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "16:30" }
+    - { item: Ugglan, from: 2027-02-08, to: 2027-04-04, opens: "09:00", closes: "16:30" }
+    - { item: Ripan Norr, from: 2027-02-08, to: 2027-04-04, opens: "10:00", closes: "16:30" }
+    - { item: Gladan, from: 2027-02-08, to: 2027-02-14, opens: "09:00", closes: "16:30" }
+    - { item: Gladan, from: 2027-02-15, to: 2027-03-06, opens: "09:00", closes: "18:00" }
+    - { item: Uven, from: 2027-02-15, to: 2027-03-06, opens: "09:00", closes: "16:30" }
+    - { item: Gladan, from: 2027-03-07, to: 2027-04-04, opens: "09:00", closes: "16:30" }
+    - { item: Uven, from: 2027-03-25, to: 2027-03-28, opens: "09:00", closes: "16:30" }
+    - { item: Örnen, from: 2027-02-08, to: 2027-03-14, opens: "10:00", closes: "16:30" }
+    - { item: Örnen, from: 2027-03-15, to: 2027-04-04, opens: "10:00", closes: "18:00" }

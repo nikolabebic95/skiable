@@ -1,0 +1,18 @@
+id: lofsdalen
+name: Lofsdalen
+country: SE
+timezone: Europe/Stockholm
+website: https://www.lofsdalen.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [13.27, 62.09, 13.36, 62.14]
+center: [13.310, 62.118]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1238045547
+# The page also has older tables of the same slopes and lifts, hidden from visitors; the adapter skips those.
+status_sources:
+  - key: official
+    name: Lofsdalen slopes and lifts
+    url: https://www.lofsdalen.com/sv/webbkamera-pist
+matching_last_verified: 2026-12-28
