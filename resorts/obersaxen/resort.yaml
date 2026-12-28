@@ -1,0 +1,16 @@
+id: obersaxen
+name: Obersaxen Mundaun
+country: CH
+timezone: Europe/Zurich
+website: https://www.obersaxen-mundaun.ch
+bbox: [9.03, 46.68, 9.21, 46.79]
+center: [9.13, 46.735]
+zoom: 12
+ski_areas:
+  - relation/9050227
+status_sources:
+  - key: infosnow
+    name: Infosnow (Obersaxen Mundaun)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=53&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28
