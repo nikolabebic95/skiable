@@ -1,0 +1,19 @@
+id: bydalsfjallen
+name: Bydalsfjällen
+country: SE
+timezone: Europe/Stockholm
+website: https://www.bydalsfjallen.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [13.73, 62.97, 13.99, 63.13]
+center: [13.785, 63.097]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1446694205 # Bydalen
+  - way/1446694206 # Gräftåvallen, 11 km further southeast
+# Lifts and slopes of Bydalen (including Höglekardalen) and Gräftåvallen, on one page.
+status_sources:
+  - key: official
+    name: Bydalsfjällen lifts and slopes
+    url: https://www.bydalsfjallen.se/liftar-pister-vader/
+matching_last_verified: 2026-12-28

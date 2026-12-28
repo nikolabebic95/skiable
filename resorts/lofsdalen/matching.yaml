@@ -1,0 +1,5 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24. OpenStreetMap has the official slope numbers.
+match:
+  "lift:Loffeliften": [way/50283399] # "Loffe" on the map
+  "run:7": [way/1487277215, way/1487277214] # a snow park on the map
+  "run:2": [way/529164188, way/529164189] # partly a snow park on the map
