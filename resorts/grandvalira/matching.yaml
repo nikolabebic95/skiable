@@ -1,0 +1,51 @@
+# Hand matching for items the automatic matcher can't place.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- grandvalira <text>).
+# Checked against sector, colour, kind of lift and place in OpenSkiData, 2026-12-28.
+match:
+  "lift:Funicamp": [way/52172905, way/1521957145] # two sections
+  "lift:Canillo": [way/6563683] # the gondola
+  "lift:Soldeu": [way/6561468] # the gondola; the chairlift is TSD6 Soldeu
+  "lift:TSF4 Júnior Canillo": [way/52163710]
+  "lift:TK Coma III": [way/52174952] # "TK Coma Blanca III"
+  "lift:TK Llac del Cubil": [way/143323576]
+  "lift:TK Pessons": [way/143428585] # "TK Pessons I"; II is listed separately
+  "lift:TSD6 Coma Blanca": [way/48957248]
+  "lift:TK Les Abelletes": [way/758768522] # "TLC Les Abelletes"
+  "lift:TK Pic Negre": [way/749555979]
+  "run:Miquel Baró": [way/48969499] # "Miquel"
+  "run:Obac de la Solana": [way/760899858] # "Obac Solana"
+  "run:Port": [way/758397020, way/779303231] # "Pista Port"
+  "run:Escola (El Pas de la Casa)": [way/758768525, way/758768531, way/758768528, way/758768523, way/758799371]
+  "run:Jardí de neu (El Pas de la Casa)": [way/758867186]
+  "run:Tamarro (El Tarter)": [way/52163705, way/777540256]
+  "run:Tamarro (Grau Roig)": [way/143428586]
+  "run:FIS": [way/143736260] # the black one; the red "Fis" beside it isn't in the report
+  # Some of Ós's ways are also in runs named "Gall de Bosc, Os", so they would get Gall de Bosc's state.
+  "run:Ós": [way/52171936, way/48928226, way/777540251, way/760570889, way/760570890]
+  "run:Pi de Migdia": [way/52171946, way/1291516915, way/777540255, way/1266823268, way/760570888] # partly "Pi di Migdia"
+ignore:
+  "lift:Tapís Estany": "Not in OpenStreetMap by name"
+  "lift:TK Eslàlom": "Not in OpenStreetMap by name"
+  "lift:TLC Espiolets": "Not in OpenStreetMap by name; it has two rope tows without a name there"
+  "lift:TLC Riberal I": "OpenStreetMap has one TLC Riberal, without saying which of the two it is"
+  "lift:TLC Riberal II": "See TLC Riberal I"
+  "run:Cortals I": "Not in OpenStreetMap by name"
+  "run:Cortals II": "Not in OpenStreetMap by name"
+  "run:Escola (Canillo)": "Not in OpenStreetMap by name"
+  "run:Forn I": "Not in OpenStreetMap by name"
+  "run:Forn II": "Not in OpenStreetMap by name"
+  "run:Jardí Forn": "Not in OpenStreetMap by name"
+  "run:Jardí Riba": "Not in OpenStreetMap by name"
+  "run:Riba I": "Not in OpenStreetMap by name"
+  "run:Riba II": "Not in OpenStreetMap by name"
+  "run:Bassots": "Not in OpenStreetMap by name"
+  "run:Escola I": "Not in OpenStreetMap by name"
+  "run:Escola Soldeu": "Not in OpenStreetMap by name"
+  "run:Espiolets": "Not in OpenStreetMap by name"
+  "run:Estany": "Not in OpenStreetMap by name"
+  "run:Jardí Espiolets": "Not in OpenStreetMap by name"
+  "run:Pinet": "Not in OpenStreetMap by name"
+  "run:Estadi Creand": "Not in OpenStreetMap by name"
+  "run:La Cova": "Not in OpenStreetMap by name"
+  "run:Jardí de neu (Grau Roig)": "OpenStreetMap calls all the beginner runs there Jardi Grau Roig, without telling this one from Pessons"
+  "run:Pessons": "See Jardí de neu (Grau Roig)"
