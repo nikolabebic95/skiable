@@ -1,0 +1,36 @@
+match:
+  "lift:Engineer Double #2": [way/17083245]
+  "lift:Twilight Double #4": [way/52042183]
+  "lift:Grizzly Double #5": [way/52042043]
+  "lift:Needles Triple #6": [way/52042093]
+  "lift:Graduate Triple #7": [way/52042227]
+  "lift:Columbine Triple #9": [way/52042216]
+  "run:The Bank": [way/775615157] # Bank, between Upper Bank and Lower Bank
+  "run:Upper BD&M": [way/52172071] # BD&M Expressway, the blue part
+  "run:Lower BD&M": [way/52172075] # BD&M Expressway, the green part
+  "run:Upper Bull Run": [way/378472001] # Bull Run, above Legends
+  "run:Westfork": [way/378450079, way/52183254] # West Fork above, Westfork below
+ignore:
+  # OpenStreetMap's "Ski School Magic Carpet #10" is next to the Columbine lift, but the page has no. 10 on the frontside,
+  # where OpenStreetMap has a carpet without a name. No. 10 is closed to the public and no. 11 isn't, so neither is guessed.
+  "lift:Ski School Magic Carpet #10": "unclear which of OpenStreetMap's two carpets this is"
+  "lift:Columbine Magic Carpet #11": "unclear which of OpenStreetMap's two carpets this is"
+  "run:Deadspike": "the map has one line for both halves, and they can differ"
+  "run:Lower Deadspike": "the map has one line for both halves, and they can differ"
+  "run:Upper Paul’s Park": "the map has one line for both halves, and they can differ"
+  "run:Lower Pauls Park": "the map has one line for both halves, and they can differ"
+  "run:Annie’s Angels Tread": "not in OpenStreetMap under this name; unclear whether it's its Angel's Road"
+  "run:Bottom Catharsis": "not drawn separately; Catharsis is another run on the page"
+  "run:Legends Bypass": "not in OpenStreetMap; Legends is another run on the page"
+  "run:Harris Park (glades)": "not in OpenStreetMap"
+  "run:Exodus": "not in OpenStreetMap"
+  "run:Monkey Launch Chutes": "not in OpenStreetMap"
+  "run:Animas City": "not in OpenStreetMap"
+  "run:Nature Trail": "not in OpenStreetMap"
+  "run:Pinkerton Toll Road": "not in OpenStreetMap"
+  "run:Apprentice": "not in OpenStreetMap"
+  "run:Graduate": "not in OpenStreetMap"
+  "run:Ph.D.": "not in OpenStreetMap"
+  "run:Professor": "not in OpenStreetMap"
+  "run:Flume": "not in OpenStreetMap"
+  "run:Skiway": "not in OpenStreetMap"

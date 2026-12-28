@@ -1,0 +1,18 @@
+id: mountsnow
+name: Mount Snow
+country: US
+timezone: America/New_York
+website: https://www.mountsnow.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-72.929, 42.945, -72.885, 42.975]
+center: [-72.907, 42.96]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/860260235 # Mount Snow
+# The official status page. The lift and trail list is JSON inside the HTML (FR.TerrainStatusFeed).
+status_sources:
+  - key: official
+    name: Mount Snow lift & terrain status (mountsnow.com)
+    url: https://www.mountsnow.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx
+matching_last_verified: 2026-12-28

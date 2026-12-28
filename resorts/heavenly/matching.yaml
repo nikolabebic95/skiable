@@ -1,0 +1,69 @@
+# Checked against each run's area and difficulty in the feed and its line on the map.
+# Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
+match:
+  "run:49er": [way/313466490]
+  "run:California Trail Lower": [way/313466518]
+  "run:California Trail Upper": [way/313466518]
+  "run:Cloud Nine": [way/313466524]
+  "run:Comstock Lower": [way/313466527]
+  "run:Comstock Upper": [way/313466527]
+  "run:Groove Terrain Park": [way/313466572] # Groove Park; the other line of that name is a run
+  "run:Gunbarrel Lower": [way/313466575]
+  "run:Gunbarrel Upper": [way/313466575]
+  "run:Liz's Lower": [way/313466619]
+  "run:Liz's Upper": [way/313466619]
+  "run:Mineshaft Lower": [way/313466632]
+  "run:Mineshaft Upper": [way/313466632]
+  "run:Olympic Down Hill Lower": [way/313466647]
+  "run:Olympic Down Hill Upper": [way/313466647]
+  "run:Stagecoach Upper": [way/313466714] # drawn as Stagecoach, above Lower Stagecoach
+  "run:Von Schmidt Lower": [way/313466739]
+  "run:Von Schmidt Upper": [way/313466739]
+  # Pairs that share a stretch, where each would otherwise get the other's line too
+  "run:Easy Street": [way/313466546]
+  "run:Silver Spur": [way/313466699]
+  "run:Maggie's": [way/313466623]
+  "run:Ridge Run Lower": [way/313466690]
+  "run:Ridge Run Upper": [way/313466690]
+  "lift:Boulder Carpet": [way/258139827] # unnamed; the only carpet at the Boulder base
+  "lift:Canyon": [way/313466519]
+  "lift:Comet": [way/313466525]
+  "lift:Dipper": [way/313466538]
+  "lift:Gondola": [way/313466568]
+  "lift:Gunbarrel": [way/313466574]
+  "lift:Mott": [way/313466634]
+  "lift:North Bowl": [way/313466643]
+  "lift:Olympic": [way/313466651]
+  "lift:Powderbowl": [way/313466679]
+  "lift:Sky": [way/313466703]
+  "lift:Stagecoach": [way/313466710]
+  "lift:Tamarack": [way/313466717]
+  "lift:The Tram": [way/313466491]
+  "lift:Tube Lift": [way/313466728]
+
+ignore:
+  # Listed next to a run of nearly the same name, which has its own line
+  "run:Mombo Lower": "not drawn separately; Mombo is another run in the feed"
+  "run:Pinnacle Glades": "not in OpenStreetMap; Pinnacles is another run in the feed"
+  # Something similar is on the map, but it isn't certain which line it is
+  "run:Canyonland Left": "OpenStreetMap has two lines called Canyonland and doesn't say which is which"
+  "run:Canyonland Right": "OpenStreetMap has two lines called Canyonland and doesn't say which is which"
+  "run:Groove Trail": "may be the run OpenStreetMap calls Groove Park"
+  "run:Lakeview Terrain Park": "not in OpenStreetMap"
+  "run:Mott Canyon": "OpenStreetMap has its chutes and Mott Canyon Trail, not the canyon as a whole"
+  "run:Killebrew Canyon": "OpenStreetMap has its chutes, not the canyon as a whole"
+  # Nothing on the map with that name
+  "run:Pioneer Trail": "not in OpenStreetMap"
+  "run:Sky Chute": "not in OpenStreetMap"
+  "run:Sky Chute 2": "not in OpenStreetMap"
+  "run:The Meadow": "not in OpenStreetMap; Meadows there is an expert run"
+  "run:Ridge Way": "not in OpenStreetMap"
+  "run:Boulder Carpet Run": "not in OpenStreetMap"
+  "run:Big Easy": "not in OpenStreetMap"
+  "run:Black Bear Hollow": "not in OpenStreetMap"
+  "run:Red Fir": "not in OpenStreetMap"
+  "run:Tubing Run": "for tubing, not skiing"
+  "lift:Enchanted Forest": "can't tell whether it's the unnamed carpet by the tram"
+  "lift:The Meadow Carpet": "can't tell whether it's the unnamed carpet by the tram"
+  "lift:Bear Cave": "not in OpenStreetMap"
+  "lift:Red Fir": "not in OpenStreetMap"

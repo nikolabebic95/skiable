@@ -1,0 +1,20 @@
+# Checked against each run's area and difficulty in the feed and its line on the map.
+match:
+  "run:Main St. Headwall": [way/203822058]
+  "lift:Fletcher's Lookout": [way/46350437] # drawn as Lookout Double
+  "lift:Mansfield Gondola": [way/19699989]
+  "lift:Over Easy Gondola": [way/46351339]
+  "lift:Sunrise Lift": [way/46350308]
+
+ignore:
+  # Listed next to runs of nearly the same name, which have their own lines
+  "run:Main Street Race": "not drawn separately; may be part of OpenStreetMap's Main Street"
+  "run:Smugglers": "not drawn separately; Upper, Lower and West Smugglers are other runs in the feed"
+  "run:Toll Road": "not drawn separately; Upper and Lower Toll Road are other runs in the feed"
+  "run:Lower Gulch Terrain Park": "not in OpenStreetMap; Lower Gulch is another run in the feed"
+  "run:Midway Hike Terrain Park": "not in OpenStreetMap; Midway is another run in the feed"
+  "run:Standard Terrain Park": "not in OpenStreetMap; Standard is another run in the feed"
+  # Nothing on the map with that name
+  "run:Flagg's Ride": "not in OpenStreetMap"
+  "run:Football Fields": "not in OpenStreetMap"
+  "run:Carpet Learning Area": "not in OpenStreetMap"
