@@ -1,0 +1,24 @@
+id: hafjell
+name: Hafjell
+country: 'NO'
+timezone: Europe/Oslo
+website: https://www.alpinco.com/en/hafjell
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [10.437, 61.222, 10.533, 61.252]
+center: [10.485, 61.237]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# OpenStreetMap has the resort twice, and each of the two has runs and lifts that the other lacks.
+ski_areas:
+  - way/268326089
+  - relation/11594234
+# Hafjell's season dates on Fnugg aren't filled in, so Fnugg's own "open" flag for it says no; the adapter allows for that.
+status_sources:
+  - key: fnugg
+    name: fnugg.no
+    page_url: https://fnugg.no/hafjell/
+    # All resorts in Norway in one response. Keep this the same for every Fnugg resort, so that they share one request.
+    url: https://api.fnugg.no/search?size=300&sourceFields=id,name,resort_open,resort_open_override,resort_opening_date,resort_closing_date,opening_hours,lifts.list,slopes.list
+    # The same response, with only this resort in it.
+    fixture_url: https://api.fnugg.no/search?q=Hafjell&sourceFields=id,name,resort_open,resort_open_override,resort_opening_date,resort_closing_date,opening_hours,lifts.list,slopes.list
+matching_last_verified: 2026-12-28

@@ -1,0 +1,5 @@
+# Checked against the piste map of 2024 (https://fnugg.no/content/uploads/sites/6/2024/11/Nytt-L%C3%B8ypekart-pdf.jpg).
+match:
+  "lift:Norefjellheisen (A)": [way/30285973] # Hotellheisen in OpenStreetMap, but it is A, from the lake
+  "lift:Hotellheisen (M)": [way/256544863]
+  "lift:Myggen (N)": [way/1362833573] # the rope tow below M

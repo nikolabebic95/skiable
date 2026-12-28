@@ -1,0 +1,33 @@
+# Checked against the piste map of 2021 (https://fnugg.no/content/uploads/sites/69/2021/01/Uvdal_skimap_2.9_2048px-1.jpg).
+# OpenStreetMap has older names (Odin, Loke, Midgardsormen), so every run is matched by its place. The numbers are those on the map.
+match:
+  "lift:Alpinparken": [way/224138925]
+  "lift:Barnetrekk": [way/297191318] # Barneheisen
+  "run:Vesleløypa": [way/297191299] # 4, down to the bottom of Vesleheisen
+  "run:Slafen": [relation/3953149] # 6, Midgardsormen
+  "run:Bjønnesvingen": [way/297166483, way/297166463] # 7 and 11, which have the same name
+  "run:Britaløypa": [way/297166462] # 8
+  "run:Bjønneløypa": [way/297191305, way/297191309] # 9
+  "run:Knuteløypa": [way/297166498] # 10
+  "run:Snipbuløypa": [way/1573660462] # 13
+  "run:Kulverten": [way/1573660459] # 14
+  "run:Elgtrekket": [way/297205737] # 17
+  "run:Fjellrypa": [way/297191301] # 18
+  "run:Knutehenget": [way/297191311] # 21
+  "run:U-Ringen til alpinpark": [way/1454990653] # 22
+  "run:U-Ringen til skisenter": [way/1454990654, way/603082061, way/1454990657, way/1265261101, way/1265161337] # 23
+  "run:Superspeed 2": [way/1454990652] # 24, one line with 25 in OpenStreetMap; it shows open if either of them is
+  "run:Superspeed": [way/1454990652] # 25
+  "run:Flåtaløypa": [way/1454990651] # 26
+ignore:
+  "run:Bjønneparken": "not in OpenStreetMap"
+  "run:Barnepark": "not in OpenStreetMap"
+  "run:Barnebakken": "OpenStreetMap has it in one line with Vesleløypa"
+  "run:Slafenhenget": "not in OpenStreetMap"
+  "run:Hjerteløypa": "unclear which line it is in OpenStreetMap"
+  "run:Viddasvingen": "unclear which line it is in OpenStreetMap"
+  "run:Bjønnemyra": "unclear which line it is in OpenStreetMap"
+  "run:Fjelløypa": "unclear which line it is in OpenStreetMap"
+  "run:Reinsløypa": "unclear which line it is in OpenStreetMap"
+  "run:Flåtaløypa Barn": "not in OpenStreetMap"
+  "run:Britahenget": "unclear which line it is in OpenStreetMap"

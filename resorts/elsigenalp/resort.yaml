@@ -1,0 +1,16 @@
+id: elsigenalp
+name: Elsigenalp-Metsch
+country: CH
+timezone: Europe/Zurich
+website: https://elsigen-metsch.ch/
+bbox: [7.598, 46.504, 7.648, 46.536]
+center: [7.623, 46.52]
+zoom: 13
+ski_areas:
+  - relation/14362069
+status_sources:
+  - key: infosnow
+    name: Infosnow (Elsigenalp-Metsch)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=112&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

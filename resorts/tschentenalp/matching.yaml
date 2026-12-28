@@ -1,0 +1,12 @@
+# Checked against each item's name, number and difficulty in the source, the lines on the map (OpenSkiData as extracted 2026-12-28) and
+# where the source's own map draws them.
+match:
+  "lift:D01": [way/35037933]
+  "lift:D02": [way/332345122]
+  "lift:D03": [way/332344835]
+  "lift:D04": [way/530292701]
+  "run:72": [way/557325017]
+  "run:74": [way/640158822]
+  "run:75": [way/640158825]
+ignore:
+  "run:73": Freeride Gsür, between the two lifts, not on the map (ski route 96 there is another one)

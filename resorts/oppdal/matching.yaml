@@ -1,0 +1,20 @@
+# Checked against the official piste map (https://www.alpinco.com/sites/cb_alpincoweb/files/Oppdal_skimap_symbol_logo_1.7.7_web2000px.jpg).
+# OpenStreetMap's refs are partly from an older numbering.
+match:
+  "lift:D": [way/1356656096]
+  "lift:F1": [way/85737751]
+  "lift:F2": [way/1496439071]
+  "lift:J": [way/85339795]
+  "lift:L": [way/1356660483]
+  "lift:N": [way/51360326] # Stølen 2 in OpenStreetMap
+  "run:24": [way/158756577]
+  "run:35": [way/30081245]
+  "run:43": [way/85339776, way/233370114, way/1589902876, way/85339770, way/30081247] # Transporten, partly ref 35 in OpenStreetMap
+  "run:44": [way/85339788, way/313405467, way/309115558] # Hovdensvingen, partly ref 43 in OpenStreetMap
+ignore:
+  "lift:P": "the carpet at Stølen: not in OpenStreetMap, whose only carpet is at Vangslia"
+  "run:10": "Nedre Solsvingen: not in OpenStreetMap, whose 10 is the park at the bottom of F"
+  "run:11": "not in OpenStreetMap"
+  "run:12": "not in OpenStreetMap"
+  "run:37": "not in OpenStreetMap"
+  "run:38": "not in OpenStreetMap"

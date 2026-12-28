@@ -15,4 +15,5 @@ status_sources:
   - key: scripti
     name: Iso-Syöte slopes and lifts (panoraama.com)
     url: https://www.panoraama.com/isosyote/huolto/isosyote_scripti.js
+    crawl_delay_seconds: 8
 matching_last_verified: 2026-12-28
