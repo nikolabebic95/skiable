@@ -1,0 +1,76 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+match:
+  # The map shortens Upper and Lower, or leaves them out
+  "run:Middle Narrow Gauge": [way/141016723] # Narrow Gauge
+  "run:Lower Narrow Gauge": [way/141016721]
+  "run:Upper Bubblecuffer": [way/141016709]
+  "run:Lower Bubblecuffer": [way/198960328]
+  "run:Upper Cruiser": [way/263423626]
+  "run:Lower Cruiser": [way/137782349]
+  "run:Lower Stub's Trail": [way/198546019] # Lower Stub's
+  "run:Lower Boomauger": [way/198538777]
+  "run:Lower Windrow": [way/198960331] # Windrow
+  "run:Upper Binder": [way/198987687, way/263862612]
+  "run:Upper Glancer": [way/198987680, way/263450911]
+  "run:Upper Beaver Tail": [way/1356016980] # Beaver Trail, which runs into Beaver Tail
+  "run:Lower Beaver Tail": [way/1215900008] # Beaver Tail
+  # Extension and Crosscut on the map
+  "run:Narrow Gauge Ext": [way/141016707]
+  "run:Tote Road Ext": [way/198960326]
+  "run:White Nitro Ext": [way/140628530]
+  "run:Gondola Line Ext": [way/140628526]
+  "run:Bubblecuffer Ext": [way/198987698]
+  "run:Winter's Way Ext": [way/141016710]
+  "run:Binder Ext": [way/198987695]
+  "run:Windrow Ext.": [way/198997276]
+  "run:Tote Road X-Cut": [way/263540988, way/961456430]
+  "run:WMXCut": [way/1215900011] # West Mountain Crosscut
+  # Named a little differently on the map
+  "run:The Birches": [way/198539213] # Birches Slope
+  "lift:SuperQuad": [way/137778468] # Sugarloaf SuperQuad
+  "lift:Snubber": [way/1549238938, way/137779428] # one chair, which the map splits at its mid-station
+
+ignore:
+  "run:Lower Double Bitter": "not in OpenStreetMap as a run of its own"
+  "run:Lower Sheer Boom": "not in OpenStreetMap as a run of its own"
+  "run:Lower Skidder": "not in OpenStreetMap as a run of its own"
+  "run:Alice's Winterland Glade": "not in OpenStreetMap"
+  "run:Branding Ax Glade": "not in OpenStreetMap"
+  "run:Kickback": "not in OpenStreetMap"
+  "run:Swedish Fiddle Glade": "not in OpenStreetMap"
+  "run:Blade Glade": "not in OpenStreetMap"
+  "run:Cant Hook Glade": "not in OpenStreetMap"
+  "run:Gondi Glade": "not in OpenStreetMap"
+  "run:Kerf Glade": "not in OpenStreetMap"
+  "run:Stump Shot": "not in OpenStreetMap"
+  "run:Blueberry's Grove Glade": "not in OpenStreetMap"
+  "run:Broccoli Garden Glade": "not in OpenStreetMap"
+  "run:The Yard": "not in OpenStreetMap"
+  "run:Jackpot Glade": "not in OpenStreetMap"
+  "run:Upper Rookie River Glade": "not in OpenStreetMap"
+  "run:Lower Rookie River Glade": "not in OpenStreetMap"
+  "run:Stub's Glade": "not in OpenStreetMap"
+  "run:Drop Line": "not in OpenStreetMap"
+  "run:Boomer Glade": "not in OpenStreetMap"
+  "run:Fred's Pitch Glade": "not in OpenStreetMap"
+  "run:Barber Chair Glade": "not in OpenStreetMap"
+  "run:Skid Road": "not in OpenStreetMap"
+  "run:Boomscooter": "not in OpenStreetMap"
+  "run:Greenhorn Glade": "not in OpenStreetMap"
+  "run:Raker Tooth Glade": "not in OpenStreetMap"
+  "run:Ram Pasture Glade": "not in OpenStreetMap"
+  "run:Androscoggin Glade": "not in OpenStreetMap"
+  "run:Little Androscoggin Glade": "not in OpenStreetMap"
+  "run:Birler Glade One": "not in OpenStreetMap"
+  "run:Birler Glade Two": "not in OpenStreetMap"
+  "run:Edger Glade One": "not in OpenStreetMap"
+  "run:Edger Glade Two": "not in OpenStreetMap"
+  "run:Slashfire": "not in OpenStreetMap"
+  "run:Sweeper Glade One": "not in OpenStreetMap"
+  "run:Sweeper Glade Two": "not in OpenStreetMap"
+  "run:Cant Dog One": "not in OpenStreetMap"
+  "run:Cant Dog Two": "not in OpenStreetMap"
+  "run:Red Horse Glade": "not in OpenStreetMap"
+  "run:Blacksmith Glade": "not in OpenStreetMap"
+  "run:High Ball Glade": "not in OpenStreetMap"
+  "lift:CVA/Colby T-Bar": "not in OpenStreetMap"

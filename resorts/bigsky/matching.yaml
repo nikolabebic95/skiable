@@ -1,0 +1,78 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+match:
+  # Two runs with one name on the map, told apart by height and difficulty
+  "run:Take a Bough (Upper)": [way/773673130]
+  "run:Take a Bough (Lower)": [way/1366368884, way/1461366076]
+  "run:PB & J Way (Upper)": [way/1370691411]
+  "run:PB & J Way (Lower)": [way/672804049]
+  # The A-Z Chutes are an area on the map, with Parachute drawn inside it
+  "run:AZ Chutes": [way/1366303380]
+  "run:Parachute (A-Z Chutes)": [way/770680810]
+  # The feed has one entry for what the map splits up
+  "run:Bearcat Gully": [way/1462084332, way/771933497] # Upper and Lower
+  "run:The Gullies": [way/261246290, way/261246291, way/261246292, way/261246293, way/261246294, way/261246295] # 1st to 6th Gully
+  "lift:Explorer Gondola": [way/1031856219, way/1528599466] # Lower and Upper, one gondola with a mid-station
+  # Named a little differently on the map
+  "run:Lone Tree Face": [way/261280956] # Lone Tree
+  "run:Pack Saddle": [way/1462099833] # Pack Saddle Glades
+  "run:Bone Crusher": [way/770680828] # Bone Crusher Hiking Area
+  # The feed adds the number of seats, or the kind of lift
+  "lift:Jayhawk 3": [way/770562268]
+  "lift:One&Only Gondola": [way/1235067967]
+  "lift:Lone Moose 3": [way/188386458]
+  "lift:Bear Back": [way/260354686]
+  "lift:Southern Comfort 4": [way/188393406]
+  "lift:Highlands 3": [way/770562267]
+  "lift:Homer Poma": [way/773673148]
+  "lift:Pull-Up Tow": [way/773673146]
+  "lift:Tweener Poma": [way/773673147]
+  "lift:Stagecoach 2": [way/771933502]
+  "lift:Thunder Wolf 4": [way/5760329]
+
+ignore:
+  "run:Powder River": "the map has one line for both halves, and they can differ"
+  "run:Powder River (Upper)": "the map has one line for both halves, and they can differ"
+  "run:Calamity Jane (Upper)": "the map has one line for both halves, and they can differ"
+  "run:Calamity Jane (Lower)": "the map has one line for both halves, and they can differ"
+  "lift:Spanish Peaks Carpet": "the map has two carpets there, S7 and S8, and which one is which is unknown"
+  "lift:Spanish Peaks Carpet 2": "the map has two carpets there, S7 and S8, and which one is which is unknown"
+  "lift:Pea Shooter Carpet": "not in OpenStreetMap by name"
+  "lift:Skiwee Carpet": "not in OpenStreetMap by name"
+  "lift:First Light Carpet": "not in OpenStreetMap by name"
+  "lift:Sun Dog Carpet": "not in OpenStreetMap by name"
+  "lift:Middle Basin Carpet": "not in OpenStreetMap by name"
+  "lift:Small Fry Carpet": "not in OpenStreetMap by name"
+  "run:Challenger Lift Line": "not in OpenStreetMap"
+  "run:Half Moon": "not in OpenStreetMap"
+  "run:Lady Yaya": "not in OpenStreetMap"
+  "run:Cache Trees": "not in OpenStreetMap"
+  "run:Little Gullies": "not in OpenStreetMap"
+  "run:Zucchini Patch": "not in OpenStreetMap"
+  "run:Kastle Rock (A-Z Chutes)": "not in OpenStreetMap"
+  "run:Madison Base Learning Area": "not in OpenStreetMap"
+  "run:Mid-Station Learning Area": "not in OpenStreetMap"
+  "run:Mr. Ed": "not in OpenStreetMap"
+  "run:Secret Meadow": "not in OpenStreetMap"
+  "run:Final Final": "not in OpenStreetMap"
+  "run:Dead Goat": "not in OpenStreetMap"
+  "run:Don't Tell Mama": "not in OpenStreetMap"
+  "run:Launcher Road": "not in OpenStreetMap"
+  "run:Oxbow": "not in OpenStreetMap"
+  "run:Double Direct": "not in OpenStreetMap"
+  "run:Orbit": "not in OpenStreetMap"
+  "run:Summit Direct": "not in OpenStreetMap"
+  "run:Tears": "not in OpenStreetMap"
+  "run:Trident": "not in OpenStreetMap"
+  "run:Bear Back Line": "not in OpenStreetMap"
+  "run:Ramcharger Lift Line (The Bumps)": "not in OpenStreetMap"
+  "run:Shedhorn Lift Line": "not in OpenStreetMap"
+  "run:Homer Poma Line": "not in OpenStreetMap"
+  "run:Pull Up Tow Line": "not in OpenStreetMap"
+  "run:Spanish Peaks Learning Area": "not in OpenStreetMap"
+  "run:Tweener Poma Line": "not in OpenStreetMap"
+  "run:Ore Cart": "not in OpenStreetMap"
+  "run:Mountain Village Learning Area": "not in OpenStreetMap"
+  "run:Cutbank": "not in OpenStreetMap"
+  "run:PK Ridge": "not in OpenStreetMap"
+  "run:Claim Jumper": "not in OpenStreetMap"
+  "lift:Portable Park Tow": "not in OpenStreetMap"

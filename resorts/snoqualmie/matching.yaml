@@ -1,0 +1,56 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+match:
+  # Named a little differently on the map
+  "run:St. Bernard": [way/126248368] # Saint Bernard
+  "run:Chikamin": [way/395201839] # Chickamin way
+  "run:Sarrah's": [way/1326369676] # Sarrah's Run, the intermediate part
+  "run:Lower Sarrah's": [way/1326369678] # Sarrah's Run, the easy part below it
+  "run:Silver Fir -Lower": [way/391450601] # Silver Fir, below Silver Fir Face
+  # Two runs with one name on the map, told apart by height and difficulty
+  "run:Upper Wildside": [way/130428432]
+  "run:Lower Wildside": [way/130428429]
+  "run:Thunderbird": [way/1326369668]
+  "run:Lower Thunderbird": [way/1326369669]
+  # Crossovers between the base areas
+  "run:West to Central Upper": [way/391450592]
+  "run:West to Central Lower": [way/1293287938]
+  "run:Central to West Upper": [way/391450591]
+  "run:Central to East": [way/402056026] # East Crossover
+  "run:East to Central": [way/165660778]
+  # The map leaves out "Chair" and "Express"
+  "lift:Alpental Magic": [way/257784426] # Alpental Carpet
+  "lift:Edelweiss Chair": [way/31246074]
+  "lift:Sessel Chair": [way/1208396232]
+  "lift:St. Bernard Chair": [way/31246070]
+  "lift:Dodge Ridge Chair": [way/26352850]
+  "lift:Julie's Chair": [way/26352818]
+  "lift:Wildside Chair": [way/26353661]
+  "lift:Easy Street Chair": [way/26353568]
+  "lift:Gallery Chair": [way/26353308]
+  "lift:Holiday Chair": [way/26353298]
+  "lift:Reggie's Chair": [way/26353539]
+  "lift:Silver Fir Express": [way/26353482]
+  "lift:Triple 60 Chair": [way/26353320]
+  "lift:East Peak Chair": [way/130202876]
+  "lift:Rampart Chair": [way/395201837]
+
+ignore:
+  "run:Upper Outback": "the map has one line for both halves, and they can differ"
+  "run:Lower Outback": "the map has one line for both halves, and they can differ"
+  "run:Edelweiss Valley": "not in OpenStreetMap"
+  "run:Poma": "not in OpenStreetMap"
+  "run:Strawberry": "not in OpenStreetMap"
+  "run:Canyon Road": "not in OpenStreetMap"
+  "run:Easy Rider": "not in OpenStreetMap"
+  "run:Monster Alley": "not in OpenStreetMap"
+  "run:Racers Row": "not in OpenStreetMap"
+  "run:Rodeo": "not in OpenStreetMap"
+  "run:Pigs In Space": "not in OpenStreetMap"
+  "run:Sluice Box": "not in OpenStreetMap"
+  "run:Easy Gold": "not in OpenStreetMap"
+  "run:Epiphany": "not in OpenStreetMap"
+  "run:Mom's": "not in OpenStreetMap"
+  "run:New Cut": "not in OpenStreetMap"
+  "run:Skiboggan": "not in OpenStreetMap"
+  "run:Sundown": "not in OpenStreetMap"
+  "run:Sunnyside": "not in OpenStreetMap"

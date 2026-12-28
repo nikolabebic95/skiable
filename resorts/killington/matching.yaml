@@ -1,0 +1,63 @@
+# Checked against each item's area on the status page and its line's position and height on the map (OpenSkiData 2026-12-24).
+match:
+  "lift:Learn To Carpet": [way/203680470] # Learn To Snowboard Carpet, the only carpet on the map at Snowshed
+  "lift:Superstar Six": [way/203680474] # Superstar Express Six
+  "lift:Snowdon Six Express": [way/33280742] # Snowdon Six
+  # Snowdon Triple; replaced in summer 2026: https://killington.com/the-new-snowdon-quad-why-fixed-grip-lifts-matter-on-the-east-coast
+  "lift:Snowdon Quad": [way/203680475]
+  "run:Learn-to-Ski & Snowboard Area": [way/204609691] # Learn To Ski And Ride Area
+  "run:Treezy": [way/203956141] # Treezy Zone
+  "run:Superpipe Trail": [way/204851358] # Superpipe
+  "run:Sun Dog": [way/1092907194, way/1092907195, way/204693649] # Sundog
+  "run:Ridge Run - Upper": [way/204493086] # 1213 m to 1116 m
+  "run:Ridge Run - Lower": [way/204493085] # 1077 m to 1033 m
+  "run:Cascade": [way/204493071] # its headwall and runout have lines of their own
+  "run:Cascade - Headwall": [way/1447279273]
+  "run:Conclusion - Upper": [way/1447279274, way/1508746077] # both end where Conclusion - Lower starts
+
+ignore:
+  "lift:Progression Carpet I": "the map has two carpets at Ramshead, both with other names"
+  "run:Bear Trax - Upper": "the map has one line for all its parts, and they can differ"
+  "run:Bear Trax - Lower": "the map has one line for all its parts, and they can differ"
+  "run:Downdraft - Headwall": "the map has one line for all its parts, and they can differ"
+  "run:Downdraft - Upper": "the map has one line for all its parts, and they can differ"
+  "run:Downdraft - Middle": "the map has one line for all its parts, and they can differ"
+  "run:Downdraft - Lower": "the map has one line for all its parts, and they can differ"
+  "run:Wildfire - Upper": "the map has one line for all its parts, and they can differ"
+  "run:Wildfire - Lower": "the map has one line for all its parts, and they can differ"
+  "run:Bittersweet - Upper": "the map has one line for all its parts, and they can differ"
+  "run:Bittersweet - Lower": "the map has one line for all its parts, and they can differ"
+  "run:Cruise Control - Upper": "the map has one line for all its parts, and they can differ"
+  "run:Cruise Control - Lower": "the map has one line for all its parts, and they can differ"
+  "run:Great Eastern - Upper": "the map has one line for all its parts, and they can differ"
+  "run:Great Eastern - Lower": "the map has one line for all its parts, and they can differ"
+  "run:High Road - Upper": "the map has one line for all its parts, and they can differ"
+  "run:High Road - Lower": "the map has one line for all its parts, and they can differ"
+  "run:Northbrook Trail - Upper": "the map has one line for all its parts, and they can differ"
+  "run:Northbrook Trail - Lower": "the map has one line for all its parts, and they can differ"
+  "run:Skye Hawk - Upper": "the map has one line for all its parts, and they can differ"
+  "run:Skye Hawk - Lower": "the map has one line for all its parts, and they can differ"
+  "run:Superstar - Headwall": "the map has one line for all its parts, and they can differ"
+  "run:Superstar - Middle": "the map has one line for all its parts, and they can differ"
+  "run:Superstar - Lower": "the map has one line for all its parts, and they can differ"
+  "run:Chute - Upper": "the map has one line for all its parts, and they can differ"
+  "run:Chute - Middle": "the map has one line for all its parts, and they can differ"
+  "run:Chute - Lower": "the map has one line for all its parts, and they can differ"
+  "run:Great Northern - Upper": "the map has one line for both, and they can differ"
+  "run:Great Northern - Middle": "the map has one line for both, and they can differ"
+  "run:Needles Eye - Upper": "the map's lines don't say which part they are, and the parts can differ"
+  "run:Needles Eye - Middle": "the map's lines don't say which part they are, and the parts can differ"
+  "run:Needles Eye - Lower": "the map's lines don't say which part they are, and the parts can differ"
+  "run:Ovation - Headwall": "the map's lines don't say which part they are, and the parts can differ"
+  "run:Ovation - Middle": "the map's lines don't say which part they are, and the parts can differ"
+  "run:Ovation - Lower": "the map's lines don't say which part they are, and the parts can differ"
+  "run:Pipe Dream - Upper": "the map's lines don't say which part they are, and the parts can differ"
+  "run:Pipe Dream - Lower": "the map's lines don't say which part they are, and the parts can differ"
+  "run:park: Reason Park": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
+  "run:park: Easy Street Park": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
+  "run:park: Timberline Park": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
+  "run:park: Dream Maker": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
+  "run:park: The Stash": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
+  "run:park: Mouse Run Park": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
+  "run:Grizzly": "not in OpenStreetMap by name"
+  "run:Ledgewood Yurt Trail": "not in OpenStreetMap by name"
