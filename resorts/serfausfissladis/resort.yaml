@@ -1,0 +1,16 @@
+id: serfausfissladis
+name: Serfaus-Fiss-Ladis
+country: AT
+timezone: Europe/Vienna
+website: https://www.serfaus-fiss-ladis.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [10.45, 46.99, 10.67, 47.105]
+center: [10.56, 47.05]
+zoom: 12
+ski_areas:
+  - relation/5644297
+status_sources:
+  - key: official
+    name: Serfaus-Fiss-Ladis – Skigebietsstatus
+    url: https://www.serfaus-fiss-ladis.at/de/winterurlaub/skigebietsstatus-und-pistenplan
+matching_last_verified: 2026-12-28
