@@ -1,0 +1,21 @@
+# Checked against the piste map of 2026 (https://fnugg.no/content/uploads/sites/72/2026/12/Untitled-design.jpg), which has the names.
+match:
+  "lift:Tyrihans": [way/103814919]
+  "lift:Tusse": [way/262099758] # the longer of the two beside each other, as on the piste map
+  "lift:Nessy": [way/50021513] # Tusse 1 in OpenStreetMap
+  "lift:Panorama": [way/50021515]
+  "run:Tverrlia": [way/103812136]
+  "run:Rodegard": [way/263681102]
+  "run:Natten": [way/103812141, way/103812134, way/103812132]
+  "run:Barneområdet": [way/1144855979, way/1144855982]
+  "run:Reveløkka": [way/1144855984, way/1144855985, way/1144855983]
+  "run:Tilbringeren": [way/263681110]
+  "run:Returen": [way/263681103, way/263681105, way/263681108]
+  "run:Søndre": [way/263681106]
+  "run:Nordre": [way/263681104]
+  "run:Frikjøring (Upreppet)": [way/263681109, way/263681107]
+  "run:Turisten": [way/103814920]
+  "run:Syningen": [way/1144855994, way/1160755731, way/1144855993]
+ignore:
+  "run:Skogsløypa (Upreppet)": "not in OpenStreetMap"
+  "run:Parken": "not in OpenStreetMap"

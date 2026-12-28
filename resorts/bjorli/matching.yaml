@@ -1,0 +1,18 @@
+# Checked against the official piste map (https://bjorli.no/assets/bjorli-skisenter-loypekart-vinter-fFY4BoYX.jpg).
+# OpenStreetMap has the numbers of that map, Fnugg its names.
+match:
+  "lift:Bjorli-Ekspressen": [way/231250721] # B
+  "lift:Mini-maNeuver": [way/542478251] # E
+  "lift:Lykke-maNeuver": [way/542478252] # F
+  "run:Bjorliløypa": [way/231343487, way/542479631] # 1
+  "run:Andersløypa": [way/231343485] # 2
+  "run:Lysløypa": [way/231343486] # 3
+  "run:Fjelløypa sør": [way/542559601] # 4
+  "run:Bøvra": [way/231343488] # 5
+  "run:Barmanløypa": [way/542405773] # 6
+  "run:NM løypa": [way/231343484] # 7
+  "run:Fjelløype nord": [way/542406713] # 8
+  "run:Mini-maNeuver Bakken": [way/542478254] # 10, Juniorbakken on the piste map
+  "run:Bjorlikrusen": [way/458565948] # 11
+ignore:
+  "run:Randonné": "a ski-touring track, not in OpenStreetMap"

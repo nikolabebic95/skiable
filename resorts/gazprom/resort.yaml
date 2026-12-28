@@ -1,0 +1,21 @@
+id: gazprom
+name: Gazprom (Laura and Alpika)
+country: RU
+timezone: Europe/Moscow
+website: https://polyanaski.ru
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [40.278, 43.627, 40.353, 43.71]
+center: [40.316, 43.675]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily. This one has Alpika's gondolas and most
+# of its runs too. "Alpika" (relation/6930666) is left out because it's mostly Rosa Khutor's slopes; matching.yaml has its runs.
+ski_areas:
+  - relation/6929818
+status_sources:
+  - key: lifts
+    name: Gazprom lifts (polyanaski.ru)
+    url: https://polyanaski.ru/ski-resort/ropeways/
+  - key: trails
+    name: Gazprom runs (polyanaski.ru)
+    url: https://polyanaski.ru/ski-resort/track/
+matching_last_verified: 2026-12-28

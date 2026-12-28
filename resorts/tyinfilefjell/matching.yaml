@@ -1,0 +1,7 @@
+# Checked against the piste map of 2024 (https://fnugg.no/content/uploads/sites/73/2024/01/tyin_filefjell_pistemap_2024.jpeg).
+match:
+  "lift:Barneheisen": [way/261804210] # Barneområde in OpenStreetMap
+  "run:Giraffen Park (13)": [way/1257436333]
+ignore:
+  "lift:Barnebåndet": "not in OpenStreetMap"
+  "run:Tyin Funpark": "not in OpenStreetMap"
