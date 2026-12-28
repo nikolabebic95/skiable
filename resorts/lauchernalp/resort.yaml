@@ -1,0 +1,16 @@
+id: lauchernalp
+name: Lauchernalp
+country: CH
+timezone: Europe/Zurich
+website: https://www.lauchernalp.ch/
+bbox: [7.738, 46.392, 7.817, 46.441]
+center: [7.777, 46.416]
+zoom: 12.5
+ski_areas:
+  - relation/15310723
+status_sources:
+  - key: infosnow
+    name: Infosnow (Lauchernalp)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&pid=43&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28
