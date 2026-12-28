@@ -1,0 +1,8 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+match:
+  "lift:A": [way/2571657]
+  "lift:F": [way/779895690, way/1343419718]
+  "lift:Z": [way/1595381836]
+  "run:1": [way/1375371326]
+  # With the last stretch, which has no number in OpenStreetMap.
+  "run:9": [way/48477675, way/1235222709, way/48477684]

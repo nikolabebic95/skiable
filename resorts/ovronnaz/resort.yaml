@@ -1,0 +1,16 @@
+id: ovronnaz
+name: Ovronnaz
+country: CH
+timezone: Europe/Zurich
+website: https://www.ovronnaz.ch/
+bbox: [7.1, 46.187, 7.176, 46.219]
+center: [7.138, 46.203]
+zoom: 12.5
+ski_areas:
+  - way/1226016225
+status_sources:
+  - key: infosnow
+    name: Infosnow (Ovronnaz)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&pid=180&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

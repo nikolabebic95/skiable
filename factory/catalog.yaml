@@ -2312,11 +2312,11 @@ resorts:
     lifts: 26
     osm: [relation/6929820]
     website: https://rosaski.com
-    platform: unknown
+    platform: own site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://rosaski.com/skiing/lifts/
+    checked: 2026-12-28
+    note: Built with its own adapter, from /skiing/lifts/ and /skiing/trails/. The home page asks for a JavaScript cookie; these two pages do not.
 
   - id: valcenis
     name: Val Cenis
@@ -2536,11 +2536,11 @@ resorts:
     lifts: 29
     osm: [relation/14756845]
     website: https://www.niseko.ne.jp/
-    platform: unknown
+    platform: yukiyama
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: https://www.niseko.ne.jp/en/niseko-lift-status/ lists 14 of 80 lift names, but its script draws the states on a map. Worth a closer look.
+    status_url: https://www.niseko.ne.jp/en/niseko-lift-status/
+    checked: 2026-12-28
+    note: "Built with resorts/_shared/yukiyama.ts, areas 393, 394, 390 and 379. Annupuri's courses are left out: the feed has them open since February 2026."
 
   - id: gore
     name: Gore Mountain
@@ -2641,11 +2641,11 @@ resorts:
     lifts: 12
     osm: [way/742790547]
     website: https://xn--80akcrghjp.xn--p1ai/
-    platform: unknown
+    platform: telegram
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://t.me/s/manzherok_resort
+    checked: 2026-12-28
+    note: Built with its own adapter, from the daily list on the resort's public Telegram page. The list only names what's open, so the rest has no status.
 
   - id: beidahu
     name: Beidahu
