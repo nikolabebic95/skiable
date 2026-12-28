@@ -45,8 +45,8 @@ const NO_DATE = '2050-01-01';
 const TIME = /^\d{2}:\d{2}$/;
 
 const PREFIX: Record<ItemKind, RegExp> = {
-  // "1a. Øvre Olympiabakke", "13a.Minicross", "11-Ølkorken", "13 - Turistsenteret", "1 Barnebakken"
-  run: /^(\d{1,3}[a-zæøå]?)(?:\s*[.:-]\s*|\s+)(?=\p{L})/iu,
+  // "1a. Øvre Olympiabakke", "13a.Minicross", "11-Ølkorken", "13 - Turistsenteret", "1 Barnebakken", "Bakke 1 Bestemorbakken"
+  run: /^(?:Bakke\s+)?(\d{1,3}[a-zæøå]?)(?:\s*[.:-]\s*|\s+)(?=\p{L})/iu,
   // "A. Olympic Express", "F1. …", "G-Slaattaheisen", "2 - …"; not "T-krok" (a T-bar) or "3-seters stolheis"
   lift: /^(?:([A-ZÆØÅ]{1,2}\d?)\s*\.\s*|((?!T-)[A-ZÆØÅ])\s*-\s*|(\d{1,2})(?:\s*\.\s*|\s+-\s*|-\s+))(?=[\p{L}\d])/u,
 };
