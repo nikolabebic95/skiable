@@ -1,0 +1,16 @@
+id: lesorres
+name: Les Orres
+country: FR
+timezone: Europe/Paris
+website: https://www.lesorres.com
+bbox: [6.54, 44.455, 6.6, 44.51]
+center: [6.569, 44.483]
+zoom: 13
+ski_areas:
+  - way/296909728
+status_sources:
+  - key: official
+    name: lesorres.com – Infos neige et ouverture des pistes
+    url: https://www.lesorres.com/infos-pratiques/infos-neige-et-ouverture-des-pistes
+    crawl_delay_seconds: 10
+matching_last_verified: 2026-12-28
