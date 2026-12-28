@@ -1,0 +1,63 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- granddomaine <text>).
+# Checked against station, colour and place in OpenSkiData and against the resort's 2026/27 piste map, 2026-12-28.
+match:
+  # Saint-François-Longchamp
+  "lift:TSD DU FRENE": [way/47497821]
+  "lift:TS MOLLARET": [way/141121081] # not the rope tow of the same name
+  "lift:FIL NEIGE MOLLARET": [way/260958400]
+  "lift:TK SLALOM 1-2": [way/147063027, way/320463692]
+  "lift:TS DE LA LAUZIERE": [way/47511572]
+  "lift:TSD MARQUIS": [way/47498110]
+  "lift:TS DES CLOCHETTES": [way/106767506]
+  "lift:FIL DES NEIGES DES FEES": [way/665154535]
+  "lift:TK SAPIN": [way/141125090]
+  "run:Le Mur": [way/106767513, way/1223288509] # the matcher also takes La Platière's ways where the two meet, and the other way round
+  "run:La Platiere": [way/47511754, way/240681887, way/147063028, way/1223295877, way/1223295881]
+  "run:La Longchamp": [way/47512339] # OpenStreetMap calls it Le Mollaret too; the piste map has Longchamp from the foot of Frêne to the foot of Mollaret
+  "run:Le Mollaret": [way/147069079, way/106767521, way/1223408015, way/147069065, way/1050333392, way/1050333391, way/147069077]
+  "run:Rimollard": [way/106767527, way/1219876212, way/1234639248, way/47512145]
+  "run:Chemin des Inversaires": [way/141762984, way/414940578, way/1018290523, way/141128553, way/141128552, way/257707024, way/414940577] # "Chemin des 1450m", down to 1450 m on the piste map
+  # Valmorel
+  "lift:TSD BIOLLENE": [way/47484646]
+  "lift:TSD DU MOREL": [way/202619394]
+  "lift:ESPACE DEBUTANT BEAUDIN": [way/1014341939] # the only lift of the beginners' area
+  "lift:TK GELAZ": [way/95505253]
+  "lift:TSF DU ROSET": [way/47511050]
+  "lift:TK DE LA VALETTE": [way/106767510]
+  "lift:TK DES SOURCES": [way/320462889]
+  "lift:TC DE PIERRAFORT": [way/202619397]
+  "lift:TSD DU MOTTET": [way/47496207]
+  "lift:TK DE COTE SOLEIL": [way/202619392]
+  "lift:TK DU BLANCHOT": [way/202619389]
+  "lift:TK DU GOLLET": [way/106767528]
+  "lift:TK DU PRARIOND": [way/47493440]
+  "lift:TK DU RIONDET": [way/202619395]
+  "lift:TK DU ROCHER": [way/202619396]
+  "lift:TAPIS BOIS CROIX": [way/245607833]
+  "lift:TAPIS R. BLANCHES": [way/1030236387] # Roches Blanches; Roche Blanche is another carpet
+  "lift:LES PELEVES": [way/1017810809]
+  "run:ESPACE DEBUTANT BEAUDIN": [way/1464455243]
+  "run:COMBE DE BEAUDIN": [way/1469900275, way/47481852, way/1469900278, way/1221980631, way/1463217586]
+  "run:ARENOUILLAZ": [way/1469900277, way/1464145101]
+  "run:LES LANCHETTES": [way/137050375, way/1221952337]
+  "run:LE MUCILLON": [way/47510685, way/1223305316]
+  "run:RETOUR DOUCY DEBUTANT": [way/664129754] # "Retour Combelouvière"
+  "run:LA FULLY": [way/642924145]
+  "run:FREERIDE DE LA PROCUREUSE": [way/107318990]
+  "run:FREERIDE DU MOTTET": [way/47496997, way/1465102430]
+
+# Source items that are not on the map on purpose.
+ignore:
+  "run:Variante Soleil": "not in OpenStreetMap or on the piste map"
+  "run:La Tanière de Boris": "a children's course, not in OpenStreetMap"
+  "run:Le Jardin de Boris": "a children's course, not in OpenStreetMap"
+  "run:Opoualand": "a children's course by Le Soleil, not in OpenStreetMap; Woualand Cross is another one"
+  "run:LA FROIDE": "not in OpenStreetMap or on the piste map"
+  "run:ECHAPPEAUX": "not in OpenStreetMap or on the piste map"
+  "run:ECOLE": "it isn't clear which of the beginners' runs this is"
+  "run:BOIS DE LA CROIX": "it isn't clear which of the unnamed runs by the carpet this is"
+  "run:COTE SOLEIL-SECHAT": "it isn't clear which of the links by Côte Soleil this is"
+  "lift:TK CHARMETTES 1": "not in OpenStreetMap or on the piste map"
+  "lift:TK CHARMETTES 2": "not in OpenStreetMap or on the piste map"
+  "lift:TK DES ECHAPEAUX": "not in OpenStreetMap or on the piste map"

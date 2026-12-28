@@ -1,0 +1,21 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- espacelumiere <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+match:
+  "lift:TSD LA CHAUP": [way/62201348]
+  "lift:TSD MARIN PASCAL": [way/186901100]
+  "lift:TS AIGUILLE": [way/123141763]
+  "lift:TS OBSERVATOIRE": [way/123141760]
+  "lift:TS PONT DE L'ABRAU": [way/123981828]
+  "lift:TS POURET": [way/62201351]
+  "lift:TS UBAGUETS": [way/62201347]
+  "lift:TS VESCAL": [way/186901141]
+  "lift:CHAUVET Tapis 1": [way/724636832]
+  "lift:CHAUVET Tapis 2": [way/724636833]
+  "run:SEOLANE": [way/330679044] # not Pra-Loup's black run of the same name
+  "run:ALPAGES": [way/330679014]
+  "run:DIGITALE": [way/330679804, way/1423108615] # "Digitales" and "Digitales - Bas"
+  "run:LIEVRE BLANC": [way/330679032] # "Lièvres", also blue and the only hare at La Foux
+ignore:
+  "run:VERDON": a green run; OpenStreetMap only has the red Sources du Verdon, which is its own item
+  "run:LE STADE": not in OpenStreetMap, whose Stade runs are Pra-Loup's
