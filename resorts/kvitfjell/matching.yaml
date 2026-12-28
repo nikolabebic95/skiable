@@ -1,0 +1,8 @@
+# Checked against the official piste map (https://www.alpinco.com/sites/cb_alpincoweb/files/Kvitfjell_skimap_symbol_logo_5.0_web2000px.jpg).
+match:
+  "lift:F": [way/261936244] # the tunnel carpet on the east side
+  "lift:L": [way/1236272818] # the tunnel carpet on the west side
+  "run:34": [way/1238156387] # 31b in OpenStreetMap
+ignore:
+  "lift:J": "the piste map has it at Skitorget on the west side, OpenStreetMap's Jøkulbåndet is on the east side"
+  "run:39": "Vardenskogen, a forest trail: not in OpenStreetMap"

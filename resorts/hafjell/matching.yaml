@@ -1,0 +1,46 @@
+# Checked against the official piste map (https://www.alpinco.com/sites/cb_alpincoweb/files/Hafjell_Kart_2026_Web.jpg).
+# The source gives the sections of a run their own states, with letters from top to bottom. A line on the map gets the state
+# of a section that certainly lies on it.
+match:
+  "lift:X": [way/1136698932] # the carpet at Favn
+  "lift:Z": [way/1299925780] # the carpet by Crossheisen
+  "lift:Y": [way/261947671]
+  "run:6": [way/1347606104, way/1347606105, way/1136698931, way/1136698934, way/1136698929] # both sides of the carpet at Favn
+  "run:20": [way/93306374, way/264023322, way/93538995, way/268683595] # Snarveien, partly ref 21 in OpenStreetMap
+  "run:22": [way/301107684, way/997484389, way/1347793202, way/93538996]
+  "run:23a": [way/275057782, way/275057691, way/997484394, way/93308846, way/594382665, way/93308847] # from Midtstasjonen
+  "run:23c": [way/36370652, way/275057687, way/36370656] # down to the valley
+  "run:24a": [way/1347293074, way/93539011]
+  "run:24c": [way/1347293073]
+  "run:41a": [way/36370651] # from the top of Hafjellheis 2
+  "run:41b": [way/268683603] # from run 8 to Marsteinschussen
+  "run:41c": [way/93306385] # Marsteinschussen to Midtstasjonen
+  "run:41d": [way/93306386] # from Vidsynexpressen
+  "run:41e": [way/268683589, way/275057683, way/275057681] # below the steep part, to the valley
+  "run:41f": [way/268683592] # Råbølhenget, the black part
+  "run:41g": [way/93306406] # from the top of Hafjellheis 1
+  "run:41h": [way/264023327, way/878435104] # from the top of Skogheisen, the only section left
+  "run:41i": [way/93306409, way/1347430257] # Hafjellhoppene, ref 40 in OpenStreetMap
+  "run:42a": [way/681753239, way/1347780709, way/1348058994] # one line for both sections, open if either is
+  "run:42b": [way/681753239, way/1347780709, way/1348058994]
+  "run:45a": [way/275057889]
+  "run:47a": [way/275057697] # the red part
+  "run:47b": [way/93308844, way/1446711826] # the black part and its end
+  "run:60a": [way/264023320]
+  "run:60b": [way/1249582786, way/1249582787]
+ignore:
+  "lift:K": "Lunnstadheisen: not in OpenStreetMap"
+  "run:5a": "the source splits this run in sections, and it can't be told where this one lies"
+  "run:5b": "the source splits this run in sections, and it can't be told where this one lies"
+  "run:10": "Lunnstaden: not in OpenStreetMap"
+  "run:13a": "the piste map has a green and a blue 13, and it can't be told which is which"
+  "run:13b": "the piste map has a green and a blue 13, and it can't be told which is which"
+  "run:14": "Isas Hytteløype: not in OpenStreetMap"
+  "run:19": "Snowklypa: not in OpenStreetMap"
+  "run:23b": "the source splits this run in sections, and it can't be told where this one lies"
+  "run:24b": "the source splits this run in sections, and it can't be told where this one lies"
+  "run:45b": "the part back to Skogheisen: not in OpenStreetMap"
+  "run:48": "Hafjell Main Park: not in OpenStreetMap"
+  "run:73": "not in OpenStreetMap"
+  "run:95": "not in OpenStreetMap"
+  "run:96": "not in OpenStreetMap"
