@@ -1,4 +1,4 @@
-// The course pages of Prince Snow Resorts, https://www.princehotels.co.jp/ski/<slug>/winter/coursemap/ (Furano, Naeba,
+// The course pages of Prince Snow Resorts, https://www.princehotels.co.jp/ski/<slug>/winter/coursemap/ (Shizukuishi, Naeba,
 // Kagura, …): a tab with every course and one with every lift, each with a picture for its state. The pages don't say
 // when a state was last changed.
 import * as cheerio from 'cheerio';
