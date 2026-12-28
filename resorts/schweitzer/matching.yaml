@@ -1,0 +1,45 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+match:
+  # Upper and lower halves with a line each
+  "run:G-3 (upper)": [way/328737053]
+  "run:G-3 (lower)": [way/328737119]
+  "run:Stiles (upper)": [way/157421121]
+  "run:Stiles (lower)": [way/328737099]
+  "run:Sam's Alley (upper)": [way/328737088]
+  "run:Sam's Alley (lower)": [way/328737066]
+  "run:Kaniksu (upper)": [way/157480135]
+  "run:Kaniksu (lower)": [way/328737072]
+  "run:Ridge Run (upper)": [way/157453360]
+  "run:Ridge Run (lower)": [way/157453451]
+  # One line for both halves
+  "run:Jimmy's Run (upper)": [way/157421128] # Jimmie's Run (J.R.)
+  "run:Jimmy's Run (lower)": [way/157421128]
+  "run:The Great Divide": [relation/4598612, way/328737110, way/1503388596]
+  # They share a stretch at the top
+  "run:Spring Board": [relation/4598613, way/328737058]
+  "run:Stella's Run": [relation/4598607, way/328737065]
+  "run:Stomping Grounds Terrain Park": [way/328737125]
+  "lift:Sunnyside Double": [way/129602926]
+  "lift:Stella Express": [way/129602929]
+
+ignore:
+  "run:Bermuda": "not in OpenStreetMap"
+  "run:Bunny Hills": "not in OpenStreetMap"
+  "run:Dogleg": "not in OpenStreetMap"
+  "run:F Chute": "not in OpenStreetMap"
+  "run:G Chute": "not in OpenStreetMap"
+  "run:R Chutes (1-3)": "not in OpenStreetMap"
+  "run:Headwall Runout": "not in OpenStreetMap"
+  "run:Casper": "not in OpenStreetMap"
+  "run:Home School": "not in OpenStreetMap"
+  "run:Know Fun": "not in OpenStreetMap"
+  "run:Misfortune": "not in OpenStreetMap"
+  "run:No Joke Runout": "not in OpenStreetMap"
+  "run:North Bowl Chutes": "not in OpenStreetMap"
+  "run:Phineas' Runout": "not in OpenStreetMap"
+  "run:Right On": "not in OpenStreetMap"
+  "run:Roller Ghoster": "not in OpenStreetMap"
+  "run:Slapshot": "not in OpenStreetMap"
+  "run:Toomey's Runout": "not in OpenStreetMap"
+  "run:Triple Bypass": "not in OpenStreetMap"
+  "run:Upper Siberia Road": "not in OpenStreetMap"

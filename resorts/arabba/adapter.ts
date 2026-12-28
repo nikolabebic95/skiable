@@ -12,6 +12,7 @@ const adapter: StatusAdapter = {
     return [...lifts, ...parseDss(raw.dss, 'arabba', { kinds: ['run'], where: (region) => region === '6', sectors: { '55': 'Arabba', '65': 'Marmolada' } })];
   },
   sourceChangedAt: (raw) => dssUpdatedAt(raw.dss),
+  undatedPart: 'the lifts',
 };
 
 export default adapter;

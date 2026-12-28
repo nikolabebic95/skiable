@@ -1,0 +1,18 @@
+id: snowbasin
+name: Snowbasin
+country: US
+timezone: America/Denver
+website: https://www.snowbasin.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-111.9, 41.17, -111.825, 41.23]
+center: [-111.863, 41.201]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1201185853 # Snowbasin
+# The official mountain report. Lifts and trails are in its HTML.
+status_sources:
+  - key: official
+    name: Snowbasin mountain report (snowbasin.com)
+    url: https://www.snowbasin.com/the-mountain/mountain-report/
+matching_last_verified: 2026-12-25

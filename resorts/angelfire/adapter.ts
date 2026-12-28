@@ -2,7 +2,8 @@ import * as cheerio from 'cheerio';
 import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 
 // Source: https://www.angelfireresort.com/trail-and-lift-status/. One table of lifts and one of trails per difficulty,
-// each row a name and "open" or "closed" (then a closing time or the grooming).
+// each row a name and "open" or "closed" (then a closing time or the grooming). From about midnight to 5 a.m. local time
+// "Pending update" replaces the tables; failing then keeps the last status on the map.
 
 const STATES: Record<string, ItemStatus> = { open: 'open', closed: 'closed' };
 
@@ -12,6 +13,7 @@ const adapter: StatusAdapter = {
   parse(raw) {
     if (!raw.official) throw new Error('angelfire: missing "official" response');
     const $ = cheerio.load(raw.official);
+    if ($('p.lead').text().includes('Pending update')) throw new Error('angelfire: the resort clears its report overnight and updates it around 5 a.m. local time');
     const read = (kind: SourceItem['kind'], table: string): SourceItem[] => {
       const items = $(`table.${table} tr`)
         .get()
