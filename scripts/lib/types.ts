@@ -102,7 +102,7 @@ export interface ResortConfig {
   /** Initial map view when the resort is selected. */
   center: [number, number];
   zoom: number;
-  /** OpenStreetMap source ids of the OpenSkiData ski areas, e.g. "way/319914086". */
+  /** OpenStreetMap source ids of the OpenSkiData ski areas, e.g. "way/319914086", or "skimap.org/510" for one that has none. */
   ski_areas: string[];
   status_sources: StatusSourceConfig[];
   /** Fetch at most this often (for sources that cost many requests); in between, the last good status is republished. */

@@ -83,6 +83,12 @@ export async function* readFeatures(file: string, prefilter?: (line: string) => 
   }
 }
 
+/** The ids resort.yaml can name a ski area by: its OpenStreetMap ids, and "skimap.org/510" for its Skimap.org one. */
+export function skiAreaIds(props: Record<string, any>): string[] {
+  const skimap = ((props.sources ?? []) as { type: string; id: string | number }[]).filter((s) => s.type === 'skimap.org');
+  return [...osmIds(props), ...skimap.map((s) => `skimap.org/${s.id}`)];
+}
+
 export function osmIds(props: Record<string, any>): string[] {
   return ((props.sources ?? []) as { type: string; id: string | number }[])
     .filter((s) => s.type === 'openstreetmap')

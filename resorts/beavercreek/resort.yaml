@@ -1,0 +1,18 @@
+id: beavercreek
+name: Beaver Creek
+country: US
+timezone: America/Denver
+website: https://www.beavercreek.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-106.569, 39.562, -106.492, 39.638]
+center: [-106.531, 39.6]
+zoom: 12.5
+# OpenSkiData doesn't take over OpenStreetMap's ski area (way/531009608), so this is its Skimap.org id.
+ski_areas:
+  - skimap.org/497 # Beaver Creek Resort (Arrowhead Mountain)
+# The official status page. The lift and trail list is JSON inside the HTML (FR.TerrainStatusFeed).
+status_sources:
+  - key: official
+    name: Beaver Creek terrain & lift status (beavercreek.com)
+    url: https://www.beavercreek.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+matching_last_verified: 2026-12-28
