@@ -1,0 +1,9 @@
+{
+  "results": [
+    {"id":276,"name":"第1クワッドリフト","status":"SUSPENDED","start_time":"9:00","end_time":"16:00","updateDate":"2026-03-24T06:00:43.000000Z"},
+    {"id":277,"name":"第2ペアリフト","status":"OPERATING","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-24T02:48:46.000000Z"},
+    {"id":279,"name":"第5ペアリフト","status":"SUSPENDED","start_time":"9:00","end_time":"16:00","updateDate":"2026-03-24T06:00:43.000000Z"},
+    {"id":280,"name":"第6クワッドリフト","status":"OPERATING","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-24T02:48:46.000000Z"},
+    {"id":281,"name":"第7ペアリフト","status":"OPERATING","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-27T22:45:45.000000Z"}
+  ]
+}

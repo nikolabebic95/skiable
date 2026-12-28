@@ -1,0 +1,14 @@
+{
+  "results": [
+    {"id":355,"name":"サホロゴンドラ","status":"TODAY_CLOSED","start_time":"9:00","end_time":"15:30","updateDate":"2026-12-26T22:41:39.000000Z"},
+    {"id":356,"name":"第1高速リフト","status":"TODAY_CLOSED","start_time":"8:45","end_time":"16:00","updateDate":"2026-12-26T22:41:39.000000Z"},
+    {"id":357,"name":"第2高速リフト","status":"TODAY_CLOSED","start_time":"9:00","end_time":"15:30","updateDate":"2026-12-26T22:41:39.000000Z"},
+    {"id":358,"name":"第4リフト（休止）","status":"SUSPENDED","start_time":"","end_time":"","updateDate":"2026-12-19T22:42:31.000000Z"},
+    {"id":359,"name":"第6リフト","status":"TODAY_CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-26T22:41:39.000000Z"},
+    {"id":360,"name":"第6ペアリフト","status":"TODAY_CLOSED","start_time":"9:00","end_time":"18:00","updateDate":"2026-12-26T22:41:39.000000Z"},
+    {"id":361,"name":"第7リフト","status":"TODAY_CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-26T22:41:39.000000Z"},
+    {"id":362,"name":"第8高速リフト","status":"TODAY_CLOSED","start_time":"9:30","end_time":"15:30","updateDate":"2026-12-27T22:39:09.000000Z"},
+    {"id":394,"name":"サホロエクスプレス","status":"TODAY_CLOSED","start_time":"","end_time":"","updateDate":"2026-04-05T07:04:12.000000Z"},
+    {"id":363,"name":"スノーエスカレータ","status":"TODAY_CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-25T07:31:34.000000Z"}
+  ]
+}

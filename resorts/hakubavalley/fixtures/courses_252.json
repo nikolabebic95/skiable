@@ -1,0 +1,27 @@
+{
+  "results": [
+    {"id":18,"name":"R-1上部（ルート1上部）","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":857,"name":"R-1中部（ルート1中部）","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T22:40:53.000000Z"},
+    {"id":312,"name":"R-1下部（ルート1下部）","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:49:13.000000Z"},
+    {"id":19,"name":"R-2（ルート2）","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T23:55:45.000000Z"},
+    {"id":20,"name":"R-3（ルート3）","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T23:55:45.000000Z"},
+    {"id":21,"name":"R-4（ルート4）","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T22:40:53.000000Z"},
+    {"id":22,"name":"R-5（ルート5）","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":23,"name":"R-6（ルート6）","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":24,"name":"R-7上部（ルート7上部）","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":856,"name":"R-7下部（ルート7下部）","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T23:55:45.000000Z"},
+    {"id":25,"name":"R-8上部（ルート8上部）","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":313,"name":"R-8下部（ルート8下部）","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":858,"name":"フリーダムコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-26T00:12:02.000000Z"},
+    {"id":34,"name":"Tree Riding Zone　かもしかエリア（上部）","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-27T23:55:45.000000Z"},
+    {"id":859,"name":"Tree Riding Zone　おさるエリア（下部）","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-23T08:01:06.000000Z"},
+    {"id":3262,"name":"*R-7上部A","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":3263,"name":"*R-7上部B","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":3799,"name":"*R-7下部A","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":3800,"name":"*R-7下部B","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":3801,"name":"*R-7下部C","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":3802,"name":"*R-1下部A","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":3803,"name":"*R-1下部B","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"},
+    {"id":3804,"name":"*R-1下部C","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T07:43:02.000000Z"}
+  ]
+}

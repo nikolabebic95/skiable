@@ -1,0 +1,104 @@
+id: hakubavalley
+name: Hakuba Valley
+country: JP
+timezone: Asia/Tokyo
+website: https://www.hakubavalley.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [137.78, 36.548, 137.902, 36.797]
+center: [137.841, 36.682]
+zoom: 10.5
+# OpenStreetMap ids of the OpenSkiData ski areas on the Hakuba Valley pass. Sanosaka isn't on it.
+ski_areas:
+  - way/773558919 # Hakuba Cortina
+  - way/546849385 # Hakuba Norikura Onsen
+  - way/773558920 # Tsugaike Kogen
+  - way/773558921 # Hakuba Iwatake
+  - way/771668333 # Happo-One
+  - way/771665618 # Hakuba Goryu, with Iimori
+  - way/771665619 # Hakuba 47
+  - way/936980547 # Kashimayari
+  - way/324162841 # Jiigatake
+# The Yukiyama feed several of the areas' own sites load: every lift and course with its hours, and when it was last changed.
+# hakubavalley.com shows the same lift states on a page per area.
+status_sources:
+  - key: lifts_226
+    name: Hakuba Norikura lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=226&facilityType=lift
+    optional: true
+  - key: courses_226
+    name: Hakuba Norikura courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=226&facilityType=course
+    optional: true
+  - key: lifts_227
+    name: Tsugaike lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=227&facilityType=lift
+    optional: true
+  - key: courses_227
+    name: Tsugaike courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=227&facilityType=course
+    optional: true
+  - key: lifts_228
+    name: Iwatake lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=228&facilityType=lift
+    optional: true
+  - key: courses_228
+    name: Iwatake courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=228&facilityType=course
+    optional: true
+  - key: lifts_229
+    name: Happo-One lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=229&facilityType=lift
+    optional: true
+  - key: courses_229
+    name: Happo-One courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=229&facilityType=course
+    optional: true
+  - key: lifts_230
+    name: Goryu lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=230&facilityType=lift
+    optional: true
+  - key: courses_230
+    name: Goryu courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=230&facilityType=course
+    optional: true
+  - key: lifts_198
+    name: Goryu Iimori lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=198&facilityType=lift
+    optional: true
+  - key: courses_198
+    name: Goryu Iimori courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=198&facilityType=course
+    optional: true
+  - key: lifts_252
+    name: Hakuba 47 lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=252&facilityType=lift
+    optional: true
+  - key: courses_252
+    name: Hakuba 47 courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=252&facilityType=course
+    optional: true
+  - key: lifts_232
+    name: Kashimayari lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=232&facilityType=lift
+    optional: true
+  - key: courses_232
+    name: Kashimayari courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=232&facilityType=course
+    optional: true
+  - key: lifts_234
+    name: Jiigatake lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=234&facilityType=lift
+    optional: true
+  - key: courses_234
+    name: Jiigatake courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=234&facilityType=course
+    optional: true
+  - key: lifts_251
+    name: Hakuba Cortina lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=251&facilityType=lift
+    optional: true
+  - key: courses_251
+    name: Hakuba Cortina courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=251&facilityType=course
+    optional: true
+matching_last_verified: 2026-12-28

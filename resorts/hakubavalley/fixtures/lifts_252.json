@@ -1,0 +1,9 @@
+{
+  "results": [
+    {"id":3,"name":"ゴンドラLine-8","status":"TODAY_CLOSED","start_time":"8:00","end_time":"15:20","updateDate":"2026-12-24T07:49:50.000000Z"},
+    {"id":4,"name":"ペアリフトLine-A.B","status":"TODAY_CLOSED","start_time":"8:10","end_time":"15:35","updateDate":"2026-12-28T08:01:14.000000Z"},
+    {"id":5,"name":"クワットリフトLine-C","status":"TODAY_CLOSED","start_time":"8:40","end_time":"15:35","updateDate":"2026-12-28T08:01:14.000000Z"},
+    {"id":6,"name":"ペアリフトLine-D","status":"SUSPENDED","start_time":"","end_time":"","updateDate":"2026-12-21T01:35:58.000000Z"},
+    {"id":7,"name":"高速ペアリフトLine-E","status":"TODAY_CLOSED","start_time":"8:50","end_time":"15:40","updateDate":"2026-12-28T08:01:14.000000Z"}
+  ]
+}
