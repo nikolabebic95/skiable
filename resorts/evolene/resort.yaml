@@ -5,7 +5,7 @@ timezone: Europe/Zurich
 website: https://www.evolene-region.ch/
 bbox: [7.42, 46.005, 7.545, 46.137]
 center: [7.482, 46.071]
-zoom: 11.5
+zoom: 11
 ski_areas:
   - way/1226461740
   - relation/19357160
