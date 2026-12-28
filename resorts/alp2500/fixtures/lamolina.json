@@ -1,0 +1,345 @@
+{
+ "data": {
+  "updated": "28/12/2026 08:00",
+  "skislopes": {
+   "items": [
+    {
+     "name": "Bosquet",
+     "open_status": "open"
+    },
+    {
+     "name": "Club",
+     "open_status": "open"
+    },
+    {
+     "name": "Comafloriu",
+     "open_status": "closed"
+    },
+    {
+     "name": "Debutants I",
+     "open_status": "closed"
+    },
+    {
+     "name": "Debutants II",
+     "open_status": "open"
+    },
+    {
+     "name": "El Llac",
+     "open_status": "closed"
+    },
+    {
+     "name": "El Pou",
+     "open_status": "closed"
+    },
+    {
+     "name": "Els Pins",
+     "open_status": "open"
+    },
+    {
+     "name": "Esquirols",
+     "open_status": "open"
+    },
+    {
+     "name": "Fontcanaleta",
+     "open_status": "open"
+    },
+    {
+     "name": "Moixernons",
+     "open_status": "closed"
+    },
+    {
+     "name": "Parc Infantil Pista Llarga",
+     "open_status": "open"
+    },
+    {
+     "name": "Pedró",
+     "open_status": "closed"
+    },
+    {
+     "name": "Pista del Refugi",
+     "open_status": "closed"
+    },
+    {
+     "name": "Pista Llarga",
+     "open_status": "open"
+    },
+    {
+     "name": "Prat Agre",
+     "open_status": "closed"
+    },
+    {
+     "name": "Serrat Gran",
+     "open_status": "closed"
+    },
+    {
+     "name": "Slàlom Tecnològic",
+     "open_status": "closed"
+    },
+    {
+     "name": "Torrent de Comabella",
+     "open_status": "closed"
+    },
+    {
+     "name": "Trampolí",
+     "open_status": "open"
+    },
+    {
+     "name": "Agulles",
+     "open_status": "closed"
+    },
+    {
+     "name": "Camí del Bosc",
+     "open_status": "closed"
+    },
+    {
+     "name": "Coll Sisé",
+     "open_status": "closed"
+    },
+    {
+     "name": "Corriol",
+     "open_status": "closed"
+    },
+    {
+     "name": "Diagonal",
+     "open_status": "closed"
+    },
+    {
+     "name": "Dues Estacions",
+     "open_status": "closed"
+    },
+    {
+     "name": "La Connexió",
+     "open_status": "closed"
+    },
+    {
+     "name": "La Genciana",
+     "open_status": "closed"
+    },
+    {
+     "name": "Llevant",
+     "open_status": "closed"
+    },
+    {
+     "name": "Mainadera I",
+     "open_status": "closed"
+    },
+    {
+     "name": "Mainadera II",
+     "open_status": "closed"
+    },
+    {
+     "name": "Panoràmica",
+     "open_status": "closed"
+    },
+    {
+     "name": "Passeig",
+     "open_status": "closed"
+    },
+    {
+     "name": "Pleta",
+     "open_status": "closed"
+    },
+    {
+     "name": "Ponent",
+     "open_status": "closed"
+    },
+    {
+     "name": "Quatre Camins",
+     "open_status": "open"
+    },
+    {
+     "name": "Torrent Negre",
+     "open_status": "open"
+    },
+    {
+     "name": "Volta Muntanya Sagrada",
+     "open_status": "open"
+    },
+    {
+     "name": "Alabau",
+     "open_status": "closed"
+    },
+    {
+     "name": "Aperitiu",
+     "open_status": "closed"
+    },
+    {
+     "name": "Boulevard",
+     "open_status": "closed"
+    },
+    {
+     "name": "Carena",
+     "open_status": "closed"
+    },
+    {
+     "name": "Clot de l'Hospital",
+     "open_status": "closed"
+    },
+    {
+     "name": "Comabella",
+     "open_status": "closed"
+    },
+    {
+     "name": "Comella I",
+     "open_status": "open"
+    },
+    {
+     "name": "Comella II",
+     "open_status": "open"
+    },
+    {
+     "name": "Costa Rasa",
+     "open_status": "closed"
+    },
+    {
+     "name": "Creueta",
+     "open_status": "closed"
+    },
+    {
+     "name": "Diagonal Alta",
+     "open_status": "closed"
+    },
+    {
+     "name": "Els Plans",
+     "open_status": "open"
+    },
+    {
+     "name": "Ginesta",
+     "open_status": "closed"
+    },
+    {
+     "name": "L'Huguet",
+     "open_status": "closed"
+    },
+    {
+     "name": "La Coma",
+     "open_status": "closed"
+    },
+    {
+     "name": "Moixeres",
+     "open_status": "closed"
+    },
+    {
+     "name": "Olímpica",
+     "open_status": "open"
+    },
+    {
+     "name": "Pastors",
+     "open_status": "closed"
+    },
+    {
+     "name": "Polvorí",
+     "open_status": "closed"
+    },
+    {
+     "name": "Roc Blanc",
+     "open_status": "closed"
+    },
+    {
+     "name": "Sitjar",
+     "open_status": "closed"
+    },
+    {
+     "name": "Solell",
+     "open_status": "open"
+    },
+    {
+     "name": "Telemark",
+     "open_status": "closed"
+    },
+    {
+     "name": "Alpina",
+     "open_status": "closed"
+    },
+    {
+     "name": "Barcelona - Estadi Lluís Breitfuss",
+     "open_status": "closed"
+    },
+    {
+     "name": "Els Coms",
+     "open_status": "closed"
+    },
+    {
+     "name": "Estadi I",
+     "open_status": "closed"
+    },
+    {
+     "name": "Estadi II",
+     "open_status": "closed"
+    },
+    {
+     "name": "Isards",
+     "open_status": "closed"
+    }
+   ]
+  },
+  "skilifts": {
+   "items": [
+    {
+     "name": "TSC Pista Llarga",
+     "open_status": "open"
+    },
+    {
+     "name": "TSC Trampolí",
+     "open_status": "open"
+    },
+    {
+     "name": "TSC Torrent Negre",
+     "open_status": "open"
+    },
+    {
+     "name": "TSC El Llac",
+     "open_status": "closed"
+    },
+    {
+     "name": "TS Roc Blanc",
+     "open_status": "closed"
+    },
+    {
+     "name": "TSC Fontcanaleta",
+     "open_status": "closed"
+    },
+    {
+     "name": "CT Pista Llarga - Jardí de Neu",
+     "open_status": "open"
+    },
+    {
+     "name": "CT Johan Cruyff",
+     "open_status": "open"
+    },
+    {
+     "name": "CT Debutants",
+     "open_status": "open"
+    },
+    {
+     "name": "CT Comabella",
+     "open_status": "closed"
+    },
+    {
+     "name": "TSD Alabau",
+     "open_status": "closed"
+    },
+    {
+     "name": "TSD Cap de Comella",
+     "open_status": "open"
+    },
+    {
+     "name": "TQ Pedró",
+     "open_status": "closed"
+    },
+    {
+     "name": "TQ Sant Jordi",
+     "open_status": "closed"
+    },
+    {
+     "name": "TQ. Set Fonts",
+     "open_status": "closed"
+    },
+    {
+     "name": "TCB Cadí-Moixeró - Tram I + TCB Cadí-Moixeró - Tram II",
+     "open_status": "open"
+    }
+   ]
+  }
+ }
+}
