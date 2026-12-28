@@ -1,0 +1,53 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Some pieces of run carry two OpenStreetMap ways where runs meet, so a run found by name also takes its neighbour's way.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- laclusaz <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+# Croix Fry has a green and a blue "Gentianes" and OpenStreetMap one "Gentiane": it only gets a status when both have the same.
+match:
+  "lift:Cabeau": [way/374428384] # "Tête de Cabeau"
+  "run:Croix-Fry": [way/665204610] # "Croix Fry - Etale", beside the lift; not "chevreuil - croix fry"
+  "run:Marmotte": [way/30910289] # "Marmottes"
+  "run:Bois": [way/30909790] # "Les Bois"
+  "run:Liaison Grand Chamois": [way/30910297] # "choucas - chamois", down to the foot of the lift
+  "run:Sorbiers Rouge": [way/30910658] # "Sorbiers", red
+  "run:Stade": [way/460403015] # Merdassier's, not the one at Crêt du Loup
+  "run:Juments 2000": [way/30959198] # "Jument 2000"
+  "run:Var": [way/551081026] # "Le Var"
+  "run:Plan": [way/1450078427, way/30953198, way/1450078426, way/1194777848, way/438556073, way/1046528502, way/1046528501, way/460418597] # "Le Plan"
+  "run:Choucas": [way/30247609] # "Les Choucas" in Balme
+  "run:Le Neve": [way/30821522] # "Névé"
+  "run:Les Joux": [way/32013932, way/30245447, way/32013933, way/30821413] # and "Joux"
+  # Unnamed, but the only green runs beside the lifts of the same name.
+  "run:P'tit Bossonnet": [way/460418595]
+  "run:Riffroids": [way/460418591]
+  "run:U'Fredy": [way/460406833]
+  # Without the neighbour's way.
+  "run:Balme": [way/568731616, way/30247617]
+  "run:Etrivaz": [way/551080075]
+  "run:Lachat": [way/568731620]
+  "run:Guy Perillat": [way/1131183005, way/30239948]
+  "run:La Noire": [way/30239949]
+  "run:L'Envers": [way/32013930, way/30821517, way/32013931]
+ignore:
+  "lift:Mélèzes": a carpet; not in OpenStreetMap
+  "lift:Flocons": not in OpenStreetMap
+  "run:Opoualand": children's area; not in OpenStreetMap
+  "run:Slidepark": snow park; not in OpenStreetMap
+  "run:Baby Flocon": beginners' area; not in OpenStreetMap
+  "run:Sorbiers Bleu": OpenStreetMap only has the red Sorbiers
+  "run:Bergerie Variante": not in OpenStreetMap under this name
+  "run:Le Merle variante": not in OpenStreetMap under this name
+  "run:Etoile des Neiges": not in OpenStreetMap under this name; only unnamed ends of a run by the lift
+  "run:Perce-Neige": not in OpenStreetMap under this name
+  "run:Crocus": not in OpenStreetMap under this name
+  "run:Andran": not in OpenStreetMap under this name
+  "run:Dahu": not in OpenStreetMap under this name; Le Dahu is a blue run at L'Aiguille
+  "run:Papillons": not in OpenStreetMap under this name
+  "run:Ephémère": not in OpenStreetMap under this name
+  "run:Airelles": not in OpenStreetMap under this name
+  "run:Genepi": not in OpenStreetMap under this name
+  "run:Les Ecureuils": not in OpenStreetMap under this name
+  "run:Louveteau": not in OpenStreetMap under this name
+  "run:Candide Thovex": not in OpenStreetMap under this name
+  "run:La Source": not in OpenStreetMap under this name
+  "run:Mur à Jules": not in OpenStreetMap under this name

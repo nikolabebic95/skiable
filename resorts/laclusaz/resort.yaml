@@ -1,0 +1,19 @@
+id: laclusaz
+name: La Clusaz
+country: FR
+timezone: Europe/Paris
+website: https://www.laclusaz.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [6.395, 45.853, 6.506, 45.915]
+center: [6.45, 45.884]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/5994241 # with Manigod
+# Manigod's bulletin has La Clusaz's items too; La Clusaz's own (station=la-clusaz) lacks Manigod. isSoir=false: not the evening
+# forecast.
+status_sources:
+  - key: lumiplan
+    name: La Clusaz and Manigod – Bulletin (lumiplan.pro)
+    url: https://bulletinv3.lumiplan.pro/bulletin.php?station=manigod&lang=fr&isSoir=false
+matching_last_verified: 2026-12-28
