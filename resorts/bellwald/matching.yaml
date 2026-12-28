@@ -1,0 +1,21 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+# Areas on the map that cover more than one of its runs are left without status, and so is the sledge run down from Fleschen.
+match:
+  "lift:Richenen": [way/37346966]
+  "lift:Fleschenlift": [way/42692698]
+  "lift:Furggulti": [way/42692591]
+  "lift:Mattenlift": [way/149179605]
+  "lift:Fürgangen - Bellwald": [way/37346936]
+  "run:1": [way/330271464, way/1036786623, way/670654569, way/199546187, way/1148328966, way/1148328972]
+  "run:2": [way/200077624, way/1036786628, way/1148899254, way/200077733, way/1148581579, way/1148328967, way/1036786631, way/372636702, way/1148899253, way/1148899251]
+  "run:3": [way/1435130102, way/1036786627]
+  "run:4": [way/1036786629, way/1148899252]
+  "run:5": [way/1435346663, way/1459544920, way/1036786630, way/1148328973]
+  "run:6": [way/1148328968]
+  "run:7": [way/1036786622]
+  "run:8": [way/1148328969, way/1036786621]
+  "run:9": [way/670654568, way/1148581580, way/1036786620, way/1148659404]
+  "run:10": [way/1036786626, way/330277575, way/330271465, way/1148328971, way/1148899250, way/1148899249]
+  "run:11": [way/670654571, way/1148659402]
+  "run:12": [way/1435346661, way/1459544930, way/843407793, way/271152467, way/1459544927] # a forest road, also a sledge run on the map
+  "run:13": [way/1036786625]

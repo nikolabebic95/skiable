@@ -1,0 +1,117 @@
+{
+ "updatedAt": "2026-12-28T08:08:43+09:00",
+ "lifts": [
+  {
+   "id": "lift1",
+   "name": "第1ペアリフト",
+   "status": "suspended"
+  },
+  {
+   "id": "lift2",
+   "name": "第2ペアリフト",
+   "status": "running"
+  },
+  {
+   "id": "lift3",
+   "name": "第3シングルリフト",
+   "status": "suspended"
+  }
+ ],
+ "courses": [
+  {
+   "id": "a",
+   "name": "A ホーゲル",
+   "open": false
+  },
+  {
+   "id": "b",
+   "name": "B クリスチャニア",
+   "open": false
+  },
+  {
+   "id": "c",
+   "name": "C ヴァルト",
+   "open": false
+  },
+  {
+   "id": "d",
+   "name": "D ヒルシュ",
+   "open": false
+  },
+  {
+   "id": "e",
+   "name": "E ボーゲン",
+   "open": true
+  },
+  {
+   "id": "f",
+   "name": "F ヒルズレフト",
+   "open": false
+  },
+  {
+   "id": "g",
+   "name": "G ヒルズライト",
+   "open": false
+  },
+  {
+   "id": "h",
+   "name": "H シュテムクリスチャニア",
+   "open": true
+  },
+  {
+   "id": "i",
+   "name": "I ルッキーチロル",
+   "open": false
+  },
+  {
+   "id": "j",
+   "name": "J ペピ・インスブルック",
+   "open": false
+  },
+  {
+   "id": "k",
+   "name": "K エアー",
+   "open": false
+  },
+  {
+   "id": "l",
+   "name": "L バレー",
+   "open": false
+  },
+  {
+   "id": "m",
+   "name": "M バンプス",
+   "open": false
+  },
+  {
+   "id": "n",
+   "name": "N フォール",
+   "open": false
+  },
+  {
+   "id": "o",
+   "name": "O パノラマコース",
+   "open": false
+  },
+  {
+   "id": "p",
+   "name": "P ローズ",
+   "open": false
+  },
+  {
+   "id": "q",
+   "name": "Q スクリーン",
+   "open": false
+  },
+  {
+   "id": "r",
+   "name": "R タコチコース入口",
+   "open": false
+  },
+  {
+   "id": "s",
+   "name": "S フォーフロスト",
+   "open": false
+  }
+ ]
+}

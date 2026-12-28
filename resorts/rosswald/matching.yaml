@@ -1,0 +1,15 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+match:
+  "lift:Ried - Rosswald": [way/29425131]
+  "lift:Kläna": [way/30056079]
+  "lift:Stafel": [way/30483137]
+  "lift:Doppellift Süd": [way/30056078] # the southern of the two
+  "lift:Doppellift Nord": [way/333497370]
+  "run:1": [way/1476457093, way/30056080]
+  "run:2": [way/1476457092, way/30483138, way/657574798, way/657574799, way/30056355]
+  "run:3": [way/30483680, way/30056460]
+  "run:4": [way/30483191, way/30056463]
+ignore:
+  "lift:Kids Park": a children's area, not in OpenStreetMap
+  "run:5": not in OpenStreetMap as a run
+  "run:6": not in OpenStreetMap

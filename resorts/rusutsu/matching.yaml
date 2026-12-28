@@ -1,0 +1,79 @@
+# Checked by name, position, difficulty and length against the lines on the map (OpenSkiData 2026-12-24).
+# The site splits long courses into an upper, middle and lower part, and the map has one line for each: it's open when any
+# part is.
+match:
+  "lift:wg": [way/207464652] # 羊蹄ゴンドラ; the only gondola on West Mountain
+  "lift:w1q": [way/207464653] # ウエスト第1クワッド
+  "lift:w2q": [way/207464651] # ウエスト第2クワッド
+  "lift:wtp": [way/282842056] # ウエストタイガーペアリフト
+  "lift:eg1": [way/282842135] # イーストゴンドラ1号線
+  "lift:eg2": [way/207179785] # イーストゴンドラ2号線
+  "lift:eq": [way/207179787] # イーストクワッド
+  "lift:e1p": [way/282842431] # イースト第1ペアリフト
+  "lift:e2p": [way/282842265] # イースト第2ペアリフト
+  "lift:tp": [way/282842138] # タワーペアリフト
+  "lift:ig": [way/207179786] # イゾラゴンドラ
+  "lift:a1p": [way/282842342] # アクロス第1ペアリフト
+  "lift:a2p": [way/282842309] # アクロス第2ペアリフト
+  "lift:i1q": [way/207179784] # イゾラ第1クワッド
+  "lift:i2q": [way/207179789] # イゾラ第2クワッド
+  "lift:i3q": [way/207179790] # イゾラ第3クワッド
+  "lift:i4qq": [way/207179788] # イゾラ第4超高速クワッド
+  "lift:i5p": [way/282842880] # イゾラ第5ペアリフト
+  "run:wm-fm": [way/506293710] # ファミリーコース
+  "run:wm-wl": [way/506293711] # ホワイトラバーコース
+  "run:wm-bu": [way/506293704] # バンビコース - 上部
+  "run:wm-bl": [way/506293704] # バンビコース - 下部
+  "run:wm-ev": [way/506293701] # エバーコース
+  "run:wm-el": [way/506293709] # エリートコース
+  "run:wm-tg": [way/506293708] # タイガーコース
+  "run:wm-rbu": [way/506293699] # レインボーコース - 上部
+  "run:wm-rbm": [way/506293699] # レインボーコース - 中部
+  "run:wm-rbl": [way/506293699] # レインボーコース - 下部
+  "run:wm-dm": [way/506293703] # ダイナミックコース
+  "run:wm-su": [way/506293700] # スカイコース - 上部
+  "run:wm-sl": [way/506293700] # スカイコース - 下部
+  "run:wm-gu": [way/506293702] # ジャイアントコース - 上部
+  "run:wm-gl": [way/506293702] # ジャイアントコース - 下部
+  "run:em-ev": [way/266209826] # イーストビバルディコース
+  "run:em-et": [way/506293698] # イージートレイル; the map calls it East Trail
+  "run:em-fb": [way/266209844] # フーボルコース
+  "run:em-etu": [way/266209838] # イーストティーニュコース - 上部
+  "run:em-etl": [way/266209838] # イーストティーニュコース - 下部
+  "run:em-se": [way/266209840] # スーパーイーストコース
+  "run:em-aa": [way/506293696] # アクロスAコース
+  "run:em-ab": [way/1126841608] # アクロスBコース
+  "run:em-j": [way/1126841607] # 連絡コース
+  "run:mi-fu": [way/266209824] # フリコ沢コース - 上部
+  "run:mi-fm": [way/266209824] # フリコ沢コース - 中部
+  "run:mi-fl": [way/266209824] # フリコ沢コース - 下部
+  "run:mi-igu": [way/266209828] # イゾラグランコース - 上部
+  "run:mi-igm": [way/266209828] # イゾラグランコース - 中部
+  "run:mi-igl": [way/266209828] # イゾラグランコース - 下部
+  "run:mi-ia": [way/506293697] # イゾラAコース
+  "run:mi-ib": [way/266209842] # イゾラBコース
+  "run:mi-ic": [way/506293694] # イゾラCコース
+  "run:mi-id": [way/1126841609] # イゾラDコース
+  "run:mi-idb": [way/506293695] # イゾラD迂回コース
+  "run:mi-isb": [way/1331524578] # イゾラ山頂迂回コース
+  "run:mi-igb": [way/506293692] # イゾラグラン迂回コース
+  "run:mi-sbau": [way/266209848] # スティームボートAコース - 上部
+  "run:mi-sbal": [way/266209848] # スティームボートAコース - 下部
+  "run:mi-sbbu": [way/266209846] # スティームボートBコース - 上部
+  "run:mi-sbbm": [way/266209846] # スティームボートBコース - 中部
+  "run:mi-sbbl": [way/266209846] # スティームボートBコース - 下部
+  "run:mi-r1": [way/506293693] # ルスツNo.1コース
+  "run:mi-hc": [way/506293683] # ヘブンリーキャニオンコース
+  "run:mi-hs": [way/506293682] # ヘブンリースピリットコース
+  "run:mi-hv": [way/506293690] # ヘブンリービューコース
+  "run:mi-hra": [way/506293686] # ヘブンリーリッジAコース
+  "run:mi-hrb": [way/506293688] # ヘブンリーリッジBコース
+  "run:mi-ht": [way/506293691] # ヘブンリートレイル
+ignore:
+  "run:wm-n": "the site calls it Natural in English and Tree Run (林間) in Japanese, and the map has both" # 林間コース
+  "run:sp-scp": "a park, not on the map" # サイドカントリーパーク
+  "run:sp-fp": "a park, not on the map" # フリーダムパーク
+  "run:sp-dp": "a park, not on the map" # デビューパーク
+  "run:kp-csp": "a park, not on the map" # サムライキッズパーク
+  "run:kp-csc": "a park, not on the map" # クレヨンしんちゃんクロス
+  "run:kp-cst": "a park, not on the map" # クレヨンしんちゃんキッツリーラン

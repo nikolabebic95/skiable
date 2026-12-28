@@ -1,0 +1,17 @@
+id: rusutsu
+name: Rusutsu
+country: JP
+timezone: Asia/Tokyo
+website: https://rusutsu.com/en/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.880, 42.700, 140.949, 42.763]
+center: [140.915, 42.731]
+zoom: 12
+ski_areas:
+  - way/1081650975
+# What https://rusutsu.com/en/lift-and-trail-status/ loads.
+status_sources:
+  - key: official
+    name: Rusutsu lift and trail status
+    url: https://rusutsu.com/assets/partial/ajax/trail-and-lift/get-front.php
+matching_last_verified: 2026-12-28
