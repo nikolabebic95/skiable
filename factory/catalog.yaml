@@ -71,7 +71,7 @@ smaller_areas:
   note: Operating downhill areas with some mapped runs but under 50 km, by country. These are single OpenSkiData areas before any grouping, so parts of a resort above can be counted here too.
   by_country: {DE: 480, US: 463, JP: 451, AT: 313, CH: 312, CZ: 311, CN: 242, IT: 239, CA: 233, FR: 200, RU: 189, NO: 170, PL: 166, SE: 131, SK: 117, FI: 72, RO: 59, UA: 58, GB: 34, ES: 28, SI: 26, BG: 22, NZ: 21, HU: 20, RS: 17, IR: 16, TR: 16, BA: 15, GR: 15, KR: 14, CL: 14, HR: 14, AR: 13, IS: 12, KG: 11, EE: 9, KZ: 9, NL: 8, AU: 8, GE: 8, MK: 7, BE: 7, ME: 6, LB: 5, LT: 5, UZ: 4, LV: 4, KP: 4, AD: 3, unknown: 3, DK: 3, MA: 3, BY: 3, GL: 3, AM: 3, AZ: 2, IN: 2, CY: 1, PK: 1, AL: 1, XK: 1, IL: 1, LI: 1, IE: 1, PT: 1, MN: 1, BR: 1, LS: 1, ZA: 1, MX: 1}
 left_out:
-  note: Resorts from the batches that aren't on the map yet. Nikola decided on 2026-12-28 that neither a site's terms nor its robots.txt keeps a resort out, in any country: the map's data is from OSM and a site only colours it, and we make one small request about every 30 minutes, say who we are, and will slow down if asked. The links below are the terms found earlier. Sites that refuse our requests (403, 429, captcha, login) stay out.
+  note: "Resorts from the batches that aren't on the map yet. Nikola decided on 2026-12-28 that neither a site's terms nor its robots.txt keeps a resort out, in any country: the map's data is from OSM and a site only colours it, and we make one small request about every 30 minutes, say who we are, and will slow down if asked. The links below are the terms found earlier. Sites that refuse our requests (403, 429, captcha, login) stay out."
   france: "Not built between 2026-12-25 and 2026-12-28 by Nikola's decision, now allowed again: les3vallees, tignes-valdisere, grandbornand, chamonix, devoluy, isola2000, laclusaz, portesdumontblanc, espacediamant, megeve, lesauze, grandtourmalet and lesorres."
   terms_restrict_it:
     parkcity, heavenly, northstar, stowe, crestedbutte, mountsnow: https://www.parkcitymountain.com/policies?tc_1=4
@@ -2025,12 +2025,12 @@ resorts:
     lifts: 63
     osm: [way/45438174, way/45438173, way/45438175, way/49393402]
     website: https://www.vialattea.it
-    platform: unknown
-    tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    platform: own-site
+    tier: B
+    status_url: https://www.montgenevre.com/hiver/en-direct/infos-neige
+    checked: 2026-12-28
     scope: "Separate from Montgenèvre: connected, but two operators and two status pages."
-    note: Site returned 403.
+    note: Built from Montgenèvre's snow page, which covers the whole ski area. vialattea.it answers 403.
 
   - id: espacelumiere
     name: Espace Lumière (Pra-Loup, Val d'Allos)
@@ -2079,11 +2079,11 @@ resorts:
     lifts: 77
     osm: [relation/3445954, relation/5381952]
     website: https://www.grandvalira.com/
-    platform: unknown
-    tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    platform: own-site
+    tier: B
+    status_url: https://www.grandvalira.com/en/resort/open-slopes
+    checked: 2026-12-28
+    note: Built. Adapter resorts/_shared/grandvalira-resorts.ts, also used for Pal Arinsal and Ordino Arcalís (both under 50 km).
 
   - id: baqueira
     name: Baqueira Beret
@@ -2224,11 +2224,11 @@ resorts:
     lifts: 24
     osm: [way/654498540]
     website: https://sierranevada.es
-    platform: unknown
-    tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    platform: own-site
+    tier: B
+    status_url: https://umb.sierranevada.es/umbraco/api/parte/previsiones
+    checked: 2026-12-28
+    note: Built. JSON behind the official snow report.
 
   - id: lakelouise
     name: Lake Louise
@@ -2487,12 +2487,12 @@ resorts:
     lifts: 24
     osm: [way/45438172]
     website: https://www.montgenevre.com
-    platform: unknown
-    tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    platform: own-site
+    tier: A
+    status_url: https://www.montgenevre.com/hiver/en-direct/infos-neige
+    checked: 2026-12-28
     scope: "Separate from Vialattea: connected, but two operators and two status pages."
-    note: No per-lift or per-run states in the pages fetched from its site.
+    note: Adapter resorts/_shared/montgenevre.ts.
 
   - id: wildkogel
     name: Wildkogel Arena
@@ -2514,11 +2514,11 @@ resorts:
     lifts: 30
     osm: [way/1282432449]
     website: https://roccaraso.net/
-    platform: unknown
+    platform: own-site
     tier: C
     status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    checked: 2026-12-28
+    note: Blocked. The status API of roccaraso.net answers 403 (Origin non autorizzata).
 
   - id: villars
     name: Villars - Gryon - Les Diablerets
@@ -2619,11 +2619,11 @@ resorts:
     lifts: 20
     osm: [relation/7751891]
     website: https://www.klausberg.it/
-    platform: unknown
-    tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No states found in the HTML of its status page. Open Data Hub's second source (source=lts) covers South Tyrol outside Dolomiti Superski, but a search for Klausberg returned nothing and it isn't confirmed that its IsOpen follows the day's state.
+    platform: own-site
+    tier: B
+    status_url: see resorts/ahrntal/resort.yaml
+    checked: 2026-12-28
+    note: Built. JSON behind the lift and slope lists on skiworldahrntal.it.
 
   - id: 7laux
     name: Les 7 Laux
@@ -2869,11 +2869,11 @@ resorts:
     lifts: 32
     osm: [way/336229660]
     website: https://www.alpecimbra.it/de/skigebiet-alpe-cimbra/lavarone-folgaria-skigebiet/46-0.html
-    platform: unknown
-    tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    platform: own-site
+    tier: B
+    status_url: see resorts/folgaria/resort.yaml
+    checked: 2026-12-28
+    note: Built. Four list pages on alpecimbra.it.
 
   - id: levi
     name: Levi

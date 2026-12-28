@@ -1,0 +1,47 @@
+# Hand matching for items the automatic matcher can't place. The report abbreviates the kind of lift: Tc. (telecabina),
+# Ts. (telesilla), Tq. (telesquí).
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- sierranevada <text>).
+# Checked against zone, colour and place in OpenSkiData, 2026-12-28.
+match:
+  "lift:Tc. Al-Andalus": [way/140608490]
+  "lift:Tc. Borreguiles": [way/140614269]
+  "lift:Ts. Stadium": [way/140608492]
+  "lift:Ts. Virgen de las Nieves": [way/140616286]
+  "lift:Ts. Jara": [way/140670413]
+  "lift:Ts. Monachil": [way/140616287]
+  "lift:Ts. Laguna": [way/147147438]
+  "lift:Ts. Veleta": [way/140608502]
+  "lift:Ts. Emile Allais": [way/140608497]
+  "lift:Ts. Loma Dilar": [way/147065687]
+  "lift:Ts. Borreguiles I": [way/140608496]
+  "lift:Ts. Montebajo": [way/251023018]
+  "lift:Ts. Parador I": [way/140670411]
+  "lift:Ts. Dilar": [way/147148042]
+  "lift:Ts. Alhambra": [way/140608505]
+  "lift:Ts. Emilio Reyes": [way/147065683]
+  "lift:Tq. Zayas": [way/140608507]
+  "lift:Tq. Puente I": [way/1590808341]
+  "lift:Tq. Puente II": [way/1590808326]
+  "run:Panoramica": [way/251023028] # "Panorámica 1"; the report has Panorámica II separately
+  "run:Principiantes V": [way/254324098]
+  "run:Paco Fdez Ochoa": [way/660217643]
+  "run:Prado Monjas": [way/660048597]
+  "run:Jardin de Nieve": [way/1594573163]
+  "run:Sector 1": [way/1594573164] # snowpark
+  "run:Sector 2 Slopestyle": [way/1594573166] # "Sector 2 XL"
+  "run:Sector 3": [way/1594573165]
+  "run:Ski Cross": [way/660048598]
+  "run:Circuito Fondo Peñones": [way/665040035]
+ignore:
+  "run:Diagonal Stadium": "Not in OpenStreetMap"
+  "run:Sector 4": "Snowpark sector that is not in OpenStreetMap"
+  "run:Ramal del Genil": "Not in OpenStreetMap by name"
+  "run:Circuito Skimo Montebajo": "OpenStreetMap has one ski mountaineering circuit, without saying which of the two it is"
+  "run:Circuito Skimo Ana Alonso": "See Circuito Skimo Montebajo"
+  "run:Circuito Fondo Carretera": "Not in OpenStreetMap"
+  "run:K12": "A long route over several runs, not one of its own"
+  "run:K4.6": "See K12"
+  "run:Shark Fun Trail": "Not in OpenStreetMap"
+  "run:Kids Fun Trail": "Not in OpenStreetMap"
+  "run:Family Fun Trail": "Not in OpenStreetMap"
+  "run:Cauchiles Fun Trail": "Not in OpenStreetMap"

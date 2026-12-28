@@ -1,0 +1,22 @@
+# Hand matching for items the automatic matcher can't place.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- ordinoarcalis <text>).
+# Checked against colour, kind of lift and place in OpenSkiData, 2026-12-28.
+match:
+  "lift:Abarsetar": [way/52036011] # the chairlift
+  "lift:L'Abarsetar": [way/98005843] # the ski tow beside it
+  "lift:Tristaina": [way/654208522]
+ignore:
+  "lift:Els Marrecs": "Not in OpenStreetMap by name; it calls two tows els Vailets"
+  "lift:Jardí de Neu": "Not in OpenStreetMap by name; it has one magic carpet, el Pont"
+  "lift:Les Marmotes": "See Jardí de Neu"
+  "lift:Pla de la coma 1": "Not in OpenStreetMap"
+  "lift:Pla de la coma 2": "Not in OpenStreetMap"
+  "lift:Pla de la coma 3": "Not in OpenStreetMap"
+  "lift:Planells": "Not in OpenStreetMap"
+  "run:El Pont": "Not in OpenStreetMap"
+  "run:Jardí de Neu": "Not in OpenStreetMap"
+  "run:L'Escola": "Not in OpenStreetMap"
+  "run:La Pleta": "Not in OpenStreetMap by name"
+  "run:Megaverda": "Not in OpenStreetMap by name; probably a route over several green runs"
+  "run:El Clot": "Not in OpenStreetMap by name"
+  "run:Mur - Orris": "Not in OpenStreetMap by name"

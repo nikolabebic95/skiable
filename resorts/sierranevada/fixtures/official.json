@@ -1,0 +1,923 @@
+{
+ "Partes": [
+  {
+   "Name": "Hoy",
+   "Parte": {
+    "partenieve": {
+     "general": {
+      "fecha": "28/12/2026",
+      "hora": "14:03:05"
+     },
+     "remontes": {
+      "@abiertos": "21",
+      "@totalremontesabiertos": "11",
+      "@totalremontesprevision": "0",
+      "tcalandalus": {
+       "@nombre": "Tc. Al-Andalus",
+       "#text": "True"
+      },
+      "tcborreguiles": {
+       "@nombre": "Tc. Borreguiles",
+       "#text": "True"
+      },
+      "tsstadium": {
+       "@nombre": "Ts. Stadium",
+       "#text": "True"
+      },
+      "tsvirgendelasnieves": {
+       "@nombre": "Ts. Virgen de las Nieves",
+       "#text": "False"
+      },
+      "tsjara": {
+       "@nombre": "Ts. Jara",
+       "#text": "False"
+      },
+      "tsmonachil": {
+       "@nombre": "Ts. Monachil",
+       "#text": "False"
+      },
+      "tslaguna": {
+       "@nombre": "Ts. Laguna",
+       "#text": "False"
+      },
+      "tsveleta": {
+       "@nombre": "Ts. Veleta",
+       "#text": "True"
+      },
+      "tsemilleallais": {
+       "@nombre": "Ts. Emile Allais",
+       "#text": "True"
+      },
+      "tslomadilar": {
+       "@nombre": "Ts. Loma Dilar",
+       "#text": "False"
+      },
+      "tsborreguiles1": {
+       "@nombre": "Ts. Borreguiles I",
+       "#text": "True"
+      },
+      "tsmontebajo2": {
+       "@nombre": "Ts. Montebajo",
+       "#text": "False"
+      },
+      "tsparador1": {
+       "@nombre": "Ts. Parador I",
+       "#text": "True"
+      },
+      "tsdilar": {
+       "@nombre": "Ts. Dilar",
+       "#text": "False"
+      },
+      "tsalhambra": {
+       "@nombre": "Ts. Alhambra",
+       "#text": "True"
+      },
+      "tsemilioreyes": {
+       "@nombre": "Ts. Emilio Reyes",
+       "#text": "False"
+      },
+      "tqzayas": {
+       "@nombre": "Tq. Zayas",
+       "#text": "False"
+      },
+      "tqpuente1": {
+       "@nombre": "Tq. Puente I",
+       "#text": "False"
+      },
+      "tqpuente2": {
+       "@nombre": "Tq. Puente II",
+       "#text": "False"
+      },
+      "alfombraborreguiles": {
+       "@nombre": "Alfombra Borreguiles",
+       "#text": "True"
+      },
+      "alfombradauro": {
+       "@nombre": "Alfombra Dauro",
+       "#text": "True"
+      },
+      "alfombradauroII": {
+       "@nombre": "Alfombra Dauro II",
+       "#text": "True"
+      },
+      "alfombraelbosque": {
+       "@nombre": "Alfombra El Bosque",
+       "#text": "False"
+      }
+     },
+     "pistas": {
+      "@totalpistasabiertas": "15",
+      "paginas": {
+       "pagina": [
+        {
+         "zona": [
+          {
+           "@nombre": "Veleta",
+           "aguila": {
+            "@nombre": "Aguila",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "lastron": {
+            "@nombre": "Lastron",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "descensodamas": {
+            "@nombre": "Descenso Damas",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "descensohombres": {
+            "@nombre": "Descenso Hombres",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "tubodelveleta": {
+            "@nombre": "Tubo del Veleta",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "panoramica": {
+            "@nombre": "Panoramica",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "cordon": {
+            "@nombre": "Cordon",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "tobogan": {
+            "@nombre": "Tobogán",
+            "@dificultad": "R",
+            "@estado": "False"
+           }
+          },
+          {
+           "@nombre": "Laguna",
+           "dorada": {
+            "@nombre": "Dorada",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "puertalaguna": {
+            "@nombre": "Puerta Laguna",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "trucha": {
+            "@nombre": "Trucha",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "cuestaartesillas": {
+            "@nombre": "Cuesta Artesillas",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "palaartesillas": {
+            "@nombre": "Pala Artesillas",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "w": {
+            "@nombre": "W",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "lagunillos": {
+            "@nombre": "Lagunillos",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "olimpica": {
+            "@nombre": "Olimpica",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "cartujo": {
+            "@nombre": "Sociedad de la Nieve",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "losbancos": {
+            "@nombre": "Los Bancos",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "lascornisas": {
+            "@nombre": "Las Cornisas",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "fraile": {
+            "@nombre": "Fraile",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "campana": {
+            "@nombre": "Las Campanas",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "monaguillo": {
+            "@nombre": "Monaguillo",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "mottaret": {
+            "@nombre": "Mottaret",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "carnero": {
+            "@nombre": "Carnero",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "henry": {
+            "@nombre": "Henry",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "colladoalto": {
+            "@nombre": "Collado Alto",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "carrilcollado": {
+            "@nombre": "Carril del Collado",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "colladolaguna": {
+            "@nombre": "Collado Laguna",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "solana": {
+            "@nombre": "Solana",
+            "@dificultad": "R",
+            "@estado": "False"
+           }
+          }
+         ]
+        },
+        {
+         "zona": [
+          {
+           "@nombre": "Borreguiles",
+           "colladoaborreguiles": {
+            "@nombre": "Collado a Borreguiles",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "panoramica2": {
+            "@nombre": "Panorámica II",
+            "@dificultad": "V",
+            "@estado": "False"
+           },
+           "diagonalsanjuan": {
+            "@nombre": "Diagonal San Juan",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "diagonalcauchiles": {
+            "@nombre": "Diagonal de Cauchiles",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "escazaba": {
+            "@nombre": "Espolon Alcazaba",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "granados": {
+            "@nombre": "Granados",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "morillas": {
+            "@nombre": "Morillas",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "varmorillas": {
+            "@nombre": "Variante Morillas",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "zacatin": {
+            "@nombre": "Zacatin",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "rebeco": {
+            "@nombre": "Rebeco",
+            "@dificultad": "A",
+            "@estado": "Parcial"
+           },
+           "torrecillas": {
+            "@nombre": "Torrecillas",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "ardilla": {
+            "@nombre": "Ardilla",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "termopilas": {
+            "@nombre": "Termopilas",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "laplaya": {
+            "@nombre": "La Playa",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "palaentrenamiento": {
+            "@nombre": "Pala Entrenamiento",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "lalaja": {
+            "@nombre": "La Laja",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "cornicabra": {
+            "@nombre": "Chotacabras",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "minutillo": {
+            "@nombre": "El Minutillo",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "vereda": {
+            "@nombre": "La Vereda",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "diagonalstadium": {
+            "@nombre": "Diagonal Stadium",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "zorro": {
+            "@nombre": "Zorro",
+            "@dificultad": "A",
+            "@estado": "True"
+           },
+           "penones": {
+            "@nombre": "Peñones",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "tuboborreguiles": {
+            "@nombre": "Tubo Borreguiles",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "peseta": {
+            "@nombre": "Peseta",
+            "@dificultad": "A",
+            "@estado": "Parcial"
+           },
+           "diagonalbalsa": {
+            "@nombre": "Diagonal Balsa",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "perdiz": {
+            "@nombre": "Perdiz",
+            "@dificultad": "V",
+            "@estado": "True"
+           },
+           "amapola": {
+            "@nombre": "Amapola",
+            "@dificultad": "V",
+            "@estado": "False"
+           },
+           "paralelo": {
+            "@nombre": "Paralelo",
+            "@dificultad": "V",
+            "@estado": "True"
+           },
+           "principiantes1": {
+            "@nombre": "Principiantes I",
+            "@dificultad": "V",
+            "@estado": "True"
+           },
+           "principiantes2": {
+            "@nombre": "Principiantes II",
+            "@dificultad": "V",
+            "@estado": "True"
+           },
+           "principiantes3": {
+            "@nombre": "Principiantes III",
+            "@dificultad": "V",
+            "@estado": "False"
+           },
+           "principiantes4": {
+            "@nombre": "Principiantes IV",
+            "@dificultad": "V",
+            "@estado": "True"
+           },
+           "principiantes5": {
+            "@nombre": "Principiantes V",
+            "@dificultad": "V",
+            "@estado": "True"
+           },
+           "principiantes7": {
+            "@nombre": "Principiantes VI",
+            "@dificultad": "V",
+            "@estado": "False"
+           },
+           "principiantes8": {
+            "@nombre": "Principiantes VII",
+            "@dificultad": "V",
+            "@estado": "False"
+           },
+           "superverde": {
+            "@nombre": "Superverde",
+            "@dificultad": "V",
+            "@estado": "True"
+           }
+          },
+          {
+           "@nombre": "Pista del Mar. (Zona Familiar)",
+           "pinata1": {
+            "@nombre": "Piñata 1",
+            "@dificultad": "V",
+            "@estado": "False"
+           },
+           "pinata2": {
+            "@nombre": "Piñata 2",
+            "@dificultad": "V",
+            "@estado": "False"
+           },
+           "lapena": {
+            "@nombre": "La Peña",
+            "@dificultad": "V",
+            "@estado": "False"
+           }
+          },
+          {
+           "@nombre": "Cauchiles-Parador",
+           "divisoria": {
+            "@nombre": "Divisoria",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "pandereta": {
+            "@nombre": "Pandereta",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "mjrienda": {
+            "@nombre": "Maria Jose Rienda",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "vrienda": {
+            "@nombre": "Variante Rienda",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "universiada": {
+            "@nombre": "Universiada",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "solynieve": {
+            "@nombre": "Sol y Nieve",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "escape": {
+            "@nombre": "Escape",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "ventisquerocauchiles": {
+            "@nombre": "Ventisquero Cauchiles",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "solysombra": {
+            "@nombre": "Sol y Sombra",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "pacofdezochoa": {
+            "@nombre": "Paco Fdez Ochoa",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "variantepaco": {
+            "@nombre": "Variante de Paco",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "copadelmundo": {
+            "@nombre": "Copa del Mundo",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "edelweiss": {
+            "@nombre": "Edelweiss",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "ladirecta": {
+            "@nombre": "La Directa",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "puertaelvira": {
+            "@nombre": "Puerta Elvira",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "puertamonaita": {
+            "@nombre": "Puerta Monaita",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "arcodelaspesas": {
+            "@nombre": "Arco de las Pesas",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "puertadefajalauza": {
+            "@nombre": "Puerta de Fajalauza",
+            "@dificultad": "A",
+            "@estado": "False"
+           }
+          }
+         ]
+        },
+        {
+         "zona": [
+          {
+           "@nombre": "Loma Dilar",
+           "visera": {
+            "@nombre": "Visera",
+            "@dificultad": "N",
+            "@estado": "False"
+           },
+           "trampolin": {
+            "@nombre": "Trampolin",
+            "@dificultad": "N",
+            "@estado": "False"
+           },
+           "cecilio": {
+            "@nombre": "Cecilio",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "lomadilar": {
+            "@nombre": "Loma Dilar",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "poniente": {
+            "@nombre": "Poniente",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "radiotelescopio": {
+            "@nombre": "Radiotelescopio",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "topos": {
+            "@nombre": "Los Topos",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "zaharena": {
+            "@nombre": "Zahareña",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "vueltazaharena": {
+            "@nombre": "Vuelta Zahareña",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "penondilar": {
+            "@nombre": "Peñón Dilar",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "piornos": {
+            "@nombre": "Piornos",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "violetas": {
+            "@nombre": "Violetas",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "pradomonjas": {
+            "@nombre": "Prado Monjas",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "cantera": {
+            "@nombre": "Cantera",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "montebajo": {
+            "@nombre": "Montebajo",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "villen": {
+            "@nombre": "Villen",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "monachil": {
+            "@nombre": "Monachil",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "tropical": {
+            "@nombre": "Tropical",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "chirimoya": {
+            "@nombre": "Chirimoya",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "vibora": {
+            "@nombre": "Vibora",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "lumbrera": {
+            "@nombre": "Albaicin",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "boulevard": {
+            "@nombre": "Boulevard",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "genciana": {
+            "@nombre": "Genciana",
+            "@dificultad": "V",
+            "@estado": "False"
+           },
+           "estrellanieves": {
+            "@nombre": "Estrella de las Nieves",
+            "@dificultad": "V",
+            "@estado": "False"
+           },
+           "fuentetesoro": {
+            "@nombre": "Fuente del Tesoro",
+            "@dificultad": "N",
+            "@estado": "False"
+           },
+           "tuboenebro": {
+            "@nombre": "Tubo Enebro",
+            "@dificultad": "N",
+            "@estado": "False"
+           },
+           "elpaso": {
+            "@nombre": "El Paso",
+            "@dificultad": "N",
+            "@estado": "False"
+           },
+           "neveros": {
+            "@nombre": "Neveros",
+            "@dificultad": "N",
+            "@estado": "False"
+           },
+           "elpuente": {
+            "@nombre": "El Puente",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "manzanilla": {
+            "@nombre": "Manzanilla",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "cascajar": {
+            "@nombre": "Cascajar",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "morenita": {
+            "@nombre": "Morenita",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "diploma": {
+            "@nombre": "Diploma",
+            "@dificultad": "N",
+            "@estado": "False"
+           },
+           "lapradera": {
+            "@nombre": "La Pradera",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "mirador": {
+            "@nombre": "Mirador",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "salidapuente": {
+            "@nombre": "Salida Puente I",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "vtelomadilar": {
+            "@nombre": "Variante Loma Dilar",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "varianteelpuente": {
+            "@nombre": "Variante El Puente",
+            "@dificultad": "R",
+            "@estado": "False"
+           },
+           "acceso": {
+            "@nombre": "Acceso pista Half Pipe",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "pistahalfpipe": {
+            "@nombre": "Pista Half Pipe",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "lacurva": {
+            "@nombre": "La Curva",
+            "@dificultad": "A",
+            "@estado": "False"
+           }
+          },
+          {
+           "@nombre": "Parque Sulayr",
+           "sector1": {
+            "@nombre": "Sector 1",
+            "@dificultad": "S ",
+            "@estado": "False"
+           },
+           "sector2": {
+            "@nombre": "Sector 2 Slopestyle",
+            "@dificultad": "S ",
+            "@estado": "False"
+           },
+           "sector3": {
+            "@nombre": "Sector 3",
+            "@dificultad": "S ",
+            "@estado": "False"
+           },
+           "sector4": {
+            "@nombre": "Sector 4",
+            "@dificultad": "S ",
+            "@estado": "True"
+           },
+           "skicross": {
+            "@nombre": "Ski Cross",
+            "@dificultad": "S ",
+            "@estado": "False"
+           }
+          },
+          {
+           "@nombre": "Rio Monachil",
+           "riberadelgenil": {
+            "@nombre": "Ribera del Genil",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "levante": {
+            "@nombre": "Levante",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "maribel": {
+            "@nombre": "Maribel",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "zaragatillo": {
+            "@nombre": "Zaragatillo",
+            "@dificultad": "V",
+            "@estado": "False"
+           },
+           "rio": {
+            "@nombre": "El Rio",
+            "@dificultad": "A",
+            "@estado": "True"
+           },
+           "ramaljara": {
+            "@nombre": "Ramal del Jara",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "ramalgenil": {
+            "@nombre": "Ramal del Genil",
+            "@dificultad": "A",
+            "@estado": "True"
+           },
+           "burladero": {
+            "@nombre": "Burladero",
+            "@dificultad": "A",
+            "@estado": "False"
+           }
+          }
+         ]
+        },
+        {
+         "zona": [
+          {
+           "@nombre": "Jardin de Nieve",
+           "jardindenieve": {
+            "@nombre": "Jardin de Nieve",
+            "@dificultad": "V",
+            "@estado": "True"
+           }
+          },
+          {
+           "@nombre": "Esqui de fondo y Montaña",
+           "montana2": {
+            "@nombre": "Circuito Skimo Montebajo",
+            "@dificultad": " ",
+            "@estado": "False"
+           },
+           "esquimontana": {
+            "@nombre": "Circuito Skimo Ana Alonso",
+            "@dificultad": " ",
+            "@estado": "False"
+           },
+           "esquifondo": {
+            "@nombre": "Circuito Fondo Peñones",
+            "@dificultad": " ",
+            "@estado": "False"
+           },
+           "esquifondo2": {
+            "@nombre": "Circuito Fondo Carretera",
+            "@dificultad": " ",
+            "@estado": "True"
+           }
+          },
+          {
+           "@nombre": "Recorridos especiales",
+           "k12": {
+            "@nombre": "K12",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "k46": {
+            "@nombre": "K4.6",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "sharkfuntrail": {
+            "@nombre": "Shark Fun Trail",
+            "@dificultad": "V",
+            "@estado": "False"
+           },
+           "kidsfuntrail": {
+            "@nombre": "Kids Fun Trail",
+            "@dificultad": "V",
+            "@estado": "False"
+           },
+           "familyfuntrail": {
+            "@nombre": "Family Fun Trail",
+            "@dificultad": "A",
+            "@estado": "False"
+           },
+           "cauchilesfuntrail": {
+            "@nombre": "Cauchiles Fun Trail",
+            "@dificultad": "R",
+            "@estado": "False"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

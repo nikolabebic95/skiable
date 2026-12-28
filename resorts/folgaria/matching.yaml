@@ -1,0 +1,71 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or would misplace.
+# Keys: "<run|lift>:<name on the page>". Values: OpenStreetMap ids (npm run find -- folgaria <text>).
+# Verified against OpenSkiData / OSM 2026-12-28.
+match:
+  # Names made of two places also match other lifts and runs with one of them.
+  "lift:Vezzena - Virgo Maria": [way/96693481]
+  "lift:Laghetto - Virgo Maria": [way/96693478]
+  "lift:Sonneck - Ust": [way/96562438]
+  "lift:Sonneck": [way/96562443]
+  "lift:Laghetto - Ust": [way/96562452]
+  "run:Dosso della Madonna I": [way/1267916038]
+  "run:Dosso della Madonna II": [way/97177173]
+  "run:Ortesino": [way/96887654, way/1595262224]
+  "run:Martinella Nord": [way/327412034, way/97158610]
+  "run:Plaut": [way/182261367, way/751803853, way/753212324]
+  "run:Plaut - Bus de la Nef": [way/258608505, way/753257666, way/753257667]
+  "run:Termental": [way/182261369]
+  "run:Trugalait": [way/96821947, way/1365099365] # the red parts; the blue one may be Trugalait facile
+
+  # The page's numbers 29 and 30 are the other way round in OSM; these two go by name.
+  "run:Fiorentini": [way/96883651]
+  "run:Larici": [way/96883647, way/1595265957]
+
+  # Other names in OSM, same number and place
+  "run:Mora-Costa": [way/96887650]
+  "run:Mora-Ortesino": [way/96887656]
+  "run:Sommo Alto - Fondo Piccolo": [way/97177046]
+  "run:Martinella - Fondo Piccolo": [way/128666993]
+  "run:Fondo Piccolo - Fondo Grande": [way/751660322, way/753260225, way/753260224, way/50823793]
+  "run:Mazinga Snowpark": [way/1365099368, way/50823786]
+  "run:Coston": [way/96883660, way/1595265958, way/1595266057] # "Dosso del gallo", from Monte Coston to Coston
+  "run:Val delle Lanze": [way/1595265955] # "Rives Rosso", number 26, below the Val delle Lanze lift
+  "run:Val delle Lanze facile": [way/1595265956] # named "26b"
+  "run:Laghetto - skiweg collegamento": [way/278118274]
+  "run:Vivaio - skiweg collegamento": [way/278118280, way/278118281]
+  "run:Ninfea - skiweg collegamento": [way/1482455857]
+  "run:Nannufaro - skiweg collegamento": [way/96693485]
+
+  # The beginner runs next to the carpets of the same places
+  "run:Campo Scuola Costa": [way/1105237472]
+  "run:Primi Passi Fondo Grande": [way/1105237476]
+  "run:Campo Scuola Coe": [way/182261368]
+
+ignore:
+  "run:Sommo Alto - Ortesino": not in OpenStreetMap
+  "run:Agonistica": not in OpenStreetMap
+  "run:Martinella Nord facile": not in OpenStreetMap
+  "run:Fondo Piccolo 4": OpenStreetMap has one run here, "Cima Spill"; which of the page's four it is isn't known
+  "run:Fondo Piccolo 4 Facile": OpenStreetMap has one run here, "Cima Spill"; which of the page's four it is isn't known
+  "run:Cima Spill - Fondo Piccolo": OpenStreetMap has one run here, "Cima Spill"; which of the page's four it is isn't known
+  "run:Cima Spill - Fondo Grande": OpenStreetMap has one run here, "Cima Spill"; which of the page's four it is isn't known
+  "run:Trugalait facile": perhaps the blue run named Trugalait in OpenStreetMap; not certain
+  "run:Trugalait Cengio": not in OpenStreetMap
+  "run:Cargaore Variante": not in OpenStreetMap
+  "run:Cargaore facile": not in OpenStreetMap
+  "run:Cengio Rosso facile": not in OpenStreetMap
+  "run:Baby Fondo Piccolo": not named in OpenStreetMap
+  "run:Primi Passi Fondo Piccolo": not named in OpenStreetMap
+  "run:Skiweg Coe - Piovernetta": not in OpenStreetMap; its number 23d is on the beginner run there
+  "run:Termental Coe": not in OpenStreetMap
+  "run:Boarder Cross Coe": not in OpenStreetMap
+  "run:Costa d'Agra - Piovernetta": not in OpenStreetMap
+  "run:Primi Passi Coston": not in OpenStreetMap
+  "run:Coston - Fiorentini": not in OpenStreetMap; its number 31 is on two other runs there
+  "run:Campo Scuola Serrada": not in OpenStreetMap
+  "run:Campo Scuola Martinella": not in OpenStreetMap
+  "run:Campo Scuola Basson": not in OpenStreetMap; its number 20 is on another run there
+  "run:Cisk 1-2": not in OpenStreetMap
+  "run:Masador 1-2": not in OpenStreetMap
+  "run:Tubing 1-2": a snow tubing track
+  "run:Moos - pista slitte": a toboggan run
