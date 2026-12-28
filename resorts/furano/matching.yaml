@@ -1,42 +1,65 @@
-# Checked against the resort's piste map, https://furapuri.com/ski/map-data.svg, and the file names of Prince's course pictures,
-# which carry the names the map uses. OpenStreetMap has no course codes, so every lift and course is listed.
+# Checked against the resort's piste map, https://furapuri.com/ski/map.svg, which has a shape for every course part with the feed's
+# code as its id. The matches were found by laying OpenStreetMap's lines over it, fitted to the lifts. OpenStreetMap has no
+# course codes, so every lift and part is listed. Where it has one line for several parts, the line is open if any of them is.
 match:
-  "lift:A": [way/475431614] # 富良野 ロープウェー
-  "lift:B": [way/507273152] # 富良野ダウンヒル第1高速リフト
-  "lift:C": [way/507273151] # プリンス ロマンスリフト
-  "lift:D": [way/507273148] # 富良野ダウンヒル第2 ロマンスリフト
-  "lift:E": [way/475431615] # 富良野ダウンヒル第3 ロマンスリフト
-  "lift:F": [way/303769182] # 北の峰第1 高速リフト
-  "lift:G": [way/475619375] # 北の峰第2 ロマンスリフト
-  "lift:H": [way/475418179] # 連絡リフト
-  "lift:K": [way/475418178] # 北の峰ゴンドラ
-  "lift:2": [way/667042942] # KITANOMINE ZONEスノーエスカレーター
-  "run:A1": [way/507273142] # A1コース
-  "run:A2": [way/507273144] # A2コース
-  "run:A3": [way/507273134] # A3コース
-  "run:A4": [way/507273136] # A4コース
-  "run:B1": [way/667342805, way/667047170, way/667047169] # B1コース
-  "run:B2": [way/507273150] # B2コース
-  "run:C1": [way/507273149, way/667050297] # C1コース
-  "run:C2": [way/507273145] # C2コース
-  "run:D1": [way/667342800] # D1コース
-  "run:D2": [way/507273140] # D2コース
-  "run:D3": [way/667342801] # D3コース
-  "run:E1": [way/507273141] # E1コース
-  "run:E2": [way/507273143] # E2コース
-  "run:F1": [way/667078042, way/667099043] # F1コース
-  "run:F2": [way/507322344] # F2コース
-  "run:F4": [way/507322346] # F4コース
-  "run:F5": [way/507322350] # F5コース
-  "run:F6": [way/507322354] # F6コース
-  "run:F7": [way/507322357] # F7コース
-  "run:G1": [way/507322348, way/667344195] # G1コース
-  "run:G2": [way/507322342] # G2コース
-  "run:G3": [way/507322340] # G3コース
-  "run:H1": [way/507273138, way/205071586, way/507273137] # H1コース
-  "run:K1": [way/507322337, way/667069894, way/667069892, way/667069895, way/667342804] # K1コース
-  "run:K2": [way/667069893] # K2コース
-  "run:K4": [way/507322339] # K4コース
+  "lift:A": [way/475431614] # Furano Ropeway
+  "lift:B": [way/507273152] # Furano Downhill Romance No.1
+  "lift:C": [way/507273151] # Prince Romance
+  "lift:D": [way/507273148] # Furano Downhill Romance No.2
+  "lift:E": [way/475431615] # Furano Downhill Romance No.3
+  "lift:F": [way/303769182] # Kitanomine Swift Lift No.1
+  "lift:G": [way/475619375] # Kitanomine Romance No.2
+  "lift:H": [way/475418179] # Link Lift
+  "lift:K": [way/475418178] # Kitanomine Gondola
+  "lift:2": [way/667042942] # Snow Escalator, Kitanomine Zone
+  "run:A1-1": [way/507273142]
+  "run:A1-2": [way/507273142]
+  "run:A1-3": [way/667047170] # the top of a line that goes on as B1
+  "run:A2-1": [way/507273144]
+  "run:A3-1": [way/507273134]
+  "run:A3-2": [way/507273134]
+  "run:A4": [way/507273136]
+  "run:B1-1": [way/507273135] # the short link from A1 to the bottom of D1
+  "run:B1-2": [way/667342805]
+  "run:B1-3": [way/667342805, way/667047170, way/667047169] # B1-3 and B1-4 are side by side
+  "run:B1-4": [way/667342805, way/667047170, way/667047169]
+  "run:B2": [way/507273150]
+  "run:C1": [way/507273149, way/667050297]
+  "run:C2": [way/507273145, way/507273146] # with the way into it from the bottom of B1
+  "run:D1": [way/667342800]
+  "run:D2-1": [way/507273140]
+  "run:D2-2": [way/507273140]
+  "run:D3-1": [way/667342801]
+  "run:D3-2": [way/667342801]
+  "run:E1-1": [way/507273141]
+  "run:E1-2": [way/507273141]
+  "run:E2": [way/507273143]
+  "run:F1-1": [way/667078042, way/667099043]
+  "run:F1-2": [way/667078042, way/667099043]
+  "run:F2-1": [way/507322344]
+  "run:F2-2": [way/507322344]
+  "run:F3-1": [way/667041756]
+  "run:F3-2": [way/667041761]
+  "run:F4-1": [way/507322346]
+  "run:F4-2": [way/507322346]
+  "run:F5-1": [way/507322350]
+  "run:F5-2": [way/507322350]
+  "run:F6": [way/507322354]
+  "run:F7": [way/507322357]
+  "run:G1": [way/507322348, way/667344195]
+  "run:G2": [way/507322342]
+  "run:G3-1": [way/507322340]
+  "run:G3-2": [way/507322340]
+  "run:G3-3": [way/507322340]
+  "run:H1-1": [way/507273138, way/205071586, way/507273137]
+  "run:H1-2": [way/667078039] # the way out to the bottom of lift H
+  "run:K1": [way/507322337, way/667342804, way/667069895, way/667069892] # with the bends
+  "run:K2": [way/507322339] # Ura Kokabe, from the top of lift G down to F1
+  "run:K3-1": [way/507322337] # beside the top of K1
+  "run:K3-2": [way/667069894] # the shortcut past K1's lower bend
+  "run:PZ-1": [way/507322331] # Premium Zone
+  "run:PZ-2": [way/667069893] # Furikozawa, under the gondola
 ignore:
   "lift:1": "the snow escalator on the Furano side is not in OpenStreetMap"
-  "run:K3": "a steep shortcut beside K1, not in OpenStreetMap"
+  "run:A2-2": "a short link between the bottoms of A2 and A3, not in OpenStreetMap"
+  "run:F4-3": "the link from F4 to the bottom of F5, not in OpenStreetMap"

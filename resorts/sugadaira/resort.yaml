@@ -1,0 +1,18 @@
+id: sugadaira
+name: Sugadaira Kogen
+country: JP
+timezone: Asia/Tokyo
+website: https://sugadaira-snowresort.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.296, 36.508, 138.368, 36.553]
+center: [138.332, 36.531]
+zoom: 13
+ski_areas:
+  - way/1257259815 # Pine Beak
+  - way/1475616294 # Davos
+  - way/1475616299 # Taro
+status_sources:
+  - key: official
+    name: Sugadaira Kogen lift and course status
+    url: https://sugadaira-snowresort.com/condition/
+matching_last_verified: 2026-12-28

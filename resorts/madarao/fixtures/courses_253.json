@@ -1,0 +1,25 @@
+{
+  "results": [
+    {"id":1872,"name":"ハートランドライン","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-26T23:08:57.000000Z"},
+    {"id":1873,"name":"クイーンズダウンヒル（上部）","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-03-29T09:59:41.000000Z"},
+    {"id":1885,"name":"クイーンズダウンヒル（下部）","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-27T01:25:39.000000Z"},
+    {"id":1875,"name":"ジグザグライン","status":"CLOSED","start_time":"10:00","end_time":"16:30","updateDate":"2026-12-26T23:08:57.000000Z"},
+    {"id":1879,"name":"グリーンライン","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-27T01:25:39.000000Z"},
+    {"id":1874,"name":"フォレストライン（上部）","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-27T01:25:39.000000Z"},
+    {"id":1886,"name":"フォレストライン（下部）","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-27T01:25:39.000000Z"},
+    {"id":1876,"name":"ビレッジライン(無圧雪）","status":"CLOSED","start_time":"8:45","end_time":"16:00","updateDate":"2026-12-18T23:47:26.000000Z"},
+    {"id":1877,"name":"ホワイトライン(無圧雪）","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-18T23:47:26.000000Z"},
+    {"id":1878,"name":"パンタンライン","status":"CLOSED","start_time":"8:45","end_time":"16:00","updateDate":"2026-03-15T22:45:57.000000Z"},
+    {"id":1867,"name":"プライマリーライン","status":"CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-26T23:08:57.000000Z"},
+    {"id":1868,"name":"ジャックダウンヒル(無圧雪）","status":"CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-18T23:47:26.000000Z"},
+    {"id":1870,"name":"ファミリーライン","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-18T23:47:26.000000Z"},
+    {"id":1871,"name":"マルチプレイライン","status":"CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-18T23:47:26.000000Z"},
+    {"id":1866,"name":"スカイラブライン","status":"CLOSED","start_time":"10:00","end_time":"15:00","updateDate":"2026-02-28T22:53:12.000000Z"},
+    {"id":1869,"name":"キングススラローム(無圧雪）","status":"CLOSED","start_time":"10:00","end_time":"15:00","updateDate":"2026-12-18T23:47:26.000000Z"},
+    {"id":1880,"name":"ももダウンヒル（ツリーラン）","status":"CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-02-21T23:44:21.000000Z"},
+    {"id":1881,"name":"あんずダウンヒル（ツリーラン）","status":"CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-02-21T23:44:21.000000Z"},
+    {"id":1882,"name":"りんごランド/ringoland（ツリーラン）","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-03-01T01:29:06.000000Z"},
+    {"id":1883,"name":"ぶどう沢/budouzawa（ツリーラン）","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-03-09T23:24:30.000000Z"},
+    {"id":1884,"name":"ぶどう谷/budoudani（ツリーラン）","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-02-23T00:09:55.000000Z"}
+  ]
+}

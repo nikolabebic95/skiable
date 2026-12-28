@@ -2,7 +2,7 @@ id: furano
 name: Furano
 country: JP
 timezone: Asia/Tokyo
-website: https://www.princehotels.co.jp/ski/furano/
+website: https://furapuri.com/ski/
 # [west, south, east, north] incl. a small margin around the runs and lifts
 bbox: [142.312, 43.316, 142.367, 43.35]
 center: [142.34, 43.333]
@@ -10,8 +10,10 @@ zoom: 13
 # OpenStreetMap ids of the OpenSkiData ski areas.
 ski_areas:
   - way/598421263
+# The page on princehotels.co.jp, which the other Prince resorts use, answers with a bot check here.
 status_sources:
   - key: official
-    name: Furano courses and lifts (princehotels.co.jp)
-    url: https://www.princehotels.co.jp/ski/furano/winter/coursemap/
+    name: Furano courses and lifts (furapuri.com)
+    url: https://furapuri.com/ski/data.json
+    page_url: https://furapuri.com/ski/
 matching_last_verified: 2026-12-28

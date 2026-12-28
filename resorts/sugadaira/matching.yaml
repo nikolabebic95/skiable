@@ -1,0 +1,79 @@
+# Checked with the course numbers and lifts on the official course map. Most lines have no name in OpenStreetMap.
+match:
+  "lift:オオマツ第6ペア": [way/610873296]
+  "lift:オオマツ第1クワッド": [way/610873293]
+  "lift:オオマツ第3ペア": [way/610873297]
+  "lift:オオマツ第5ペア": [way/610873292]
+  "lift:つばくろ第2ペア": [way/610873295]
+  "lift:つばくろ第1ペア": [way/610873294]
+  "lift:裏太郎クワッド": [way/610873289]
+  "lift:シーハイルトリプル": [way/610873288]
+  "lift:天狗クワッド": [way/610873285]
+  "lift:日の出ペア": [way/610873286]
+  "lift:表太郎トリプル": [way/610873287]
+  "lift:白金トリプル": [way/610873291]
+  "lift:第1トリプルリフト": [way/610873280]
+  "lift:奥ダボス第3ペア": [way/610873284]
+  "lift:奥ダボス第2トリプル": [way/610873279]
+  "lift:表ダボスクワッド": [way/610873281]
+  "lift:シュナイダー": [way/610873282]
+  "lift:裏ダボストリプル": [way/610873283]
+  "run:大松山SAJ公認チャンピオン": [way/1257259836]
+  "run:大松山ドッグレッグ": [way/1257259837]
+  "run:大松山SAJ公認グランプリ": [way/1257259842]
+  "run:大松山フレンド": [way/1475616296, way/1476135883]
+  "run:大松山": [way/1257259834]
+  "run:大松山GOの原": [way/1257259822]
+  "run:大松山チャレンジ": [way/1257259821]
+  "run:大松山アルペン": [way/1257259841]
+  "run:大松山ラビット": [way/1257259839]
+  "run:大松山ファミリー": [way/1475616298]
+  "run:大松山ホリデー": [way/1475616300]
+  "run:裏太郎うさぎ": [way/1476135888]
+  "run:裏太郎かもしか": [way/1476135887]
+  "run:裏太郎シーハイル": [way/1476844119]
+  "run:裏太郎チャレンジ": [way/1476844121]
+  "run:天狗林間": [way/1476844120]
+  "run:天狗A": [way/1476917818, way/1476917819]
+  "run:日の出": [way/1476917824]
+  "run:日の出林間": [way/1476917826]
+  "run:太郎・上部": [way/1476917823]
+  "run:太郎・下部": [way/1476917822]
+  "run:太郎ロング": [way/1373648786]
+  "run:シュワルツコース": [way/1476135884]
+  "run:白金初級": [way/1476135885]
+  "run:奥ダボス 上級": [way/1476917847]
+  "run:奥ダボス 中級": [way/1476917846]
+  "run:奥ダボス 初級1": [way/1476917845]
+  "run:奥ダボス 初級2": [way/1476917844] # beside the 3rd pair lift
+  "run:奥ダボス 初級3": [way/1476917842] # beside the 2nd triple lift
+  "run:ダボスイースト": [way/1476918567]
+  "run:ダボスウェスト": [way/1476917831]
+  "run:表ダボスパノラマ": [way/1476917829]
+  "run:シュナイダーパノラマ初級": [way/1476917830]
+  "run:シュナイダーハンネスA/B/C": [way/1476917837, way/1476917838]
+  "run:裏ダボスウェーブ": [way/1476917827]
+ignore:
+  "run:大松山富士見": "the map has one line for several parts, and they can differ"
+  "run:大松山新富士見": "the map has one line for several parts, and they can differ"
+  "run:大松山ホワイトピーク(上部)": "the map has one line for several parts, and they can differ"
+  "run:大松山ホワイトピーク(下部)": "the map has one line for several parts, and they can differ"
+  "run:大松山アルプス": "can't tell which of the map's lines it is"
+  "run:大松山ポール専用バーン": "can't tell which of the map's lines it is"
+  "run:大松山 連絡路": "the map has one line for several parts, and they can differ"
+  "run:つばくろ 連絡路": "the map has one line for several parts, and they can differ"
+  "run:大松山スマイルパーク": "not in OpenStreetMap"
+  "run:つばくろチャンピオン": "can't tell which of the map's lines it is"
+  "run:つばくろセリーヌ": "can't tell which of the map's lines it is"
+  "run:つばくろパノラマ": "not in OpenStreetMap"
+  "run:つばくろホワイトバレー": "not in OpenStreetMap"
+  "run:つばくろファミリー": "the map's line also goes on to Omatsu"
+  "run:つばくろ7番": "not in OpenStreetMap"
+  "run:太郎山・山頂連絡路": "can't tell which of the map's lines it is"
+  "run:裏太郎ファミリーウェスト": "can't tell which of the map's lines it is"
+  "run:裏太郎ファミリーイースト": "can't tell which of the map's lines it is"
+  "run:太郎・日の出連絡路": "can't tell which of the map's lines it is"
+  "run:シュナイダーパノラマ": "can't tell which of the map's lines it is"
+  "run:シュナイダー・ウェーブ連絡路": "can't tell which of the map's lines it is"
+  "run:裏ダボスハートの森": "can't tell which of the map's lines it is"
+  "run:裏ダボススカイライン": "can't tell which of the map's lines it is"
