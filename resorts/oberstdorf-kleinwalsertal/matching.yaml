@@ -1,0 +1,133 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids
+# (npm run find -- oberstdorf-kleinwalsertal <text>).
+# Where several items share a way, the app shows it open if any of them is open. Ways listed here aren't matched
+# automatically to anything else.
+#
+# Every run is matched by hand: the mountains each count from 1, and OpenStreetMap has the numbers without the letters
+# the site puts before them (its "4" is H4 on Heuberg and IF4 on Ifen). Each was checked by mountain, number, name,
+# difficulty and position.
+# Verified against OpenSkiData 2026-12-24.
+match:
+  # Fellhorn
+  "run:Fellhorn 1": [way/30423506, way/29289033, way/550057688, way/550057692, way/550057685]
+  "run:Fellhorn 2": [way/29289032, way/550057682, way/33402823]
+  "run:Fellhorn 2a": [way/29289035]
+  "run:Fellhorn 3": [way/561465954]
+  "run:Fellhorn 4": [way/464204754, way/1061453131] # "4 Schwandalp-Piste"
+  "run:Fellhorn 5": [way/23538189]
+  "run:Fellhorn 6": [way/30423507]
+  "run:Fellhorn 6a": [way/29289051]
+  "run:Fellhorn 7": [way/476941836, way/29289053]
+  "run:Fellhorn 7a": [way/549522668, way/158795531, way/564225700]
+  "run:Fellhorn 8": [way/29289044]
+  "run:Fellhorn 8a": [way/33401579]
+  "run:Fellhorn 9": [way/30423504]
+  "run:Fellhorn 10": [way/305259727]
+  "run:Fellhorn 11": [way/29881373, way/29289042]
+  "run:Fellhorn 13": [way/29289045]
+  "run:Fellhorn d": [way/476546901]
+  # Kanzelwand
+  "run:Kanzelwand 12": [way/30423505, way/148095863, way/29289041]
+  "run:Kanzelwand 14": [way/29289046]
+  "run:Kanzelwand 15": [way/29289047]
+  "run:Kanzelwand 16": [way/29881368, way/1578522811]
+  "run:Kanzelwand 17": [way/33400912, way/33400865, way/33400847, way/33400915, way/33400855, way/1578355127]
+  "run:Kanzelwand 18": [way/33400175, way/33400105, way/33400143]
+  "run:Kanzelwand e": [way/30423503]
+  # Nebelhorn. 4 and 7 are listed twice, as a piste and as a ski route, and OpenStreetMap has one line for each number:
+  # the same descent, prepared or not. It is open when either is.
+  "run:Nebelhorn 1": [way/60474620]
+  "run:Nebelhorn 1a": [way/30928503]
+  "run:Nebelhorn 2": [way/30928397]
+  "run:Nebelhorn 3": [way/30928415]
+  "run:4 Pfannenhölzle": [way/33405342]
+  "run:4 Pfannenhölzle Skiroute": [way/33405342]
+  "run:Nebelhorn 5": [way/30928591, way/33404075, way/33404719]
+  "run:Nebelhorn 6": [way/33404058, way/102542594]
+  "run:7 Talabfahrt Oberstdorf": [way/102542592]
+  "run:7 Talabfahrt Oberstdorf Skiroute": [way/102542592]
+  "run:Nebelhorn 8": [way/33404000, way/33403898]
+  "run:Nebelhorn 10": [way/1360726592]
+  # Söllereck
+  "run:Söllereck 1": [way/33244322, way/33244295, way/1585940010, way/1585940012, way/33244201, way/328466619, way/1462589771, way/33244380, way/33244151]
+  "run:Söllereck 2a": [way/33244008]
+  "run:Söllereck 2b": [way/144546154, way/33244352]
+  "run:Söllereck 3a": [way/327987427, way/33243914]
+  "run:Söllereck 3b": [way/144546155]
+  "run:Söllereck 4a": [way/33244242]
+  "run:Söllereck 4b": [way/33244276]
+  "run:Söllereck 5": [way/52102841, way/52102844] # "5 Höllwies"
+  "run:Söllereck 6": [way/33244506, way/1462589772] # "6 Höllwies"
+  "run:Söllereck 7a": [way/327989130]
+  "run:Söllereck 7b": [way/33243709]
+  "run:Söllereck 8": [way/52006017]
+  "run:Söllereck 9": [way/327987426]
+  # Heuberg. way/1336951850 and way/1346180194 are "8 Heuberg-Abfahrt", so H4 by name and H8 by number: left out.
+  "run:Heuberg H1": [way/33242978, way/103057921]
+  "run:Heuberg H2": [way/33243002]
+  "run:Heuberg H3": [way/1346180708]
+  "run:Heuberg H4": [way/193757574]
+  "run:Heuberg H5": [way/103053620]
+  "run:Heuberg H6": [way/33243195, way/33243174, way/1346224281]
+  "run:Heuberg H7": [way/103058155]
+  "run:Heuberg H8": [way/103058160, way/1346180710]
+  "run:Heuberg H10": [way/1481398949, way/151883486] # "Skiweg Heuberg Zaferna"
+  "run:Heuberg H11": [way/103059738, way/1346180195, way/33240199] # "Skiweg Zaferna Heuberg"
+  "run:Heuberg H12": [way/151883487, way/151883488]
+  "run:Heuberg H13": [way/1346360963, way/193757579, way/193757577]
+  "run:Skikulipiste": [way/33242992] # unnamed, beside the Ski-Kuli Parsenn
+  # Ifen. Its runs share their first and last metres: way/126081370 (1, 2a, 4), way/183161249 (1, 2a),
+  # way/183161252 (1, 2b) and way/30101452 (4, 5). Both runs 4 are "4 Schäfalp-Abfahrt", told apart by difficulty.
+  "run:Ifen IF1": [way/183161253, way/464118373, way/126081370, way/183161249, way/183161252]
+  "run:Ifen IF1a": [way/23332471, way/33398573, way/182729386, way/676045884]
+  "run:Ifen IF2a": [way/151881544, way/183161248, way/126081370, way/183161249]
+  "run:Ifen IF2b": [way/183161250, way/23332472, way/183161258, way/33398219, way/33397466, way/183161252]
+  "run:Ifen IF3": [way/183161255, way/183161259]
+  "run:IF4 Schäfalp-Abfahrt (blau)": [way/33396770, way/183161256, way/126081370, way/30101452]
+  "run:IF4 Schäfalp-Abfahrt (rot)": [way/102868571]
+  "run:Ifen IF5": [way/33398861, way/102868572, way/30101452]
+  "run:Ifen IF6": [way/30101513, way/29200721, way/1367646335]
+  "run:Gaisbühl-Pisten": [way/33394231, way/183161257] # unnamed, both sides of the Gaisbühllift
+  # Walmendingerhorn and Wildental
+  "run:Walmendingerhorn W1a": [way/305154519, way/305154520, way/33240827, way/118924828, way/118924827]
+  "run:Walmendingerhorn W1b": [way/33242096, way/324538599]
+  "run:Walmendingerhorn W2": [way/33241746]
+  "run:Walmendingerhorn W3": [way/33241519, way/128595458]
+  "run:Walmendingerhorn W3a": [way/33241589]
+  "run:Walmendingerhorn W3b": [way/33241135]
+  "run:Walmendingerhorn W3c": [way/33241023]
+  "run:Walmendingerhorn W4": [way/194111191]
+  "run:Walmendingerhorn W6": [way/1061453134, way/1481398954] # unnamed, both sides of the Jedermannlift
+  "run:Moosliftpiste": [way/33242228] # unnamed, beside the Mooslift
+  "run:Skiweg Moos-Jedermann": [way/1349494979] # unnamed, from the top of the Mooslift to the top of the Jedermannlift
+  "run:Wildental-Piste": [way/149901340]
+  "run:Wildental Waldabfahrt": [way/149901333] # "Waldpiste"
+  "run:Wildental Panoramaabfahrt": [way/149901346] # "Panoramapiste"
+  # Lifts
+  "lift:Fellhornbahn I": [way/23364413]
+  "lift:Fellhornbahn II": [way/27851846, way/1549246474]
+  "lift:Nebelhornbahn I": [way/60453481]
+  "lift:Nebelhornbahn II": [way/60453483]
+  "lift:Nebelhorn Gipfelbahn": [way/25204653] # "Nebelhornbahn Sektion III"
+  "lift:Koblat": [way/1596463374]
+  "lift:Sonngehren": [way/27851890]
+  "lift:Söllereckbahn": [way/1482124475, way/27117414]
+  "lift:Doppelsessellift Zaferna": [way/8051134]
+ignore:
+  "lift:Scheidtobel": Not in OpenStreetMap
+  "lift:Swisscord": Not in OpenStreetMap
+  "lift:Förderband Rodelpark": Tow of the sledging park; not clear whether it is the "NTC Förderband" (way/328037136)
+  "lift:Söllis Winterwelt 1": OpenStreetMap has several unnamed tows here; not clear which is which
+  "lift:Söllis Winterwelt 2": OpenStreetMap has several unnamed tows here; not clear which is which
+  "run:Fellhorn a": Not in OpenStreetMap ("b Buckelpiste Heubichl" is another mogul run)
+  "run:Fellhorn b": Not in OpenStreetMap (its "b" is the mogul run "Buckelpiste Heubichl")
+  "run:Fellhorn c": Not in OpenStreetMap
+  "run:Skiweg Schwand-Kessler": Not named in OpenStreetMap; no line that clearly fits
+  "run:Zaferna Waldabfahrt": Not in OpenStreetMap
+  "run:Heuberg H9": Not in OpenStreetMap by name; its "9" is part of the ski ways between Heuberg and Zaferna
+  "run:Ifen IF2c": Not in OpenStreetMap
+  "run:Ifen IF3a": Not in OpenStreetMap apart from the piste of the same name
+  "run:Skiweg Maisäss-Moos": Not named in OpenStreetMap; no line that clearly fits
+  "run:Spur Moos-Zaferna": OpenStreetMap has one "Skiweg Mittelberg Zaferna"; not clear which of the two it is
+  "run:Skiweg Zaferna-Moos": OpenStreetMap has one "Skiweg Mittelberg Zaferna"; not clear which of the two it is
