@@ -1,0 +1,16 @@
+id: winghills
+name: Winghills Shirotori
+country: JP
+timezone: Asia/Tokyo
+website: https://winghills.net/snow/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [136.799, 35.962, 136.823, 35.985]
+center: [136.811, 35.974]
+zoom: 14
+ski_areas:
+  - way/257625735
+status_sources:
+  - key: official
+    name: Winghills courses and lifts
+    url: https://winghills.net/snow/coursemap/
+matching_last_verified: 2026-12-28

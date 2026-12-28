@@ -1,0 +1,25 @@
+# Checked by name, difficulty and length against the lines on the map and against the official course map.
+# Nothing has a name in OpenStreetMap here.
+match:
+  "lift:クワッドリフトA": [way/257625745] # from the base; the one drawn as running on the page's lift map
+  "lift:クワッドリフトB": [way/257625746]
+  "lift:ゴンドラ": [way/257625744]
+  "run:A1": [way/452691968] # タワーリングダウンヒル・上部
+  "run:A2": [way/257625749] # ダイビングコース
+  "run:A3": [way/452691963] # ロンド・サーキット
+  "run:B1": [way/257625748, way/1595198038] # クルージング・コース
+  "run:B2": [way/452691965] # ビアンコ・ガーデン
+  "run:B3": [way/452691966] # シャンデリアの丘
+  "run:B4": [way/452691967] # タワーリングダウンヒル・下部
+  "run:C1": [way/257625747, way/257625750] # スカイフロント・コース
+  "run:C3": [way/257625753] # アトリウム・ゲレンデ
+  "run:C6": [way/547539315, way/1595198039, way/1595198042, way/1595198040, way/1595198043] # 第2駐車場への帰路
+ignore:
+  "lift:ムービングベルト": "not in OpenStreetMap"
+  "lift:ペアリフト": "not in OpenStreetMap"
+  "run:C2": "the map has C2 and C4 as one line, and they can differ" # タワーリングダウンヒル・中間
+  "run:C4": "the map has C2 and C4 as one line, and they can differ" # グリーンシェードの小径
+  "run:A4": "tree-run area, not on the map"
+  "run:C5": "kids' area, not on the map"
+  "run:C7": "park, not on the map"
+  "run:モーグルコース": "not in OpenStreetMap"
