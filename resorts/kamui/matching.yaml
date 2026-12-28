@@ -1,0 +1,36 @@
+# Matched by name. The refs on the map (OpenSkiData 2026-12-24) are an older numbering:
+# 8, 9, 11 and 12 mean other courses there, so automatic links by number would be wrong.
+match:
+  "lift:カムイゴンドラ": [way/173009696] # Kamui Gondola
+  "lift:第1リフト": [way/507098683]
+  "lift:第2リフト": [way/507098682]
+  "lift:第3リフト": [way/507098681]
+  "lift:第4リフト": [way/207549628]
+  "lift:第5リフト": [way/173009701]
+  "run:1": [way/507098676] # Kids Garden
+  "run:2": [way/507098675] # First Timer
+  "run:3": [way/507098674] # Center
+  "run:4": [way/507098678] # Family
+  "run:5": [way/507098673] # Next Step
+  "run:6": [way/668362743, way/668362737] # The Rock
+  "run:7": [way/507098680] # Shirakaba 1
+  "run:8": [way/668376176] # Roller Coaster, #12 on the map
+  "run:9": [way/507098679] # Gold 1, #8 on the map
+  "run:10": [way/507098672] # Gold 3
+  "run:12": [way/668376173, way/507098669, way/507098671] # Gold 2, #9 on the map
+  "run:13": [way/668376172] # Shirakaba 2, #11 on the map
+  "run:14": [way/507098664] # Royal Intermediate
+  "run:15": [way/668043890] # Link
+  "run:16": [way/668372312] # Slalom
+  "run:17": [way/507098659] # Logging Road
+  "run:18": [way/507098663, way/1084535595] # Royal Advanced
+  "run:19": [way/507098667, way/507098668] # Silky
+  "run:20": [way/507098661, way/507098662] # Dynamic
+  "run:21": [way/1084535596, way/668372313] # Deep Powder
+  "run:22": [way/1084535597, way/668372314] # Fresh Powder
+  "run:23": [way/668362742] # Treerun
+  "run:24": [way/668364418, way/668364415] # Bumps
+  "run:25": [way/668364416] # Todomatsu
+ignore:
+  "run:11": "not named on the map" # Challenge Forest
+  "run:26": "not named on the map" # Royalpowder

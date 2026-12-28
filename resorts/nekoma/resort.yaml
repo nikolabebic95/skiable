@@ -1,0 +1,16 @@
+id: nekoma
+name: Nekoma Mountain
+country: JP
+timezone: Asia/Tokyo
+website: https://www.nekoma.co.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.013, 37.577, 140.050, 37.633]
+center: [140.034, 37.605]
+zoom: 13
+ski_areas:
+  - way/322310180
+status_sources:
+  - key: official
+    name: Nekoma Mountain course and lift status
+    url: https://www.nekoma.co.jp/liftguide/
+matching_last_verified: 2026-12-28

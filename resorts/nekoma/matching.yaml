@@ -1,0 +1,41 @@
+# Matched by name against the map (OpenSkiData 2026-12-24) and by the numbered pins on the resort's
+# own map. The lifts, Forest, Excite, Friendly, Frozen, the valleys and Panorama line match by themselves.
+match:
+  "run:course_59": [way/253992673, way/253992680] # Devil1
+  "run:course_60": [way/1528215724] # Devil2
+  "run:course_61": [way/253992670] # Devil3
+  "run:course_54": [way/253992697] # Deep1
+  "run:course_55": [way/253992699] # Deep2
+  "run:course_18": [way/253675317] # Peak1
+  "run:course_20": [way/253675314] # Peak3
+  "run:course_21": [way/253675313] # Peak4
+  "run:course_05": [way/253675333] # Batow1
+  "run:course_06": [way/253675332, way/253675302] # Batow2
+  "run:course_08": [way/253675335] # Zunai2, called "8" on the map
+ignore:
+  "lift:スノーエスカレーター(北エリア)": "magic carpet, not on the map"
+  "lift:スノーエスカレーター(南エリア)": "magic carpet, not on the map"
+  "run:course_19": "the line in its place is called Peak 3 on the map" # Peak2
+  "run:course_201": "part of the Peak 3 line on the map" # Peak3ridge
+  "run:course_07": "the map has one line for the upper and lower part, which open separately" # Zunai1
+  "run:course_071": "the map has one line for the upper and lower part, which open separately" # Zunai1 lower
+  "run:course_09": "the map has one line for the upper and lower part, which open separately" # Datto
+  "run:course_091": "the map has one line for the upper and lower part, which open separately" # Datto, lower part
+  "run:course_30": "not on the map" # Black valley2 detour
+  "run:park_02": "the park in its place has another name on the map" # Opening Park SOUTH
+  "run:park_50": "park or route, not on the map" # Step Up Park North
+  "run:park_04": "park or route, not on the map" # Flowing Park
+  "run:park_01": "park or route, not on the map" # Global Park
+  "run:park_20": "park or route, not on the map" # Hike-up Park
+  "run:park_71": "park or route, not on the map" # Frozen tree A
+  "run:park_72": "park or route, not on the map" # Frozen tree B
+  "run:park_73": "park or route, not on the map" # Frozen tree C
+  "run:park_74": "park or route, not on the map" # Black Tree D
+  "run:park_75": "park or route, not on the map" # White Tree E
+  "run:park_22": "park or route, not on the map" # UMAYA Hike-up Area
+  "run:park_54": "park or route, not on the map" # Hike up area
+  "run:park_24": "park or route, not on the map" # Night skiing trail
+  "run:park_52": "park or route, not on the map" # Spring Banked Park
+  "run:park_23": "park or route, not on the map" # NEKOMA KIDS PARK SOUTH
+  "run:park_51": "park or route, not on the map" # Sledding area(North)
+  "run:park_26": "park or route, not on the map" # BunkLodge NEKOMA Ski-In Route
