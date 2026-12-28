@@ -1,0 +1,18 @@
+id: sundayriver
+name: Sunday River
+country: US
+timezone: America/New_York
+website: https://www.sundayriver.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-70.930, 44.440, -70.830, 44.500]
+center: [-70.880, 44.467]
+zoom: 12.2
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/10817722 # Sunday River
+# The data behind the site's own report page; see resorts/_shared/boyne.ts.
+status_sources:
+  - key: boyne
+    name: Sunday River mountain report (sundayriver.com)
+    url: https://www.sundayriver.com/api/reportpal?resortName=sr&useReportPal=true
+matching_last_verified: 2026-12-28
