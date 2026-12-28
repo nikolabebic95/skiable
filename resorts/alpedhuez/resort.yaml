@@ -1,0 +1,19 @@
+id: alpedhuez
+name: Alpe d'Huez
+country: FR
+timezone: Europe/Paris
+website: https://www.alpedhuez.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [6.02, 45.035, 6.15, 45.182]
+center: [6.086, 45.109]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/45438982
+# The list the official site embeds. It covers the whole Grand Domaine: Alpe d'Huez, Auris, Oz, Vaujany and Villard-Reculas.
+# Its "Mise à jour" is only when the page was made, so there is no sourceChangedAt.
+status_sources:
+  - key: aten
+    name: Alpe d'Huez – Opening list (aten-altitude.com)
+    url: https://live.aten-altitude.com/alpehuez/
+matching_last_verified: 2026-12-29
