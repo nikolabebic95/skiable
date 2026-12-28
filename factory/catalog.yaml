@@ -2180,12 +2180,12 @@ resorts:
     lifts: 53
     osm: [relation/5993118]
     website: https://www.valmorel.com/
-    platform: skiplan
+    platform: lumiplay
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    status_url: https://lumiplay.link/interactive-map/saint-francois-valmorel/fr
+    checked: 2026-12-28
     scope: "One: Valmorel and Saint-François-Longchamp are connected."
-    note: valmorel.com links Skiplan, whose robots.txt disallows everything. legranddomaine.fr timed out.
+    note: Built with the shared Lumiplay adapter from the map that Saint-François-Longchamp's piste page links, which covers both stations.
 
   - id: silverstar
     name: SilverStar Mountain Resort
@@ -2457,11 +2457,11 @@ resorts:
     lifts: 27
     osm: [relation/2926613]
     website: https://www.saintlary.com/
-    platform: skiplan, digisnow
+    platform: own-site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Links Skiplan and digisnow.app; robots.txt on both disallows everything.
+    status_url: https://www.saintlary.com/hiver/infos-pratiques/infos-neige/
+    checked: 2026-12-28
+    note: Built with its own adapter from the resort's snow report page.
 
   - id: montsainteanne
     name: Mont-Sainte-Anne
