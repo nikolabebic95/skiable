@@ -1,0 +1,23 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- saintlary <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+match:
+  "run:Sarrat": [way/51111590]
+  "run:Terrenère": [way/51030750]
+  "run:Arbizon": [way/1454668888, way/51109534, way/1028391850] # one run on the page; the map also has it as Arbizon 1 and 3, one below the other
+  "run:Combes d'aulon": [way/1148650237, way/1148860520, way/1148650239]
+  "run:Baby merlans": [way/1148860522]
+  "run:Soum": [way/51030752]
+  "run:Kidpark": [way/473137403] # unnamed, from the top of the Kid Park carpet to its foot
+  "run:Ecole": [way/473137405, way/473137406] # unnamed, from the top of the École carpet to its foot
+  "run:Mickeys": [way/51575308] # the matcher gives both runs both ways, as they share their start
+  "run:Desman": [way/400872986]
+  "lift:Télécabine espiaube": [way/1080517730]
+  "lift:Isard": [way/1138090599, way/1138090600]
+  "lift:Soum": [way/49600324]
+  "lift:Télécabine village": [way/51030758] # Vignec - Saint-Lary 1700
+  "lift:Téléphérique pic lumière": [way/96286387]
+
+# Source items that are not on the map on purpose.
+ignore:
+  "run:Lupins": "not in OpenStreetMap"
