@@ -1,0 +1,35 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+# Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
+match:
+  # Named a little differently on the map
+  "run:Upper Chisholm Trail": [way/1561878166]
+  "run:Lower Chisholm Trail": [way/1216124773]
+  "run:Scudder": [way/403558285] # Skudder
+  "run:Bailey Bros.": [way/678168814]
+  "run:SG 1": [way/1213733501] # Steep Gully 1, and so on
+  "run:SG 2": [way/1213733502]
+  "run:SG 3": [way/1213733503]
+  "run:SG 4": [way/1213733504]
+  "run:SG 5": [way/1213733505]
+  # One item in the feed, eight chutes on the map
+  "run:Tree Chutes 1-8": [way/1221229118, way/1221229117, way/1221229116, way/1221229115, way/1221229114, way/1221229113, way/1221229112, way/1221229111]
+  # Lifts
+  "lift:Pika Place Carpet": [way/1125353383]
+
+ignore:
+  # Part of another item
+  "run:Gentlings-Fingers": "not drawn separately; Gentling is another run in the feed"
+  "run:Gentlings-Gully": "not drawn separately; Gentling is another run in the feed"
+  "run:Gentlings -Meadow": "not drawn separately; Gentling is another run in the feed"
+  "run:Gentling -Upper": "not drawn separately; Gentling is another run in the feed"
+  # Not ski runs on the map
+  "run:Steep Gullies Hike Back Trail": "only a hiking route in OpenStreetMap"
+  "run:Willy's Wide": "only a hiking route in OpenStreetMap"
+  # Nothing on the map with that name
+  "run:West Wall Road": "not in OpenStreetMap"
+  "run:Pika Place": "not in OpenStreetMap"
+  "run:Black Forest": "not in OpenStreetMap"
+  "run:Davo": "not in OpenStreetMap"
+  "run:Middle Columbine": "not in OpenStreetMap"
+  "run:Upper Columbine": "not in OpenStreetMap"
+  "run:Below the Traverse": "not in OpenStreetMap"

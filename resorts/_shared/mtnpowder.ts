@@ -58,6 +58,9 @@ const STATES: Record<string, Reading> = {
   open_ski_school_only: SCHOOL_ONLY,
   open_ski_ride_school_only: SCHOOL_ONLY,
   lower_open: { status: 'unknown', basis: 'only the lower part is open' },
+  upper_open: { status: 'unknown', basis: 'only the upper part is open' },
+  // Deer Valley's. It seems to be about grooming; nothing found says whether the run is open.
+  groomers_choice: { status: 'unknown', basis: 'listed as "Groomer\'s Choice", not as open or closed' },
   anticipated_weather_impact: { status: 'unknown', basis: 'may not open because of the weather' },
 };
 
