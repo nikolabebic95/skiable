@@ -1,0 +1,74 @@
+# Hand matching for items the automatic matcher can't place, or would misplace.
+# Keys: "<run|lift>:<name on the page>". Values: OpenStreetMap ids (npm run find -- grandtourmalet <text>).
+# Verified against OpenSkiData / OSM and the resort's 2025/26 piste plan, 2026-12-28.
+match:
+  # The page adds the colour to a name used twice; the map only has it as the difficulty.
+  "run:Tournaboup Verte": [way/547518705, way/678930031, way/1239683795, way/202030286, way/202007534, way/202007533, way/1239683790, way/1239683791, way/146647692, way/1239683792, way/202030285]
+  "run:Tournaboup Bleue": [way/147878727]
+  "run:Caoubère Bleue": [way/677743768]
+  "run:Caoubère Rouge": [way/148733250]
+  "run:Castillon Bleue": [way/238278972]
+  "run:Castillon Rouge": [way/180717504]
+  "run:Piquette Bleue": [way/251239898, way/202007535, way/678931375]
+  "run:Tourmalet Bleue": [way/203289499]
+  "run:Tourmalet Rouge": [way/677740409]
+  "run:Espade Bleue": [way/221380155]
+  "run:Panoramic Bleue": [way/225932219, way/1283388482, way/1570523560]
+  "run:Panoramic Rouge": [way/180717426]
+  "run:Pourteilh Bleue": [way/244040281]
+  "run:Pourteilh Noire": [way/1234582873]
+  "run:Sapins Bleue": [way/221380164, way/1234582870]
+  "run:Sapins Rouge": [way/221380159]
+  "run:Sud Bleue": [way/1283388488, way/1283388486, way/1283388487]
+  "run:Sud Rouge": [way/354654747]
+  # The list and the piste plan both have a second Espade, black in the list, red on the plan and on the map.
+  "run:Espade Noire": [way/226227587]
+  # On the plan it goes from the top of the Sapins lift to the blue Sapins: "Rateliers" on the map, with "Sapins" as a branch.
+  "run:Sapins Noire": [way/391409300, way/1546619974]
+
+  # Share a short piece with another run on the map, which would give each the other's status.
+  "run:Coume l'Ayse": [way/203289494]
+  "run:Gentianes": [way/221380162]
+
+  # Named differently.
+  "run:Coume": [way/225932247]
+  "run:Coueyla": [way/1283372476]
+  "run:Campana": [way/148733254]       # Iris on the map; on the plan Campana is the red run next to Caoubère Rouge
+  "run:Turon 1": [way/225932232]       # Fusée on the map, from the top to the bottom of the Turon 1 lift
+  "run:Oursons": [way/225932239]       # Plaine on the map, the green run down to the bottom of the Chapelle lift
+  "run:Laquette Verte": [way/238278995] # no name on the map; runs along the Laquette carpet
+
+  # The page puts the type before the name.
+  "lift:TC Tournaboup": [way/108656733] # a gondola since December 2026; the map still has the chairlift it replaced
+  "lift:TSD Caoubère": [way/108656740]
+  "lift:TSD Tourmalet": [way/108656741]
+  "lift:TS Castillon": [way/180717501]
+  "lift:TS Piquette": [way/108656734]
+  "lift:TK Campana": [way/108656737]
+  "lift:TK Etoile 1 - 2": [way/1036129836, way/146647693]
+  "lift:TK Toue": [way/118632550]
+  "lift:Tapis Laquette": [way/547518715]
+  "lift:TPH Taoulet": [way/44976166]   # La Mongie - Taoulet
+  "lift:TPH Pic du Midi": [way/70806001] # Taoulet - Pic du Midi
+  "lift:TSD Espade": [way/59187805]
+  "lift:TSD Pourteilh": [way/108656763]
+  "lift:TS 4 Termes": [way/108656756]
+  "lift:TS Adour": [way/146648547]
+  "lift:TS Béarnais": [way/108656738]
+  "lift:TS Chapelle": [way/44976170]
+  "lift:TS Panoramic": [way/118632549]
+  "lift:TS Sapins": [way/471506321]
+  "lift:TS Sud": [way/108656736]
+  "lift:TK Baby": [way/146649240, way/146649243]
+  "lift:TK Carrières": [way/186395132]
+  "lift:TK Cortail": [way/44976169]
+  "lift:TK Turon 1": [way/44976167]
+  "lift:Tapis Tremplin": [way/44976200]
+  "lift:Tapis Turon 2": [way/1234582865]
+
+ignore:
+  "run:Granges 1 et 2": beginners' runs at Tournaboup, not on the map
+  "lift:Tapis Granges": beginners' carpet at Tournaboup, not on the map
+  "run:Col": not on the piste plan; "Tourmalet (via Col)" on the map may be it, but nothing confirms it
+  "run:Laquette bleue": not on the piste plan; unclear which run by La Laquette it is
+  "run:Ecureuils": not on the piste plan; unclear which green run by the Adour lift it is

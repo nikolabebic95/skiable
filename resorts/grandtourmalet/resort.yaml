@@ -1,0 +1,15 @@
+id: grandtourmalet
+name: Grand Tourmalet
+country: FR
+timezone: Europe/Paris
+website: https://www.n-py.com/fr/grand-tourmalet
+bbox: [0.06, 42.87, 0.2, 42.95]
+center: [0.128, 42.904]
+zoom: 12
+ski_areas:
+  - relation/2927196
+status_sources:
+  - key: official
+    name: n-py.com – Infos neige Grand Tourmalet
+    url: https://www.n-py.com/fr/grand-tourmalet/infos-neige
+matching_last_verified: 2026-12-28
