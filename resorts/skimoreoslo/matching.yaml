@@ -1,0 +1,20 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the piste maps on the status page. The runs' numbers on the map
+# are older ones, so runs are matched by name.
+match:
+  "lift:B Kleiva": [way/30790457] # Kleivaheisen
+  "lift:C Hyttli Tryvann": [way/45897795] # two lifts called Hyttliheisen from one bottom station; this one goes up to Tryvann
+  "lift:C Hyttli Wyller": [way/30790468]
+  "lift:D Wyller ekspress": [way/179849182]
+  "lift:E Big Air Arena": [way/129559192] # Pipeheisen on the piste map, "Superpipe" here
+  "lift:G Tårn 1": [way/129560981] # Elgtrekket, beside Elgløypa
+  "lift:H Tårn 2": [way/129560983] # Ekornheisen, between Revekneika and Ekornbakken
+  "run:11 Wyllerlinken": [way/53238674] # unnamed; the only run from the top of Wyller to the bottom of Hyttliheisen
+  "run:13 Heimdal": [way/129625316]
+  "run:18 Revekneika": [way/202460427]
+
+ignore:
+  "run:04 Rødparken": "a terrain park inside Hyttlibakken, which has its own state"
+  "run:08 Blåparken": "a terrain park, not in OpenStreetMap"
+  "run:09 Skiveien": "OpenStreetMap has several unnamed pieces around here; can't tell which are Skiveien"
+  "run:10 Halfpipe": "not in OpenStreetMap"
+  "run:16 Big Air Arena": "not in OpenStreetMap"
