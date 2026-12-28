@@ -741,11 +741,10 @@ resorts:
     website: https://www.valdisere.com/
     platform: woody
     tier: B
-    status_url: https://www.valdisere.com/live/plan-des-pistes/
-    names_matched: {lifts: 46/79, runs: 88/176}
-    checked: 2026-12-25
+    status_url: https://www.tignes.net/ski/domaine-skiable/ouvertures-temps-reel
+    checked: 2026-12-28
     scope: "One: connected, one pass."
-    note: Val d'Isère's page; check how much of Tignes it covers.
+    note: Built from the tignes.net feed (admin-ajax.php), which covers both resorts and is not cached.
     batch: france-1
 
   - id: 4vallees
@@ -1723,9 +1722,9 @@ resorts:
     platform: woody
     tier: B
     status_url: https://www.legrandbornand.com/ouvertures-des-pistes-et-remontees-mecaniques/
-    names_matched: {lifts: 24/26, runs: 38/52}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: france-1
+    note: Built. The page is Woody CMS markup; the adapter is in resorts/grandbornand.
 
   - id: flumserberg
     name: Flumserberg
