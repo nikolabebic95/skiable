@@ -1,0 +1,31 @@
+# Hand matching for items the automatic matcher can't place, or would misplace.
+# Keys: "<run|lift>:<name on the page>". Values: OpenStreetMap ids (npm run find -- grandbornand <text>).
+# Verified against OpenSkiData / OSM 2026-12-28.
+match:
+  # Two runs share a short piece on the map, which would give each the other's status.
+  "run:L AZALEE": [way/1039351609, way/1137312155, way/1137312157, way/23316124]
+  "run:COL DE CHATILLON": [way/346383927, way/1354187022]
+  "run:LA SERPENTINE": [way/1149757375, way/1149757376, way/1149757377, way/1152725744, way/1594582454, way/1594582455, way/199915300, way/199915301, way/199915302]
+  "run:LES FOUGERES": [way/1149956044, way/1594583063, way/1594577832]
+  "run:LES ANCELLES": [way/199915306]
+  "run:LES EGLANTINES": [way/1354160039, way/1152725734, way/1152725735, way/1152725736]
+  "run:LE TETRAS": [way/108576429]
+  "run:LES CHARDONS BLANCS": [way/108576430, way/1594577834]
+  "run:LA PISTE DES DAMES": [way/934729261]
+  "run:COULOIR DE LA SONNERIE": [way/934729260]
+
+  # Listed as an upper (haut) and a lower (bas) part; the map has the same name on every piece, so the altitude decides. The
+  # middle piece of Les Lanches (way/199915313, 1779 to 1626 m) could belong to either part and is left without a status.
+  "run:LES LANCHES HAUT": [way/346383932]
+  "run:LES LANCHES BAS": [way/199915312, way/346383935]
+  "run:L ABONDANCE Haut": [way/199915320, way/199915299]
+  "run:L ABONDANCE Bas": [way/199915298]
+
+  # Named differently.
+  "run:LA PISTE DU LAC": [way/1133148097, way/23265492, way/364905280]
+  "run:ESPACE DEBUTANTS LES RAICHES": [way/199915322]
+  "lift:CHATILLON": [way/147192602]
+  "lift:RAICHES": [way/199915293]
+  "lift:FIL NEIGE LE CASTOR": [way/1152725733]
+ignore:
+  "run:ESPACE DEBUTANTS LE CASTOR": Not on the map as a run; only its magic carpet is

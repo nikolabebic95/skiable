@@ -1,0 +1,21 @@
+id: tignes-valdisere
+name: Tignes - Val d'Isère
+country: FR
+timezone: Europe/Paris
+website: https://www.tignes.net
+bbox: [6.84, 45.39, 7.09, 45.52]
+center: [6.95, 45.455]
+zoom: 12
+ski_areas:
+  - way/45421423
+status_sources:
+  # What Tignes' opening page (tignes.net/ski/domaine-skiable/ouvertures-temps-reel) loads: every sector of both resorts.
+  # Val d'Isère's own page (valdisere.com/live/plan-des-pistes) shows the same data, but from a cache up to an hour old.
+  - key: official
+    name: tignes.net – Ouvertures temps réel
+    url: https://www.tignes.net/wp-admin/admin-ajax.php
+    method: POST
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+    body: action=get_lumiplan_data_pistes&saison=hiver&station=all&type=details&lang=fr_FR
+matching_last_verified: 2026-12-28
