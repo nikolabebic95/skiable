@@ -1,0 +1,75 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- hochoetzkuehtai <text>).
+# Ids claimed by overrides are never handed out automatically, so a way shared by two pistes is listed under both.
+# Both mountains number their pistes from 1, so runs are keyed with their feed id and split here by where OSM's ways are:
+# Kühtai is east of about 11.00, Hochoetz west of it.
+# Verified against OpenSkiData 2026-12-28.
+match:
+  # Kühtai pistes
+  "run:1 R_70191": [way/159102862, way/105335493, way/159102863, way/23399179, way/53108720, way/23399176, way/23399178]
+  "run:2 R_70192": [way/23399176, way/23399178, way/1173394393, way/53108727, way/53108726, way/53108721, way/1382318018]
+  "run:3 R_70193": [way/23399177, way/23399175]
+  "run:4 R_70194": [way/23548174]
+  "run:5 R_70196": [way/1173394401]
+  "run:6 R_70197": [way/1057671071, way/23548171, way/53181943]
+  "run:7 R_70198": [way/23399195]
+  "run:8 R_70199": [way/1057671069, way/1039369963, way/53116727, way/53116731]
+  "run:9 R_70200": [way/1057671070, way/23548169, way/1586542464]
+  "run:10 R_70201": [way/1149651437, way/23548162, way/23548163, way/1173394398, way/23399193, way/23548161, way/53116734, way/53116733, way/159101109]
+  "run:11 R_70203": [way/53049108]
+  "run:12 R_70204": [way/1382318021, way/105335495, way/53246417, way/23399192]
+  "run:13 R_70205": [way/53049111, way/53049112, way/53049109, way/23548164, way/1039369966, way/1382318019, way/53116730]
+  "run:14 R_70208": [way/23548166, way/1382318020]
+  "run:16 R_70231": [way/1586542463, way/1577881080, way/23399190, way/53116728, way/53108725, way/23399181, way/53108724, way/53048443]
+  # OSM calls the practice slope just "Übungshang".
+  "run:Wunderteppich-Übungshang": [way/446066801]
+  # Ski route 2 Hohe Mut: pinned, as its name also fits piste 14 (HoheMut).
+  "run:2 Hohe Mut": [way/1577879382]
+  # Hochoetz pistes
+  "run:1 R_71687": [way/201629816, way/49244722]
+  "run:2 R_71693": [way/49244727, way/1578274754, way/49244724, way/50555609, way/764208085, way/49244725, way/778508308]
+  "run:3 R_71898": [way/49244728, way/50555611, way/704826455, way/704826456]
+  "run:4 R_71673": [way/49244719]
+  "run:5 R_71717": [way/93714378, way/764208092, way/201629818, way/258599443]
+  "run:6 R_71718": [way/201629819]
+  "run:7 R_71719": [way/93716565, way/49244730, way/201629820]
+  # Piste 8 Mohrenkopf has no number in OSM; this is the only difficult run from the top of the Mohrenkopf chairlift.
+  "run:8 R_71697": [way/389071349]
+  "run:9 R_71698": [way/201629814, way/704826461, way/93716245, way/764208091, way/1578277673, way/704826460, way/704826462]
+  "run:10 R_71688": [way/49244732, way/1578275963, way/49244721, way/764208082]
+  "run:11 R_71689": [way/1578275961, way/201629817, way/93716564, way/764208083]
+  "run:12 R_71690": [way/150275373]
+  "run:13 R_71691": [way/150275371]
+  "run:14 R_71692": [way/1025474898]
+  # Hochoetz ski routes. OSM has routes 1 and 2 as "Wetterkreuz Couloir" with refs 1 and 2; pistes 1 and 2 are at the
+  # Brunnenkopf, and the lengths fit the routes.
+  "run:Skiroute 1": [way/675118341]
+  "run:Skiroute 2": [way/704826459]
+  "run:Skiroute 3": [way/1578277671]
+  # OSM has "Skiroute 5" in two places. The feed's route 5 is 400 m and its route 4, which OSM lacks, 700 m; the other one
+  # (way/704826457 and way/764208093, 800 m) may be route 4, so it gets no status.
+  "run:Skiroute 5": [way/1578274755]
+  "run:Skiroute 6": [way/764208090, way/704826458]
+  # Hochoetz lifts: the feed adds the lift type or uses other spellings.
+  "lift:1": [way/27755623]
+  "lift:2": [way/30816450]
+  "lift:3": [way/150275370]
+  "lift:4": [way/30816523]
+  "lift:5": [way/30816451]
+  "lift:6": [way/30816522]
+  "lift:7": [way/93716244]
+  "lift:8": [way/30816521]
+  "lift:9": [way/201629812]
+  "lift:10": [way/201629810]
+  "lift:11": [way/201629811]
+  "lift:12": [way/30816525]
+  "lift:13": [way/655628223]
+ignore:
+  "run:10 R_70202": Wiesberg piste 10; all of OSM's Kühtai ways numbered 10 are the other piste 10 (DreiSeen)
+  "run:16 R_71696": Hochoetz piste 16 isn't in OpenStreetMap
+  "run:1 Gaiskogel": ski route isn't in OpenStreetMap; the name would match the Gaiskogel pistes
+  "run:WiesBerg-FreeStyle": not in OpenStreetMap
+  "run:Verbindung": connection that isn't identifiable in OpenStreetMap
+  "run:Skiroute 4": not in OpenStreetMap under that number (see Skiroute 5)
+  "lift:14": Ötziband carpet isn't in OpenStreetMap
+  "lift:15": Widiband carpet isn't in OpenStreetMap
