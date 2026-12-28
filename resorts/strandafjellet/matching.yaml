@@ -1,0 +1,23 @@
+# Checked against the piste map of 2021 (https://fnugg.no/content/uploads/sites/21/2021/10/Strandafjellet_piste_1.5.2_web1365px.jpg).
+# The map only has numbers. Fnugg lists the runs in the order of those numbers and with the same colours (11 is missing there).
+match:
+  "run:Grøneløypa": [way/1117075295] # 1a
+  "run:Skareløypa": [way/1117075294] # 1b
+  "run:Raudeløypa": [way/1117075292] # 2
+  "run:Alpinisten": [way/1117075288, way/1117075291] # 3
+  "run:Familieløypa": [way/1117075286, way/1117075285, way/1117075283, way/1117075279, way/1117075290, way/1117075280, way/1117075282] # 4
+  "run:Kuffertløypa 6a": [way/1117075287, way/1117075293]
+  "run:Kuffertløypa 6b": [way/1117075289]
+  "run:Roaldsvegen": [way/319728903, way/1117075258, way/1117075260, way/1117075261, way/1117075263] # 7
+  "run:Skitreffen": [way/461126975, way/1117075278] # 8
+  "run:Meraftaløypa": [way/1117075268] # 10
+  "run:Stien": [way/1117075256, way/1117075262] # 12
+  "run:World Cup løypa": [way/1117075267] # 13
+  "run:Turisten": [way/1117075269] # 14; the line goes on as 11
+  "run:Fallet": [way/1117075272, way/1117075265] # 16
+  "run:Barneparken": [way/1117075275] # 17
+  "run:Snøkvit": [way/1117075276] # 19
+  "run:Mini skicross": [way/1117075277] # 20
+ignore:
+  "run:Minialpinisten": "18 on the piste map: OpenStreetMap has one line for 18 and 19"
+  "run:Parken": "the terrain park is not in OpenStreetMap"

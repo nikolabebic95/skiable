@@ -49,13 +49,14 @@ describe('Fnugg names', () => {
       .map((i) => [i.source_id, i.source_name]);
 
   it('takes the number of a run as its id', () => {
-    expect(names('run', '1a. Øvre', '13a.Minicross', '11-Ølkorken', '14 - Turisten', '2  Barnebakken', 'Bakke 3 Skeibakken', 'Bakke 21ern', 'Parken')).toEqual([
+    expect(names('run', '1a. Øvre', '13a.Minicross', '11-Ølkorken', '14 - Turisten', '2  Barnebakken', 'Bakke 3 Skeibakken', 'Nr 4 Turisten 3000 m.', 'Bakke 21ern', 'Parken')).toEqual([
       ['1a', 'Øvre'],
       ['13a', 'Minicross'],
       ['11', 'Ølkorken'],
       ['14', 'Turisten'],
       ['2', 'Barnebakken'],
       ['3', 'Skeibakken'],
+      ['4', 'Turisten 3000 m.'],
       [undefined, 'Bakke 21ern'],
       [undefined, 'Parken'],
     ]);
@@ -97,6 +98,13 @@ describe('Fnugg states', () => {
 
   it("can't tell when the season dates are over", () => {
     expect(states({ resort_open: false, resort_opening_date: '2025-11-13T00:00:00Z', resort_closing_date: '2026-04-18T00:00:00Z' })).toEqual(['unknown', 'unknown']);
+  });
+
+  it("can't tell when only the start of the season was updated, whatever the switch says", () => {
+    const half = { resort_open: false, resort_closing_date: '2026-04-18T00:00:00Z' };
+    expect(states(half)).toEqual(['unknown', 'unknown']);
+    expect(states({ ...half, resort_open_override: false })).toEqual(['unknown', 'unknown']);
+    expect(states({ ...half, resort_opening_date: '2027-01-02T00:00:00Z' })).toEqual(['closed', 'closed']);
   });
 
   it('uses the states when the season dates were never filled in', () => {
