@@ -334,8 +334,8 @@ resorts:
     platform: vail
     tier: A
     status_url: https://www.beavercreek.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
-    checked: 2026-12-25
-    note: OpenSkiData has no OSM ski area for it (only a Skimap.org one), and resort.yaml needs an OSM id. Check OSM first, or teach the extract to use the Skimap id.
+    checked: 2026-12-28
+    note: Built with the shared Vail adapter. resort.yaml names it by its Skimap.org id, because OpenSkiData doesn't take over its OpenStreetMap ski area.
     batch: vail-3
 
   - id: ischgl
@@ -404,8 +404,8 @@ resorts:
     platform: vail
     tier: A
     status_url: https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
-    checked: 2026-12-25
-    note: OpenSkiData has no OSM ski area for it (only a Skimap.org one), and resort.yaml needs an OSM id. Check OSM first, or teach the extract to use the Skimap id.
+    checked: 2026-12-28
+    note: Built with the shared Vail adapter. resort.yaml names it by its Skimap.org id, because OpenSkiData doesn't take over its OpenStreetMap ski area.
     batch: vail-3
 
   - id: dreizinnen
