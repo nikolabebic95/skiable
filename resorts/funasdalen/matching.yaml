@@ -1,0 +1,16 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the resort's own map.
+match:
+  "run:Gamla backen/Bybacken": [way/319982102]
+  "run:Wallstambacken": [way/1365718680]
+  # The blue slope down to Röstbergsliften is 11 at the resort, Wallstamsbacken in OpenStreetMap
+  "run:Lundinmotet": [way/260299424, way/1018893116, way/1018893107, way/260303803]
+  # On either side of Parkliften: the blue one is Lillparken (Novan in OpenStreetMap), the red one Funäsparken (Trôtparken)
+  "run:Lillparken": [way/260297663]
+  "run:Funäsparken": [way/260307541]
+  "run:Novan": [way/1365718679]
+  # The black upper part, way/260307539, may be Brännan
+  "run:Lövhusbacken": [way/260297666]
+
+ignore:
+  "run:Brännan": "not in OpenStreetMap by name; it may be the black upper part of Lövhusbacken"
+  "run:Byslingan": "not in OpenStreetMap"
