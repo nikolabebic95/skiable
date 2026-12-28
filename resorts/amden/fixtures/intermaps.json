@@ -1,0 +1,32 @@
+{
+  "lifts": [
+    {"id":"L_101581","number":null,"status":"closed","popup":{"title":"Skilift Sell","number":null,"subtitle":"Ski lift"}},
+    {"id":"L_101584","number":null,"status":"open","popup":{"title":"Skilift Leistkamm","number":null,"subtitle":"Ski lift"}},
+    {"id":"L_101601","number":null,"status":"closed","popup":{"title":"Ponylift Stock","number":null,"subtitle":"Baby lift"}},
+    {"id":"L_101619","number":null,"status":"closed","popup":{"title":"Sesselbahn Mattstock","number":null,"subtitle":"2-person chairlift"}},
+    {"id":"L_101627","number":null,"status":"closed","popup":{"title":"Skilift Bärenfall","number":null,"subtitle":"Ski lift"}},
+    {"id":"L_101629","number":null,"status":"open","popup":{"title":"Sesselbahn Arven","number":null,"subtitle":"2-person chairlift"}},
+    {"id":"L_145297","number":null,"status":"open","popup":{"title":"Übungslift Zauberteppich","number":null,"subtitle":"Magic carpet"}}
+  ],
+  "slopes": [
+    {"id":"R_101593","number":null,"status":"unknown","popup":{"title":"Piste Sell 1","number":null,"subtitle":"Slopes"}},
+    {"id":"R_101597","number":null,"status":"open","popup":{"title":"Piste Arven 1","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_101602","number":null,"status":"unknown","popup":{"title":"Piste Mattstock 1","number":null,"subtitle":"Slopes"}},
+    {"id":"R_101607","number":null,"status":"unknown","popup":{"title":"Piste Leistkamm 1","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_101630","number":null,"status":"unknown","popup":{"title":"Piste Bärenfall 1","number":null,"subtitle":"Slopes"}},
+    {"id":"R_101637","number":null,"status":"unknown","popup":{"title":"Pistenverbindung Arvenbüel - Sell","number":null,"subtitle":"Slopes"}},
+    {"id":"R_101638","number":null,"status":"unknown","popup":{"title":"Pistenverbindung Sell - Arven","number":null,"subtitle":"Slopes"}},
+    {"id":"R_101639","number":null,"status":"unknown","popup":{"title":"Piste Sell 2","number":null,"subtitle":"Slopes"}},
+    {"id":"R_101640","number":null,"status":"unknown","popup":{"title":"Piste Mattstock 2","number":null,"subtitle":"Slopes"}},
+    {"id":"R_101641","number":null,"status":"open","popup":{"title":"Piste Leistkamm 3","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_101642","number":null,"status":"open","popup":{"title":"Piste Leistkamm 2","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_101643","number":null,"status":"open","popup":{"title":"Pistenverbindung Arvenbüel - Leistkamm","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_101644","number":null,"status":"open","popup":{"title":"Pistenverbindung Arven - Arvenbüel","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_101645","number":null,"status":"closed","popup":{"title":"Nachtskilauf","number":null,"subtitle":"Night skiing, Slopes, Night ski slope"}},
+    {"id":"R_101646","number":null,"status":"unknown","popup":{"title":"Piste Bärenfall 2","number":null,"subtitle":"Slopes"}},
+    {"id":"R_101647","number":null,"status":"unknown","popup":{"title":"Ponlylift-Piste Stock","number":null,"subtitle":"Slopes"}},
+    {"id":"R_145299","number":null,"status":"open","popup":{"title":"Piste Pinocchio","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_145300","number":null,"status":"open","popup":{"title":"Piste Zauberteppich","number":null,"subtitle":"Slopes, Easy"}}
+  ],
+  "lastUpdate": "2026-12-28T08:25:27"
+}

@@ -1,0 +1,31 @@
+id: sanbernardino
+name: San Bernardino
+country: CH
+timezone: Europe/Zurich
+website: https://sanbernardino-swissalps.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [9.139, 46.446, 9.204, 46.469]
+center: [9.172, 46.458]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1449249643 # Confin
+  - relation/9059636 # Pian Cales
+# winter.intermaps.com's robots.txt disallows the feeds; decided by Nikola on 2026-12-28: we use them, because we fetch rarely
+# and say who we are.
+status_sources:
+  - key: intermaps
+    name: Intermaps (San Bernardino)
+    url: https://winter.intermaps.com/san_bernardino/data?lang=en
+matching_last_verified: 2026-12-28
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+# The resort's site doesn't give the season's dates.
+hours:
+  source:
+    name: San Bernardino Swiss Alps – Impianti
+    url: https://sanbernardino-swissalps.com/impianti
+  periods:
+    - opens: "09:00"
+      closes: "15:45"
+      note: "08:30–16:15 at weekends and on holidays"

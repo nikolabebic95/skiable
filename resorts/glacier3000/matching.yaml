@@ -1,0 +1,27 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- glacier3000 <text>).
+# The numbers aren't in OpenStreetMap's number tag, so every run is placed by hand.
+# Verified against OpenSkiData 2026-12-28.
+match:
+  "run:100": [way/119842539, way/1461698667, way/1461698668]
+  "run:101": [way/1488637445, way/47199789]
+  # "Combe d'Audon" in OpenStreetMap.
+  "run:102": [way/24244887, way/24244990, way/1050956596, way/1591481053]
+  # Two parts of one run, which is a single line in OpenStreetMap: open when either part is.
+  "run:103": [way/24244703, way/47199729]
+  "run:111": [way/24244703, way/47199729]
+  "run:104": [way/31913030]
+  "run:105": [way/24244690]
+  "run:106": [way/24244683]
+  "run:107": [way/24244723]
+  "run:108": [way/24244704]
+  "run:109": [way/1050956594, way/1449669666]
+  "run:110": [way/1050956595]
+  "run:112": [way/534272214]
+  "run:114a": [way/1314715273, way/1307284652]
+  "run:114b": [way/1079154941, way/1307284651]
+  "run:115": [way/1113307413]
+  "lift:Reusch - Oldenegg": [way/24244917]
+  "lift:Glacier - Scex Rouge": [way/28756633]
+ignore:
+  "run:113": Not separate from 101 in OpenStreetMap
