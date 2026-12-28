@@ -1941,7 +1941,7 @@ resorts:
     status_url: https://www.sauze.com/ski/bulletin-neige/
     checked: 2026-12-28
     batch: france-2
-    note: Built with its own adapter.
+    note: "Taken off the map: its site answers a PC, but refuses every request from the GitHub servers that fetch our status (403 since the first run, 2026-12-28). The adapter is in #74's history."
 
   - id: massif
     name: Le Massif de Charlevoix
