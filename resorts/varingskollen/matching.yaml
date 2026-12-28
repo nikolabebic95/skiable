@@ -1,0 +1,8 @@
+# Checked against the piste map on https://www.skimore.no/varingskollen/status (seen 2026-12-28), which has the names.
+match:
+  "lift:Barneheisen": [way/140591666] # Rulleteppe on the map, the only other lift
+  "lift:Hakkebakkeheisen": [way/154611624]
+  "run:Trollparken": [way/140660133] # Hakkebakken II in OpenStreetMap
+  "run:Hakkebakken": [way/79176620, way/79176622]
+ignore:
+  "run:Barnebakken": "not in OpenStreetMap"

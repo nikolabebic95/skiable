@@ -1,0 +1,21 @@
+# Checked against the piste map of 2015 (https://fnugg.no/content/uploads/sites/89/2015/09/trasekart.jpg), which has no run names.
+# The colours in Fnugg's names and the places are enough for the runs below.
+match:
+  "lift:Familie/barneheis, skålheis 150 m": [way/49260954]
+  "lift:Smalanutheisen, T-krok": [way/49260934]
+  "lift:Tjuvanutheisen, Skålheis": [way/49260940]
+  "run:Super G trase svart/rød": [way/1121630233, way/49261972]
+  "run:Smalanut svart/blå": [way/49260953, way/49261974]
+  "run:Smalanut Grønn": [way/49260945, way/49260949, way/49260950, way/49260951]
+  "run:Familiebakken grønn": [way/49261977]
+  "run:Hovedbakken grønn": [way/1121630232]
+  "run:Bratthenget svart": [way/49261970]
+  "run:Hovedbakken rød/blå": [way/49261971, way/1121630236, way/1121630231]
+ignore:
+  "lift:Parallellen, T-krok": "two parallel lifts; unclear which line is which in OpenStreetMap"
+  "lift:Alpinisten, T-krok": "two parallel lifts; unclear which line is which in OpenStreetMap"
+  "lift:skibånd familieområdet 40 m": "not in OpenStreetMap"
+  "run:Tjuanut blå 1": "unclear which side of Tjuvanutheisen it is on"
+  "run:Tjuanut blå 2": "unclear which side of Tjuvanutheisen it is on"
+  "run:Tjuanut rød 1": "listed twice; unclear which side of Tjuvanutheisen each is on"
+  "run:Poma trase rød": "not on the piste map"
