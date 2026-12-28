@@ -1,0 +1,18 @@
+id: akakura
+name: Akakura Onsen & Akakura Kanko
+country: JP
+timezone: Asia/Tokyo
+website: https://akakura-ski.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.137, 36.882, 138.186, 36.906]
+center: [138.161, 36.894]
+zoom: 14
+ski_areas:
+  - way/937100227 # Akakura Onsen
+  - way/937100226 # Akakura Kanko
+# Only Akakura Onsen's. Akakura Kanko (https://akr-ski.com/) doesn't publish which lifts and courses are open.
+status_sources:
+  - key: onsen
+    name: Akakura Onsen lift and course status
+    url: https://akakura-ski.com/gelande/
+matching_last_verified: 2026-12-28

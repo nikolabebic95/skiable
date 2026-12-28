@@ -1,0 +1,16 @@
+id: alpenblick
+name: Ikenotaira Onsen Alpen Blick
+country: JP
+timezone: Asia/Tokyo
+website: https://alpenblick-resort.com/ski
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.137, 36.865, 138.175, 36.881]
+center: [138.156, 36.873]
+zoom: 14
+ski_areas:
+  - way/937086873
+status_sources:
+  - key: official
+    name: Alpen Blick lift and course status
+    url: https://alpenblick-resort.com/ski
+matching_last_verified: 2026-12-28
