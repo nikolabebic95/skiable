@@ -1,0 +1,16 @@
+id: oberstdorf-kleinwalsertal
+name: Oberstdorf-Kleinwalsertal
+country: DE/AT
+timezone: Europe/Berlin
+website: https://www.ok-bergbahnen.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [10.08, 47.30, 10.37, 47.44]
+center: [10.23, 47.37]
+zoom: 11
+ski_areas:
+  - relation/7772597
+status_sources:
+  - key: official
+    name: OK Bergbahnen – Anlagen- & Pistenstatus
+    url: https://www.ok-bergbahnen.com/info-service/anlagen-pistenstatus/
+matching_last_verified: 2026-12-28

@@ -1,0 +1,16 @@
+match:
+  # Lifts named a little differently in OpenStreetMap
+  "lift:4-SB Alpkopf": [way/22329131] # the four-seater "Alpkopf", not the cable car "Alpkopfbahn"
+  "lift:Pedruslift Fiss": [way/196768145]
+  # Runs from the kids' tab, which have no number
+  "run:Familienabfahrt Bärenpiste": [way/24403259, way/24403255, way/1466300807] # number 97
+  "run:Speedstrecke": [way/264603800] # a speed measuring run, a snow park in OpenStreetMap
+ignore:
+  "run:3": Practice slope, not in OpenStreetMap (the number alone would match a run of the neighbouring resort See)
+  "lift:Kleinlift Laustal": Rope tow; not in OpenStreetMap
+  "run:Skiweg Scheid-Lazid": Not named in OpenStreetMap; no line that clearly fits
+  "run:Verbindungstrecke Plazör": Not named in OpenStreetMap; could be an unnamed piece with number 21 (way/1026974168), but not clear
+  "run:FIS-Strecke": Race course; not in OpenStreetMap
+  "run:Kids-Trainingsstrecke": Training course; not in OpenStreetMap
+  "run:Trailpark Waldbahn": Trail park; not in OpenStreetMap
+  "run:Murmlis Familienpiste": Not in OpenStreetMap
