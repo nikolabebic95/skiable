@@ -1,0 +1,20 @@
+id: les3vallees
+name: Les 3 Vallées
+country: FR
+timezone: Europe/Paris
+website: https://www.les3vallees.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [6.44, 45.20, 6.72, 45.46]
+center: [6.58, 45.34]
+zoom: 11
+ski_areas:
+  - relation/3545276
+status_sources:
+  # The feed behind the resort's own interactive map, on https://www.les3vallees.com/fr/live/ouverture-des-pistes-et-remontees
+  - key: tracks
+    name: Les 3 Vallées – runs
+    url: https://api.itinemap.com/app/44/48/get-tracks
+  - key: lifts
+    name: Les 3 Vallées – lifts
+    url: https://api.itinemap.com/app/44/48/get-lifts
+matching_last_verified: 2026-12-28
