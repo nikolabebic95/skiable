@@ -1120,10 +1120,10 @@ resorts:
     status_url:
       - https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&lang=fr
       - https://www.montblancnaturalresort.com/en/info-live
-    names_matched: {lifts: 30/34, runs: 67/97}
-    checked: 2026-12-25
+    checked: 2026-12-28
     scope: "One: several areas, one operator, one pass and one bulletin."
     batch: lumiplan-1
+    note: Built. Adapter resorts/_shared/lumiplan.ts; the bulletin needs isSoir=false.
 
   - id: salen
     name: Sälen (Lindvallen, Högfjället, Tandådalen, Hundfjället)
@@ -1540,9 +1540,9 @@ resorts:
     platform: lumiplan-bulletin
     tier: B
     status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=super-devoluy&lang=fr
-    names_matched: {lifts: 17/18, runs: 52/68}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: lumiplan-1
+    note: Built. Adapter resorts/_shared/lumiplan.ts; the bulletin needs isSoir=false.
 
   - id: alta
     name: Alta
@@ -1913,9 +1913,9 @@ resorts:
     platform: lumiplan-bulletin
     tier: B
     status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=isola-2000&lang=fr
-    names_matched: {lifts: 16/18, runs: 40/50}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: lumiplan-1
+    note: Built. Adapter resorts/_shared/lumiplan.ts; the bulletin needs isSoir=false.
 
   - id: yllas
     name: Ylläs
