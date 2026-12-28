@@ -1,0 +1,20 @@
+id: sahoro
+name: Sahoro
+country: JP
+timezone: Asia/Tokyo
+website: https://sahoro-resort.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [142.77, 43.158, 142.822, 43.195]
+center: [142.796, 43.176]
+zoom: 13
+ski_areas:
+  - way/934055659
+# The Yukiyama feed the resort's own site loads: every lift and course with its hours, and when it was last changed.
+status_sources:
+  - key: lifts
+    name: Sahoro lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=381&facilityType=lift
+  - key: courses
+    name: Sahoro courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=381&facilityType=course
+matching_last_verified: 2026-12-28

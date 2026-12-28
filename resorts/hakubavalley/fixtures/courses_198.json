@@ -1,0 +1,18 @@
+{
+  "results": [
+    {"id":95,"name":"ソフトクリームコース","status":"OPEN","start_time":"8:15","end_time":"16:00","updateDate":"2026-12-28T09:44:20.000000Z"},
+    {"id":94,"name":"メリーランドコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-26T03:26:09.000000Z"},
+    {"id":96,"name":"パウダースノーコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-26T03:26:09.000000Z"},
+    {"id":101,"name":"サニーウェイコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-26T03:26:09.000000Z"},
+    {"id":98,"name":"DISCOVERY SPORT","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-26T03:26:09.000000Z"},
+    {"id":97,"name":"DEFENDER","status":"CLOSED","start_time":"9:00","end_time":"16:30","updateDate":"2026-02-27T23:46:09.000000Z"},
+    {"id":2891,"name":"DISCOVERY","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-26T03:26:09.000000Z"},
+    {"id":99,"name":"スノーダイビングコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-26T03:26:09.000000Z"},
+    {"id":100,"name":"アドベンチャーコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-26T03:26:09.000000Z"},
+    {"id":3584,"name":"[THE BEGINNERS] デビューエリア","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-22T23:02:11.000000Z"},
+    {"id":711,"name":"[THE BEGINNERS] フレンドリーパーク","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-22T23:02:11.000000Z"},
+    {"id":1735,"name":"[THE BEGINNERS] アドベンチャーツリーラン","status":"CLOSED","start_time":"","end_time":"","updateDate":"2024-01-28T21:59:31.000000Z"},
+    {"id":3585,"name":"[THE BEGINNERS]ステップアップテレイン","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-22T23:02:11.000000Z"},
+    {"id":3586,"name":"[THE BEGINNERS] アクティビティエリア","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-08-20T08:37:13.000000Z"}
+  ]
+}

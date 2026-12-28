@@ -1,0 +1,15 @@
+{
+  "results": [
+    {"id":1574,"name":"ディリジャンス（8人乗りゴンドラ）","status":"TODAY_CLOSED","start_time":"8:00","end_time":"16:30","updateDate":"2026-12-11T23:45:37.000000Z"},
+    {"id":1575,"name":"コーチ（2人乗りリフト）","status":"TODAY_CLOSED","start_time":"9:00","end_time":"15:30","updateDate":"2026-12-27T20:53:54.000000Z"},
+    {"id":1576,"name":"バルーシュ（4人乗りリフト）","status":"TODAY_CLOSED","start_time":"8:10","end_time":"16:00","updateDate":"2026-12-16T04:52:13.000000Z"},
+    {"id":1577,"name":"ソーシャブル（4人乗りリフト）","status":"TODAY_CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-26T20:56:02.000000Z"},
+    {"id":1578,"name":"フェートン（2人乗りリフト）","status":"TODAY_CLOSED","start_time":"8:10","end_time":"16:30","updateDate":"2026-12-26T20:56:02.000000Z"},
+    {"id":1579,"name":"ビクトリア（4人乗りリフト）","status":"SUSPENDED","start_time":"9:00","end_time":"16:00","updateDate":"2026-04-05T20:42:22.000000Z"},
+    {"id":1580,"name":"シャリオ（2人乗りリフト）","status":"SUSPENDED","start_time":"9:30","end_time":"16:00","updateDate":"2026-04-05T20:42:22.000000Z"},
+    {"id":1581,"name":"ティルバリー（3人乗りリフト）","status":"SUSPENDED","start_time":"9:30","end_time":"15:30","updateDate":"2026-04-05T20:42:22.000000Z"},
+    {"id":1582,"name":"バギー（3人乗りリフト）","status":"SUSPENDED","start_time":"9:30","end_time":"15:30","updateDate":"2026-04-05T20:42:22.000000Z"},
+    {"id":1583,"name":"ランドー（51人乗りロープウェイ）","status":"SUSPENDED","start_time":"9:30","end_time":"15:00","updateDate":"2026-03-22T20:42:40.000000Z"},
+    {"id":1584,"name":"ワゴネット（2人乗りリフト）","status":"SUSPENDED","start_time":"9:30","end_time":"15:00","updateDate":"2026-03-22T20:42:40.000000Z"}
+  ]
+}
