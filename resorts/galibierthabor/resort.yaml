@@ -1,0 +1,19 @@
+id: galibierthabor
+name: Galibier-Thabor
+country: FR
+timezone: Europe/Paris
+website: https://www.valloire.com/
+bbox: [6.405, 45.108, 6.545, 45.211]
+center: [6.475, 45.16]
+zoom: 12
+ski_areas:
+  - relation/5731035
+# The interactive map valloire.com links, for Valloire and Valmeinier: https://lumiplay.link/interactive-map/valmeinier-valloire/fr
+status_sources:
+  - key: lumiplay
+    name: Galibier-Thabor – Interactive map (lumiplay.link)
+    url: https://public.lumiplay.link/interactive-map/v1/map/b626e4db-ba81-4cc1-a263-c26facac4bb1/dynamicPoiData?lang=fr
+  - key: lumiplay_names
+    name: Galibier-Thabor – Interactive map, names (lumiplay.link)
+    url: https://public.lumiplay.link/interactive-map/v1/map/b626e4db-ba81-4cc1-a263-c26facac4bb1/staticPoiData?lang=fr
+matching_last_verified: 2026-12-29

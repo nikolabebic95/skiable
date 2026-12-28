@@ -1,0 +1,58 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Where runs meet, a piece of the map carries both runs' ways, so a run found by name also takes its neighbour's way.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- galibierthabor <text>).
+# Checked against station, colour, length, altitudes and place in OpenSkiData, 2026-12-29.
+match:
+  # Valmeinier
+  "lift:TSF ARMERA": [way/48520886]
+  "lift:TSF MONEUL": [way/48520863]
+  "lift:TSD INVERSINS": [way/48520823]
+  "lift:TSD JEUX": [way/49072741]
+  "lift:TSF GROS CREY": [way/48520882]
+  "lift:TSF PRE AYNARD": [way/228980298]
+  "lift:TSF ROI": [way/48520885]
+  "lift:TK SAUSSETTE": [way/320445639] # "Saucette"
+  "run:LA MINE": [way/244594235]
+  "run:LES ARCOSSES": [way/244594234]
+  "run:PLAN PALAIS": [way/48520869] # "Stade de Plan Palais"
+  "run:STADE (Valmeinier)": [way/244594223, way/244594225]
+  "run:STADE SLALOM 1800": [way/49041614] # "Stade", the red run beside the Pré Aynard lift
+  "run:LAUZES": [way/1466445452, way/722928826, way/49050512]
+  "run:VIOLETTES": [way/1466470255, way/48520821]
+  "run:CARLINE": [way/48520879, way/1006108169]
+  "run:MORAINE": [way/722928824, way/1006108168]
+  "run:SAUSSETTE": [way/385181433] # "Saucette"
+  "run:RHODOS (Valmeinier)": [way/722928825, way/1466445451]
+  "run:CHOULET": [way/448567816] # "Grand Choulet"
+  # Valloire
+  "lift:TC BRIVE 1": [way/48520848]
+  "lift:TSD BRIVE 2": [way/48520826]
+  "lift:TSF LAC VIEILLE": [way/48520834]
+  "lift:TK CRETE": [way/48520825]
+  "lift:TK GD PLATEAU": [way/48520837]
+  "lift:TK SÉA": [way/162699092]
+  "lift:TSD VERNEYS": [way/48520840]
+  "lift:TK VERNEYS": [way/255046352]
+  "lift:TSF THIMEL": [way/48520842]
+  "run:STADE (Valloire)": [way/718492123, way/718492126]
+  "run:RHODOS (Valloire)": [relation/15409391, way/96971011] # red on the map, blue in the source
+  "run:PRIMEVERE": [way/48520830, way/666534829, way/1009581591, way/49117588]
+  "run:GERBOISE": [way/666534827, way/228981088]
+  "run:MULOTS": [way/48520847]
+  "run:JOUBARBE": [way/48520846] # "Jourbarbe"
+  "run:VERNEYS": [way/229061924]
+  "run:VICLOUSE": [way/229061937]
+  "run:SETAZ BLEUE": [way/49054146, way/497407649]
+  "run:BOUQUETIN": [way/244589218, way/1041205861, way/497408164]
+  "run:CHEVREUIL": [way/49054142]
+  "run:SNOW BOLIDE": [way/904590534]
+  "run:AIRELLES": [way/904581567]
+ignore:
+  "run:NEUVACHE HAUT": "one line on the map covers both parts, and they can differ"
+  "run:NEUVACHE BAS": "one line on the map covers both parts, and they can differ"
+  "run:ANCOLIE": "the line in its place is called Gélinotte on the map"
+  "run:CASSES": "no line on the map has this name"
+  "run:COMBE THIMEL": "no line on the map has this name"
+  "run:STADE THIMEL": "no line on the map has this name"
+  "run:SNOW ROCKET": "no line on the map has this name"
+  "lift:TAPIS DEBUTANT THIMEL": "no line on the map has this name"

@@ -12,6 +12,7 @@ interface Item {
   level?: string;
   liftType?: string;
   state?: string;
+  message?: string;
   usual?: [string, string][];
   today?: [string, string][];
 }
@@ -23,7 +24,7 @@ function responses(extra: Item[]) {
   const stations = [...new Set(all.map((i) => i.station ?? 'Bas'))];
   return {
     lumiplay: JSON.stringify({
-      items: all.flatMap((i, id) => (i.state === undefined ? [] : [{ id, openingStatus: i.state, openingTimesReal: periods(i.today) }])),
+      items: all.flatMap((i, id) => (i.state === undefined ? [] : [{ id, openingStatus: i.state, message: i.message && { content: i.message }, openingTimesReal: periods(i.today) }])),
     }, null, 2).replaceAll('\n', '\r\n'),
     lumiplay_names: JSON.stringify({
       items: all.map((i, id) => ({
@@ -55,6 +56,12 @@ describe('Lumiplay adapter', () => {
     const [item] = parse({ name: 'Mur', state });
     expect(item).toMatchObject({ kind: 'run', source_name: 'Mur', sector: 'Bas', status });
     expect(item.basis).toBe(basis);
+  });
+
+  it.each(['PISTE PARTIELLEMENT OUVERTE', 'Partially open', 'SLOPE PARTICIALLY OPEN', 'EN PARTIE HAUTE UNIQUEMENT'])('reads an open run noted "%s" as partly open', (message) => {
+    const [open, planned] = parse({ name: 'Mur', state: 'OPEN', message }, { name: 'Bois', state: 'FORECAST', message });
+    expect(open).toMatchObject({ status: 'open', basis: 'partly open' });
+    expect(planned).toMatchObject({ status: 'closed', basis: 'planned to open' });
   });
 
   it('takes mogul pistes, and leaves out what is neither a lift nor a piste', () => {
