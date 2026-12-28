@@ -1,0 +1,20 @@
+id: bakuriani
+name: Bakuriani
+country: GE
+timezone: Asia/Tbilisi
+website: https://mta.ski/en/resorts/bakuriani
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [43.506, 41.683, 43.583, 41.76]
+center: [43.542, 41.723]
+zoom: 13
+ski_areas:
+  - way/442469241 # Didveli
+  - way/1254807584 # Crystal
+  - way/1254807585 # Kokhta - Mitarbi
+  - way/1254834965 # Bakuriani, the lifts in the town
+# One page for all resorts of Georgia's state operator, so together they cost one request.
+status_sources:
+  - key: mta
+    name: Mountain Trails Agency (mta.ski)
+    url: https://mta.ski/en/today
+matching_last_verified: 2026-12-28

@@ -5,7 +5,7 @@ import { statusHealth } from './health.ts';
 const now = Date.parse('2026-12-25T18:00:00Z');
 const zero = { total: 0, matched: 0, open: 0, closed: 0 };
 const entry = (resort: string, over: Partial<StatusSummary> = {}): StatusSummary => ({ resort, ok: true, fetched_at: '2026-12-25T17:47:00Z', counts: { runs: zero, lifts: zero }, ...over });
-const resorts = ['fine', 'frozen', 'failing', 'retry', 'undated', 'gone'].map((id) => ({ id, name: id }));
+const resorts = ['fine', 'frozen', 'failing', 'retry', 'undated', 'gone', 'mapOnly'].map((id) => ({ id, name: id }));
 
 describe('statusHealth', () => {
   it('lists what needs attention, longest first, and leaves healthy resorts out', () => {
@@ -19,6 +19,7 @@ describe('statusHealth', () => {
           entry('frozen', { attention: 'may be frozen', attention_since: '2026-12-20T10:00:00Z', undated: 'no update time for the lifts' }),
           entry('retry', { ok: false, error: 'HTTP 503' }),
           entry('undated', { undated: "doesn't say" }),
+          entry('mapOnly', { no_source: true }),
         ],
       },
       now,
@@ -30,6 +31,7 @@ describe('statusHealth', () => {
     ]);
     expect(health.retrying.map((r) => r.name)).toEqual(['retry']);
     expect(health.undated.map((r) => r.name)).toEqual(['undated']);
+    expect(health.noSource).toBe(1);
     expect(health.stoppedSince).toBeUndefined();
   });
 

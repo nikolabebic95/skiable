@@ -1,0 +1,17 @@
+id: hatsvali
+name: Hatsvali (Mestia)
+country: GE
+timezone: Asia/Tbilisi
+website: https://mta.ski/en/resorts/mestia
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [42.719, 43.007, 42.752, 43.049]
+center: [42.736, 43.028]
+zoom: 13
+ski_areas:
+  - relation/3920284 # Hatsvali
+# One page for all resorts of Georgia's state operator, so together they cost one request.
+status_sources:
+  - key: mta
+    name: Mountain Trails Agency (mta.ski)
+    url: https://mta.ski/en/today
+matching_last_verified: 2026-12-28

@@ -124,6 +124,7 @@ export function attention(status: ResortStatus, now: number): Pick<StatusSummary
 
 /** Why a frozen source would go unnoticed, if it would. */
 export function undated(adapter: StatusAdapter, status: ResortStatus): string | undefined {
+  if (status.no_source) return undefined;
   if (status.source_updated_at) return adapter.undatedPart && `no update time for ${adapter.undatedPart}`;
   return adapter.sourceChangedAt ? "couldn't read the website's update time" : "the website doesn't say when it was updated";
 }
@@ -233,7 +234,7 @@ export async function fetchStatus(
       const updatedAt = adapter.updatedAt?.(raw, config).toISOString();
       if (updatedAt && updatedAt < fetchedAt) fetchedAt = updatedAt;
       const schedule = loadSchedule(id);
-      if (!config.status_sources.length && !schedule) throw new Error('no status_sources configured and no schedule.yaml');
+      const noSource = !config.status_sources.length && !schedule;
       const items = schedule ? withSchedule(adapter.parse(raw, config), scheduledItems(schedule, new Date(fetchedAt))) : adapter.parse(raw, config);
       writeFileSync(join(dir, 'normalized.json'), JSON.stringify(items, null, 1));
       const hours = resortHours(config, adapter, raw, items, new Date(fetchedAt), log);
@@ -254,6 +255,7 @@ export async function fetchStatus(
         resort: id,
         ok: true,
         fetched_at: fetchedAt,
+        ...(noSource ? { no_source: true as const } : {}),
         ...(sourceUpdatedAt ? { source_updated_at: sourceUpdatedAt } : {}),
         ...(config.min_interval_minutes ? { refresh_minutes: config.min_interval_minutes } : {}),
         timezone: config.timezone,
@@ -287,7 +289,7 @@ export async function fetchStatus(
     }
     writeFileSync(join(statusDir, `${id}.json`), JSON.stringify(status));
     // The summary reports this run's outcome, even when an older good status is republished.
-    return { resort: id, ok, fetched_at: fetchedAt, error: status.error, ...attention(status, Date.now()), undated: cannotTell, counts: status.counts };
+    return { resort: id, ok, fetched_at: fetchedAt, error: status.error, ...attention(status, Date.now()), undated: cannotTell, no_source: status.no_source, counts: status.counts };
   }
   // Every resort starts right away and waits its turn per website; the budget limits the requests, not the resorts.
   const summary = await Promise.all(

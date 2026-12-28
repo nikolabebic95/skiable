@@ -374,7 +374,9 @@ function renderStatusUI(): void {
         : 'No status yet'
       : f === 'unavailable'
         ? 'Status unavailable'
-        : `Status updated ${ago(s!.fetched_at)}`;
+        : f === 'no-source'
+          ? 'No live status here'
+          : `Status updated ${ago(s!.fetched_at)}`;
   // Today's closing time of the resort in view, as a second line (the first then drops "Status" to fit a phone).
   const closing = s?.ok ? resortClosing(s, Date.now()) : undefined;
   label.replaceChildren(el('span', {}, closing ? text.replace(/^Status updated/, 'Updated') : text));
@@ -387,8 +389,8 @@ function renderStatusUI(): void {
           : `Lifts close ${closing.closes} · ${duration(closing.minutesLeft)}`;
     label.append(el('span', { class: `hours-line${closing.phase === 'closing' ? ' closing' : ''}` }, line));
   }
-  label.className = `pill fresh ${!state.resort ? '' : f === 'fresh' && !state.offline ? 'ok' : f === 'stale' || state.offline ? 'warn' : 'bad'}${closing ? ' with-hours' : ''}`;
-  if (s && s.ok) {
+  label.className = `pill fresh ${!state.resort || f === 'no-source' ? '' : f === 'fresh' && !state.offline ? 'ok' : f === 'stale' || state.offline ? 'warn' : 'bad'}${closing ? ' with-hours' : ''}`;
+  if (s && s.ok && !s.no_source) {
     const r = s.counts.runs, l = s.counts.lifts;
     label.title = `${r.open}/${r.total} runs and ${l.open}/${l.total} lifts open`;
   } else label.removeAttribute('title');
@@ -545,8 +547,8 @@ function showFeature(f: maplibregl.MapGeoJSONFeature): void {
           el('h3', {}, items.length > 1 ? 'Resort reports' : 'Resort reports it as'),
           el('ul', { class: 'items' }, ...items.map((it) => el('li', {}, el('strong', {}, it.source_name), ` — ${STATUS_TEXT[it.status]}${it.sector ? ` (${it.sector})` : ''}${ownHours(it)}`, it.basis ? el('span', { class: 'muted small' }, ` · ${it.basis}`) : null))),
         )
-      : el('p', {}, s?.ok ? "The resort's status page doesn't list this one (or it couldn't be matched), so its status is unknown." : 'No live status available.'),
-    s && el('p', { class: 'muted' }, `Last update: ${new Date(s.fetched_at).toLocaleString()} (${ago(s.fetched_at)})`),
+      : el('p', {}, s?.no_source ? `Skiable has no live status for ${resort!.name}, so check with the resort what's open.` : s?.ok ? "The resort's status page doesn't list this one (or it couldn't be matched), so its status is unknown." : 'No live status available.'),
+    s && !s.no_source && el('p', { class: 'muted' }, `Last update: ${new Date(s.fetched_at).toLocaleString()} (${ago(s.fetched_at)})`),
     s?.source.length ? el('p', { class: 'muted' }, 'Source: ', ...s.source.flatMap((src, i) => [i ? ', ' : '', el('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.name)])) : null,
     el('p', { class: 'muted small' }, `OpenStreetMap: ${osm.join(', ')}`),
   );

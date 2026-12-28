@@ -1,0 +1,14 @@
+id: nurtau
+name: Nurtau
+country: KZ
+timezone: Asia/Almaty
+website: https://www.instagram.com/nurtau_resort_vko
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [82.676, 50.192, 82.719, 50.24]
+center: [82.698, 50.216]
+zoom: 13
+ski_areas:
+  - way/1587439136 # Nurtau
+# No live status: the only page OpenStreetMap knows is on Instagram.
+status_sources: []
+matching_last_verified: 2026-12-28

@@ -1,0 +1,12 @@
+# The map has no names for the lifts and most runs; matched by position on the piste map of mta.ski/en/resorts/mestia, which draws each item under its id, and by lift type.
+match:
+  "lift:ZURULDI": [way/173587705] # the gondola
+  "lift:HATSVALI": [way/596202106] # the chairlift
+  "lift:SLALOM": [way/294937798] # the longer drag lift
+  "lift:BEGINER": [way/1310624643] # the shorter drag lift
+  "run:Slalom": [way/1310624644] # next to the Slalom lift
+  "run:Beginner": [way/1310624647] # the one of the two next to the Beginer lift that is farther from the Slalom lift
+  "run:Beginner 2": [way/294937795] # the one nearer the Slalom lift
+  "run:Ski Way": [way/1310624645] # from the bottom of Slalom to the gondola
+ignore:
+  "run:No N": "can't tell which unnamed run on the map it is"

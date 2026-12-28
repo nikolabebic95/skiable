@@ -1,0 +1,16 @@
+id: altayalps
+name: Altay Alps
+country: KZ
+timezone: Asia/Almaty
+website: https://alps.altay.kz
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [82.989, 49.924, 83.044, 49.965]
+center: [83.017, 49.944]
+zoom: 13
+ski_areas:
+  - way/1587434877 # Altay Alps
+status_sources:
+  - key: official
+    name: Altay Alps lift status (alps.altay.kz)
+    url: https://alps.altay.kz/worktime/
+matching_last_verified: 2026-12-28
