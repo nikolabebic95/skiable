@@ -1,0 +1,28 @@
+id: kimberley
+name: Kimberley Alpine Resort
+country: CA
+# The East Kootenay keeps Alberta's time (UTC-6 all year), not the rest of British Columbia's.
+timezone: America/Edmonton
+website: https://skikimberley.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-116.063, 49.667, -115.996, 49.71]
+center: [-116.029, 49.686]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1388616336 # Kimberley Alpine Resort
+status_sources:
+  - key: official
+    name: Kimberley lift status (skikimberley.com)
+    url: https://skikimberley.com/refresh/refresh.php
+    # After the lifts come the faces, the written report and the weather.
+    stop_at: snowReportFaceNorthstarStatus
+  - key: hours
+    name: Kimberley lift hours (skikimberley.com)
+    url: https://skikimberley.com/wp-content/themes/kallyas-child/reportData/liftReport.json
+    optional: true
+  # Saved each morning. The site's cache can hand out a copy that is a few hours old.
+  - key: runs
+    name: Kimberley run list (skikimberley.com)
+    url: https://skikimberley.com/wp-content/themes/kallyas-child/reportData/trailGroomReport.json
+matching_last_verified: 2026-12-28

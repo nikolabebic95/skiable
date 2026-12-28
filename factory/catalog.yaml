@@ -1221,10 +1221,9 @@ resorts:
     website: https://www.skifernie.com
     platform: rcr
     tier: B
-    status_url: https://skifernie.com/conditions/snow-report/
-    names_matched: {lifts: 10/11}
-    checked: 2026-12-25
-    note: Lifts confirmed, but few run names matched.
+    status_url: https://skifernie.com/refresh/refresh.php
+    checked: 2026-12-28
+    note: Built with the shared RCR adapter. Its run list was last changed in December 2025, so runs get the state of the terrain area of the same name, and most have none. The terms restrict reuse. Built by Nikola's decision of 2026-12-28.
     batch: rcr-1
 
   - id: snowbasin
@@ -1685,9 +1684,9 @@ resorts:
     status_url:
       - https://skikimberley.com/conditions/snow-report/
       - https://skikimberley.com/conditions/grooming-report/
-    names_matched: {lifts: 4/5, runs: 10/62}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: rcr-1
+    note: Built with the shared RCR adapter. Runs come from reportData/trailGroomReport.json, saved each morning. Its header counts 55 open runs, its list 63. The terms restrict reuse. Built by Nikola's decision of 2026-12-28.
 
   - id: corvatschdiavolezza
     name: Corvatsch-Furtschellas and Diavolezza-Lagalb
