@@ -194,7 +194,7 @@ export function resortClosing(status: ResortStatus | undefined, now: number): { 
   return { opens, closes, minutesLeft: toMin(closes) - minutes, phase: hoursPhase({ opens, closes }, minutes) };
 }
 
-export type Freshness = 'fresh' | 'stale' | 'expired' | 'unavailable' | 'no-source' | 'none';
+export type Freshness = 'fresh' | 'kept' | 'stale' | 'expired' | 'unavailable' | 'no-source' | 'none';
 
 /**
  * Joins annotated collections from several resorts into one. Neighbouring resorts' extracts overlap, so the same
@@ -232,10 +232,21 @@ export function resortsInView<T extends { bbox: [number, number, number, number]
   return resorts.filter(({ bbox: [w, s, e, n] }) => n >= south - dy && s <= north + dy && [-360, 0, 360].some((k) => e + k >= west - dx && w + k <= east + dx));
 }
 
+/** Whether this is the daytime status, kept on purpose while the resort is closed for the night. In the morning it's just old. */
+function keptForNight(status: ResortStatus, now: number): boolean {
+  return !!status.kept && now < Date.parse(status.kept.until);
+}
+
+/** When this copy was made, to tell which of two is newer: a kept or carried-over status is newer than its `fetched_at`. */
+export function copyTime(status: ResortStatus): number {
+  return Math.max(...[status.fetched_at, status.failed_at, status.kept?.since].map((t) => (t ? Date.parse(t) : 0)));
+}
+
 export function freshness(status: ResortStatus | undefined, now = Date.now()): Freshness {
   if (!status) return 'none';
   if (!status.ok) return 'unavailable';
   if (status.no_source) return 'no-source';
+  if (keptForNight(status, now)) return 'kept';
   const age = now - Date.parse(status.fetched_at);
   if (age >= EXPIRED_AFTER_MS) return 'expired';
   return age >= STALE_AFTER_MS + (status.refresh_minutes ?? 0) * 60_000 ? 'stale' : 'fresh';

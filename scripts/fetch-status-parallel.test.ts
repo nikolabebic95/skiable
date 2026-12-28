@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ResortStatus, StatusSourceConfig } from './lib/types.ts';
 
-const fake = vi.hoisted(() => ({ root: '', sources: {} as Record<string, Partial<StatusSourceConfig>[]>, interval: undefined as number | undefined }));
+const fake = vi.hoisted(() => ({ root: '', sources: {} as Record<string, Partial<StatusSourceConfig>[]>, interval: undefined as number | undefined, evening: 'live' as 'live' | undefined }));
 
 vi.mock('./lib/resorts.ts', async (original) => ({
   ...(await original<typeof import('./lib/resorts.ts')>()),
@@ -15,7 +15,7 @@ vi.mock('./lib/resorts.ts', async (original) => ({
     return join(fake.root, 'runs');
   },
   loadResort: async (id: string) => ({
-    config: { id, timezone: 'Europe/Vienna', status_sources: fake.sources[id], min_interval_minutes: fake.interval },
+    config: { id, timezone: 'Europe/Vienna', status_sources: fake.sources[id], min_interval_minutes: fake.interval, evening: fake.evening },
     adapter: {
       parse: (raw: Record<string, string>, _config: unknown, failed: (key: string, why: string) => void) => {
         if (raw.north || raw.south) {
@@ -79,12 +79,14 @@ beforeEach(() => {
   fake.root = mkdtempSync(join(tmpdir(), 'skiable-'));
   fake.sources = {};
   fake.interval = undefined;
+  fake.evening = 'live';
   lines = [];
   vi.stubEnv('SKIABLE_PREVIOUS_URL', '');
   for (const level of ['log', 'warn', 'error'] as const) vi.spyOn(console, level).mockImplementation((s: string) => void lines.push(s));
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
@@ -137,6 +139,83 @@ describe('a resort with an optional source per side', () => {
     expect(summary).toMatchObject({ ok: true });
     expect(published('a').failed_at).toBeUndefined();
     expect(published('a').fetched_at > OLD).toBe(true);
+  });
+});
+
+describe('a resort that shows everything closed in the evening', () => {
+  let seen: ReturnType<typeof network>;
+  let site: Record<string, string>;
+  /** Runs the status job at a time in Vienna (UTC+1). */
+  const runAt = async (time: string, opts = {}) => {
+    vi.setSystemTime(`${time}:00+01:00`);
+    return (await fetchStatus(['a'], opts))[0]!;
+  };
+  const shown = () => Object.fromEntries(published('a').items.map((i) => [i.source_name, i.status]));
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    fake.evening = undefined;
+    resorts({ a: [] });
+    fake.sources.a = ['north', 'south'].map((key) => ({ key, name: key, url: `https://${key}.test/` }));
+    site = { north: 'open', south: 'open' };
+    seen = network((url) => (site[url.host.split('.')[0]!] ? new Response(site[url.host.split('.')[0]!]) : new Response('gone', { status: 404 })));
+  });
+
+  /** A day on which the south side closed at noon because of wind. */
+  async function untilEvening() {
+    await runAt('2025-01-15T11:47');
+    site.south = 'closed';
+    await runAt('2025-01-15T14:47');
+    site.north = 'closed';
+    await runAt('2025-01-15T16:17');
+    expect(shown()).toEqual({ north: 'closed', south: 'closed' });
+    return runAt('2025-01-15T17:17');
+  }
+
+  it('shows its last status from before closing until the morning, without asking the website', async () => {
+    await untilEvening();
+    const asked = seen.urls.length;
+    for (const time of ['2025-01-15T20:17', '2025-01-16T02:17', '2025-01-16T07:47']) {
+      const summary = await runAt(time);
+      expect(shown()).toEqual({ north: 'open', south: 'closed' });
+      expect(published('a')).toMatchObject({ fetched_at: '2025-01-15T13:47:00.000Z', kept: { since: '2025-01-15T16:17:00.000Z', until: '2025-01-16T07:00:00.000Z' } });
+      expect(summary).toMatchObject({ ok: true });
+      expect(summary.attention).toBeUndefined();
+    }
+    expect(seen.urls).toHaveLength(asked);
+    await runAt('2025-01-16T08:17');
+    expect(shown()).toEqual({ north: 'closed', south: 'closed' });
+    expect(published('a').kept).toBeUndefined();
+  });
+
+  it('reports a website that fails in the morning, once it has failed for a few hours', async () => {
+    await untilEvening();
+    site = {};
+    const first = await runAt('2025-01-16T08:17');
+    expect(published('a')).toMatchObject({ ok: true, fetched_at: '2025-01-15T13:47:00.000Z', error: expect.stringContaining('404') });
+    expect([first.ok, first.attention]).toEqual([false, undefined]);
+    expect(await runAt('2025-01-16T11:17')).toMatchObject({ attention: expect.stringContaining('shows an old status'), attention_since: '2025-01-16T07:00:00.000Z' });
+  });
+
+  it('keeps reporting a website that was already failing before closing time', async () => {
+    await runAt('2025-01-15T11:47');
+    site = {};
+    await runAt('2025-01-15T14:47');
+    expect(await runAt('2025-01-15T17:17')).toMatchObject({ ok: false, attention: expect.stringContaining('shows an old status'), attention_since: '2025-01-15T10:47:00.000Z' });
+  });
+
+  it("stays live with evening: live", async () => {
+    fake.evening = 'live';
+    await untilEvening();
+    expect(shown()).toEqual({ north: 'closed', south: 'closed' });
+  });
+
+  it('is still shown as kept after the weekly matching, which asks the website at night', async () => {
+    await untilEvening();
+    const asked = seen.urls.length;
+    await runAt('2025-01-16T03:00', { matchReport: true });
+    expect(seen.urls.length).toBeGreaterThan(asked);
+    expect(shown()).toEqual({ north: 'open', south: 'closed' });
   });
 });
 

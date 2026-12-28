@@ -1,6 +1,6 @@
 // Loads live status for a resort: from the network, falling back to the last-known copy kept in
 // localStorage (so the map still shows something, clearly labelled, with no signal).
-import { needsRefresh, type ResortStatus } from './status-core.ts';
+import { copyTime, needsRefresh, type ResortStatus } from './status-core.ts';
 
 const key = (id: string) => `skiable.status.${id}`;
 const checkKey = (id: string) => `skiable.statusCheck.${id}`;
@@ -40,7 +40,7 @@ export async function loadStatus(id: string): Promise<StatusResult> {
     // A failed fetch never replaces a good copy we already have: the last known status stays on the map.
     if (!status.ok && cached?.ok) return { status: cached, offline: false };
     // Keep the newest copy: a CDN edge might briefly serve an older file than we already have.
-    if (!cached || Date.parse(status.fetched_at) >= Date.parse(cached.fetched_at)) {
+    if (!cached || copyTime(status) >= copyTime(cached)) {
       localStorage.setItem(key(id), JSON.stringify(status));
       return { status, offline: false };
     }

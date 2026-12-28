@@ -21,4 +21,6 @@ status_sources:
   - key: slopes
     name: Nassfeld slope status (nassfeld.at)
     url: https://www.nassfeld.at/en/Winter-World/Sun-Ski-World/Skigebiet-Nassfeld/Pisten
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-09

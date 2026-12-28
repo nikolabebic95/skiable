@@ -25,4 +25,6 @@ status_sources:
   - key: duved
     name: SkiStar (Duved)
     url: https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/duved/SimpleView/
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25

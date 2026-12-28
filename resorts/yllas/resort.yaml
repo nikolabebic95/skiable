@@ -32,4 +32,6 @@ status_sources:
   - key: yllasski_ri
     name: Äkäslompolo slope hours today (panoraama.com)
     url: https://www.panoraama.com/yllas/huolto/yllasski_ri_paivan_tarkistettu.php?vmu=6
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25

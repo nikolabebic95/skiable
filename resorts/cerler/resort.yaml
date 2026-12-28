@@ -16,4 +16,6 @@ status_sources:
     name: Cerler – Parte de nieve (aramon.com)
     url: https://www.aramon.com/cerler/partes/parteNieve?prevision=1
     stop_at: id="specials-tracks"
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25

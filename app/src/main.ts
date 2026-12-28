@@ -376,10 +376,12 @@ function renderStatusUI(): void {
         ? 'Status unavailable'
         : f === 'no-source'
           ? 'No live status here'
-          : `Status updated ${ago(s!.fetched_at)}`;
+          : f === 'kept'
+            ? `Status before closing, ${ago(s!.fetched_at)}`
+            : `Status updated ${ago(s!.fetched_at)}`;
   // Today's closing time of the resort in view, as a second line (the first then drops "Status" to fit a phone).
   const closing = s?.ok ? resortClosing(s, Date.now()) : undefined;
-  label.replaceChildren(el('span', {}, closing ? text.replace(/^Status updated/, 'Updated') : text));
+  label.replaceChildren(el('span', {}, closing ? text.replace(/^Status (.)/, (_, c: string) => c.toUpperCase()) : text));
   if (closing) {
     const line =
       closing.phase === 'before'
@@ -389,7 +391,7 @@ function renderStatusUI(): void {
           : `Lifts close ${closing.closes} · ${duration(closing.minutesLeft)}`;
     label.append(el('span', { class: `hours-line${closing.phase === 'closing' ? ' closing' : ''}` }, line));
   }
-  label.className = `pill fresh ${!state.resort || f === 'no-source' ? '' : f === 'fresh' && !state.offline ? 'ok' : f === 'stale' || state.offline ? 'warn' : 'bad'}${closing ? ' with-hours' : ''}`;
+  label.className = `pill fresh ${!state.resort || f === 'no-source' || (f === 'kept' && !state.offline) ? '' : f === 'fresh' && !state.offline ? 'ok' : f === 'stale' || state.offline ? 'warn' : 'bad'}${closing ? ' with-hours' : ''}`;
   if (s && s.ok && !s.no_source) {
     const r = s.counts.runs, l = s.counts.lifts;
     label.title = `${r.open}/${r.total} runs and ${l.open}/${l.total} lifts open`;
