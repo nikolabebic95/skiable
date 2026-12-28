@@ -1,0 +1,54 @@
+# Checked against each section's place on Infosnow's own piste map (OpenSkiData 2026-12-24).
+# Where OpenStreetMap has one line for several sections, they share it, and it shows open if any of them is.
+match:
+  # Lifts
+  "lift:11511": [way/31748633] # the short drag lift, not the Arnouva chairlift
+  "lift:11514": [way/436389224]
+  "lift:11524": [way/1549239745, way/29919592] # both halves of the Violettes Express
+  "lift:11504": [way/259033516] # Toula, lower section
+  "lift:11505": [way/259033516] # Toula, upper section
+  "lift:11521": [way/333360508] # the south-western of the two golf course lifts
+  "lift:11522": [way/893956542] # the north-eastern one
+  # Runs in several sections
+  "run:11814": [way/144276101] # 2 Chetseron, top
+  "run:14576": [way/198735181] # 2 Chetseron, middle
+  "run:14577": [way/265252541] # 2 Chetseron, bottom
+  "run:11816": [way/214297633] # 3 Merbé
+  "run:14578": [way/214297633]
+  "run:11824": [way/470376137] # 4 Cry d'Er; the map line ends where the upper section does
+  "run:14580": [way/464508341] # 4a Chemin des Jeeps
+  "run:12244": [way/464508341]
+  "run:14732": [way/471962120] # 6 Mont-Lachaux, upper (12b in OpenStreetMap)
+  "run:14588": [way/471962116, way/471962110] # 6 Mont-Lachaux, lower
+  "run:12251": [way/471962113] # 6a, the black branch down to Barzettes
+  "run:11837": [way/208126913] # 12 Nationale
+  "run:14585": [way/208126913]
+  "run:14587": [way/208126913]
+  "run:14595": [way/31956456] # 15 upper; the map's Cabane de Bois line covers it and 15a
+  "run:11833": [way/31956456] # 15a Cabane de bois
+  "run:11840_1": [way/205760112] # 15 Brigitte, lower
+  "run:14596": [way/206829481, way/214345010, way/81021099, way/81021096] # 15 from Marolires to Barzettes, unnamed on the map
+  "run:11810": [way/480709970] # 24a Toula Rouge
+  "run:14603": [way/480709970]
+  # Named or numbered differently on the map
+  "run:11827": [way/471962121] # 5 Pas du loup, 3 in OpenStreetMap
+  "run:1019297": [way/977843490, way/446536933] # 4f, 5 in OpenStreetMap
+  "run:1980454": [relation/7077112] # 15b, 26b in OpenStreetMap
+  "run:12246": [way/254523099, way/254523096, way/31746900, way/210413614, way/462136146] # 4d Kodak, unnamed on the map
+  "run:11836": [way/823271048] # 21 Le Lac
+  "run:11839": [way/29920240] # 19 Kandahar
+  "run:14604": [way/263072076] # 24b Les Taules
+  "run:12090": [way/206829483] # 24c Toula Noire
+  "run:12256": [relation/7076939] # 27 Colombire
+  "run:14600": [way/201900440, way/52469391, way/480724020, way/82461712, way/480724019] # 23 Aminona
+  "run:11809": [way/201900442] # 23b Arbiche
+  "run:13351": [relation/7076911] # 23c Tsampis
+ignore:
+  "run:14579": "4, lower half: not in OpenStreetMap"
+  "run:12270": "4e Traverse de Corbyre: not in OpenStreetMap"
+  "run:11825": "6 Etoile-Marolires: not on the official map either, so there is nothing to place it by"
+  "run:14584": "9: an itinerary, not in OpenStreetMap"
+  "run:14591": "12b Nationale 2: only unnamed fragments in OpenStreetMap"
+  "run:14594": "15 Les Gouilles: a short connection, not in OpenStreetMap"
+  "run:14599": "19, the variant by the Creux de la Boverèche: OpenStreetMap has only the main Kandahar"
+  "run:195661": "22b: an itinerary, not in OpenStreetMap by name"
