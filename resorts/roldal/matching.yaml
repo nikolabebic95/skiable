@@ -1,0 +1,21 @@
+# Checked against the resort's piste map, which has the lifts but no names or numbers of runs. Most names say which lift.
+match:
+  "run:Løype 1 - Ekspress": [way/543781528]
+  "run:Løype 2 - Bratthenget (Røldal 1)": [way/543781534]
+  "run:Løype 6 - Gamleveien": [way/782797638]
+  "run:Løype 10 - Paralell(rundt sving Røldal 2)": [way/543781544]
+  "run:Løype 11 - Brattheng (Røldal 2)": [way/543781542]
+  "run:Løype 12 - Turistløypa": [way/543781547] # the easier of the two runs at Nutheisen
+  "run:Løype 13 - Nutheisløypa": [way/543781548]
+  "run:Løype 15 - Seljestadsida (Fjellheis)": [way/543781546]
+ignore:
+  "run:Løype 3 - (gamle lysløypa Røldal 1)": "not in OpenStreetMap"
+  "run:Løype 4 - Nybegynner(Lysside)": "not clear which of the two runs at Nybegynnerheisen"
+  "run:Løype 5 - Nybegynner(figurløypa)": "not clear which of the two runs at Nybegynnerheisen"
+  "run:Løype 7 - (tilkomst paralell)": "not clear which connecting run"
+  "run:Løype 8 - (tilkomst Nybegynner)": "not clear which connecting run"
+  "run:Løype 9 - Travers til ekspress": "not clear which connecting run"
+  "run:Løype 14 - (Fjellheis til paralell)": "not clear which connecting run"
+  "run:Rail linje": "not in OpenStreetMap"
+  "run:Parklinje - Grønn": "not in OpenStreetMap"
+  "run:Parklinje - Blå": "not in OpenStreetMap"

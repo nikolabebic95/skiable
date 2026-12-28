@@ -1,0 +1,21 @@
+# Checked against the resort's piste maps, which have numbers and colours, and its list of the areas.
+match:
+  "lift:Valsfjell": [way/1576189467] # the only lift there; its length fits
+  "lift:Barnebåndet": [way/261737367] # the only magic carpet
+  "run:Blåbærfjell hovedbakke": [way/474147212, way/474147214]
+  "run:Blåbærfjell lange blå": [way/474147211]
+  "run:Blåbærfjell lille blå": [way/474147213]
+  "run:Valsfjell hovedbakke": [way/474147218, way/1158738239, way/757387748] # the last is the end that all runs on Valsfjell share
+  "run:Valsfjell blå": [way/785155544, way/1158738238, way/474147222, way/757387748] # its lower half is shared with the green run
+  "run:Valsfjell grønn": [way/474147223, way/1158738238, way/474147222, way/757387748]
+  "run:Trollheisen": [way/1579973947] # the only run there
+  "run:Gålågynten": [way/1579973946] # the only run there
+ignore:
+  "lift:Knerten": "not in OpenStreetMap"
+  "run:Blåbærfjell familiebakke": "not clear which of the two other runs on Blåbærfjell"
+  "run:Blåbærfjell bordercross": "not in OpenStreetMap"
+  "run:Blåbærfjell freestyle": "not in OpenStreetMap"
+  "run:Blåbærfjell park": "not in OpenStreetMap"
+  "run:Knerten grønn": "not in OpenStreetMap"
+  "run:Akebakke ved skogen": "a sledging run, not in OpenStreetMap"
+  "run:Valsfjell svart": "not in OpenStreetMap"
