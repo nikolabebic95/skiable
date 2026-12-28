@@ -1,0 +1,38 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the resort's own map.
+match:
+  "lift:Rullband Lillramis": [way/1017797282] # no name on the map
+  # Spelled differently on the map
+  "lift:Osthangbanan": [way/49158561]
+  "run:Crossbana": [way/260524208]
+  "run:Harpasset": [way/260526377] # Harsprånget on the map
+  "run:Osthangbranten": [way/1018893097]
+  "run:Osthangleden": [way/204838097] # Ostlänksleden on the map
+  "run:Lillramisbacken": [way/1021357317]
+  "run:Västhangsbranten": [way/260525385]
+  "run:Ravinen (opistad)": [way/204838113]
+  "run:Ekorrpasset/Ekorrparken": [way/1018893120]
+  "run:Lagårdssvängen": [way/204838111]
+  "run:Lekparken": [way/260524205] # a snowpark, only matched by hand
+  # These share a stretch with another run, which would otherwise get their status too
+  "run:Björnstigen": [way/204838112]
+  "run:Helags": [way/204838106, way/204838119]
+  "run:Kvarnbäcksleden": [way/204838107, way/204838120]
+  # Both are Solliftsbacken on the map; the long one from the top of Osthangsbanan is Solliftsleden
+  "run:Solliftsleden": [way/1018893132]
+  "run:Solliftbacken": [way/1018893098]
+
+ignore:
+  "lift:Stjärnliften 1": "both Stjärnliften are named 1 in OpenStreetMap, side by side; unclear which one this is"
+  "lift:Stjärnliften 2": "both Stjärnliften are named 1 in OpenStreetMap, side by side; unclear which one this is"
+  "run:Drömlandet": "not in OpenStreetMap"
+  "run:Fallet": "not in OpenStreetMap"
+  "run:Guldgruvan": "not in OpenStreetMap"
+  "run:Mickelinas Genväg": "not in OpenStreetMap"
+  "run:Mickelinas Skog": "not in OpenStreetMap"
+  "run:Mummel & Rabarber": "not in OpenStreetMap"
+  "run:Predikstolen": "not in OpenStreetMap"
+  "run:Renstigen": "not in OpenStreetMap"
+  "run:Solparken": "not in OpenStreetMap"
+  "run:Solskogen": "not in OpenStreetMap"
+  "run:Solstråket": "not in OpenStreetMap"
+  "run:Sörsvängen": "not in OpenStreetMap"
