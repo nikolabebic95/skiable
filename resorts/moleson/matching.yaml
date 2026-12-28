@@ -1,0 +1,20 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+match:
+  "lift:Standseilbahn: Moléson – Plan-Francey": [way/70463114, way/1040073415, way/1040073416, way/1040073417]
+  "lift:Seilbahn: Plan-Francey - Le Moléson": [way/61458881]
+  "lift:Les Joux": [way/1216805402]
+  "lift:Gros-Plané": [way/175985253]
+  "lift:id-17293": [way/328465298] # Moléson-Village, the T-bar
+  "lift:id-17864": [way/968039903] # Moléson-Village, the magic carpet
+  "lift:Les Poussins Village": [way/175985252]
+  "run:Itinéraire du Sommet": [way/315014966]
+  "run:Gros-Plané": [way/315015079]
+  "run:Les Joux": [way/1216805404]
+  "run:La Braya": [way/1216805403, way/315015182]
+  "run:Piste bleue du funiculaire": [way/315015533]
+  "run:Piste noire du funiculaire": [way/315015867] # red on the map
+  "run:Piste du village": [way/389102432]
+ignore:
+  "lift:Plan-Francey": a small drag lift that is not in OpenStreetMap
+  "run:Piste de Plan-Francey": not in OpenStreetMap
+  "run:Jardin des neiges": a children's area, not in OpenStreetMap

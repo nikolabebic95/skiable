@@ -50,6 +50,7 @@ const STATES: Record<string, ItemStatus> = {
   'geschlossen Lawinengefahr': 'closed',
   'geschlossen betriebl.': 'closed',
   'geschlossen atmosph.': 'closed',
+  'geschlossen Sturm/Sicht': 'closed',
 };
 
 export interface InfosnowItem {

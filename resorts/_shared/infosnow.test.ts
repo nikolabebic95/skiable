@@ -32,6 +32,7 @@ describe('Infosnow adapter', () => {
     ['geschlossen', 'closed'],
     ['ausser Betrieb', 'closed'],
     ['in Vorbereitung', 'closed'],
+    ['geschlossen Sturm/Sicht', 'closed'],
     ['some new state', 'unknown'],
     [undefined, 'unknown'],
   ])('reads %s as %s', (state, status) => {

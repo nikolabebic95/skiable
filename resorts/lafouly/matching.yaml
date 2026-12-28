@@ -1,0 +1,19 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+match:
+  "lift:11058": [way/67386651] # Arpalle 1
+  "lift:11060": [way/113237620] # Arpalle 2
+  "lift:11059": [way/113228967] # Petite Combe
+  "lift:11348": [way/267085715] # Tapis-glisse
+  "run:11086": [way/113228974] # 1 Petite Combe
+  "run:11087": [way/907769068, way/267085675, way/267085694, way/1026009324, way/1026009325, way/1026009326, way/1026009327, way/907769070] # 2 La Route
+  "run:11088_1": [way/267085727] # 3 La Marmotte
+  "run:11089": [way/267085717, way/267085679] # 4 Le Chemin du Loup
+  "run:11090_1": [way/267085710, way/907769069] # 5 Le Plateau
+  "run:11091": [way/267085730] # 6 Le Lièvre
+  "run:11093": [way/907769071] # 7
+  "run:11094_1": [way/267085711] # 8 La Combe verte
+  "run:11095": [way/267085724] # 9 Les Bassins
+  "run:11096": [way/907769072, way/907769073] # 10 Le Chamois
+  "run:11097": [way/267085708] # 11 Le Bouquetin
+  "run:11098": [way/267085731] # 12 Les Mélèzes
+  "run:11099_1": [way/267085721] # 13 Les Luis

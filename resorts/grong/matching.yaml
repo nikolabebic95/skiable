@@ -1,0 +1,23 @@
+# Checked against the piste map of 2015 (https://fnugg.no/content/uploads/sites/71/2015/10/Grong-alpinanlegg.jpg), which has the names.
+match:
+  "lift:Juniorheisen": [way/262573004] # Barneheisen on the piste map, the only other lift
+  "run:Eksperten": [way/1098460344, way/1098460346, way/1098460345]
+  "run:Geitfjelløypa": [way/1098460355]
+  "run:Sirituvløypa": [way/1098460341, way/1098460360, way/1098460342, way/1098460356, way/1098460357]
+  "run:Koffertsvingen": [way/1098460360, way/1098460342, way/1098460356, way/1098460357] # one line with the lower part of Sirituvløypa
+  "run:Overfart Nord": [way/1098460359]
+  "run:Overfart Sør": [way/1098460350]
+  "run:Bekkefaret": [way/1098460352, way/1098460354]
+  "run:Super'n #A (Mellomavstigning - Åttkanten)": [way/1098460358]
+  "run:Super'n #B (Top - Mellomavstigning)": [way/1098460343]
+  "run:Familiebakken": [way/1098460361]
+  "run:Parken": [way/1098460349]
+  "run:Staker`n": [way/1098460365, way/1098460362]
+  "run:Nordløypa": [way/1098460348]
+ignore:
+  "run:Barneland": "not in OpenStreetMap"
+  "run:Appelsinsvingen": "OpenStreetMap has it as the upper part of Super'n"
+  "run:Omkroken": "not on the piste map"
+  "run:Saulisvingen": "not on the piste map"
+  "run:Turisten": "not on the piste map"
+  "run:Hytteløypa Åttkanten - Familiebakken": "OpenStreetMap has it as the end of a much longer line round the north side"
