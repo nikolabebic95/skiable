@@ -1,0 +1,17 @@
+id: shizukuishi
+name: Shizukuishi
+country: JP
+timezone: Asia/Tokyo
+website: https://www.princehotels.co.jp/ski/shizukuishi/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.891, 39.764, 140.944, 39.805]
+center: [140.917, 39.784]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas.
+ski_areas:
+  - way/1201572090
+status_sources:
+  - key: official
+    name: Shizukuishi courses and lifts (princehotels.co.jp)
+    url: https://www.princehotels.co.jp/ski/shizukuishi/winter/coursemap/
+matching_last_verified: 2026-12-28

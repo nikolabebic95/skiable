@@ -1,0 +1,30 @@
+# Checked against the resort's trail map: OpenStreetMap has no names or codes here, so every course was placed by its position
+# between the lifts, its length and where it joins the others. C4 and B5 are the least certain.
+match:
+  "lift:A": [way/737877713] # プリンスロマンスリフト
+  "lift:B": [way/737877715] # 初級ロマンスリフト
+  "lift:C": [way/737877714] # サンシャインリフト
+  "lift:D": [way/737877716] # パラダイスリフト
+  "lift:E": [way/737877727] # 雫石高速リフト
+  "lift:R": [way/737877718] # ロープウェー
+  "run:A1": [way/876385941] # プリンスゲレンデ
+  "run:A2": [way/876385942] # プリンスゲレンデ迂回
+  "run:A3": [way/876385943, way/876385944, way/876385947] # プリンスパノラマコース
+  "run:B1": [way/876385945] # ファミリーゲレンデ
+  "run:B2": [way/876385948] # クリスタルコース
+  "run:B3": [way/876385946] # EASY PARK
+  "run:B5": [way/876385954] # クリスタルバイパス
+  "run:C1": [way/876385956] # ジャイアントスラローム
+  "run:C2": [way/876385957] # スラロームバーン
+  "run:C3": [way/876385949] # サンシャインコース
+  "run:C4": [way/876385950] # クリスタルコース上部
+  "run:D1": [way/876385953] # パラダイスコース
+  "run:D3": [way/876385955] # ジョイフルコース
+  "run:E1": [way/876385958] # ダウンヒルコース
+  "run:E2": [way/876385960] # ロマンスコース
+  "run:E3": [way/876385959] # ダウンヒルコース下部; 弁慶 on the trail map
+  "run:E4": [way/876385961] # ダウンヒル下部; 義経 on the trail map
+  "run:E5": [way/876385962] # ダウンヒル下部; 義経バイパス on the trail map
+ignore:
+  "run:B4": "drawn as one way with D2 and joined to C4's line, and the three can differ"
+  "run:D2": "drawn as one way with B4 and joined to C4's line, and the three can differ"
