@@ -1,0 +1,36 @@
+id: orsa
+name: Orsa Grönklitt
+country: SE
+timezone: Europe/Stockholm
+website: https://www.orsagronklitt.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [14.525, 61.2, 14.575, 61.235]
+center: [14.549, 61.218]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - skimap.org/14443 # it has no OpenStreetMap id
+status_sources:
+  - key: official
+    name: Orsa Grönklitt lifts and slopes
+    url: https://www.orsagronklitt.se/skidaakning/utfoersaakning/lift-piststatus/
+hours:
+  source:
+    name: Orsa Grönklitt – Öppettider
+    url: https://www.orsagronklitt.se/paa-plats/oeppettider/
+  periods:
+    - from: 2026-12-19
+      to: 2027-01-31
+      opens: "09:00"
+      closes: "15:30"
+      note: Tuesdays and Fridays until 19:00 on the south side
+    - from: 2026-12-24
+      to: 2026-12-24
+      opens: "09:00"
+      closes: "14:00"
+    - from: 2027-02-01
+      to: 2027-04-04
+      opens: "09:00"
+      closes: "16:00"
+      note: Tuesdays and Fridays until 19:00 on the south side
+matching_last_verified: 2026-12-28

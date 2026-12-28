@@ -1,0 +1,20 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24. The resort renamed most of its slopes and
+# OpenStreetMap still has the old names, so these were told apart by position on the resort's own map (2026).
+match:
+  "lift:Päähissit (tupla-ankkurit)": [way/24229037, way/263380115] # the two side by side to the top
+  "lift:Naruhissi": [way/24238237] # the short one at Nallenmäki
+  "run:1": [way/1117683703] # Hallankurvi
+  "run:2": [way/1117683705] # Akan kiusaus
+  "run:3": [way/1117683706] # Vortikka
+  "run:4": [way/1117683708] # Ypykkä
+  "run:5": [way/1117683709]
+  "run:8": [way/1117683713] # Kuru
+  "run:9": [way/1117683714] # Setti; its lower part is shared with 8
+  "run:12": [way/1117683726] # Lasten rinne
+  "run:13": [way/1117683721] # Hallapark; the park is at 8.1 now
+
+ignore:
+  "lift:Sompahissi": "one of the two lifts on the north side, which have no names in OpenStreetMap or on the resort's map"
+  "lift:Laitarinteiden ankkuri": "one of the two lifts on the north side, which have no names in OpenStreetMap or on the resort's map"
+  "run:15": "Taikametsä is not in OpenStreetMap"
+  "run:17": "Putikka is neither in OpenStreetMap nor on the resort's map"
