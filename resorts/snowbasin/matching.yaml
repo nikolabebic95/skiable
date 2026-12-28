@@ -1,0 +1,34 @@
+# Checked against each item's area in the report and its line on the map (OpenSkiData 2026-12-24).
+match:
+  "lift:Needles Gondola": [way/136016336] # Needles Express Gondola
+  "lift:Littlecat Express": [way/195798979] # Little Cat Express Quad
+  "lift:Wildcat Express": [way/10203748] # Wildcat; the handle tow has its own line
+  "run:Janis'": [way/1468799452] # Jani's
+  "run:Mt. Ogden Bowl Road": [way/1375634421, way/770947062] # Mt. Ogden Road; the bowl is another run
+  "run:25th St.": [way/322779849] # 25th Street
+  "run:Bear Hollow": [way/770947050] # Bear Hallow
+  "run:Becks": [way/770947078] # Beck's
+  "run:City Hill": [way/770947065] # City Hall
+  "run:Dog Leg": [way/1092218509] # Dogleg
+  "run:Needles": [way/322782445, way/770947064] # Needles Run
+  "run:Rainer's Run": [way/1481174779] # Rainer's
+  # The map calls both parts Main Street: the difficult top, then the moderate rest down to Lower Main Street. The
+  # third Main Street line, a short one off Dan's Run, stays without status.
+  "run:Upper Main Street": [way/1304947937]
+  "run:Mid Main Street": [way/1316056822]
+  # One line for all the parts
+  "run:Upper Bear Springs": [way/770947042]
+  "run:Lower Bear Springs": [way/770947042]
+  "run:Upper Elk Ridge": [way/770947034]
+  "run:Mid Elk Ridge": [way/770947034]
+  "run:Lower Elk Ridge": [way/770947034]
+
+ignore:
+  "lift:Grizzly Carpet": "can't tell which of the map's two unnamed carpets it is"
+  "lift:Wildflower Carpet": "can't tell which of the map's two unnamed carpets it is"
+  "run:The Wallow": "can't tell if it's the map's Bear Wallow"
+  "run:Willow": "can't tell if it's the map's Willow Springs"
+  "run:Lower Moose Mound": "not in OpenStreetMap, only Moose Mound"
+  "run:Needles Cirque": "not in OpenStreetMap; the map's Cirque is another run in the report"
+  "run:Powder Puff": "not in OpenStreetMap"
+  "run:Littlecat Terrain Park": "a terrain park, not in OpenStreetMap"

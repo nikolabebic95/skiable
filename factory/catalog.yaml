@@ -91,7 +91,6 @@ left_out:
     whitewater: https://whitewatermountainresort.com/terms-of-use/
     bigwhite: "https://www.bigwhite.com/resort-policies bans use of its intellectual property and doesn't mention status data. A judgment call."
   terms_not_read:
-    sunvalley, snowbasin: "Their Terms of Service couldn't be found. Draft: https://github.com/nikolabebic95/skiable/pull/51"
     tamarack: "Its Terms of Use couldn't be found. Draft: https://github.com/nikolabebic95/skiable/pull/58"
 have_under_50_km:
   - pitztal (49 km, own-site)
