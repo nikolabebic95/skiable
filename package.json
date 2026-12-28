@@ -12,6 +12,7 @@
     "start": "tsx scripts/start.ts",
     "extract": "tsx scripts/extract-map.ts",
     "status": "tsx scripts/fetch-status.ts",
+    "match-overview": "tsx scripts/match-overview.ts",
     "find": "tsx scripts/find-feature.ts",
     "icons": "tsx scripts/make-icons.ts",
     "dev": "vite",

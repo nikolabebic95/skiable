@@ -52,6 +52,7 @@ npm start
 | `npm start -- --fixtures` | Use the saved fixtures in `resorts/<id>/fixtures/` instead of calling the resorts' websites |
 | `npm start -- schmitten` | Only one (or a few) resorts |
 | `npm run status -- --match-report` | Re-fetch status and rewrite the match reports |
+| `npm run match-overview` | One page over all match reports, the most to fix first (`-- --published` uses the one on the site) |
 | `npm test` | Unit tests (adapters against fixtures, matching, status freshness) |
 | `npm run e2e` | Playwright on a Pixel 7 (Chromium) and an iPhone 14 (WebKit) viewport, plus links on a desktop screen — needs `npm start` data, internet access (for the base map) and `npx playwright install chromium webkit` once |
 | `npm run typecheck` | TypeScript |
@@ -76,9 +77,11 @@ OpenFreeMap (base map) + Mapterhorn (terrain), live ─────────�
 
 Every run writes a match report per resort: matched / unmatched counts, which method matched each item, source items with no map feature, map features with no status, and — compared to the previous week — **regressions** (items that matched before but don't now) and **stale overrides** (hand matches pointing at OSM features that are gone). The weekly workflow also lists features removed, added or renamed in OpenStreetMap since last week.
 
+- For all resorts at once: `data/match-overview.html` on the site, linked from the debug view and rewritten by every **Weekly extract**. It puts the resorts with the most to fix first, says why each run or lift is grey, links it to its place on the map, and shows what changed since the last report. A failed source is marked, because then grey doesn't mean bad matching.
+- To order that page by how much each resort matters to you, put a tier for it in `.factory/match-tiers.yaml` (not in git) and run `npm run match-overview -- --published`. The tiers are `top`, `likely`, `maybe` and `unlikely`, under `confirmed:` and `proposed:` by resort id and under `countries:` by country code, each as `<tier>` or `[<tier>, "<reason>"]`. A confirmed tier wins over a proposed one, and that over the country's. Only your local page has them.
 - In the app: ☰ → **Debug: status and matching**. It starts with the status health: the resorts that need attention, why and since when, and those whose website doesn't say when it was updated, where frozen data would go unnoticed.
 - In the repo: `app/public/data/<id>/match-report.md` after `npm start` or `npm run status -- --match-report`.
-- In GitHub: the job summary of each **Weekly extract** run, plus its artifact.
+- In GitHub: the artifact of each **Weekly extract** run.
 
 ## Add a resort
 

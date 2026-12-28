@@ -213,6 +213,7 @@ export async function fetchStatus(
       const raw: Record<string, string> = opts.fixtures && config.status_sources.length ? loadFixtures(id) : {};
       const requestTimes: string[] = [];
       const lastModified: Record<string, string> = {};
+      const failedSources: string[] = [];
       for (const src of opts.fixtures ? [] : config.status_sources) {
         const key = `${src.method ?? 'GET'} ${src.url} ${src.body ?? ''}`;
         if (!fetched.has(key)) fetched.set(key, fetchSource(src, undefined, budget));
@@ -225,6 +226,8 @@ export async function fetchStatus(
           requestTimes.push(res.fetchedAt);
         } catch (e) {
           if (!src.optional) throw e;
+          // The hours page has no runs or lifts, so without it nothing is missing from the matching.
+          if (src.key !== 'hours') failedSources.push(`${src.name}: ${(e as Error).message}`);
           log.warn(`${id}: optional source ${src.name} failed, continuing without it: ${(e as Error).message}`);
         }
       }
@@ -243,6 +246,7 @@ export async function fetchStatus(
 
       const prev = await previousReport(id, deployedSite);
       const { entries, report } = matchItems(id, items, loadMapFeatures(id), overrides, prev);
+      if (failedSources.length) report.failed_sources = failedSources;
       writeFileSync(join(dir, 'match-report.json'), JSON.stringify(report, null, 1));
       writeFileSync(join(dir, 'match-report.md'), reportToMarkdown(report));
       if (opts.matchReport) {

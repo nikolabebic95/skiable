@@ -72,5 +72,9 @@ export async function showDebug(resorts: ResortIndexEntry[], root: string): Prom
         : el('p', { class: 'muted' }, 'No match report published.'),
     );
   });
-  matching.replaceChildren(el('h2', {}, 'Matching'), ...sections);
+  matching.replaceChildren(
+    el('h2', {}, 'Matching'),
+    el('p', {}, el('a', { href: `${root}data/match-overview.html`, target: '_blank', rel: 'noopener' }, 'All resorts, the most to fix first')),
+    ...sections,
+  );
 }
