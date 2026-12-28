@@ -2273,11 +2273,11 @@ resorts:
     lifts: 17
     osm: [way/1074335726]
     website: https://www.jacksonhole.com
-    platform: unknown
+    platform: own-site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://jacksonhole-prod.zaneray.com/api/trail-lift.json
+    checked: 2026-12-28
+    note: Built with its own adapter from the JSON behind its mountain report. The terms restrict reuse. Built by Nikola's decision of 2026-12-28.
 
   - id: koktokay
     name: Koktokay
@@ -2365,11 +2365,11 @@ resorts:
     lifts: 12
     osm: [way/529997955]
     website: https://www.purgatory.ski/
-    platform: unknown
+    platform: own-site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://www.purgatory.ski/mountain/weather-conditions-webcams/
+    checked: 2026-12-28
+    note: Built with its own adapter. The page doesn't say when it was last updated. robots.txt sets a Crawl-delay of 10 seconds. The terms restrict reuse. Built by Nikola's decision of 2026-12-28.
 
   - id: sugarloaf
     name: Sugarloaf
@@ -2446,9 +2446,9 @@ resorts:
     website: https://www.grandtarghee.com/
     platform: unknown
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Site timed out.
+    status_url: https://www.grandtarghee.com/the-mountain/cams-conditions/lifts-trails-report
+    checked: 2026-12-28
+    note: Not built. The site doesn't answer from Nikola's PC, and wasn't tried from anywhere else. A web search shows states per run on its lifts and trails report.
 
   - id: saintlary
     name: Saint-Lary
@@ -2565,8 +2565,8 @@ resorts:
     platform: unknown
     tier: C
     status_url: unknown
-    checked: 2026-12-25
-    note: Only a written snow report.
+    checked: 2026-12-28
+    note: Not built. The snow report only has totals and four hike-to areas, and the grooming report says what was groomed, not what is open.
 
   - id: auron
     name: Auron
