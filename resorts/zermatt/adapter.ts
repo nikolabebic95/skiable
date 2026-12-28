@@ -79,6 +79,7 @@ function zermatt(raw: RawResponses): SourceItem[] {
 }
 
 export default {
+  undatedPart: 'the Swiss side',
   sourceChangedAt(raw, config) {
     if (!raw.cervinia) return undefined;
     const [, day, month, year, time] = /^(\d+)\/(\d+)\/(\d+) (\d+:\d+)/.exec(readFeed(raw, config.id).DATEINFO ?? '') ?? [];

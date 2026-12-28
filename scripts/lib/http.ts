@@ -15,6 +15,8 @@ export interface FetchResult {
   body: string;
   /** When the (first) request was sent. */
   fetchedAt: string;
+  /** The response's Last-Modified header, as sent. */
+  lastModified?: string;
   /** How long the website asked us to wait (Retry-After). */
   retryAfterMs?: number;
 }
@@ -191,6 +193,7 @@ async function request(
     contentType: res.headers.get('content-type') ?? '',
     body,
     fetchedAt,
+    lastModified: res.headers.get('last-modified') ?? undefined,
     retryAfterMs: retryAfterMs(res.headers.get('retry-after')),
   };
 }
