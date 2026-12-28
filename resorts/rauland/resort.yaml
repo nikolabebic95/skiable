@@ -1,0 +1,25 @@
+id: rauland
+name: Rauland
+country: 'NO'
+timezone: Europe/Oslo
+website: https://visitrauland.com/rauland-skisenter/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [8.123, 59.71, 8.195, 59.752]
+center: [8.159, 59.731]
+zoom: 11.8
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/8098722
+  - relation/8098725
+  - relation/8098720
+  - skimap.org/14482 # Vierli
+status_sources:
+  - key: fnugg
+    name: fnugg.no
+    page_url: https://fnugg.no/rauland/
+    # Fnugg's list has only the children's lift and run of Vierli, so the rest of Vierli has no status.
+    # All resorts in Norway in one response. Keep this the same for every Fnugg resort, so that they share one request.
+    url: https://api.fnugg.no/search?size=300&sourceFields=id,name,resort_open,resort_open_override,resort_opening_date,resort_closing_date,opening_hours,lifts.list,slopes.list
+    # The same response, with only this resort in it.
+    fixture_url: https://api.fnugg.no/search?q=Rauland%20Skisenter&size=1&sourceFields=id,name,resort_open,resort_open_override,resort_opening_date,resort_closing_date,opening_hours,lifts.list,slopes.list
+matching_last_verified: 2026-12-28

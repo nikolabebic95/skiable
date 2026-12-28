@@ -1,0 +1,14 @@
+# Checked against the resort's piste map. Fnugg's runs are areas: each stands for all the runs of a lift there.
+match:
+  "lift:Neumanntrekket i Hodlekve": [way/208920308] # Hodlekvetrekket in OpenStreetMap
+  "lift:Holentrekket i Rindabotn": [way/591309495]
+  "lift:Kalvavatni": [way/591309496]
+  "lift:Barnetrekket i Hodlekve": [way/262474805]
+  "lift:Toyotatrekket i Rindabotn": [way/1119925490]
+  "run:Hodlekve": [way/1119925475, way/1119925483, way/1119925484, way/1119925482]
+  "run:Rindabotn": [way/1119925489, way/1119925488]
+  "run:Rindabotn Grønn": [way/1539356855]
+  "run:Kalvavatni": [way/1119925486, way/1119925487]
+ignore:
+  "run:Barnetrekket - Hodlekve": "not in OpenStreetMap"
+  "run:Barnetrekket - Rindabotn": "not in OpenStreetMap"

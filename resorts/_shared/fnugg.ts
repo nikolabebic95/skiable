@@ -58,25 +58,39 @@ function resortIn(raw: RawResponses, config: ResortConfig, id: number): Resort {
   return found._source;
 }
 
+function exceptionFor(resort: Resort, today: string): Day | undefined {
+  const days = resort.opening_hours?.exception_days;
+  return Array.isArray(days) ? days.find((d) => d.date.startsWith(today)) : undefined;
+}
+
 function hoursFor(resort: Resort, today: string): Day | undefined {
-  const { exception_days, ...week } = resort.opening_hours ?? {};
-  const exception = Array.isArray(exception_days) ? exception_days.find((d) => d.date.startsWith(today)) : undefined;
-  return exception ?? (week[WEEKDAYS[new Date(`${today}T00:00:00Z`).getUTCDay()]] as Day | undefined);
+  const weekday = WEEKDAYS[new Date(`${today}T00:00:00Z`).getUTCDay()];
+  return exceptionFor(resort, today) ?? (resort.opening_hours?.[weekday] as Day | undefined);
+}
+
+export interface FnuggOptions {
+  /** For a resort that has been seen running lifts while its switch or its weekly hours said closed: during the season,
+   *  those two make the status unknown, not closed, as long as a lift is listed as open. */
+  doubtClosed?: boolean;
 }
 
 /** What the resort as a whole says, when that overrules the state of each lift and run. */
-function resortWide(resort: Resort, today: string): { status: ItemStatus; basis: string } | undefined {
+function resortWide(resort: Resort, today: string, { doubtClosed }: FnuggOptions): { status: ItemStatus; basis: string } | undefined {
   const starts = resort.resort_opening_date?.slice(0, 10);
   const ends = resort.resort_closing_date?.slice(0, 10);
   // This season's start with last season's end: the switch may well be last season's too.
   if (starts && ends && ends < starts && starts <= today) return { status: 'unknown', basis: 'the season dates are out of date' };
+  const inSeason = !!starts && !!ends && starts <= today && today <= ends;
+  const doubt = doubtClosed && inSeason && !!resort.lifts?.list?.some((l) => l.status === '1');
+  const contradiction = { status: 'unknown', basis: 'the resort is marked as closed, but has open lifts' } as const;
+  if (!resort.resort_open_override && doubt && !exceptionFor(resort, today)?.closed) return contradiction;
   if (!resort.resort_open_override) return { status: 'closed', basis: 'the resort is marked as closed' };
   if (!resort.resort_open && starts !== NO_DATE) {
     if (starts && starts > today) return { status: 'closed', basis: `the season starts on ${starts}` };
     // Over for the season, or running with last season's dates still in place.
     return { status: 'unknown', basis: 'the season dates are out of date' };
   }
-  if (hoursFor(resort, today)?.closed) return { status: 'closed', basis: 'the resort is closed today' };
+  if (hoursFor(resort, today)?.closed) return doubt && !exceptionFor(resort, today) ? contradiction : { status: 'closed', basis: 'the resort is closed today' };
   return undefined;
 }
 
@@ -101,7 +115,7 @@ function listItems(kind: ItemKind, list: Listed[] = []): SourceItem[] {
 }
 
 /** The adapter for a resort, by its Fnugg id (the number in https://api.fnugg.no/get/resort/13). */
-export function fnuggAdapter(id: number) {
+export function fnuggAdapter(id: number, options: FnuggOptions = {}) {
   return {
     parse(raw: RawResponses, config: ResortConfig, _failed: unknown, today: string): SourceItem[] {
       const resort = resortIn(raw, config, id);
@@ -109,13 +123,13 @@ export function fnuggAdapter(id: number) {
       for (const kind of ['lift', 'run'] as const) {
         if (!items.some((i) => i.kind === kind && i.status !== 'unknown')) throw new Error(`${config.id}: no ${kind}s with a state on Fnugg`);
       }
-      const overall = resortWide(resort, today);
+      const overall = resortWide(resort, today, options);
       return overall ? items.map((i) => ({ ...i, ...overall })) : items;
     },
     hours(raw: RawResponses, config: ResortConfig, today: string): HoursPeriod[] {
       const resort = resortIn(raw, config, id);
       const day = hoursFor(resort, today);
-      if (resortWide(resort, today) || !day || !TIME.test(day.from ?? '') || !TIME.test(day.to ?? '') || day.from! >= day.to!) return [];
+      if (resortWide(resort, today, options) || !day || !TIME.test(day.from ?? '') || !TIME.test(day.to ?? '') || day.from! >= day.to!) return [];
       return [{ opens: day.from!, closes: day.to!, from: today, to: today }];
     },
   } satisfies StatusAdapter;

@@ -1,0 +1,28 @@
+# Checked against the piste map (https://fnugg.no/content/uploads/sites/114/2021/04/Loypekart-scaled.jpg). OpenStreetMap has no names or numbers for the runs.
+match:
+  "lift:Vrådalsbanen": [way/262260771]
+  "lift:Lille Petter": [way/262260768]
+  "lift:Soltrekket": [way/262260767]
+  "lift:Marit-trekket": [way/262260769]
+  "lift:Brett-trekket": [way/262260766]
+  "lift:Skiband": [way/262260772, way/1126144500] # F and G: Fnugg lists the same name twice
+  "lift:Tilbringerband": [way/262260770]
+  "run:1": [way/1126144506]
+  "run:2": [way/1126144501]
+  "run:4": [way/1126144504]
+  "run:6": [way/1126144497]
+  "run:7": [way/1126144505] # OpenStreetMap has it in one line with 12
+  "run:8": [way/1126144503, way/1126144502]
+  "run:11": [way/1126144507]
+  "run:12": [way/1126144511]
+  "run:13": [way/1126144508, way/1126144509]
+  "run:14": [way/1126144512]
+  "run:17": [way/1126144498]
+ignore:
+  "run:3": "Svartsvåa: not in OpenStreetMap"
+  "run:5": "Sondreløypa: not in OpenStreetMap"
+  "run:9": "Atleløypa: not in OpenStreetMap"
+  "run:10": "Skogsløypa: not in OpenStreetMap"
+  "run:15": "Barneområdet: not in OpenStreetMap"
+  "run:16": "Nybegynnerområdet: not in OpenStreetMap"
+  "run:18": "Avløypa: not in OpenStreetMap"

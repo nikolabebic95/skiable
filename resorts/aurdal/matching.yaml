@@ -1,0 +1,20 @@
+# Checked against the piste map (https://fnugg.no/content/uploads/sites/55/2018/10/Alpinkart-2018-JUSTERT-1.jpg), which has the numbers and names.
+match:
+  "lift:T-Krokheis 1800 m": [way/40530479, way/40530478] # Aurdal I and II: Fnugg lists the same name twice
+  "lift:Barneheis 300 m": [way/40530471]
+  "lift:Barne/Beltetrekk 130 m": [way/261802901]
+  "lift:Fjellstølheisen 350 m": [way/665147909]
+  "run:3": [way/661472738, way/661472734]
+  "run:4": [way/661472736]
+  "run:5": [way/661472730]
+  "run:6": [way/661472729]
+  "run:7": [way/661472732] # Brøtaløypa on the piste map
+  "run:8": [way/661472727]
+  "run:9": [way/661472737]
+  "run:14": [way/1013476085] # to the right of the Fjellstølheisen, seen from below
+ignore:
+  "run:1": "Barnebakken: not in OpenStreetMap"
+  "run:2": "Skogsvingen: not in OpenStreetMap"
+  "run:11": "Terrengpark: not in OpenStreetMap"
+  "run:13": "Fjellparkløypa: not in OpenStreetMap"
+  "run:15": "Danebuløypa: not in OpenStreetMap"

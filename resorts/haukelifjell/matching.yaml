@@ -1,0 +1,24 @@
+# Checked against the piste map of 2026 (https://fnugg.no/content/uploads/sites/65/2026/12/ENDELIG-KART-Haukeli-alpink-27-11-26-tegn-ute-orig-a4-100dpi-1-pdf.jpg).
+# OpenStreetMap has no names for the runs. Its run from the Tvitjønnheisen could be 11, 12 or 13, so it has no status.
+match:
+  "lift:Vågslidheisen": [way/240440023]
+  "lift:Haukeliheisen": [way/240439988]
+  "lift:Grasdalheisen": [way/240439976]
+  "lift:Parallellen": [way/240439991]
+  "lift:Tvitjønnheisen": [way/240442781]
+  "lift:Panoramaheisen": [way/240442780]
+  "run:Vestløypa": [way/1466755473]
+  "run:Midtløypa": [way/1466755474]
+  # OpenStreetMap has these two in one line, so it shows open if either of them is.
+  "run:Austløypa": [way/1466755475]
+  "run:Grasdalen": [way/1466755475]
+  "run:Skaret": [way/1466755476]
+ignore:
+  "run:Ålmannløypa": "not in OpenStreetMap"
+  "run:Råseskaret": "not on the piste map"
+  "run:Panoramaløypa": "not in OpenStreetMap"
+  "run:Tvitjønnbakken": "not clear whether it is the run OpenStreetMap has there"
+  "run:Vågsliløypa": "not clear whether it is the run OpenStreetMap has there"
+  "run:Bekkedalen": "not in OpenStreetMap"
+  "run:Pudder`n": "not on the piste map"
+  "run:Begynnerløypa": "not on the piste map"

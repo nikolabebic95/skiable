@@ -124,6 +124,33 @@ describe('Fnugg states', () => {
   });
 });
 
+describe('a resort whose "closed" is doubtful', () => {
+  const doubtful = (change: object, today = MONDAY) =>
+    fnuggAdapter(7, { doubtClosed: true }).parse(raw({ ...open, ...change }), config, undefined, today).map((i) => i.status);
+  const off = { resort_open: false, resort_open_override: false };
+  const UNKNOWN = ['unknown', 'unknown'];
+  const CLOSED = ['closed', 'closed'];
+
+  it('is unknown when the switch or the weekday says closed but a lift is open', () => {
+    expect(doubtful(off)).toEqual(UNKNOWN);
+    expect(doubtful({}, '2026-12-29')).toEqual(UNKNOWN);
+    expect(fnuggAdapter(7, { doubtClosed: true }).hours(raw({ ...open, ...off }), config, MONDAY)).toEqual([]);
+  });
+
+  it('is closed when no lift is open, on an exception day, and outside the season', () => {
+    const lifts = { list: [{ name: 'A. Up', status: '0' }] };
+    expect(doubtful({ ...off, lifts })).toEqual(CLOSED);
+    expect(doubtful({ lifts }, '2026-12-29')).toEqual(CLOSED);
+    expect(doubtful({}, '2027-01-11')).toEqual(CLOSED);
+    expect(doubtful(off, '2027-01-11')).toEqual(CLOSED);
+    expect(doubtful(off, '2026-11-01')).toEqual(CLOSED);
+  });
+
+  it('is live otherwise', () => {
+    expect(doubtful({})).toEqual(['open', 'closed']);
+  });
+});
+
 describe('a Fnugg response that lost its data', () => {
   it('fails instead of showing nothing', () => {
     expect(() => fnuggAdapter(9).parse(raw(open), config, undefined, MONDAY)).toThrow('no resort 9');

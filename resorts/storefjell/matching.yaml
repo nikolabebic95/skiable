@@ -1,0 +1,15 @@
+# Checked against the piste map (https://fnugg.no/content/uploads/sites/41/2015/07/storefjell.jpg).
+match:
+  "lift:Storefjellheisen 1": [way/623425761, way/262081159, way/658003194]
+  "lift:Storefjellheisen 2": [way/262081160]
+  "lift:Gullknapp Barneheis": [way/675729829]
+  "run:4, 900m, Grønn": [way/609827714, way/623425759]
+  "run:5, 1500m, Grønn": [way/658003190]
+  "run:3, 1000m, Blå": [way/658003193]
+  "run:6, 1300m, Rød": [way/658461990] # 5 in OpenStreetMap, but it lies where the piste map has 6
+  "run:7, 1400m, Rød": [way/658461989]
+  "run:9/5, 1600m, Svart": [way/658461991] # the 9; the 5 has its own state
+  "run:Barneområdet, 250m": [way/1234038756]
+ignore:
+  "run:4/5, 1500m, Grønn": "a route over 4 and 5, which have their own states"
+  "run:K1 Kjelkebakken, 1300m": "a toboggan run, not in OpenStreetMap"
