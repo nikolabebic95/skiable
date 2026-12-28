@@ -1,0 +1,43 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+# Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
+match:
+  # These share short pieces with their neighbours, so by name they would also take each other's lines
+  "run:Chalumeau": [way/31780324, way/1280114478, way/1280114477]
+  "run:Boomerang": [way/1137653917]
+  "run:Bon Vieux Temps": [way/903055411]
+  "run:La Jamme": [way/903055412]
+  "run:Curé Deslauriers": [way/31786842]
+  "run:La Passe": [way/30794031]
+  "run:Le Plateau": [way/31780323]
+  "run:Mi-Chemin": [way/31250719]
+  "run:Action": [way/30794225]
+  "run:Sensation Haut": [way/774856870]
+  "run:Panache": [way/671144594, way/1288831014, way/1288831015, way/1428886873]
+  # Named a little differently on the map
+  "run:Algonquin": [way/401655639]
+  "run:Sissy Schuss": [way/779393220, way/31250646]
+  "run:Flying Mile Haut": [way/30794028]
+  "run:Flying Mile Bas": [way/1253095405]
+  "run:DeSerres": [way/1293516272, way/30794123]
+  "run:Promenade": [way/31786843]
+  "run:St-Bernard": [way/653834192]
+  "run:Expo Haut": [way/30734986]
+  "run:Gagnon Haut": [way/1253083656]
+  "run:LTE": [way/1012872800]
+  # Terrain parks, which are not matched by name
+  "run:Le P'tit Parc": [way/1472777398]
+  "run:Parc Adrénaline": [way/1278031536]
+  "run:Parc Progression": [way/1278031537]
+  "run:Parc Mitik": [way/1278031538]
+  # Lifts
+  "lift:Flying Mile": [way/30794016]
+  "lift:Tapis Magique Onésime": [way/1007186790]
+  "lift:Tapis Magique Équilibre 1": [way/258788002]
+  "lift:Tapis Magique Équilibre 2": [way/258788001]
+  "lift:Le Soleil": [way/30734563]
+  "lift:Tapis Magique Orée": [way/1590526601]
+  "lift:Télécabine Casino Express": [way/236298386] # not Télécabine Express, the one from the village
+
+ignore:
+  "run:Lucille Wheeler": "not in OpenStreetMap"
+  "run:Roger McCarthy": "not in OpenStreetMap"

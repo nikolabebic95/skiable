@@ -26,6 +26,8 @@ describe('MtnPowder adapter', () => {
     ['open_ski_school_only', 'closed', 'open for ski school only'],
     ['open_ski_ride_school_only', 'closed', 'open for ski school only'],
     ['lower_open', 'unknown', 'only the lower part is open'],
+    ['upper_open', 'unknown', 'only the upper part is open'],
+    ['groomers_choice', 'unknown', 'listed as "Groomer\'s Choice", not as open or closed'],
     ['anticipated_weather_impact', 'unknown', 'may not open because of the weather'],
     ['some_new_state', 'unknown', undefined],
   ])('reads %s as %s', (state, status, basis) => {
