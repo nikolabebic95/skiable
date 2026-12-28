@@ -1,0 +1,18 @@
+id: megeve
+name: Megève
+country: FR
+timezone: Europe/Paris
+website: https://www.megeve-tourisme.fr
+bbox: [6.580, 45.793, 6.735, 45.917]
+center: [6.66, 45.853]
+zoom: 12
+# Also has Saint-Gervais (Le Bettex), Saint-Nicolas and Princesse, which are linked to Megève by lifts and runs.
+ski_areas:
+  - relation/5993424
+status_sources:
+  # The town's own page lists the runs but no lifts; the operator's bulletin has both, for the whole Evasion Mont-Blanc area.
+  # isSoir=false: not the evening forecast.
+  - key: lumiplan
+    name: Megève – Bulletin (lumiplan.pro)
+    url: https://bulletinv3.lumiplan.pro/bulletin.php?station=megeve&lang=fr&isSoir=false
+matching_last_verified: 2026-12-28

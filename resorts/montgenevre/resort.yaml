@@ -1,0 +1,19 @@
+id: montgenevre
+name: Montgenèvre
+country: FR
+timezone: Europe/Paris
+website: https://montgenevre.com
+bbox: [6.698, 44.886, 6.765, 44.971]
+center: [6.731, 44.928]
+zoom: 12.5
+# The French part of the Via Lattea; the Italian part is its own resort (vialattea).
+ski_areas:
+  - way/45438172
+status_sources:
+  # The page lists the whole Via Lattea, sector by sector; everything after "Nordique" is about other activities. The French
+  # page, because the English one translates the names by machine.
+  - key: official
+    name: montgenevre.com – Infos neige
+    url: https://montgenevre.com/hiver/en-direct/infos-neige
+    stop_at: 'ws-digisnow-sector-title">Nordique'
+matching_last_verified: 2026-12-28

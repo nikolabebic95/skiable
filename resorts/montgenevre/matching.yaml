@@ -1,0 +1,47 @@
+# Hand matching for items the automatic matcher can't place, or would place wrongly.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- montgenevre <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+match:
+  "run:Bois": [way/31276990]
+  "run:Poussins": [way/100627230]
+  "run:Pharo bleue": [way/368484970, way/31277386, way/606941048]
+  "run:Traversee": [way/44398738] # "La Treversée"
+  "run:Sources": [way/100627278]
+  "run:Doire": [way/332149743]
+  "run:Chamois": [way/392788411]
+  "run:Pres": [way/100627259]
+  # Two runs of one name, told apart by colour.
+  "run:Chauvet rouge (réservée compétition)": [way/652720904]
+  "run:Chauvet noire (réservée compétition)": [way/44398748]
+  "run:Rhodos": [way/44400601] # the black one
+  "run:Montquitaine": [way/606605448, way/606605451] # the blue one
+  # Without the neighbour's way: some short lines carry the ways of two runs.
+  "run:Col": [way/44398744]
+  "run:Office": [way/606135122]
+  "run:Combe du Loup": [way/329359174]
+  "run:Chalvet": [way/329359173]
+  "run:Ch. du Rocher Rouge": [way/392788407]
+  "run:Chaberton": [way/1033917563, way/1544574995, way/392788408]
+  "lift:TK COL": [way/44398075]
+  "lift:TSF4 BROUSSET": [way/203992925]
+  "lift:TSD4 GONDRANS": [way/100627252, way/1033917540] # both sections
+  "lift:TSF4 PRARIAL": [way/44398074]
+  "lift:TSF4 MONTQUITAINE": [way/44395983]
+  "lift:TSF4 CRETE": [way/203995364]
+  "lift:TSF4 TREMPLIN": [way/203991091]
+  "lift:TSF4 OBSERVATOIRE": [way/44395988]
+  "lift:TSF2 ROCHER ROUGE": [way/44395978]
+  "lift:TK ALPET": [way/44395979]
+  "lift:TK ALP": [way/44395990]
+  "lift:TC10 ROCHER DE L AIGLE": [way/203991845]
+  "lift:TK CLOT": [way/44395985]
+  "lift:TSF4 COL BOEUF": [way/189264389] # starts in Claviere
+  "lift:TK OBELISQUE": [way/475657398] # the drag lift, not the carpet of the same name
+ignore:
+  "run:Obelisque": "not in OpenStreetMap under this name"
+  "run:Place des Neiges": "not in OpenStreetMap under this name"
+  "run:Les Melezes": "not in OpenStreetMap under this name"
+  "run:Citadelle": "not in OpenStreetMap under this name"
+  "run:Club Geant": "not in OpenStreetMap under this name"
+  "run:Pharo rouge": 'not in OpenStreetMap under this name; both lines called "Pharo" are the blue one'
+  "lift:TP LA BUTTE": "not in OpenStreetMap under this name"
