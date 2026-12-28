@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadFixtures } from '../../scripts/lib/fixtures.ts';
-import { loadResort, loadResortConfig, resortIds } from '../../scripts/lib/resorts.ts';
+import { loadResortConfig, resortIds } from '../../scripts/lib/resorts.ts';
 import { FNUGG_URL, fnuggAdapter } from './fnugg.ts';
 
 const config = loadResortConfig('kvitfjell');
@@ -29,9 +29,8 @@ const states = (change: object = {}, today = MONDAY) => parse(change, today).map
 const hours = (change: object = {}, today = MONDAY) => fnuggAdapter(7).hours(raw({ ...open, ...change }), config, today).map((h) => `${h.opens}-${h.closes}`);
 
 describe('the Fnugg response all Norwegian resorts share', () => {
-  it('is one request, credited to fnugg.no', async () => {
-    const resorts = (await Promise.all(resortIds([]).map(loadResort))).filter(({ config }) => config.status_sources.some((s) => s.key === 'fnugg'));
-    const sources = resorts.map(({ config }) => config.status_sources.find((s) => s.key === 'fnugg')!);
+  it('is one request, credited to fnugg.no', () => {
+    const sources = resortIds([]).flatMap((id) => loadResortConfig(id).status_sources.filter((s) => s.key === 'fnugg'));
     expect(sources.length).toBeGreaterThan(1);
     expect(new Set(sources.map((s) => s.url))).toEqual(new Set([FNUGG_URL]));
     expect(new Set(sources.map((s) => s.name))).toEqual(new Set(['fnugg.no']));
