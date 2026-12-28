@@ -1,0 +1,33 @@
+# Hand matching for items the automatic matcher can't place, or would misplace.
+# Keys: "<run|lift>:<piste number, or the name when it has none>". Values: OpenStreetMap ids (npm run find -- arosalenzerheide <text>).
+# Verified against OpenSkiData / OSM names, numbers, difficulties and positions, 2026-12-28.
+match:
+  # Numbered 1a on the map, but it's the Skibob Piste and ungroomed like 1b, not the red 1a.
+  "run:1b": [way/32796515]
+  "run:3": [way/32796739]              # 3a runs beside it
+
+  # The page uses 46 twice. On the map the easy piste next to the red 46 is 47.
+  "run:46 Crestas": [way/442593271]
+  "run:47": [way/570034367, way/571089661]
+
+  # Share a 13 m piece on the map, which would give each the other's status.
+  "run:40": [way/469987376, way/32041187, way/469987390, way/32041184, way/469987197, way/469987388, way/32041182, way/469987386, way/469987377, way/469987372, way/23436935, way/469987373, way/469987375]
+  "run:42": [way/30420921]
+
+  # The map's route for the black 82 also has the two red pieces numbered 81a.
+  "run:81a": [way/32045123, way/925200692]
+  "run:82": [way/32045122, way/469987238]
+
+  "run:15": [way/31112366, way/1377476488] # without the Rivella Speedcheck, a timed run beside it that the page doesn't list
+
+ignore:
+  "run:1a": the lower Hintere Piste isn't on the map; the map's 1a is the Skibob Piste (1b)
+  "run:9d": not on the map
+  "run:9e": not on the map
+  "run:10b": not on the map
+  "run:49a": not on the map
+  "run:Zufahrt GOB Hörnli Express": not on the map
+  "run:Permanete Rennstrecke": the race course in Arosa isn't on the map
+  "run:Globipiste": on the map it's only a second name for part of 45 Madlainas, which has its own state
+  "run:Aufstiegsroute Skitourenpiste": a ski touring ascent, not a run
+  "run:Nachtskifahren": night skiing, not a run

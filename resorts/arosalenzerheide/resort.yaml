@@ -1,0 +1,17 @@
+id: arosalenzerheide
+name: Arosa Lenzerheide
+country: CH
+timezone: Europe/Zurich
+website: https://arosalenzerheide.swiss
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [9.48, 46.68, 9.71, 46.83]
+center: [9.6, 46.75]
+zoom: 11
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/7119568
+status_sources:
+  - key: official
+    name: Arosa Lenzerheide – Winter sports report
+    url: https://arosalenzerheide.swiss/en/Lenzerheide/Up-to-date/Winter-sports-report
+matching_last_verified: 2026-12-28
