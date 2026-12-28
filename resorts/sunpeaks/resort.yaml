@@ -1,0 +1,15 @@
+id: sunpeaks
+name: Sun Peaks
+country: CA
+timezone: America/Vancouver
+website: https://www.sunpeaksresort.com
+bbox: [-119.945, 50.829, -119.825, 50.929]
+center: [-119.885, 50.879]
+zoom: 12.5
+ski_areas:
+  - way/1138470815 # Sun Peaks Resort
+status_sources:
+  - key: official
+    name: Sun Peaks lift & trail status (sunpeaksresort.com)
+    url: https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status
+matching_last_verified: 2026-12-28

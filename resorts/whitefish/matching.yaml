@@ -1,0 +1,35 @@
+# Checked against OpenSkiData (names, difficulties, elevations) and the report's lifts 2026-12-28.
+match:
+  "run:Bad Rock": [way/51721141] # Bald Rock on the map, but it runs beside Chair 10, Bad Rock
+  "run:Heaven": [way/51721134] # Heaven's
+  "run:Mully's": [way/51721117, way/51721135] # Upper, Lower Mully's
+  "run:Swift Creek": [way/51721118] # Swift Creek Express
+  "run:N.B.C.": [way/929022136]
+  "run:Chipmunk": [way/51721126] # Chipmonk
+  # The blue upper part, and the green lower part that Chair 9 serves
+  "run:Inspiration": [way/51721148]
+  "run:Lower Inspiration": [way/51721106, way/457958430]
+  # Two runs that share a stretch: each only gets its own line
+  "run:Glory Hole": [way/460686441]
+  "run:Lacy Lane": [way/1006226412]
+
+ignore:
+  "run:Bad Medicine": "not in OpenStreetMap"
+  "run:Big Twig": "not in OpenStreetMap"
+  "run:Chappy Hour": "not in OpenStreetMap"
+  "run:Easy Out": "not in OpenStreetMap"
+  "run:Little Bavaria": "not in OpenStreetMap"
+  "run:Powder Bowl": "not in OpenStreetMap"
+  "run:Nice Day": "not in OpenStreetMap"
+  "run:Hope Slope": "not in OpenStreetMap"
+  "run:Teepee": "not in OpenStreetMap"
+  "run:The Back 9": "not in OpenStreetMap"
+  "run:One Grand Parade": "not in OpenStreetMap"
+  "run:Big Easy Carpet Area": "not in OpenStreetMap, only the carpet"
+  "run:2 Easy Carpet Area": "not in OpenStreetMap, only the carpet"
+  "run:Minnow Park": "not in OpenStreetMap"
+  "run:Goat Haunt SB Course": "not in OpenStreetMap, only the run Goat Haunt"
+  "run:Depot Terrain Park": "the park; the map only has the run The Depot"
+  "run:2nd Street Park": "the park; the map only has the run 2nd Street"
+  "run:Central Avenue Park": "the park; the map only has the run Central Avenue, which has its own status"
+  "run:Lower Central Avenue": "a park in the report; the map only has the run Central Avenue, which has its own status"

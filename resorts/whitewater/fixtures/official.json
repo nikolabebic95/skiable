@@ -1,0 +1,298 @@
+{
+ "update_date": "Updated on Dec 28, 2026 at 05:58",
+ "lifts": {
+  "silver_king_lift": {
+   "key": "open",
+   "label": "Open",
+   "runs": {
+    "little_mucker": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "yankee_girl": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "upper_sluice_box": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "lower_sluice_box": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "upper_concentrator": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "kootenay_flats": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "silver_king_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "hummingbird_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "crystal_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "upper_jackpot": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "racers_line": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "upper_silverledge": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "lower_silverledge": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "upper_huckleberry_trail": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "lower_huckleberry_trail": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "ymir_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "white_queen_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "upper_goats_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "lower_goats_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "goats_ski_out": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    }
+   }
+  },
+  "summit_lift": {
+   "key": "open",
+   "label": "Open",
+   "runs": {
+    "upper_bonanza": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "lower_bonanza": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "upper_motherlode": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "lower_motherlode": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "summit_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "blast_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "summit_chair_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "sleeper_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "catch_basin_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "parking_lot_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "joker": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "gold_pan": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "hummer": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    }
+   }
+  },
+  "glory_ridge_lift": {
+   "key": "closed",
+   "label": "Closed",
+   "runs": {
+    "claim_jumper": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "upper_morning_glory": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "lower_morning_glory": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "upper_ramble_on": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "lower_ramble_on": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "buckshot": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "backside_ski_out": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "backside_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "golddigger": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "nickel_dime": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "glory_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    },
+    "shrine_ski_way": {
+     "key": "fresh",
+     "label": "Freshly Groomed"
+    }
+   }
+  },
+  "nordic_trails": {
+   "key": "open",
+   "label": "Open",
+   "runs": {
+    "meadow_trail": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "cats_paw": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "polka_dot_trail": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "haul_back": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "reiners_run": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    },
+    "branch_trail": {
+     "key": "ungroomed",
+     "label": "Ungroomed"
+    }
+   }
+  },
+  "hummer_handle_tow": {
+   "key": "open",
+   "label": "Open",
+   "runs": {}
+  },
+  "terrain": {
+   "runs": {
+    "raven_chair": {
+     "key": "open",
+     "label": "Open"
+    },
+    "silver_king_chair": {
+     "key": "open",
+     "label": "Open"
+    },
+    "hummer_handle_tow": {
+     "key": "open",
+     "label": "Open"
+    },
+    "summit_chair": {
+     "key": "open",
+     "label": "Open"
+    },
+    "glory_chair": {
+     "key": "closed",
+     "label": "Closed"
+    }
+   }
+  },
+  "avalanche": {
+   "runs": {
+    "blasters_ridge": {
+     "key": "open",
+     "label": "Open"
+    },
+    "joker_line": {
+     "key": "open",
+     "label": "Open"
+    },
+    "upper_powder_keg": {
+     "key": "open",
+     "label": "Open"
+    },
+    "catch_basin": {
+     "key": "open",
+     "label": "Open"
+    },
+    "lower_motherlode": {
+     "key": "open",
+     "label": "Open"
+    },
+    "trash_traverse": {
+     "key": "open",
+     "label": "Open"
+    },
+    "upper_goats": {
+     "key": "open",
+     "label": "Open"
+    },
+    "lower_goats": {
+     "key": "open",
+     "label": "Open"
+    }
+   }
+  }
+ }
+}
