@@ -1,0 +1,48 @@
+# Hand matching for items the automatic matcher (name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id>", SkiStar's own ids. Values: OpenStreetMap ids (npm run find -- vemdalen <text>).
+# Numbers and letters start over in each area and names repeat, so every match was checked against its area, and against the
+# numbers on the official piste maps for 2026/27: https://www.skistar.com/globalassets/bilder-nya-skistar.com/kartor/pistkartor-2627/1920x1080/
+# vemdalsskalet_1920x1080_2627.jpg and vemdalen_{bjornrike,klovsjo}_1920x1080_2627.jpg.
+# Verified against OpenSkiData 2026-12-24.
+match:
+  # Vemdalsskalet
+  "lift:l-215": [way/210557213] # C Barnliften
+  "lift:l-218": [way/21329037] # F Mellanliften
+  # OpenStreetMap calls K "Västliften" and I "Parkliften". The letters agree with the piste map.
+  "lift:l-220": [way/21235995] # I Västliften
+  "lift:l-221": [way/21329039] # K Granliften
+  "lift:l-406": [way/402323775] # A, the lower of the two carpets
+  "lift:l-314": [way/1238532296] # L, the upper one
+  "run:s-784": [way/1570497785, way/1596741624] # 3 Tunneln
+  "run:s-969": [way/1570497788, way/1596741623] # Minipark Tunneln
+  "run:s-1054": [way/1596617641, way/1596617643] # 24 Familjeparken
+
+  # Björnrike
+  "lift:l-193": [way/261139334] # A Solliften
+  "lift:l-454": [way/1349019640] # O Torgliften
+  "lift:l-336": [way/1047282574] # L
+  "lift:l-397": [way/1047282576] # M
+  "lift:l-398": [way/1047283220] # N
+  "run:s-281": [way/144302757, way/195911358] # 2: the list has the run only as the snow park on it
+  "run:s-283": [way/144302758] # 4 Lillbacken
+  "run:s-960": [way/1584624198] # Skicross, "Snobben Skicross" in OSM
+
+  # Klövsjö
+  "lift:l-318": [way/206114681] # A Katrina
+  "lift:l-202": [way/261147415] # B Barnliften
+  "lift:l-206": [way/22293654] # E Mellanliften
+  "lift:l-208": [way/22293652] # H Solliften
+  "lift:l-335": [way/261147796] # N Rastdalen
+  "lift:l-461": [way/1596760818] # O
+  "lift:l-437": [way/1089441175] # P
+  "run:s-295": [way/1596752558, way/1596752555] # 3 Lillbacken
+  "run:s-505": [way/1596765499, relation/23147286] # 9 Parken
+  "run:s-304": [way/1596760823, way/1596760824, relation/23147234] # 14 Sol, "Solbacken" in OSM
+  "run:s-305": [way/1596760815, way/1596760816, way/1596760817, relation/23147233] # 15 Tunneln
+  "run:s-308": [way/1596760797, way/1596760798, way/1596760799, relation/23147230] # 19 Storhogna, "Storhognabacken" in OSM
+
+ignore:
+  "run:s-293": 14 Nallesvängen runs along lift G on the piste map. OpenStreetMap has the name on another line (way/48550790), by lift F
+  "run:s-961": The snow park next to 14 Nallesvängen isn't in OpenStreetMap
+  "run:s-962": Snigelområdet, the children's area at lift F, has no line of its own in OpenStreetMap
+  "run:s-959": Valles skogsbana, a children's trail that isn't in OpenStreetMap

@@ -1,0 +1,29 @@
+# Hand matching for items the automatic matcher can't place. Most lifts are "Telesilla ..." in OpenStreetMap.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- cerler <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-25.
+match:
+  "run:El Sarrau": [way/27160570, way/488043631, way/1255309881]
+  "run:Snowpark": [way/98598461] # "Terrain Park", beside its lift
+  "run:Las Torcaces": [way/37747578]
+  "run:Els Fallas": [way/1011462804] # "Les Falles"
+  "lift:El Molino": [way/19138503]
+  "lift:Robellons": [way/19138365]
+  "lift:Cogulla": [way/19138392]
+  "lift:Rincón del Cielo": [way/27153584]
+  "lift:Sarrau": [way/19138537]
+  "lift:Snowpark": [way/259649617] # "Terrain Park"
+  "lift:Batisielles": [way/24307927]
+  "lift:Pico Gallinero": [way/19200708]
+  "lift:Basibé": [way/19138545]
+  "lift:Debutantes Ampriu I": [way/259653020]
+  "lift:Debutantes Ampriu II": [way/259653022]
+  "lift:Infantil Ampriu": [way/259652028]
+  "lift:Ampriu Park": [way/1516572300] # no name, along the terrain park Ampriu Park
+  "lift:Castanesa": [way/991503599]
+ignore:
+  "run:Deb. Remáscaro": "Not in OpenStreetMap by name"
+  "run:Puentet": "Not in OpenStreetMap by name"
+  "run:Infantil": "Not in OpenStreetMap by name; there are several short runs without one beside the lift"
+  "run:Turberes": "See Infantil"
+  "run:La Canal": "Not in OpenStreetMap by name; Canal Amplla is another run in the report"
+  "run:Cibollés": "An itinerary that is not in OpenStreetMap"

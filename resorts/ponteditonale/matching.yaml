@@ -1,0 +1,34 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or would misplace.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- ponteditonale <text>).
+# Placed with the altitudes, lengths and difficulty on the page. Verified against OpenSkiData / OSM 2026-12-25.
+match:
+  "lift:Ponte di Legno - Stazione intermedia (Colonia Vigili)": [way/52302203]
+  "lift:Stazione intermedia (Colonia Vigili) - Tonale": [way/52057885]
+  "lift:Corno d'Aola-Angelo": [way/52072654]
+  "lift:Tonale occidentale": [way/52057896] # Seggiovia Malga Valbiolo in OSM, along the run Tonale Occidentale
+  "lift:Contrabbandieri": [way/52057897]
+  "lift:Presena": [way/32873521, way/52302204] # two sections
+
+  "run:Bleis": [way/206978158] # not way/320483518 "Skiweg Serodine - Bleis"
+  "run:Giuliana": [way/206980295] # "Guiliana" in OSM
+  "run:Serodine II": [way/206980300] # "Sarodine II" in OSM
+  # The page has a blue Vittoria and a red Vittoria I; OSM calls both Vittoria. The two short pieces continue the red one.
+  "run:Vittoria": [way/473904706]
+  "run:Vittoria I": [way/473894039, way/1260632427, way/1260632426]
+  # Likewise a red Presena Paradiso (39) and a blue Variante (40); OSM calls both Variante.
+  "run:Presena Paradiso": [way/59204384]
+  "run:Variante Presena Paradiso": [way/1143699300, way/160916072, way/1143699299, way/225908937, way/1143699297, way/206984693]
+  # Nothing tells these twins apart, so both are linked to all the ways. The adapter makes them unknown when they disagree.
+  "run:Presanella": [way/1260632425]
+  "run:Presanella I": [way/1260632425]
+  "run:Cadì Carosello": [way/767865147, way/206985805]
+  "run:Cadì Carosello I": [way/767865147, way/206985805]
+  "run:Valena": [way/206985806, way/206988310]
+  "run:Valena I": [way/206985806, way/206988310]
+
+ignore:
+  "lift:Tubbo": a 150 m carpet, not in OpenStreetMap
+  "lift:Discovery": a 105 m carpet, not in OpenStreetMap
+  "lift:Atlantis": an 80 m carpet, not in OpenStreetMap
+  "run:Serodine Gara": not in OpenStreetMap
+  "run:San Bartolomeo": not in OpenStreetMap by this name

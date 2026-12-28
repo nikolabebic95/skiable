@@ -1,0 +1,35 @@
+id: 49north
+name: 49 Degrees North
+country: US
+timezone: America/Los_Angeles
+website: https://www.ski49n.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-117.604, 48.275, -117.519, 48.313]
+center: [-117.562, 48.294]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/884007908 # 49 Degrees North
+# The trails' states are on one page, the chairs that are running on another.
+status_sources:
+  - key: trails
+    name: 49° North trail status (ski49n.com)
+    url: https://www.ski49n.com/mountain-info/trail-status
+  - key: conditions
+    name: 49° North conditions report (ski49n.com)
+    url: https://www.ski49n.com/mountain-info/expanded-conditions
+    optional: true
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the status pages have them only as prose). Update each season.
+hours:
+  source:
+    name: 49° North operations calendar
+    url: https://www.ski49n.com/ops-calendar
+  periods:
+    - opens: "09:00"
+      closes: "15:30"
+    - from: 2026-12-25
+      to: 2026-12-25
+      opens: "10:00"
+      closes: "15:30"

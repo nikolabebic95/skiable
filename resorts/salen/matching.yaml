@@ -1,0 +1,85 @@
+# Hand matching for items the automatic matcher (name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id>", SkiStar's own ids. Values: OpenStreetMap ids (npm run find -- salen <text>).
+# Numbers start over in each area and names repeat, so every match was checked against its area, and against the numbers on
+# the official piste maps for 2026/27: https://www.skistar.com/globalassets/bilder-nya-skistar.com/kartor/pistkartor-2627/1920x1080/
+# salen_{lindvallen,hogfjallet,tandadalen}_1920x1080_2627.jpg and salen_hundfjallet_1920x1080_2627_ny.jpg.
+# Verified against OpenSkiData 2026-12-24.
+match:
+  # Lindvallen, lifts. Twin lifts a few metres apart, listed as 1 and 2. OpenStreetMap doesn't say which line is which, so
+  # both get both, and show as open when either is.
+  "lift:l-143": [way/261284589, way/1576125916] # L6 Vråken 1
+  "lift:l-144": [way/261284589, way/1576125916] # L6 Vråken 2
+  "lift:l-152": [way/1535207127, way/151067500] # L7 Örnen 1
+  "lift:l-153": [way/1535207127, way/151067500] # L7 Örnen 2
+  "lift:l-146": [way/1254984678, way/154657237] # L10 Ugglan 1
+  "lift:l-147": [way/1254984678, way/154657237] # L10 Ugglan 2
+  "lift:l-150": [way/154543171, way/1255482520] # L12 Duvan 1
+  "lift:l-151": [way/154543171, way/1255482520] # L12 Duvan 2
+  "lift:l-156": [way/1255380917, way/154463758] # L15 Ripan 1
+  "lift:l-157": [way/1255380917, way/154463758] # L15 Ripan 2
+  "lift:l-165": [way/151067490] # L20 Tjädern 1, one line for both
+  "lift:l-166": [way/151067490] # L20 Tjädern 2
+  "lift:l-168": [way/1535207150, way/154646337] # L27 Fasanen 1
+  "lift:l-169": [way/1535207150, way/154646337] # L27 Fasanen 2
+  # The carpets have no names in OpenStreetMap.
+  "lift:l-480": [way/261289918] # LR1 Söderåstorget
+  "lift:l-483": [way/559864805] # LR4 Valleberget 3, the one at the top
+  "lift:l-485": [way/261289919] # LR6 Korpen, next to that lift
+  "lift:l-486": [way/261289916] # LR7 Sälfjällstorget
+  # Lindvallen, runs
+  "run:s-220": [way/1535207135, way/1535207133, way/1535207134, way/1535207132] # 29 Gustav, "Gustavsbacken" in OSM
+  # 30 is three things on the piste map. The green Fun Ride is the green lines. The blue Snow Park is the blue ones. The
+  # blue Fun Ride (way/1576125906, way/1576125887) isn't in the list.
+  "run:s-842": [way/1576125907, way/1576125889, way/1576125888]
+  "run:s-999": [way/1576125886, way/1576125898]
+
+  # Högfjället
+  "lift:l-408": [way/1498418349] # H11 Räven
+  "lift:l-487": [way/261297367] # HR1
+
+  # Tandådalen
+  "lift:l-119": [way/456961419] # T8 Skidskoleliften 1
+  "lift:l-120": [way/261300516] # T9 Skidskoleliften 2
+  "lift:l-110": [way/456961417] # T13 Barnliften; H4 in Hundfjället has the same name
+  "lift:l-122": [way/47824431] # T17 Förbindelseliften; H14 in Hundfjället has the same name
+  "lift:l-488": [way/1586482322] # TR1
+  "lift:l-489": [way/261300517] # TR2
+  "lift:l-490": [way/1347345604] # TR3
+  "lift:l-491": [way/660655013] # TR4
+  "run:s-569": [way/1586506430, way/456961422] # 2 Barnbacken
+  "run:s-167": [way/58742866, way/1586482327] # 15 Familjebacken
+  "run:s-174": [way/1586482333, way/1586458236] # 22 Barnområdet
+  "run:s-972": [way/1586458253, way/1586458255, way/1586458244, way/1586458245, way/1586458252, way/1586458246] # 12 Snow Park Red
+  "run:s-964": [way/1586458251, way/1586458243, way/1586458254, way/1586458241] # 13 Snow Park Blue
+  # Big Air Arena has no number. The piste map draws a black snow park next to 20, and this is the list's only black park.
+  "run:s-1042": [way/1586458237, way/1586458238]
+
+  # Hundfjället
+  "lift:l-94": [way/1198488989] # H4 Barnliften
+  "lift:l-101": [way/151066064] # H6 Grytanliften, "Grytan" in OSM
+  "lift:l-102": [way/47824429] # H7 Ravinliften 1, one line for both
+  "lift:l-103": [way/47824429] # H7 Ravinliften 2
+  "lift:l-99": [way/47824428, way/456961414] # H10 Lången 1, "Långliftarna" in OSM; see the twin lifts in Lindvallen
+  "lift:l-407": [way/47824428, way/456961414] # H10 Lången 2
+  "lift:l-375": [way/47824430] # H14 Förbindelseliften, "Glidarn" in OSM
+  "lift:l-492": [way/1483867889] # HR1
+  "lift:l-493": [way/261303058] # HR2
+  "run:s-137": [way/1584966762, way/1584966775, way/1584966798, way/1584966753, way/1585019265] # 5 Familjebacken
+  "run:s-139": [way/1585019264, way/1585005922] # 7 Barnbacken
+  # OpenStreetMap has the Fun Ride next to 6 as "Lätta nedfarten (Funslope)". It opens separately from 6.
+  "run:s-138": [way/1584966771, way/1584966789, way/1584966782, relation/22291711]
+  "run:s-1058": [way/1584966772]
+
+ignore:
+  "lift:l-171": L26 Kaninen isn't in OpenStreetMap
+  "lift:l-481": LR2, a carpet at Experiumtorget, isn't in OpenStreetMap
+  "lift:l-482": LR3, a carpet at Experiumtorget, isn't in OpenStreetMap
+  "run:s-226": 38 Lelle, the short run along L26, isn't in OpenStreetMap
+  "run:s-684": Valletorget, a children's area with no line in OpenStreetMap
+  "run:s-973": The green snow park isn't in OpenStreetMap and has no number on the piste map
+  "run:s-792": Valles skidland, a children's area with no line in OpenStreetMap
+  "run:s-803": Valles Skidland, a children's area with no line in OpenStreetMap
+  "run:s-181": A trail with no number, and OpenStreetMap has no Valleslingan
+  "run:s-153": A trail with no number, and OpenStreetMap has no Genvägen
+  "run:s-573": A trail with no number, and OpenStreetMap has no Trollsvansen
+  "run:s-574": A trail with no number, and OpenStreetMap has no Lavenvägen

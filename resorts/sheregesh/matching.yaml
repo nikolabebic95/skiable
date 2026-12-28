@@ -1,0 +1,10 @@
+# Checked by lift type and length, which the page gives for every lift (OpenSkiData 2026-12-24).
+match:
+  "lift:1": [way/49481034] # Стрела Шории, gondola, 3.2 km; "Сектор Е" on the map
+  "lift:2": [way/210554646] # Бугель Сектор Е, drag lift, 0.9 km; no name on the map
+  "lift:5": [way/49481942] # Бугель нижний "Sky Way"
+  "lift:6": [way/49481036] # Рыжая
+  "lift:11": [way/880685023] # Стартовая
+  "lift:14": [way/54181666] # БКД39
+  "lift:15": [way/49481032] # Синее кресло. Елена; "Каскад (Синяя)" on the map, next to the run Елена
+  "lift:16": [way/85943538] # БКД40

@@ -1,0 +1,28 @@
+id: salen
+name: Sälen
+country: SE
+timezone: Europe/Stockholm
+website: https://www.skistar.com/en/ski-destinations/salen/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.935, 61.135, 13.22, 61.19]
+center: [13.077, 61.163]
+zoom: 11.3
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# SkiStar's four areas: Lindvallen, Högfjället, Tandådalen and Hundfjället. Kläppen and Stöten are run by others.
+ski_areas:
+  - relation/16923474
+# The lists on https://www.skistar.com/en/ski-destinations/salen/winter-in-salen/weather-slopes/, one per area.
+status_sources:
+  - key: lindvallen
+    name: SkiStar (Lindvallen)
+    url: https://www.skistar.com/en/ski-destinations/salen/winter-in-salen/weather-slopes/lindvallen/SimpleView/
+  - key: hogfjallet
+    name: SkiStar (Högfjället)
+    url: https://www.skistar.com/en/ski-destinations/salen/winter-in-salen/weather-slopes/hogfjallet/SimpleView/
+  - key: tandadalen
+    name: SkiStar (Tandådalen)
+    url: https://www.skistar.com/en/ski-destinations/salen/winter-in-salen/weather-slopes/tandadalen/SimpleView/
+  - key: hundfjallet
+    name: SkiStar (Hundfjället)
+    url: https://www.skistar.com/en/ski-destinations/salen/winter-in-salen/weather-slopes/hundfjallet/SimpleView/
+matching_last_verified: 2026-12-25

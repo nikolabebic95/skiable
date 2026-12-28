@@ -1,0 +1,27 @@
+id: monterosa
+name: Monterosa Ski
+country: IT
+timezone: Europe/Rome
+website: https://monterosaski.eu
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [7.726, 45.824, 7.946, 45.901]
+center: [7.835, 45.862]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily. Only the linked
+# Champoluc - Gressoney - Alagna area: Antagnod, Brusson, Gressoney-Saint-Jean, Champorcher and Alpe di Mera are
+# separate ski areas on the map, and have their own pages on the site.
+ski_areas:
+  - relation/12402754
+# One snow report per village. All lifts and slopes are listed with a state and the page is dated, unlike
+# https://monterosaski.eu/en/experiences/which-lifts-and-slopes-are-open-25257, which lists only what is open.
+status_sources:
+  - key: champoluc
+    name: Monterosa Ski – Champoluc
+    url: https://monterosaski.eu/en/bollettino-neve-e-piste/champoluc
+  - key: gressoney
+    name: Monterosa Ski – Gressoney-La-Trinité
+    url: https://monterosaski.eu/en/snow-report/gressoney-lt
+  - key: alagna
+    name: Monterosa Ski – Alagna Valsesia
+    url: https://monterosaski.eu/en/bollettino-neve-e-piste/alagna-valsesia
+matching_last_verified: 2026-12-25

@@ -26,6 +26,7 @@ const cleanTitle = (t: string) =>
 const feed = intermapsAdapter({ runNumber: (_, it) => it.id, liftNumber: (_, it) => it.id, cleanTitle });
 
 const adapter: StatusAdapter = {
+  ...feed,
   parse: (raw, config) => feed.parse(raw, config).filter((it) => !isLeftover(it.source_id ?? '')),
 };
 

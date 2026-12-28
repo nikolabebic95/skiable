@@ -1,0 +1,46 @@
+# Hand matching for items the automatic matcher (name > fuzzy name) can't place or gets wrong.
+# Keys: "<run|lift>:<source_id>", SkiStar's own ids. Values: OpenStreetMap ids (npm run find -- trysil <text>).
+# Every match, automatic ones included, was checked against the numbers on the official piste map for 2026/27:
+# https://www.skistar.com/globalassets/bilder-nya-skistar.com/kartor/pistkartor-2627/1920x1080/trysil_1920x1080_2627.jpg
+# Verified against OpenSkiData 2026-12-25.
+match:
+  # Turistsenteret
+  # T3 and T6 are two lifts each. OpenStreetMap has both lines but not which is which, so both items get both lines.
+  "lift:l-396": [way/1145689739, way/1145689740] # T3 Hygglo
+  "lift:l-459": [way/1145689739, way/1145689740] # T3 Hygglo 2
+  "lift:l-287": [way/23318731, way/102000932] # T6 Eventyr. The carpet TR1 is "Eventyr" in OSM too
+  "lift:l-298": [way/23318731, way/102000932] # T6 Eventyr 2
+  "lift:l-510": [way/1482018798] # TR1
+  "lift:l-446": [way/1482018791] # TR2
+  "run:s-834": [way/31185265, way/102001069, way/1481580494] # 14
+  "run:s-481": [way/1492229173, way/1495152700] # 20 Fun Ride. "Fun Ride" in OSM is 81
+  # OpenStreetMap still numbers the green slopes between T6 and T3 22. On the piste map they are 21, and 22 is only the black run above.
+  "run:s-482": [way/1582125280, way/1582125279, way/1582125278] # 21 Eventyr
+  "run:s-483": [way/31230566] # 22
+  "run:s-486": [way/1583739587, way/1583739583] # 25
+  "run:s-487": [way/1583739582, way/1583739585, way/1583739586, way/1583739579, way/1583739581, way/1583739584] # 26
+  "run:s-491": [way/31186464, way/102000955, way/1482018806, way/102001048, way/102001070] # 39
+  "run:s-575": [way/1494413092] # 60, the timed run, "Self timer" in OSM
+  "run:s-498": [way/1583751282, way/1385891653, way/31185262, way/1385891652, way/1583751283, way/1481580500] # 79, the snow park
+
+  # Skihytta
+  "lift:l-452": [way/1481455857] # SR3
+  "run:s-988": [way/31143793] # 12. "Skiroute 7, 12" in OSM is a nordic track that starts by F6, over 2 km away
+
+  # Høyfjellssenteret/Fageråsen
+  "lift:l-270": [way/32955215] # F6
+  "lift:l-456": [way/1196504201] # FR4
+  "lift:l-453": [way/147192693] # FR5
+  "lift:l-449": [way/55606473] # FR6
+  "lift:l-448": [way/55606490] # FR7
+  "run:s-446": [way/31185230, way/32905549, way/1494403534, way/1494403535, way/50884601, way/1483529811] # 36
+  "run:s-1055": [way/1481947938] # 81, "Fun Ride" in OSM
+
+  # Høgegga
+  "run:s-435": [way/1583739580, way/1583739578] # 17
+  "run:s-848": [way/55069774, way/194202244, way/69032766, way/31230569, way/1481772276] # 32
+  "run:s-833": [way/1486537375, way/1591408352] # 82
+
+ignore:
+  "lift:l-450": Håvi 1 isn't in OpenStreetMap, only the carpet Håvi 2
+  "run:s-843": 24, a short link between 19 and 34 on the piste map, isn't in OpenStreetMap
