@@ -1,0 +1,102 @@
+# Checked by name, ski area, difficulty and length against the lines on the map (OpenSkiData 2026-12-24), and for Ishiuchi
+# Maruyama and Yuzawa Kogen against the resorts' own course maps.
+# Every item is listed, because the three ski areas write names differently from OpenStreetMap (第一 and 第1, スワン twice).
+match:
+  # Yuzawa Kogen lifts
+  "lift:1423": [way/404929200] # ファミリーペアリフト
+  "lift:1425": [way/94053504] # 湯沢高原ロープウェイ(冬期)
+  "lift:1426": [way/404929199] # 山頂パノラマペアリフト
+  "lift:1427": [way/404929198] # 高原エクスプレスリフト
+  "lift:1428": [way/404929197] # コスモスペアリフト
+  # Yuzawa Kogen runs
+  "run:1433": [way/504419760, way/226378896, way/504419759] # コマクサ下山コース
+  "run:1436": [way/1238347548] # キスゲコース
+  "run:1437": [way/226377113, way/226377144] # パノラマコース
+  "run:1438": [way/1238347549] # 青いケシコース
+  # Ishiuchi Maruyama lifts
+  "lift:8": [way/504529068] # 観光第一エクスプレス
+  "lift:9": [way/504529067] # 観光第二エクスプレス
+  "lift:10": [way/504529058] # 観光第三エクスプレス
+  "lift:11": [way/504529057] # 北丸山ファミリーペアリフト
+  "lift:12": [way/504529069] # サンライズエクスプレス
+  "lift:13": [way/659007929] # チロルトリプルリフト
+  "lift:14": [way/504529059] # 中央高速トリプルリフト
+  "lift:15": [way/504529051] # グリーンリフト
+  "lift:171": [way/504529060] # 中央山頂高速リフト
+  "lift:166": [way/504529046] # ハツカ石第1トリプルリフト
+  "lift:167": [way/504529048] # ハツカ石ファミリートリプルリフト
+  "lift:168": [way/504529047] # ハツカ石ファミリーペアリフト
+  "lift:169": [way/659007930] # ハツカ石スーパーリフト
+  # Ishiuchi Maruyama runs
+  "run:1736": [way/504529039, way/226377952] # メルヘンコース
+  "run:1738": [way/504529036] # 北丸山ファミリーゲレンデ
+  "run:1739": [way/504529037] # グリーンコース
+  "run:1740": [way/943872646] # 中央斜滑降コース
+  "run:1742": [way/504529038] # ハツカ石ファミリーゲレンデ
+  "run:1746": [way/504529056] # エンゼルコース
+  "run:1747": [way/504529054] # 銀座ゲレンデ
+  "run:1749": [way/504529025] # クルーザーゲレンデ
+  "run:1750": [way/504529043] # ザイラーコース
+  "run:1751": [way/504529044] # ホピヒラーコース
+  "run:1753": [way/504529029, way/504529031] # 山頂ゲレンデ
+  "run:1754": [way/504529026] # 国体コース
+  "run:1755": [way/504529028] # ジャイアントコース
+  "run:1756": [way/504529063] # デビルダウンコース
+  "run:1757": [way/504529061] # ダイナミックAコース
+  "run:1758": [way/504529062] # ダイナミックBコース
+  "run:1760": [way/943872647] # ハツカ石バイパスA
+  "run:1761": [way/943872649] # ハツカ石バイパスB
+  "run:1762": [way/943872645] # 中央バイパス
+  "run:1763": [way/504529034] # 大丸山バイパス
+  # Gala Yuzawa lifts
+  "lift:1574": [way/408003182] # ディリジャンス（8人乗りゴンドラ）
+  "lift:1575": [way/504457843] # コーチ（2人乗りリフト）
+  "lift:1576": [way/408003181] # バルーシュ（4人乗りリフト）
+  "lift:1577": [way/408003186] # ソーシャブル（4人乗りリフト）
+  "lift:1578": [way/408003185] # フェートン（2人乗りリフト）
+  "lift:1579": [way/504457841] # ビクトリア（4人乗りリフト）
+  "lift:1580": [way/504457835] # シャリオ（2人乗りリフト）
+  "lift:1581": [way/504457837] # ティルバリー（3人乗りリフト）
+  "lift:1582": [way/504457836] # バギー（3人乗りリフト）
+  "lift:1583": [way/504457840] # ランドー（51人乗りロープウェイ）
+  "lift:1584": [way/504457839] # ワゴネット（2人乗りリフト）
+  # Gala Yuzawa runs
+  "run:1372": [way/226377564] # エーデルワイス
+  "run:1373": [way/408003184, way/1238347524] # メロディ
+  "run:1374": [way/407996286] # エンターテイメント
+  "run:1375": [way/407996287] # ジジ
+  "run:1376": [way/504457842] # グルノーブル
+  "run:1377": [way/504457833] # ブロードウェイ
+  "run:1378": [way/504457832] # スーパーブロードウェイ
+  "run:1379": [way/592107656] # スワン
+  "run:1380": [way/504457828] # スーパースワン
+  "run:1381": [way/504457829, way/504457827, way/1238347519] # ローマンホリデー
+  "run:1382": [way/504457831, way/504457830] # ジョアンナ
+  "run:1383": [way/1235764611, way/226377165, way/504457821] # バットマン
+  "run:1384": [way/504457824] # 260万ダラー
+  "run:1385": [way/504457822] # ブロンコ
+  "run:1386": [way/504457838] # イライザ
+  "run:1387": [way/504457826] # 下山コース ファルコン
+ignore:
+  # Yuzawa Kogen lifts
+  "lift:1424": "not on the map" # 100mフード付きスノーエスカレータ
+  # Yuzawa Kogen runs
+  "run:1431": "not named on the map" # ファミリーコース
+  "run:1432": "not named on the map" # デビューコース
+  "run:1434": "the map has one line for this and part of Panorama, and they can differ" # コスモスコース
+  "run:1435": "not named on the map" # スズランコース
+  # Ishiuchi Maruyama lifts
+  "lift:3451": "not on the map" # 中央ファミリーリフト
+  # Ishiuchi Maruyama runs
+  "run:1737": "not named on the map" # パラダイスコース
+  "run:1741": "the map has one line for both halves, and they can differ" # サンライズライン（上部）
+  "run:1743": "not named on the map" # カモシカゲレンデ
+  "run:1744": "not named on the map" # 尾根コース
+  "run:1745": "not named on the map" # スポーツマンコース
+  "run:1748": "not named on the map" # 大丸山ゲレンデ
+  "run:1752": "not named on the map" # 源五郎コース
+  "run:1759": "not named on the map" # ダイナミックバイパス
+  "run:1768": "not named on the map" # モンスターパイプ
+  "run:2669": "the map has one line for both halves, and they can differ" # サンライズライン（下部）
+  "run:2673": "not named on the map" # 山頂エリア（非圧雪）
+  "run:2674": "not named on the map" # ジャイアントエリア（非圧雪）

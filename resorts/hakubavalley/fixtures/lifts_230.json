@@ -1,0 +1,14 @@
+{
+  "results": [
+    {"id":553,"name":"五竜テレキャビン","status":"TODAY_CLOSED","start_time":"8:15","end_time":"16:00","updateDate":"2026-12-24T08:37:17.000000Z"},
+    {"id":557,"name":"アルプス第1ペアリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"15:45","updateDate":"2026-12-24T08:37:17.000000Z"},
+    {"id":559,"name":"アルプス第3ペアリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"15:30","updateDate":"2026-12-24T08:37:17.000000Z"},
+    {"id":558,"name":"アルプス第2・第4ペアリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"15:30","updateDate":"2026-12-24T08:37:17.000000Z"},
+    {"id":554,"name":"とおみスカイフォーリフト","status":"STANDBY","start_time":"10:00","end_time":"16:30","updateDate":"2026-12-28T09:43:41.000000Z"},
+    {"id":839,"name":"とおみスカイフォーリフト（早朝営業時）","status":"SUSPENDED","start_time":":00","end_time":":00","updateDate":"2026-11-21T00:34:46.000000Z"},
+    {"id":840,"name":"とおみスカイフォーリフト（ナイター営業時）","status":"SUSPENDED","start_time":"18:00","end_time":"21:30","updateDate":"2026-12-28T09:54:04.000000Z"},
+    {"id":555,"name":"とおみ第1ペアリフト","status":"TODAY_CLOSED","start_time":"18:00","end_time":"21:30","updateDate":"2026-12-28T09:54:31.000000Z"},
+    {"id":556,"name":"とおみ第2ペアリフト","status":"SUSPENDED","start_time":"8:15","end_time":"16:20","updateDate":"2026-11-21T01:43:14.000000Z"},
+    {"id":841,"name":"とおみ第2ペアリフト（ナイター営業時）","status":"SUSPENDED","start_time":":00","end_time":":00","updateDate":"2026-11-21T01:43:14.000000Z"}
+  ]
+}

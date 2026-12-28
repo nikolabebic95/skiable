@@ -1,0 +1,13 @@
+{
+  "results": [
+    {"id":679,"name":"アルプス第1ペアリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-26T23:04:59.000000Z"},
+    {"id":690,"name":"アルプス第3高速ペアリフト","status":"SUSPENDED","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-28T01:17:21.000000Z"},
+    {"id":691,"name":"アルプス第4ペアリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-26T23:04:59.000000Z"},
+    {"id":189,"name":"アルプス第5高速ペアリフト","status":"SUSPENDED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-28T01:17:21.000000Z"},
+    {"id":190,"name":"アルプス第6高速ペアリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-26T23:04:59.000000Z"},
+    {"id":192,"name":"アルプス第8ペアリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-27T12:12:32.000000Z"},
+    {"id":193,"name":"アルプス第9ペアリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-27T12:12:32.000000Z"},
+    {"id":194,"name":"アルプス第10ペアリフト","status":"SUSPENDED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-28T01:17:21.000000Z"},
+    {"id":3076,"name":"アルプス第11ペアリフト（山岳観光リフト）","status":"SUSPENDED","start_time":"9:00","end_time":"15:00","updateDate":"2026-12-28T01:17:21.000000Z"}
+  ]
+}

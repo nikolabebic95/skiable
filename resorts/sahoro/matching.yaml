@@ -1,0 +1,36 @@
+# Checked by name, number, difficulty and length against the lines on the map (OpenSkiData 2026-12-24) and the resort's course list.
+# Every item is listed: the source writes Japanese names and OpenStreetMap English ones, and "Way", "Avenue", "Street" and
+# "Road" come back with the same first words.
+match:
+  "lift:355": [way/327561018] # サホロゴンドラ
+  "lift:356": [way/327562187] # 第1高速リフト
+  "lift:357": [way/327562191] # 第2高速リフト
+  "lift:358": [way/327565018] # 第4リフト（休止）
+  "lift:359": [way/967692900] # 第6リフト
+  "lift:360": [way/327566833] # 第6ペアリフト
+  "lift:361": [way/327566841] # 第7リフト
+  "lift:362": [way/327565009] # 第8高速リフト
+  "lift:394": [way/786502735] # サホロエクスプレス
+  "run:395": [way/327565013] # ノース・ウェイ
+  "run:715": [way/327565022, way/327565020] # セントラル・ウェイ
+  "run:716": [way/327566840] # セカンド・セントラル・ウェイ
+  "run:717": [way/327562198] # サウス・ウェイ
+  "run:718": [way/327565015] # ノース･アベニュー
+  "run:719": [way/327566836] # セントラル・アベニュー
+  "run:821": [way/327566839] # センター・ボウル・ウェイ
+  "run:822": [way/327566827] # ノース・ストリート
+  "run:823": [way/327566838] # セントラル・ストリート
+  "run:824": [way/327565014, way/327565019, way/327565016] # サウス・ストリート
+  "run:825": [way/327566831] # ノース・ロード
+  "run:826": [way/327562196, way/327562192, way/327562195, way/327565012] # セントラル・ロード
+  "run:827": [way/327562200] # セカンド・セントラル・ロード
+  "run:828": [way/327568149] # セカンド・ノース・アベニュー
+  "run:829": [way/327566829, way/327562194] # ザ・スカーツ・ロード
+  "run:830": [way/327562190] # サウス・ロード
+  "run:831": [way/786502739] # N1ダウンヒルコース
+  "run:832": [way/786502740] # N2ダイナミックコース
+  "run:833": [way/786502737] # N3チャレンジコース
+  "run:834": [way/786502741] # N4エキスパートコース
+  "run:835": [way/786502738] # N5ロマンスコース
+ignore:
+  "lift:363": "not on the map" # スノーエスカレータ

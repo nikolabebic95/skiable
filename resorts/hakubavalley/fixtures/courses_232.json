@@ -1,0 +1,15 @@
+{
+  "results": [
+    {"id":290,"name":"丸山バイパス A","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T22:46:11.000000Z"},
+    {"id":292,"name":"コース2：黒沢ゲレンデ","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-24T02:49:11.000000Z"},
+    {"id":289,"name":"コース7：丸山ゲレンデ","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-23T01:29:38.000000Z"},
+    {"id":286,"name":"コース1：遠見グランドビュー A","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-23T01:29:38.000000Z"},
+    {"id":287,"name":"コース1：遠見グランドビュー B・C","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-13T22:07:02.000000Z"},
+    {"id":293,"name":"コース5-A","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-23T01:29:38.000000Z"},
+    {"id":294,"name":"コース5-B","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-23T01:29:38.000000Z"},
+    {"id":298,"name":"一本ブナダウンヒルコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-06T22:14:37.000000Z"},
+    {"id":295,"name":"コース5-C","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-23T01:29:38.000000Z"},
+    {"id":296,"name":"中綱スーパー林道コース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-02-27T22:20:23.000000Z"},
+    {"id":285,"name":"鹿島槍林道コース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-23T01:29:38.000000Z"}
+  ]
+}

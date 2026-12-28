@@ -1,0 +1,41 @@
+id: yuzawasnowlink
+name: Yuzawa Snow Link
+country: JP
+timezone: Asia/Tokyo
+website: https://www.ishiuchi.or.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.759, 36.914, 138.814, 36.99]
+center: [138.787, 36.953]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski areas.
+ski_areas:
+  - way/948328123 # Gala Yuzawa
+  - way/464023310 # Ishiuchi Maruyama
+  - way/948328283 # Yuzawa Kogen
+# The Yukiyama feed the areas' own sites load: every lift and course with its hours, and when it was last changed.
+status_sources:
+  - key: lifts_156
+    name: Gala Yuzawa lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=156&facilityType=lift
+    optional: true
+  - key: courses_156
+    name: Gala Yuzawa courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=156&facilityType=course
+    optional: true
+  - key: lifts_136
+    name: Ishiuchi Maruyama lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=136&facilityType=lift
+    optional: true
+  - key: courses_136
+    name: Ishiuchi Maruyama courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=136&facilityType=course
+    optional: true
+  - key: lifts_134
+    name: Yuzawa Kogen lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=134&facilityType=lift
+    optional: true
+  - key: courses_134
+    name: Yuzawa Kogen courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=134&facilityType=course
+    optional: true
+matching_last_verified: 2026-12-28

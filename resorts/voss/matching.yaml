@@ -1,0 +1,18 @@
+# Checked against the piste map of 2026 (https://fnugg.no/content/uploads/sites/17/2026/12/Voss_skimap_wide_4.8_web3000px.jpg).
+match:
+  "lift:T": [way/52265018]
+  "lift:TB": [way/1081886218] # the carpet beside run 4
+  "run:6a": [way/52265016] # one line in OpenStreetMap with 6b; it shows open if either of them is
+  "run:6b": [way/52265016]
+  "run:7": [way/52265032] # only the upper part is in the source
+  "run:8b": [way/1066643140, way/212613018, way/315397030, way/73200587, way/212613007, way/73200570]
+  "run:9": [way/376723906]
+  "run:19": [way/42947479, way/902138049]
+  "run:21": [way/1066643079] # from the end of 19 to the bottom of lift E
+ignore:
+  "run:0": "Langrennsløypa: cross-country"
+  "run:8a": "Familieløypa øvre del: OpenStreetMap has one line for 8a and 9, named 9"
+  "run:11": "Øvre Tråstølen: not in OpenStreetMap"
+  "run:12": "Alphaparken: not in OpenStreetMap"
+  "run:15": "Tealøypa: not in OpenStreetMap"
+  "run:20": "Badnakrokjen: not in OpenStreetMap"

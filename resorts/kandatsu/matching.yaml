@@ -1,0 +1,30 @@
+# Checked by name, difficulty and length against the lines on the map (OpenSkiData 2026-12-24) and the resort's own course map.
+# Every item is listed, because the source numbers the parts of a course (①, ②) and OpenStreetMap doesn't.
+match:
+  "lift:1770": [way/504309739, way/1028658051] # Aリフト
+  "lift:1771": [way/504309738] # Bリフト
+  "lift:1772": [way/504309735] # Cリフト
+  "lift:1773": [way/504309736] # Dリフト
+  "lift:1774": [way/504309737] # Eリフト
+  "run:1775": [way/226378768, way/504309725] # ミルキーウェイ
+  "run:1776": [way/226376156] # スーパーアンタレス
+  "run:1777": [way/504309730] # オリオン①
+  "run:3937": [way/504309729] # オリオン②
+  "run:1778": [way/504309722] # ヘラクレス①
+  "run:3935": [way/504309720] # ヘラクレス②
+  "run:1780": [way/226377127, way/1237783020] # スバル
+  "run:1781": [way/504309724] # ペガサス
+  "run:1782": [way/504309723] # シリウス①
+  "run:3978": [way/504309723] # シリウス②
+  "run:1783": [way/504309728] # レグルス
+  "run:1784": [way/544965334] # カストル
+  "run:1785": [way/1237783019] # アンドロメダ
+  "run:1787": [way/504309732] # ポルックス
+  "run:1788": [way/504309731, way/1237198315] # ベガ
+  "run:1789": [way/1028658048] # ツリーヘラクレス
+  "run:1790": [way/226379549] # ポラリス
+ignore:
+  "run:1779": "the map has one line for both halves, and they can differ" # ペルセウス①
+  "run:3936": "the map has one line for both halves, and they can differ" # ペルセウス②
+  "run:1786": "one line for both halves, which OpenStreetMap calls Andromeda" # プロキオン①
+  "run:3938": "one line for both halves, which OpenStreetMap calls Andromeda" # プロキオン②

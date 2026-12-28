@@ -49,12 +49,14 @@ describe('Fnugg names', () => {
       .map((i) => [i.source_id, i.source_name]);
 
   it('takes the number of a run as its id', () => {
-    expect(names('run', '1a. Øvre', '13a.Minicross', '11-Ølkorken', '14 - Turisten', '2  Barnebakken', 'Parken')).toEqual([
+    expect(names('run', '1a. Øvre', '13a.Minicross', '11-Ølkorken', '14 - Turisten', '2  Barnebakken', 'Bakke 3 Skeibakken', 'Bakke 21ern', 'Parken')).toEqual([
       ['1a', 'Øvre'],
       ['13a', 'Minicross'],
       ['11', 'Ølkorken'],
       ['14', 'Turisten'],
       ['2', 'Barnebakken'],
+      ['3', 'Skeibakken'],
+      [undefined, 'Bakke 21ern'],
       [undefined, 'Parken'],
     ]);
   });

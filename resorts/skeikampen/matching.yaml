@@ -1,0 +1,12 @@
+# Checked against the piste map of 2025 (https://fnugg.no/content/uploads/sites/32/2025/11/Alpinkart-2025-NYTT-oppdatert.jpg).
+match:
+  "lift:C": [way/261805579] # the upper carpet
+  "lift:F": [way/261805578] # the lower carpet, by Skitorget
+  "run:5": [way/613408881] # one line in OpenStreetMap with 12; it shows open if either of them is
+  "run:12": [way/613408881]
+  "run:6": [way/32639183]
+  "run:15": [way/26721488]
+  "run:18": [way/32639172] # tagged 21 in OpenStreetMap
+  "run:Bakke 21ern": [way/1041619410]
+ignore:
+  "run:9": "Terrengpark: not in OpenStreetMap"

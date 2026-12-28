@@ -1,0 +1,20 @@
+{
+  "results": [
+    {"id":138,"name":"わらび平ゲレンデ","status":"OPEN","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-26T01:24:11.000000Z"},
+    {"id":137,"name":"ラビットコース","status":"OPEN","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-27T00:49:07.000000Z"},
+    {"id":136,"name":"スネークコース","status":"OPEN","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-27T01:31:31.000000Z"},
+    {"id":134,"name":"板平コース","status":"OPEN","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-26T01:24:11.000000Z"},
+    {"id":135,"name":"カモシカコース","status":"OPEN","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-27T00:49:07.000000Z"},
+    {"id":133,"name":"一本松コース","status":"OPEN","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-26T00:21:28.000000Z"},
+    {"id":132,"name":"稗田山コース3","status":"CLOSED","start_time":"9:00","end_time":"16:30","updateDate":"2026-12-26T01:25:17.000000Z"},
+    {"id":123,"name":"池の田ゲレンデ","status":"OPEN","start_time":"8:30","end_time":"21:00","updateDate":"2026-12-27T01:30:13.000000Z"},
+    {"id":124,"name":"池の田林間コース","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-26T01:25:17.000000Z"},
+    {"id":125,"name":"稗田山林間コース","status":"OPEN","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-25T22:05:31.000000Z"},
+    {"id":130,"name":"稗田山コース1","status":"OPEN","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-25T22:05:31.000000Z"},
+    {"id":131,"name":"稗田山コース2","status":"CLOSED","start_time":"9:00","end_time":"16:30","updateDate":"2026-12-26T01:20:27.000000Z"},
+    {"id":129,"name":"ジャイアントコース","status":"OPEN","start_time":"10:00","end_time":"14:00","updateDate":"2026-12-27T01:28:35.000000Z"},
+    {"id":128,"name":"板平尾根コース","status":"CLOSED","start_time":"10:00","end_time":"14:00","updateDate":"2026-12-26T01:20:27.000000Z"},
+    {"id":126,"name":"板平林間コース","status":"OPEN","start_time":"10:00","end_time":"14:00","updateDate":"2026-12-27T01:31:31.000000Z"},
+    {"id":127,"name":"稗田山尾根コース","status":"CLOSED","start_time":"9:00","end_time":"16:30","updateDate":"2026-12-26T01:20:27.000000Z"}
+  ]
+}

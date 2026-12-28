@@ -1,0 +1,20 @@
+{
+  "results": [
+    {"id":1372,"name":"エーデルワイス","status":"CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-16T04:52:13.000000Z"},
+    {"id":1373,"name":"メロディ","status":"CLOSED","start_time":"8:10","end_time":"16:30","updateDate":"2026-12-26T20:56:42.000000Z"},
+    {"id":1374,"name":"エンターテイメント","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-26T20:56:42.000000Z"},
+    {"id":1375,"name":"ジジ","status":"CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-26T20:56:42.000000Z"},
+    {"id":1376,"name":"グルノーブル","status":"CLOSED","start_time":"9:00","end_time":"15:30","updateDate":"2026-12-27T20:54:17.000000Z"},
+    {"id":1377,"name":"ブロードウェイ","status":"CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-04-05T20:42:52.000000Z"},
+    {"id":1378,"name":"スーパーブロードウェイ","status":"CLOSED","start_time":"9:00","end_time":"15:30","updateDate":"2026-04-05T20:42:52.000000Z"},
+    {"id":1379,"name":"スワン","status":"CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-04-05T20:42:52.000000Z"},
+    {"id":1380,"name":"スーパースワン","status":"CLOSED","start_time":"9:00","end_time":"15:30","updateDate":"2026-04-05T20:42:52.000000Z"},
+    {"id":1381,"name":"ローマンホリデー","status":"CLOSED","start_time":"9:30","end_time":"15:30","updateDate":"2026-03-22T20:43:22.000000Z"},
+    {"id":1382,"name":"ジョアンナ","status":"CLOSED","start_time":"9:30","end_time":"16:00","updateDate":"2026-04-05T20:42:52.000000Z"},
+    {"id":1383,"name":"バットマン","status":"CLOSED","start_time":"9:30","end_time":"15:00","updateDate":"2026-03-22T20:43:22.000000Z"},
+    {"id":1384,"name":"260万ダラー","status":"CLOSED","start_time":"9:30","end_time":"15:00","updateDate":"2026-02-10T20:37:06.000000Z"},
+    {"id":1385,"name":"ブロンコ","status":"CLOSED","start_time":"9:30","end_time":"15:00","updateDate":"2026-02-10T20:37:06.000000Z"},
+    {"id":1386,"name":"イライザ","status":"CLOSED","start_time":"9:30","end_time":"15:00","updateDate":"2026-03-22T20:43:22.000000Z"},
+    {"id":1387,"name":"下山コース　ファルコン","status":"CLOSED","start_time":"10:00","end_time":"16:00","updateDate":"2026-03-22T20:43:22.000000Z"}
+  ]
+}
