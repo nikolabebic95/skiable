@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { inspect } from 'node:util';
 import { cliResorts, loadResort, PUBLIC_DIR, resortIds, RUNS_DIR } from './lib/resorts.ts';
 import { extensionFor, fetchSource, politeFetch, requestBudget, type FetchResult, type RequestBudget } from './lib/http.ts';
-import { indexByOsm, matchItems, reportToMarkdown, type MapFeature, type MatchReport } from './lib/match.ts';
+import { indexByOsm, itemKey, matchItems, reportToMarkdown, type MapFeature, type MatchReport } from './lib/match.ts';
 import type { HoursPeriod, RawResponses, ResortConfig, ResortStatus, SourceItem, StatusAdapter, StatusEntry, StatusSummary } from './lib/types.ts';
 import { isMain } from './lib/cli.ts';
 import { loadFixtures } from './lib/fixtures.ts';
@@ -64,6 +64,14 @@ async function previousStatus(id: string, budget: RequestBudget): Promise<Resort
 /** A failed fetch republishes the last good status (its own fetched_at kept) with the failure attached. */
 export function carryForward(prev: ResortStatus | null, error: string, failedAt: string): ResortStatus | null {
   return prev?.ok ? { ...prev, error, failed_at: failedAt } : null;
+}
+
+/** The items that failed optional sources supplied last time, without those that `current` has, ready to be matched again. */
+export function lastItemsOf(sourceKeys: Iterable<string>, prev: ResortStatus | null, current: SourceItem[]): SourceItem[] {
+  if (!prev?.ok) return [];
+  const keys = new Set(sourceKeys);
+  const listed = new Set(current.map(itemKey));
+  return prev.items.filter((i) => i.source_key && keys.has(i.source_key) && !listed.has(itemKey(i))).map(({ osm_ids: _ids, match: _match, ...item }) => item);
 }
 
 /** Whether a resort with min_interval_minutes can skip fetching this run because its last good status is recent enough.
@@ -213,6 +221,7 @@ export async function fetchStatus(
       const raw: Record<string, string> = opts.fixtures && config.status_sources.length ? loadFixtures(id) : {};
       const requestTimes: string[] = [];
       const lastModified: Record<string, string> = {};
+      const failed = new Map<string, string>();
       for (const src of opts.fixtures ? [] : config.status_sources) {
         const key = `${src.method ?? 'GET'} ${src.url} ${src.body ?? ''}`;
         if (!fetched.has(key)) fetched.set(key, fetchSource(src, undefined, budget));
@@ -225,7 +234,7 @@ export async function fetchStatus(
           requestTimes.push(res.fetchedAt);
         } catch (e) {
           if (!src.optional) throw e;
-          log.warn(`${id}: optional source ${src.name} failed, continuing without it: ${(e as Error).message}`);
+          failed.set(src.key, (e as Error).message);
         }
       }
       // Resorts queue for their website, so the status is as old as its first request, not as the start of the run.
@@ -233,9 +242,21 @@ export async function fetchStatus(
       // And no newer than the source itself says it is.
       const updatedAt = adapter.updatedAt?.(raw, config).toISOString();
       if (updatedAt && updatedAt < fetchedAt) fetchedAt = updatedAt;
+      const parsed = adapter.parse(raw, config, (key, why) => failed.set(key, why));
+      const prevStatus = failed.size && !opts.fixtures ? await previousStatus(id, deployedSite).catch(() => null) : null;
+      const kept = lastItemsOf(failed.keys(), prevStatus, parsed);
+      for (const [key, why] of failed) {
+        const now = kept.some((i) => i.source_key === key) ? `keeping its last good status from ${prevStatus!.fetched_at}` : 'continuing without it';
+        log.warn(`${id}: optional source "${key}" failed, ${now}: ${why}`);
+      }
+      // The status is as old as its oldest part.
+      if (kept.length && prevStatus!.fetched_at < fetchedAt) fetchedAt = prevStatus!.fetched_at;
+      const failure = kept.length ? { error: [...failed.values()].join('; '), failed_at: new Date().toISOString() } : undefined;
+      ok = !failure;
       const schedule = loadSchedule(id);
       const noSource = !config.status_sources.length && !schedule;
-      const items = schedule ? withSchedule(adapter.parse(raw, config), scheduledItems(schedule, new Date(fetchedAt))) : adapter.parse(raw, config);
+      const current = [...parsed, ...kept];
+      const items = schedule ? withSchedule(current, scheduledItems(schedule, new Date(fetchedAt))) : current;
       writeFileSync(join(dir, 'normalized.json'), JSON.stringify(items, null, 1));
       const hours = resortHours(config, adapter, raw, items, new Date(fetchedAt), log);
 
@@ -255,6 +276,7 @@ export async function fetchStatus(
         resort: id,
         ok: true,
         fetched_at: fetchedAt,
+        ...failure,
         ...(noSource ? { no_source: true as const } : {}),
         ...(sourceUpdatedAt ? { source_updated_at: sourceUpdatedAt } : {}),
         ...(config.min_interval_minutes ? { refresh_minutes: config.min_interval_minutes } : {}),

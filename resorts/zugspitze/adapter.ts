@@ -27,7 +27,7 @@ const feed = intermapsAdapter({
 function riffelriss(html: string | undefined): SourceItem[] {
   return facilities(html ?? '', 'zugspitze-slopes').flatMap(({ name, status }): SourceItem[] => {
     const m = RIFFELRISS.exec(name);
-    return m ? [{ kind: 'run', source_name: `${m[2]} ${m[1]}`, source_id: m[2], status, raw_status: status }] : [];
+    return m ? [{ kind: 'run', source_name: `${m[2]} ${m[1]}`, source_id: m[2], status, raw_status: status, source_key: 'hours' }] : [];
   });
 }
 
