@@ -1,0 +1,15 @@
+# Checked against the resort's piste map, which has the names.
+match:
+  "lift:Midt-expressen": [way/1148008522]
+  "run:Familieløypa": [way/1365004303]
+  "run:Sørløypa": [way/22995450, way/22925470] # the second is its unnamed lower end
+  "run:Freidigbakken": [way/23101767]
+  "run:Midtløypa": [way/1365004302]
+  "run:Nordløypa": [way/22925475, way/22925473]
+  "run:Vassaparken": [way/22925471]
+  "run:Leklia": [way/23101739] # Lekelia in OpenStreetMap
+  "run:Vasseland": [way/1365004307]
+  "run:Toppløypa": [way/22995446, way/22995447]
+  "run:Fjellsvingen": [way/22995445, way/23119557]
+  "run:Vasses skicross": [way/1365004306]
+  "run:Fjellhenget": [way/22995448]
