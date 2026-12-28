@@ -21,6 +21,7 @@ describe('MtnPowder adapter', () => {
     ['weather_hold', 'closed', 'on hold because of the weather'],
     ['wind_closure', 'closed', 'closed because of wind'],
     ['delayed', 'closed', 'opening delayed'],
+    ['pending_mitigation', 'closed', 'closed until avalanche control is done'],
     ['closed_race_in_progress', 'closed', 'closed for a race or event'],
     ['open_ski_school_only', 'closed', 'open for ski school only'],
     ['open_ski_ride_school_only', 'closed', 'open for ski school only'],
@@ -55,9 +56,9 @@ describe('MtnPowder adapter', () => {
   });
 
   it('leaves out uphill, cross-country and snowshoe routes', () => {
-    const trails = [{ Name: 'Run' }, { Name: 'Skin track', Touring: 'Yes' }, { Name: 'Loop', Nordic: 'Yes' }, { Name: 'Walk', Difficulty: 'Snowshoe' }, { Name: 'Climb', Difficulty: 'Uphill Access' }];
+    const trails = [{ Name: 'Run' }, { Name: 'Run you may walk up', Difficulty: 'Easy', Touring: 'Yes' }, { Name: 'Loop', Nordic: 'Yes' }, { Name: 'Walk', Difficulty: 'Snowshoe' }, { Name: 'Climb', Difficulty: 'Uphill Access' }];
     const runs = adapter.parse(feed('10:00', [{ Name: 'Lift' }], trails), config).filter((i) => i.kind === 'run');
-    expect(runs.map((r) => r.source_name)).toEqual(['Run']);
+    expect(runs.map((r) => r.source_name)).toEqual(['Run', 'Run you may walk up']);
   });
 
   it('is as old as the feed says, and refuses a feed without a date or without lifts', () => {
