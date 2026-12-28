@@ -1,0 +1,32 @@
+# Matched by name and position on the piste map on togakusi.com (OpenSkiData 2026-12-24).
+match:
+  "lift:第2ペアリフト": [way/455535264] # No.2 Romance
+  "lift:第3クワッドリフト": [way/455535271] # No.3 Quad
+  "lift:第4高速ペアリフト": [way/455535269] # No.4 High Speed Pair
+  "lift:第5高速ペアリフト": [way/455535267] # No.5 High Speed Pair
+  "lift:第6クワッドリフト": [way/455535265] # No.6 Quad
+  "lift:中社第1ペアリフト": [way/455535274] # Chusha No.1 Pair
+  "lift:中社第2ペアリフト": [way/455535272] # Chusha No.2 Pair
+  "run:お仙水コース": [way/455562648, way/172591310] # Osenmizu
+  "run:メノウコース": [way/455562642] # Menou
+  "run:ドリームコース": [way/455562651, way/455562652] # Dream
+  "run:しゃくなげコース": [way/455562646] # Shakunage, without a name on the map
+  "run:とがっきーA": [way/455562644] # Togakki A
+  "run:とがっきーB": [way/455562645] # Togakki B
+  "run:とがっきーC": [way/455562650] # Togakki C
+  "run:岩戸コース": [way/455562640, way/455562641] # Iwato
+  "run:高妻コース": [way/455562638] # Takatsuma
+  "run:しらかばコース": [way/455562636] # Shirakaba
+  "run:パノラマコース": [way/1560647760] # Panorama
+  "run:アドベンチャーコース": [way/455562628] # Adventure
+  "run:チャレンジコース": [way/455562626] # Challenge
+  "run:チャンピオンコース": [way/455562631] # Champion
+  "run:シルバーコース": [way/455562633] # Silver
+  "run:スイートコース": [way/455535258, way/172591330, way/455535256] # Sweet
+  "run:パラダイスコース": [way/455562649] # Paradise
+  "run:フレッシュコース": [way/1560647758] # Fresh
+  "run:グランドコース": [way/1555349814] # Grand
+  "run:中社中央バーン": [way/1560647759] # Chusha Chuo
+ignore:
+  "run:越水中央バーン": "not on the map" # Koshimizu Chuo
+  "run:林間コース": "not on the map" # Rinkan

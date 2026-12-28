@@ -1,0 +1,16 @@
+id: eboshi
+name: Miyagi Zao Eboshi
+country: JP
+timezone: Asia/Tokyo
+website: https://eboshi.co.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.494, 38.116, 140.535, 38.132]
+center: [140.514, 38.124]
+zoom: 14
+ski_areas:
+  - way/481830420
+status_sources:
+  - key: official
+    name: Miyagi Zao Eboshi lift and course status
+    url: https://eboshi.co.jp/winter/condition/
+matching_last_verified: 2026-12-29
