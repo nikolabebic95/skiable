@@ -1,0 +1,34 @@
+id: jacksonhole
+name: Jackson Hole
+country: US
+timezone: America/Denver
+website: https://www.jacksonhole.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-110.881, 43.576, -110.818, 43.615]
+center: [-110.849, 43.595]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1074335726 # Jackson Hole Mountain Resort
+# The JSON behind the official mountain report.
+status_sources:
+  - key: official
+    name: Jackson Hole mountain report (jacksonhole.com)
+    url: https://jacksonhole-prod.zaneray.com/api/trail-lift.json
+matching_last_verified: 2026-12-28
+
+# Operating hours, hand-maintained (the JSON has none; the report page lists them). Update each season.
+hours:
+  source:
+    name: Jackson Hole mountain report
+    url: https://www.jacksonhole.com/mountain-report
+  periods:
+    - { opens: "09:00", closes: "16:00" }
+    - { item: Aerial Tram, opens: "09:00", closes: "15:30" }
+    - { item: Moose Creek Quad, opens: "09:00", closes: "14:30" }
+    - { item: Sublette Quad, opens: "09:15", closes: "15:40" }
+    - { item: Thunder Quad, opens: "09:15", closes: "15:40" }
+    - { item: Marmot Double, opens: "09:15", closes: "16:00" }
+    - { item: Apres Vous Quad, opens: "09:00", closes: "16:00", note: "from 8:30 on Saturdays, Sundays and holidays" }
+    - { item: Teewinot Quad, opens: "09:00", closes: "16:00", note: "from 8:30 on Saturdays, Sundays and holidays" }
+    - { item: Sweetwater Gondola, opens: "09:00", closes: "16:00", note: "from 8:30 on Saturdays, Sundays and holidays" }

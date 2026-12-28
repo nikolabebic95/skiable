@@ -1,0 +1,15 @@
+{"data":[
+{"name":"Lifts","lifts":[
+{"id": "8439", "name": "Hood River Express", "openingStatus": "OPEN", "lastModified": "2026-12-28T08:31:00.000-08:00", "openingTimesReal": [{"beginTime": "08:30", "endTime": "16:00"}]},
+{"id": "8441", "name": "Mt. Hood Express", "openingStatus": "OPEN", "lastModified": "2026-12-28T08:57:00.000-08:00", "openingTimesReal": [{"beginTime": "09:00", "endTime": "21:00"}]},
+{"id": "8442", "name": "Shooting Star Express", "openingStatus": "OPEN", "lastModified": "2026-12-28T08:57:00.000-08:00", "openingTimesReal": [{"beginTime": "09:00", "endTime": "16:00"}]},
+{"id": "8434", "name": "Stadium Express", "openingStatus": "OPEN", "lastModified": "2026-12-28T08:57:00.000-08:00", "openingTimesReal": [{"beginTime": "09:00", "endTime": "16:00"}]},
+{"id": "8444", "name": "Vista Express", "openingStatus": "OPEN", "lastModified": "2026-12-28T09:05:00.000-08:00", "openingTimesReal": [{"beginTime": "09:00", "endTime": "15:30"}]},
+{"id": "8440", "name": "Buttercup", "openingStatus": "OPEN", "lastModified": "2026-12-28T08:57:00.000-08:00", "openingTimesReal": [{"beginTime": "09:00", "endTime": "21:00"}]},
+{"id": "8435", "name": "Easy Rider", "openingStatus": "OPEN", "lastModified": "2026-12-28T08:57:00.000-08:00", "openingTimesReal": [{"beginTime": "09:00", "endTime": "21:00"}]},
+{"id": "8432", "name": "Ballroom Carpet ", "openingStatus": "OPEN", "lastModified": "2026-12-28T08:57:00.000-08:00", "openingTimesReal": [{"beginTime": "09:00", "endTime": "21:00"}]},
+{"id": "8436", "name": "Daisy", "openingStatus": "FORECAST", "lastModified": "2026-12-27T21:17:00.000-08:00", "openingTimesReal": [{"beginTime": "09:00", "endTime": "21:00"}]},
+{"id": "8443", "name": "Heather", "openingStatus": "FORECAST", "lastModified": "2026-12-27T18:09:00.000-08:00", "openingTimesReal": [{"beginTime": "09:00", "endTime": "15:00"}]},
+{"id": "8438", "name": "Cascade Express", "openingStatus": "CLOSED", "lastModified": "2026-12-24T17:01:00.000-08:00", "openingTimesReal": [{"beginTime": "09:00", "endTime": "15:00"}]}
+]}
+]}

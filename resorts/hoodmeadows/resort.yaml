@@ -1,0 +1,18 @@
+id: hoodmeadows
+name: Mt. Hood Meadows
+country: US
+timezone: America/Los_Angeles
+website: https://www.skihood.com
+bbox: [-121.70, 45.30, -121.62, 45.37]
+center: [-121.665, 45.335]
+zoom: 13
+ski_areas:
+  - way/866496711 # Mt. Hood Meadows
+status_sources:
+  - key: lifts
+    name: Mt. Hood Meadows lift status (skihood.com)
+    url: https://www.skihood.com/api/weather/poi?include=Lifts
+  - key: runs
+    name: Mt. Hood Meadows trail report (skihood.com)
+    url: https://www.skihood.com/api/weather/trails
+matching_last_verified: 2026-12-28

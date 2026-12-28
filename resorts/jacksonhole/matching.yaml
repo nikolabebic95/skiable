@@ -1,0 +1,50 @@
+match:
+  "lift:Teton Quad": [way/386718947] # Teton Lift
+  "lift:Sweetwater Gondola": [way/1528570923, way/1125559595] # lower and upper section
+  "lift:Apres Vous Quad": [way/15778036] # Apres Vous High Speed Quad
+  "lift:Teewinot Quad": [way/129586249] # Teewinot High Speed Quad
+  "lift:Casper Quad": [way/129586250] # Casper Bowl High Speed Quad
+  "lift:Thunder Quad": [way/15779211] # Thunder Quad Chair
+  "run:U.P. Connection": [way/1297464824] # Union Pass Connection
+  # The map has a line per part, but not always with the part in its name; told apart by height and difficulty.
+  "run:Sundance (Upper)": [way/1289771244]
+  "run:Sundance (Middle)": [way/1471473059]
+  "run:Sundance (Lower)": [way/318672219]
+  "run:Teewinot (Upper)": [way/129586593]
+  "run:Teewinot (Lower)": [way/318672169]
+  "run:Werner (Upper)": [way/1466013386]
+  "run:Werner (Middle)": [way/318672189]
+  "run:Werner (Lower)": [way/318672171]
+  "run:Hanna (Upper)": [way/318672165]
+  "run:Hanna (Lower)": [way/1466013385]
+  "run:Ashley Ridge (Upper)": [way/129586592]
+  "run:Ashley Ridge (Lower)": [way/129586594]
+  "run:Antelope Flats (Upper)": [way/1293308175]
+  "run:Antelope Flats (Lower)": [way/318672235]
+ignore:
+  "run:Moran (Upper)": "the map has one line for both halves, and they can differ"
+  "run:Moran (Lower)": "the map has one line for both halves, and they can differ"
+  "run:Wide Open (Upper)": "the map has one line for both halves, and they can differ"
+  "run:Wide Open (Lower)": "the map has one line for both halves, and they can differ"
+  "run:Gros Ventre (Upper)": "the map has one line for both halves, and they can differ"
+  "run:Gros Ventre (Lower)": "the map has one line for both halves, and they can differ"
+  "run:Dick's Ditch (Upper)": "the map has one line for both halves, and they can differ"
+  "run:Dick's Ditch (Lower)": "the map has one line for both halves, and they can differ"
+  "run:Amphitheater Traverse (Upper)": "the map has one line for both halves, and they can differ"
+  "run:Amphitheater Traverse (Lower)": "the map has one line for both halves, and they can differ"
+  "run:South Pass Traverse (Sublette to Marmot)": "the map has one line for all its parts, and they can differ"
+  "run:South Pass Traverse (Marmot to Casper)": "the map has one line for all its parts, and they can differ"
+  "run:South Pass Traverse (Casper to Teton)": "the map has one line for all its parts, and they can differ"
+  "run:South Pass Traverse (Teton to Teewinot Gully)": "the map has one line for all its parts, and they can differ"
+  "run:South Pass Traverse (Teewinot Switchback)": "the map has one line for all its parts, and they can differ"
+  "run:Werner (Lower Face)": "not drawn separately"
+  "run:Headwall": "not in OpenStreetMap, which only has the traverse to it"
+  "run:Saratoga Bowl": "not in OpenStreetMap, which only has the traverse to it"
+  "run:Casper Bowl": "not in OpenStreetMap; the traverse to it is another run in the feed"
+  "run:The Crags": "not in OpenStreetMap; Crags Run is another run in the feed"
+  "run:St. John's Extension": "not in OpenStreetMap; St. John's is another run in the feed"
+  "run:Moran Face": "not in OpenStreetMap; Moran is another run in the feed"
+  "run:Timbered Island": "not in OpenStreetMap"
+  "run:Easiest Way": "not in OpenStreetMap"
+  "run:Ballfield": "not in OpenStreetMap"
+  "run:Yeti or Not": "not in OpenStreetMap"
