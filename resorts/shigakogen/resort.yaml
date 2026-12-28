@@ -27,10 +27,11 @@ ski_areas:
   - way/937404334 # Kumanoyu
   - way/937404335 # Yokoteyama
   - way/937404336 # Shibutoge
-# The tourism association's page has every lift and course. It says nothing about when a state was last changed.
+# What the tourism association's page (https://www.shigakogen.gr.jp/lift_information/) loads: every lift and course. It
+# says nothing about when a state was last changed.
 # The lift association's own page (https://shigakogen-ski.or.jp/lift/) showed the same lift states on 2026-12-26.
 status_sources:
   - key: official
     name: Shiga Kogen lifts and courses (shigakogen.gr.jp)
-    url: https://www.shigakogen.gr.jp/lift_information/
+    url: https://system.shigakogen.gr.jp/api/lift
 matching_last_verified: 2026-12-25

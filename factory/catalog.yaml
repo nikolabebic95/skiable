@@ -1519,7 +1519,7 @@ resorts:
     website: https://shigakogen.co.jp/
     platform: own-site
     tier: B
-    status_url: https://www.shigakogen.gr.jp/lift_information/
+    status_url: https://system.shigakogen.gr.jp/api/lift
     names_matched: {lifts: 19/67, runs: 51/87}
     checked: 2026-12-25
     scope: "One: many small areas, one pass, one lift page."

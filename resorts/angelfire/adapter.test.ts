@@ -23,4 +23,9 @@ describe('angelfire adapter', () => {
     expect(odd.find((i) => i.source_name === 'Rakes Rider')).toMatchObject({ status: 'unknown', raw_status: 'on hold' });
     expect(() => adapter.parse({ official: '<p>Maintenance</p>' }, config)).toThrow('angelfire: no runs');
   });
+
+      it('says so when the report is cleared overnight', () => {
+        const night = '<h2>Lift Status</h2><p class="lead">Pending update. Updates are made at 5 a.m. MST.</p>';
+        expect(() => adapter.parse({ official: night }, config)).toThrow('clears its report overnight');
+      });
 });
