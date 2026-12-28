@@ -1,0 +1,65 @@
+# Checked against each run's area and difficulty in the feed and its line on the map.
+# Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
+match:
+  "run:Anderson's Alley": [way/779439395] # Anderson Skiway there
+  "run:BC Expressway - Lower": [way/1524463724] # Beaver Creek Mountain Expressway
+  "run:BC Expressway - Upper": [way/1524463724]
+  "run:Borders": [way/445630452]
+  "run:Cabin Fever Lower": [way/1560726404]
+  "run:Cabin Fever Upper": [way/1560726404]
+  "run:Centennial - Hohum": [way/328691357]
+  "run:Centennial - Spruce Face": [way/328691356]
+  "run:Centennial - Willy's Face": [way/328691355] # goes down to the village
+  "run:Centennial - Finish Face": [way/328691355]
+  "run:Creekside": [way/1249388679]
+  "run:Dally - Upper": [way/17047438]
+  "run:Dally - Lower": [way/17047444]
+  "run:Gunder's Lower": [way/329248122]
+  "run:Gunder's Upper": [way/329248122]
+  "run:Intertwine - Upper": [way/1359187737, way/1327053383, way/1327053385] # to the top of the Elkhorn Lift
+  "run:Intertwine - Lower": [way/1560726416]
+  "run:Kestrel Lower": [way/779439404] # spelled Kestral there
+  "run:Kestrel Middle": [way/779439404]
+  "run:Kestrel Upper": [way/779439404]
+  "run:Larkspur - Lower": [way/329025161] # Larkspur Bowl there
+  "run:Larkspur - Upper": [way/329025161]
+  "run:Little Brave Lower": [way/329248119, way/1560726399]
+  "run:Little Brave Upper": [way/329248119, way/1560726399]
+  "run:Peregrine - Lower": [way/328764739, way/1560057119]
+  "run:Peregrine - Middle": [way/328764739, way/1560057119]
+  "run:Peregrine - Upper": [way/328764739, way/1560057119]
+  "run:Pines/Chateau": [way/445635800]
+  "run:President Ford's - Upper": [way/329028371]
+  "run:President Ford's - Lower": [way/445635798]
+  "run:Primrose-Larkspur to Straw": [way/1560068780, way/1560068778]
+  "run:Primrose- Straw. Park to BG": [way/1560068779, way/17041964]
+  "run:Primrose- BG to AH": [way/1560068783] # Bachelor Gulch to Arrowhead
+  "run:Rhubarb": [way/445633894] # spelled Rihubarb there
+  "run:Ridgepoint": [way/445633893]
+  "run:Sheephorn": [way/328694307] # the black lower part; Sheephorn - Upper is listed too
+  "run:Stacker - Upper": [way/329028372]
+  "run:Stacker - Lower": [way/1560622688]
+  "run:Stirrup": [way/1359184194, way/329303027] # Upper and Lower Stirrup on the map
+  "run:Wampum": [way/1583554328, way/1583554329, way/1125555504]
+  "run:Wapiti": [way/329248117, way/329248118] # Wapiti-Upper and Wapiti-Lower on the map
+  "lift:Centennial Express: Chair 6": [way/37378014]
+  "lift:Lower BC Mtn Express": [way/101010734]
+  "lift:Upper BC Mtn Express": [way/101010732]
+
+ignore:
+  # Listed next to a run of nearly the same name, which has its own line
+  "run:Centennial - Flats": "not drawn separately; the other parts of Centennial are other runs in the feed"
+  "run:Golden Eagle Connector": "not in OpenStreetMap; the parts of Golden Eagle are other runs in the feed"
+  "run:Latigo Flats": "not drawn separately; Upper and Lower Latigo are other runs in the feed"
+  "run:Roughlock (Resort Skiways)": "OpenStreetMap's Roughlock is blue like the Bachelor Gulch one in the feed; this one is green"
+  "run:Stone Creek Chutes": "may be OpenStreetMap's Upper and Lower Stone Creek"
+  # Nothing on the map with that name
+  "run:Beginner Area Ch. #2": "not in OpenStreetMap"
+  "run:Big Bark/Little Bark": "not in OpenStreetMap"
+  "run:Camp Robber RD": "not in OpenStreetMap"
+  "run:Gallagher Glade": "not in OpenStreetMap"
+  "run:Lumber Yard": "not in OpenStreetMap"
+  "run:Park 101": "not in OpenStreetMap"
+  "run:Ripperoo's Retreat": "not in OpenStreetMap"
+  "run:Toyota Race Center": "not in OpenStreetMap"
+  "run:Zoom Room": "not in OpenStreetMap"

@@ -2,7 +2,7 @@
 // or lift-and-terrain-status.aspx on some). It embeds its data twice as `FR.TerrainStatusFeed = {...}`: once with numeric
 // codes and once with the words the page shows. This reads the one with words:
 //   { Date, Lifts: [{ Name, Status, Mountain, OpenTime, CloseTime }], GroomingAreas: [{ Name, Trails: [{ Name, IsOpen }] }] }
-// Lift statuses (the page's own list): Closed, Open, On-Hold, Scheduled, Unknown.
+// Lift statuses (the page's own list): Closed, Open, On-Hold, Scheduled, Unknown. The feed itself writes OnHold.
 // Date is when the page was built, always in Mountain Time; OpenTime and CloseTime are in the resort's own time.
 import type { HoursPeriod, ItemStatus, RawResponses, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 
@@ -33,11 +33,6 @@ export interface VailResortsOptions {
   liftNumber?: RegExp;
   /** Lifts, by name, that don't count towards the runs' hours, besides the carpets. */
   noRunHours?: RegExp;
-  /**
-   * Reads "OnHold", the feed's own spelling, as on hold instead of unknown, and drops hours that don't run forwards
-   * ("08:00-04:00"). Not the default, so that the resorts added before this was noticed keep their results.
-   */
-  strictFeed?: boolean;
 }
 
 const MARKER = /FR\.TerrainStatusFeed\s*=\s*(?=\{)/g;
@@ -71,8 +66,9 @@ function readFeed(raw: RawResponses, resortId: string): Feed {
   return feed;
 }
 
-function hoursOf(l: Lift): { opens: string; closes: string } | undefined {
-  return TIME.test(l.OpenTime ?? '') && TIME.test(l.CloseTime ?? '') ? { opens: l.OpenTime!, closes: l.CloseTime! } : undefined;
+/** The lift's hours, unless they're missing or run backwards, as in "08:00-04:00". */
+function hoursOf({ OpenTime: opens, CloseTime: closes }: Lift): { opens: string; closes: string } | undefined {
+  return opens && closes && TIME.test(opens) && TIME.test(closes) && opens < closes ? { opens, closes } : undefined;
 }
 
 function liftStatus(l: Lift, clock: string): { status: ItemStatus; basis?: string } {
@@ -82,6 +78,7 @@ function liftStatus(l: Lift, clock: string): { status: ItemStatus; basis?: strin
     case 'Closed':
       return { status: 'closed' };
     case 'On-Hold':
+    case 'OnHold':
       return { status: 'closed', basis: 'on hold' };
     case 'Scheduled': {
       // Due to open today. Past its opening time that's no longer evidence that it runs (a late or weather-held start).
@@ -95,23 +92,14 @@ function liftStatus(l: Lift, clock: string): { status: ItemStatus; basis?: strin
   }
 }
 
-function withoutBackwardHours(l: Lift): Lift {
-  const hours = hoursOf(l);
-  return hours && hours.opens >= hours.closes ? { ...l, OpenTime: null, CloseTime: null } : l;
-}
-
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 /** The adapter for a Vail Resorts site whose status page is the `official` source; most need no options. */
 export function vailResortsAdapter(options: VailResortsOptions = {}) {
-  const { areaLabel = (a) => a, liftSector = (m) => m, liftNumber, noRunHours, strictFeed } = options;
-  const read = (raw: RawResponses, resortId: string): Feed => {
-    const feed = readFeed(raw, resortId);
-    return strictFeed ? { ...feed, Lifts: feed.Lifts.map(withoutBackwardHours) } : feed;
-  };
+  const { areaLabel = (a) => a, liftSector = (m) => m, liftNumber, noRunHours } = options;
   return {
     parse(raw, config) {
-      const feed = read(raw, config.id);
+      const feed = readFeed(raw, config.id);
       const clock = new Intl.DateTimeFormat('en-GB', { timeZone: config.timezone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(feed.Date));
       const lifts = feed.Lifts.map((l): SourceItem => {
         const hours = hoursOf(l);
@@ -120,7 +108,7 @@ export function vailResortsAdapter(options: VailResortsOptions = {}) {
           kind: 'lift',
           ...(number ? { source_id: number } : {}),
           source_name: clean(l.Name),
-          ...(strictFeed && l.Status === 'OnHold' ? liftStatus({ ...l, Status: 'On-Hold' }, clock) : liftStatus(l, clock)),
+          ...liftStatus(l, clock),
           raw_status: l.Status,
           ...(l.Mountain ? { sector: liftSector(l.Mountain) } : {}),
           ...(hours ? { hours } : {}),
@@ -145,7 +133,7 @@ export function vailResortsAdapter(options: VailResortsOptions = {}) {
 
     /** For the runs: from the first lift's opening to the last one's closing, without the carpets, which serve no runs. */
     hours(raw, config): HoursPeriod[] {
-      const hours = read(raw, config.id)
+      const hours = readFeed(raw, config.id)
         .Lifts.filter((l) => l.Status !== 'Closed' && l.Type !== 'conveyor' && !noRunHours?.test(l.Name))
         .flatMap((l) => hoursOf(l) ?? []);
       if (!hours.length) return [];
