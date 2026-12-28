@@ -1,0 +1,31 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- wildkogel <text>).
+# Ids claimed by overrides are never handed out automatically, so a way shared by two pistes is listed under both.
+# Verified against OpenSkiData 2026-12-28.
+match:
+  # Pistes that share a number are told apart by difficulty, on the page and in OSM.
+  "run:2 schwer": [way/48356189, way/1023634269, way/1023634263]
+  "run:2 leicht": [way/474012916]
+  "run:2 mittel": [way/48356209, way/1446772804, way/1446772805, way/1446772806, way/48598430, way/1446772803, way/1446772802, way/1471773158, way/1023634264, way/1102899057, way/1102899058, way/1472464057]
+  "run:3 mittel": [way/48348682, way/1023645128, way/1471773158]
+  "run:3 leicht": [way/1471773155, way/48348681, way/1446735704, way/1023634267, way/1479807778]
+  "run:7 leicht": [way/1137849615, way/48646515]
+  "run:7 mittel": [way/94586134]
+  "run:14a leicht": [way/1472052963, way/299803494, way/206864231, way/206864229, way/809977769, way/146790084, way/1473393035, way/1446725550, way/1472058493, way/1023657460, way/48646423]
+  # The end of 14a that is shared with 15 has the ref "14 u 15".
+  "run:14a mittel": [way/1446725552, way/1446725553, way/1446725554, way/48215511, way/48215512, way/48646422, way/48646421]
+  "run:14b leicht": [way/299803496, way/1472058496, way/507963317, way/206873916, way/206873924, way/1348957612, way/1348957613]
+  "run:14b mittel": [way/1447546279, way/1348957611, way/49801627, way/1447546280, way/1348957610]
+  # OSM also has these three as areas without a number, under the same names.
+  "run:5a": [way/48214568, way/1471773154, way/1479807782, way/1102899059, way/1446772817, way/1104058286]
+  "run:5b": [way/1023623642, way/1122586092]
+  "run:19": [way/1023634270, way/1122586093]
+  # OSM has 17a as 17 (17b has its own ref).
+  "run:17a": [way/1023643066]
+  "run:32": [way/48356197]
+  # Lift numbers are Roman, which the matcher doesn't use as refs. OSM calls both V and X "Ganzeralm", XIX "Ganzer X-press"
+  # and XX "Dürrnbach".
+  "lift:V": [way/39207822]
+  "lift:X": [way/39250773]
+  "lift:XIX": [way/549394654]
+  "lift:XX": [way/1137060112]
