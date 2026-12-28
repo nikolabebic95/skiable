@@ -10,10 +10,10 @@ const items = parse(raw.official);
 const count = (kind: string, status?: string) => items.filter((i) => i.kind === kind && (!status || i.status === status)).length;
 const find = (kind: string, id: string, from = items) => from.find((i) => i.kind === kind && i.source_id === id);
 
-/** The feed with every lift's state replaced. */
+/** The feed with the state of every lift but each area's first replaced: a feed with only unknown states is refused. */
 const withLiftState = (status: number) => {
   const areas = JSON.parse(raw.official) as { lift: { status: number }[] }[];
-  for (const area of areas) for (const lift of area.lift) lift.status = status;
+  for (const area of areas) for (const lift of area.lift.slice(1)) lift.status = status;
   return parse(JSON.stringify(areas));
 };
 
