@@ -1,0 +1,4 @@
+# Checked against each lift's name in the source and the lines on the map (OpenSkiData as extracted 2026-12-28). The source has no run
+# states, and none for the Baby Dzorniva practice lift.
+match:
+  "lift:La Dzorniva": [way/31265813]

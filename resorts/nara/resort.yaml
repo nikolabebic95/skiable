@@ -1,0 +1,26 @@
+id: nara
+name: Nara
+country: CH
+timezone: Europe/Zurich
+website: https://nara.ch/
+bbox: [8.86, 46.451, 8.928, 46.481]
+center: [8.894, 46.466]
+zoom: 13
+ski_areas:
+  - relation/9145891
+status_sources:
+  - key: official
+    name: Nara
+    url: https://nara.ch/aperture-impianti/
+    crawl_delay_seconds: 10
+  - key: report
+    name: Switzerland Tourism – Snow report
+    url: https://snow.myswitzerland.com/schneebericht/nara-leontica-298/
+matching_last_verified: 2026-12-28
+hours:
+  source:
+    name: Nara – Opening hours
+    url: https://nara.ch/aperture-impianti/
+  periods: # daily until 11 January and 5-22 February, otherwise Friday to Monday
+    - { opens: "09:00", closes: "17:00", from: 2026-12-19, to: 2027-03-21 }
+    - { item: "Leontica - Cancori", opens: "08:30", closes: "17:00", from: 2026-12-19, to: 2027-03-21 }
