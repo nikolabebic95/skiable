@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cliResorts, loadResortConfig, PUBLIC_DIR, resortIds } from './lib/resorts.ts';
-import { datasetPath, ensureOpenSkiData, osmIds, readFeatures, type OsdFeature } from './lib/openskidata.ts';
+import { datasetPath, ensureOpenSkiData, osmIds, readFeatures, skiAreaIds, type OsdFeature } from './lib/openskidata.ts';
 import { expandBBox, intersectsBBox, stripCoords, type BBox } from './lib/geo.ts';
 import type { ProfilesFile, ResortConfig, RunProfile } from './lib/types.ts';
 import { writeSiteIndex } from './lib/site-index.ts';
@@ -16,7 +16,7 @@ export interface ExtractInfo {
   extracted_at: string;
   openskidata_build?: string;
   osm_data_timestamp?: string;
-  ski_areas: { osm: string; found: boolean; name?: string }[];
+  ski_areas: { id: string; found: boolean; name?: string }[];
   counts: { runs: number; lifts: number; runs_in_resort: number; lifts_in_resort: number };
   /** Primary OSM id -> "kind|name|ref", used to detect changes between refreshes. */
   index: Record<string, string>;
@@ -117,12 +117,12 @@ export async function extractMap(ids: string[], forceDownload = false): Promise<
   });
 
   const areaInfo = new Map<string, ExtractInfo['ski_areas']>();
-  for (const t of targets) areaInfo.set(t.cfg.id, t.cfg.ski_areas.map((osm) => ({ osm, found: false })));
+  for (const t of targets) areaInfo.set(t.cfg.id, t.cfg.ski_areas.map((id) => ({ id, found: false })));
   for await (const f of readFeatures(datasetPath('ski_areas'))) {
-    const ids = osmIds(f.properties);
+    const ids = skiAreaIds(f.properties);
     for (const t of targets) {
       for (const a of areaInfo.get(t.cfg.id)!) {
-        if (ids.includes(a.osm)) {
+        if (ids.includes(a.id)) {
           a.found = true;
           a.name = f.properties.name;
           t.areaHashes.add(f.properties.id);
@@ -141,7 +141,7 @@ export async function extractMap(ids: string[], forceDownload = false): Promise<
     const dir = join(PUBLIC_DIR, 'data', id);
     mkdirSync(dir, { recursive: true });
     const missing = areaInfo.get(id)!.filter((a) => !a.found);
-    if (missing.length) console.warn(`  ${id}: ski area(s) not found in OpenSkiData: ${missing.map((m) => m.osm).join(', ')}`);
+    if (missing.length) console.warn(`  ${id}: ski area(s) not found in OpenSkiData: ${missing.map((m) => m.id).join(', ')}`);
 
     let n = 0;
     const profiles: ProfilesFile = {};

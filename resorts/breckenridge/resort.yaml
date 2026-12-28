@@ -1,0 +1,18 @@
+id: breckenridge
+name: Breckenridge
+country: US
+timezone: America/Denver
+website: https://www.breckenridge.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-106.114, 39.446, -106.043, 39.504]
+center: [-106.079, 39.475]
+zoom: 12.5
+# OpenSkiData doesn't take over OpenStreetMap's ski area (way/531005985), so this is its Skimap.org id.
+ski_areas:
+  - skimap.org/510 # Breckenridge Ski Resort
+# The official status page. The lift and trail list is JSON inside the HTML (FR.TerrainStatusFeed).
+status_sources:
+  - key: official
+    name: Breckenridge terrain & lift status (breckenridge.com)
+    url: https://www.breckenridge.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+matching_last_verified: 2026-12-28
