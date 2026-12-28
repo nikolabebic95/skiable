@@ -849,10 +849,9 @@ resorts:
     website: https://arosalenzerheide.swiss/
     platform: own-site
     tier: C
-    status_url: https://arosalenzerheide.swiss/en/Lenzerheide/Winter/Skiing-and-Snowboarding-Lenzerheide/Winter-sports-report
-    names_matched: {lifts: 28/46, runs: 134/189}
-    checked: 2026-12-25
-    note: "Its website terms (clause 10) forbid any use of its data or information without written permission: https://arosalenzerheide.swiss/2-pdf/AGB/agb-arosa-lenzerheide-en.pdf"
+    status_url: https://arosalenzerheide.swiss/en/Lenzerheide/Up-to-date/Winter-sports-report
+    checked: 2026-12-28
+    note: Built with its own adapter from the winter sports report, one page for both sides. Terms (clause 10) restrict reuse; built by Nikola's decision of 2026-12-28.
 
   - id: sunpeaks
     name: Sun Peaks Resort
