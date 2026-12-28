@@ -1,0 +1,9 @@
+# Checked against each item's name, number and difficulty in the source, the lines on the map (OpenSkiData as extracted 2026-12-28) and
+# where the source's own map draws them.
+match:
+  "lift:G": [way/235899171]
+  "lift:H": [way/332753768]
+  "lift:I": [way/332753767]
+  # By name: the source has Stierenberg–Nydegg as 11 and Nydegg–Senggi as 14, the map mixes the two numbers.
+  "run:11": [way/388953042, way/388953040, way/388953039]
+  "run:14": [way/388953043, way/388953044]

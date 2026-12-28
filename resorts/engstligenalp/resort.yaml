@@ -1,0 +1,16 @@
+id: engstligenalp
+name: Engstligenalp
+country: CH
+timezone: Europe/Zurich
+website: https://engstligenalp.ch/
+bbox: [7.558, 46.422, 7.588, 46.463]
+center: [7.573, 46.442]
+zoom: 13
+ski_areas:
+  - relation/14360201
+status_sources:
+  - key: infosnow
+    name: Infosnow (Adelboden-Lenk)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=62&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28
