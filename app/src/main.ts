@@ -377,11 +377,11 @@ function renderStatusUI(): void {
         : f === 'no-source'
           ? 'No live status here'
           : f === 'kept'
-            ? `Status before closing, ${ago(s!.fetched_at)}`
+            ? `Before closing, ${ago(s!.fetched_at)}`
             : `Status updated ${ago(s!.fetched_at)}`;
   // Today's closing time of the resort in view, as a second line (the first then drops "Status" to fit a phone).
   const closing = s?.ok ? resortClosing(s, Date.now()) : undefined;
-  label.replaceChildren(el('span', {}, closing ? text.replace(/^Status (.)/, (_, c: string) => c.toUpperCase()) : text));
+  label.replaceChildren(el('span', {}, closing ? text.replace(/^Status updated/, 'Updated') : text));
   if (closing) {
     const line =
       closing.phase === 'before'
