@@ -1,0 +1,18 @@
+id: bigsky
+name: Big Sky
+country: US
+timezone: America/Denver
+website: https://www.bigskyresort.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-111.470, 45.240, -111.350, 45.326]
+center: [-111.411, 45.281]
+zoom: 11.8
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1254863688 # Big Sky Resort
+# The data behind the site's own report page; see resorts/_shared/boyne.ts.
+status_sources:
+  - key: boyne
+    name: Big Sky mountain report (bigskyresort.com)
+    url: https://www.bigskyresort.com/api/reportpal?resortName=bs&useReportPal=true
+matching_last_verified: 2026-12-28

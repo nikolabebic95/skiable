@@ -1,0 +1,13 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+match:
+  # Named a little differently on the map
+  "run:Ripsaw": [way/143798183] # Rip Saw
+  "run:Link": [way/143797785] # The Link
+  "lift:River's Edge Double": [way/455840260] # River's Edge
+  "lift:Tote Road Connector": [way/242368822] # Tote Road Quad
+
+ignore:
+  "run:Homeowner Trails": "not in OpenStreetMap"
+  "run:Sarsaparilla": "not in OpenStreetMap"
+  "lift:Children's Center Carpet": "not in OpenStreetMap"
+  "lift:Little Sass Carpet": "not in OpenStreetMap"

@@ -1,0 +1,18 @@
+id: loon
+name: Loon Mountain
+country: US
+timezone: America/New_York
+website: https://www.loonmtn.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-71.669, 44.028, -71.610, 44.062]
+center: [-71.640, 44.045]
+zoom: 12.7
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/334246239 # Loon Mountain Resort
+# The data behind the site's own report page; see resorts/_shared/boyne.ts.
+status_sources:
+  - key: boyne
+    name: Loon mountain report (loonmtn.com)
+    url: https://www.loonmtn.com/api/reportpal?resortName=lm&useReportPal=true
+matching_last_verified: 2026-12-28
