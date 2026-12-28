@@ -1,0 +1,27 @@
+# Checked against each item's area and lift in the report, and the heights of the lines on the map (OpenSkiData 2026-12-24).
+match:
+  "run:2/3 Shoulder": [way/656590879] # "Two Thirds Shoulder" on the map
+  "run:4/5 Shoulder": [way/656590884]
+  "run:Grizzly Gully": [way/23301798] # "Gully" on the map, same side of the mountain and difficulty
+  "run:Lake Lindsey Way": [way/261630227] # the former Ladies' Downhill: https://lakeloui.se/archive/resort/terrain/lake-lindsey-way/
+  "run:Saddleback": [way/23301456] # the easy run; the map calls both "Saddleback Bowl"
+  "run:Saddleback Bowl": [way/656597039]
+  "lift:Grizzly Gondola": [way/4412028]
+  "lift:Top of the World": [way/23259586]
+  "lift:Summit Chair": [way/843637677]
+  "lift:Magic Carpet": [way/258181309] # the map has no names for the carpets; Lower and Upper Sunny are the two back to back
+  "lift:Lower Sunny Carpet": [way/474516938]
+  "lift:Upper Sunny Carpet": [way/1326513050]
+ignore:
+  "run:Flight Chutes 3": "not in OpenStreetMap by name"
+  "run:Flight Chutes 4": "not in OpenStreetMap by name"
+  "run:Grizzly Bowl": "not in OpenStreetMap by name"
+  "run:Mirkwood": "not in OpenStreetMap by name"
+  "run:Eagle Trees": "not in OpenStreetMap by name"
+  "run:Lower Grouse": "not in OpenStreetMap by name"
+  "run:Kernahan's": "not in OpenStreetMap by name"
+  "run:Pikaboo": "not in OpenStreetMap by name"
+  "run:East Bowl Trees": "not in OpenStreetMap by name"
+  "run:Upper Alley": "not in OpenStreetMap by name"
+  "run:Hell's Kitchen": "not in OpenStreetMap by name"
+  "run:Lily Pads": "not in OpenStreetMap by name"

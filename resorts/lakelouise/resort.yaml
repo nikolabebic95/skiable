@@ -1,0 +1,25 @@
+id: lakelouise
+name: Lake Louise
+country: CA
+timezone: America/Edmonton
+website: https://www.skilouise.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-116.175, 51.428, -116.09, 51.483]
+center: [-116.132, 51.456]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1388611703 # Lake Louise Ski Area
+# The list that the status page (https://status.skilouise.com/status, shown on skilouise.com) fills itself from.
+status_sources:
+  - key: official
+    name: Lake Louise lift and run status (skilouise.com)
+    url: https://status.skilouise.com/api/ski-data
+# The list's own opening and closing times are still last season's (9 to 4).
+hours:
+  source:
+    name: Lake Louise hours of operation (skilouise.com)
+    url: https://www.skilouise.com/hours-of-operation/
+  periods:
+    - { from: 2026-11-01, to: 2027-05-31, opens: "09:30", closes: "16:30" }
+matching_last_verified: 2026-12-28

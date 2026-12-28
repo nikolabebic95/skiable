@@ -1,0 +1,8 @@
+# Checked against each item's area and lift in the report, and the heights of the lines on the map (OpenSkiData 2026-12-24).
+match:
+  "run:La Gondoleuse [Haut]": [way/200092791]
+  "run:La Gondoleuse [Bas]": [way/200092792]
+  "run:L'Amarok": [way/200086186] # "L'Amaroq" on the map
+ignore:
+  "run:La Passe à Alex": "not in OpenStreetMap by name; can't tell if it's La Passe à Pierrot"
+  "run:L'Envolée (Pente école)": "not in OpenStreetMap by name"

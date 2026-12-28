@@ -1,4 +1,4 @@
-// The lift and trail report of the Powdr resorts (Mt. Bachelor, Snowbird, Copper Mountain), whose sites share a build.
+// The lift and trail report of the Powdr resorts (Mt. Bachelor, Snowbird, Copper Mountain, SilverStar), whose sites share a build.
 // The official report page fills itself from https://api.<site>/api/v1/dor/lift-trail-report:
 //   { lift: [{ name, sector: { name }, type, hours, season, status, updated }],
 //     trail: [{ name, sector: { name }, type, season, status, updated }] }
@@ -31,10 +31,10 @@ const STATES: Record<string, { status: ItemStatus; basis?: string }> = {
 
 const RUN_TYPES = ['alpine_trail', 'terrain_park_trail'];
 
-/** "9:00 a.m. - 4:00 p.m.", "9 am - 3:45 pm" or "9a-2:30P". */
+/** "9:00 a.m. - 4:00 p.m.", "9 am - 3:45 pm", "9a-2:30P" or "9:00am - 4:00pm daily". */
 export function hoursOf(s = ''): { opens: string; closes: string } | undefined {
   const time = String.raw`(\d{1,2})(?::(\d{2}))?\s*([ap])(?:\.?m\b\.?)?`;
-  const m = new RegExp(String.raw`^\s*${time}\s*[-–]\s*${time}\s*$`, 'i').exec(s);
+  const m = new RegExp(String.raw`^\s*${time}\s*[-–]\s*${time}(?:\s*daily)?\s*$`, 'i').exec(s);
   if (!m) return undefined;
   const time24 = (h: string, min = '00', half: string) =>
     `${String((Number(h) % 12) + (half.toLowerCase() === 'p' ? 12 : 0)).padStart(2, '0')}:${min}`;

@@ -1,0 +1,222 @@
+<report updated="2026-12-28T11:22:44-06:00">
+<facilities>
+<areas>
+<area name="Front Side">
+<lifts>
+<lift id="201" name="Magic Carpet" status="Open" realtime="Closed"/>
+<lift id="202" name="Lower Sunny Carpet" status="Open" realtime="Closed"/>
+<lift id="203" name="Upper Sunny Carpet" status="Open" realtime="Closed"/>
+<lift id="204" name="Glacier Express" status="Open" realtime="Closed"/>
+<lift id="205" name="Grizzly Gondola" status="Open" realtime="Closed"/>
+<lift id="206" name="Top of the World" status="Open" realtime="Closed"/>
+<lift id="207" name="Summit Chair" status="Open" realtime="Closed"/>
+<lift id="213" name="Juniper Express" status="Open" realtime="Closed"/>
+<lift id="214" name="Pipestone Express Chair" status="Open" realtime="Closed"/>
+</lifts>
+<trails>
+<trail id="1" name="Men's Downhill" status="Open" realtime="Closed"/>
+<trail id="46" name="Flight Chutes 4" status="Closed" realtime="Closed"/>
+<trail id="34" name="Grizzly Bowl" status="Open" realtime="Closed"/>
+<trail id="35" name="Helen's" status="Open" realtime="Closed"/>
+<trail id="36" name="Home Run Chutes" status="Open" realtime="Closed"/>
+<trail id="37" name="Home Run" status="Open" realtime="Closed"/>
+<trail id="38" name="Mirkwood" status="Open" realtime="Closed"/>
+<trail id="39" name="Grizzly Gully" status="Open" realtime="Closed"/>
+<trail id="40" name="Flight Chutes Cat Track" status="Open" realtime="Closed"/>
+<trail id="41" name="Upshoots" status="Open" realtime="Closed"/>
+<trail id="42" name="Flight Chutes 1" status="Open" realtime="Closed"/>
+<trail id="43" name="Flight Chutes 2" status="Open" realtime="Closed"/>
+<trail id="2" name="Upper Juniper" status="Open" realtime="Closed"/>
+<trail id="45" name="Flight Chutes 3" status="Closed" realtime="Closed"/>
+<trail id="48" name="Eagle Flight" status="Open" realtime="Closed"/>
+<trail id="32" name="Skyline" status="Open" realtime="Closed"/>
+<trail id="49" name="Eagle's Beak" status="Open" realtime="Closed"/>
+<trail id="50" name="Lower Flight" status="Open" realtime="Closed"/>
+<trail id="51" name="Eagle Trees" status="Open" realtime="Closed"/>
+<trail id="52" name="Race Pitch" status="Open" realtime="Closed"/>
+<trail id="53" name="Eagle Poma" status="Open" realtime="Closed"/>
+<trail id="54" name="Upper Grouse" status="Open" realtime="Closed"/>
+<trail id="55" name="Eagle Meadows" status="Open" realtime="Closed"/>
+<trail id="56" name="Deer Run" status="Open" realtime="Closed"/>
+<trail id="57" name="Wapta" status="Open" realtime="Closed"/>
+<trail id="58" name="Upper Meadowlark" status="Open" realtime="Closed"/>
+<trail id="59" name="Meadowlark" status="Open" realtime="Closed"/>
+<trail id="60" name="Lower Grouse" status="Open" realtime="Closed"/>
+<trail id="65" name="Pika" status="Open" realtime="Closed"/>
+<trail id="33" name="Kernahan's" status="Open" realtime="Closed"/>
+<trail id="44" name="Steep &amp; Flat" status="Open" realtime="Closed"/>
+<trail id="31" name="Whitehorn Cat Track" status="Open" realtime="Closed"/>
+<trail id="175" name="Bearberry" status="Closed" realtime="Closed"/>
+<trail id="3" name="Juniper" status="Open" realtime="Closed"/>
+<trail id="30" name="Jerry's Jungle" status="Open" realtime="Closed"/>
+<trail id="6" name="Bald Eagle" status="Open" realtime="Closed"/>
+<trail id="7" name="Lake Lindsey Way" status="Open" realtime="Closed"/>
+<trail id="8" name="Cameron's Way" status="Open" realtime="Closed"/>
+<trail id="9" name="Wiwaxy" status="Open" realtime="Closed"/>
+<trail id="10" name="Pinecone Way" status="Open" realtime="Closed"/>
+<trail id="12" name="Lowest Meadowlark" status="Open" realtime="Closed"/>
+<trail id="13" name="Easy Street" status="Open" realtime="Closed"/>
+<trail id="14" name="Sunny Side" status="Open" realtime="Closed"/>
+<trail id="173" name="Blueberry" status="Open" realtime="Closed"/>
+<trail id="174" name="Buffaloberry" status="Open" realtime="Closed"/>
+<trail id="4" name="Juniper Jungle" status="Open" realtime="Closed"/>
+<trail id="176" name="Bunchberry" status="Closed" realtime="Closed"/>
+<trail id="24" name="Sunset Gully" status="Open" realtime="Closed"/>
+<trail id="29" name="Wrong Turn" status="Open" realtime="Closed"/>
+<trail id="28" name="Upper Wiwaxy" status="Open" realtime="Closed"/>
+<trail id="27" name="Tight Turn" status="Open" realtime="Closed"/>
+<trail id="17" name="Middle Limits" status="Closed" realtime="Closed"/>
+<trail id="25" name="Charlie's Choice" status="Open" realtime="Closed"/>
+<trail id="26" name="Tickety Chutes" status="Open" realtime="Closed"/>
+<trail id="23" name="Sunset Terrace" status="Open" realtime="Closed"/>
+<trail id="22" name="Headwall" status="Open" realtime="Closed"/>
+<trail id="21" name="Sunset" status="Open" realtime="Closed"/>
+<trail id="20" name="Headwall Bowl" status="Open" realtime="Closed"/>
+<trail id="19" name="Outer Limits" status="Open" realtime="Closed"/>
+<trail id="18" name="Sunset Pocket" status="Open" realtime="Closed"/>
+</trails>
+<parks>
+<park id="5" name="Terrain Park" status="Closed"/>
+<park id="211" name="Sunny Tube Park" status="Closed"/>
+</parks>
+</area>
+<area name="Back Bowls">
+<lifts>
+<lift id="208" name="Paradise" status="Open" realtime="Closed"/>
+<lift id="210" name="Ptarmigan" status="Open" realtime="Closed"/>
+</lifts>
+<trails>
+<trail id="62" name="Ptarmigan Chute 1" status="Closed" realtime="Closed"/>
+<trail id="63" name="Ptarmigan Chute 2" status="Closed" realtime="Closed"/>
+<trail id="64" name="Ptarmigan Chute 3" status="Closed" realtime="Closed"/>
+<trail id="66" name="Exhibition" status="Open" realtime="Closed"/>
+<trail id="67" name="Ptarmigan Cat Track" status="Open" realtime="Closed"/>
+<trail id="68" name="Exhibition Trees" status="Open" realtime="Closed"/>
+<trail id="69" name="Ptarmigan Glades" status="Open" realtime="Closed"/>
+<trail id="75" name="Old Ptarmigan" status="Open" realtime="Closed"/>
+<trail id="76" name="Ptarmigan" status="Open" realtime="Closed"/>
+<trail id="77" name="Raven" status="Open" realtime="Closed"/>
+<trail id="78" name="Pika Trees" status="Open" realtime="Closed"/>
+<trail id="79" name="Alley" status="Open" realtime="Closed"/>
+<trail id="80" name="Pikaboo" status="Open" realtime="Closed"/>
+<trail id="83" name="Corridor" status="Open" realtime="Closed"/>
+<trail id="84" name="East Bowl" status="Open" realtime="Closed"/>
+<trail id="85" name="Crow Bowl" status="Open" realtime="Closed"/>
+<trail id="86" name="East Bowl Trees" status="Open" realtime="Closed"/>
+<trail id="87" name="2/3 Shoulder" status="Open" realtime="Closed"/>
+<trail id="88" name="Upper Alley" status="Open" realtime="Closed"/>
+<trail id="89" name="Cowboy" status="Closed" realtime="Closed"/>
+<trail id="90" name="E.R. 3" status="Closed" realtime="Closed"/>
+<trail id="91" name="Swede's" status="Closed" realtime="Closed"/>
+<trail id="92" name="The Heart" status="Closed" realtime="Closed"/>
+<trail id="93" name="Powder Pockets" status="Open" realtime="Closed"/>
+<trail id="94" name="Fenceline Gully" status="Open" realtime="Closed"/>
+<trail id="95" name="Paradise Bowl" status="Open" realtime="Closed"/>
+<trail id="96" name="4/5 Shoulder" status="Open" realtime="Closed"/>
+<trail id="97" name="Hell's Kitchen" status="Open" realtime="Closed"/>
+<trail id="98" name="Paradise Cornice" status="Open" realtime="Closed"/>
+<trail id="100" name="Lower 5" status="Open" realtime="Closed"/>
+<trail id="82" name="Lily Pads" status="Closed" realtime="Closed"/>
+<trail id="101" name="E.R. 6" status="Closed" realtime="Closed"/>
+<trail id="102" name="Big 7" status="Closed" realtime="Closed"/>
+<trail id="103" name="Drop Out" status="Closed" realtime="Closed"/>
+<trail id="104" name="Vertical Cornice" status="Closed" realtime="Closed"/>
+<trail id="105" name="Couloir" status="Closed" realtime="Closed"/>
+<trail id="106" name="Peyto's Pitch" status="Closed" realtime="Closed"/>
+<trail id="107" name="The Beast" status="Closed" realtime="Closed"/>
+<trail id="108" name="Jackpot" status="Closed" realtime="Closed"/>
+<trail id="109" name="Saddleback" status="Open" realtime="Closed"/>
+<trail id="110" name="Read's Way" status="Open" realtime="Closed"/>
+<trail id="111" name="Saddleback Bowl" status="Open" realtime="Closed"/>
+<trail id="112" name="Hour Glass" status="Open" realtime="Closed"/>
+<trail id="113" name="Wounded Knee" status="Closed" realtime="Closed"/>
+<trail id="114" name="Kiddie's Corner" status="Closed" realtime="Closed"/>
+<trail id="115" name="Split Rock" status="Open" realtime="Closed"/>
+<trail id="116" name="Warden's Run" status="Open" realtime="Closed"/>
+<trail id="117" name="Fourth Gate" status="Closed" realtime="Closed"/>
+<trail id="118" name="Third Gate" status="Closed" realtime="Closed"/>
+<trail id="119" name="Second Gate" status="Closed" realtime="Closed"/>
+<trail id="120" name="Whitehorn 1" status="Closed" realtime="Closed"/>
+<trail id="121" name="Ridge Run" status="Closed" realtime="Closed"/>
+<trail id="123" name="Rodney's Ridge" status="Open" realtime="Closed"/>
+<trail id="124" name="A Gully" status="Closed" realtime="Closed"/>
+<trail id="125" name="B Gully" status="Closed" realtime="Closed"/>
+<trail id="126" name="C Gully" status="Closed" realtime="Closed"/>
+<trail id="127" name="D Gully" status="Closed" realtime="Closed"/>
+<trail id="128" name="E Gully" status="Closed" realtime="Closed"/>
+<trail id="129" name="F Gully" status="Closed" realtime="Closed"/>
+<trail id="130" name="G Gully" status="Closed" realtime="Closed"/>
+<trail id="131" name="H Gully" status="Closed" realtime="Closed"/>
+<trail id="132" name="I Gully" status="Closed" realtime="Closed"/>
+<trail id="133" name="Boomerang" status="Closed" realtime="Closed"/>
+<trail id="134" name="Little Pipestone" status="Closed" realtime="Closed"/>
+<trail id="135" name="Upper Boomerang" status="Closed" realtime="Closed"/>
+<trail id="136" name="Shoulder Roll" status="Closed" realtime="Closed"/>
+<trail id="137" name="Brown Cow" status="Closed" realtime="Closed"/>
+<trail id="138" name="Brown Cow 1st" status="Closed" realtime="Closed"/>
+<trail id="139" name="Brown Cow Main" status="Closed" realtime="Closed"/>
+<trail id="70" name="North Cornice" status="Closed" realtime="Closed"/>
+<trail id="71" name="Wild Gully" status="Closed" realtime="Closed"/>
+<trail id="72" name="Ghostly Gully" status="Closed" realtime="Closed"/>
+<trail id="73" name="Lake Pitch" status="Closed" realtime="Closed"/>
+<trail id="140" name="UNC" status="Closed" realtime="Closed"/>
+<trail id="141" name="Boundary Bowl" status="Closed" realtime="Closed"/>
+</trails>
+</area>
+<area name="Larch">
+<lifts>
+<lift id="209" name="Larch Express" status="Open" realtime="Closed"/>
+</lifts>
+<trails>
+<trail id="142" name="Rock Garden" status="Closed" realtime="Closed"/>
+<trail id="143" name="Marmot" status="Open" realtime="Closed"/>
+<trail id="144" name="Wolverine" status="Open" realtime="Closed"/>
+<trail id="145" name="30 Goats" status="Open" realtime="Closed"/>
+<trail id="146" name="Larch Poma" status="Open" realtime="Closed"/>
+<trail id="147" name="Lynx" status="Open" realtime="Closed"/>
+<trail id="148" name="Larch" status="Open" realtime="Closed"/>
+<trail id="149" name="Lipalian Chutes" status="Open" realtime="Closed"/>
+<trail id="150" name="Lookout" status="Open" realtime="Closed"/>
+<trail id="151" name="Tower 12" status="Closed" realtime="Closed"/>
+<trail id="152" name="Lookout Chutes" status="Closed" realtime="Closed"/>
+<trail id="153" name="Bobcat" status="Open" realtime="Closed"/>
+<trail id="154" name="Prunepickers" status="Closed" realtime="Closed"/>
+<trail id="155" name="Ski Out" status="Closed" realtime="Closed"/>
+</trails>
+</area>
+<area name="Richardson's Ridge">
+<lifts>
+<lift id="218" name="Richardson's Ridge Express" status="Open" realtime="Closed"/>
+</lifts>
+<trails>
+<trail id="177" name="Merlin" status="Open" realtime="Closed"/>
+<trail id="178" name="Skoki" status="Open" realtime="Closed"/>
+<trail id="179" name="Fossil" status="Open" realtime="Closed"/>
+<trail id="180" name="Vermillion" status="Open" realtime="Closed"/>
+<trail id="181" name="Redoubt" status="Open" realtime="Closed"/>
+</trails>
+</area>
+<area name="West Bowl">
+<trails>
+<trail id="156" name="Pipestone Ridge" status="Closed" realtime="Closed"/>
+<trail id="157" name="West Bowl" status="Closed" realtime="Closed"/>
+<trail id="158" name="Temple" status="Closed" realtime="Closed"/>
+<trail id="159" name="Ten Peaks" status="Closed" realtime="Closed"/>
+<trail id="160" name="Instructors Bowl" status="Closed" realtime="Closed"/>
+<trail id="161" name="Outback" status="Closed" realtime="Closed"/>
+<trail id="162" name="White Rabbit" status="Closed" realtime="Closed"/>
+<trail id="163" name="Instructors Gully" status="Closed" realtime="Closed"/>
+<trail id="164" name="Enchanted Forest" status="Closed" realtime="Closed"/>
+<trail id="165" name="West Bowl Gully" status="Closed" realtime="Closed"/>
+<trail id="166" name="Doughnut Plains" status="Closed" realtime="Closed"/>
+<trail id="167" name="Maintenance Gully" status="Closed" realtime="Closed"/>
+<trail id="168" name="Maverick" status="Closed" realtime="Closed"/>
+<trail id="169" name="Free Spirit" status="Closed" realtime="Closed"/>
+<trail id="170" name="Oly Slides West" status="Closed" realtime="Closed"/>
+<trail id="171" name="Oly Slides East" status="Closed" realtime="Closed"/>
+<trail id="172" name="Egress" status="Closed" realtime="Closed"/>
+</trails>
+</area>
+</areas>
+</facilities>
+</report>

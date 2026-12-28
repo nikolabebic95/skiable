@@ -1,0 +1,18 @@
+# Checked against each item's area and lift in the report, and the heights of the lines on the map (OpenSkiData 2026-12-24).
+match:
+  "run:Ardis Way": [way/770744315]
+  "run:Cracker Jack": [way/904316733] # shares a short stretch with Ardis Way
+  "run:Ez Rider": [way/569763089] # "EZ Ryder" on the map
+  "run:Roots Meadows": [way/904316732] # "Roots" on the map
+  "lift:Grey Chair (quad)": [way/277944989]
+ignore:
+  "run:Get Up Stand Up (Upper)": "the map has one line for both parts, and they can differ"
+  "run:Get Up Stand Up (Lower)": "the map has one line for both parts, and they can differ"
+  "run:Huckleberry Flats": "not in OpenStreetMap by name; it may be the new name of Indian Flats (way/569763139), but no source says so"
+  "run:Magic Carpet Slope": "not in OpenStreetMap by name"
+  "run:T-Bar Slope": "not in OpenStreetMap by name"
+  "run:Pale Face": "not in OpenStreetMap by name"
+  "run:Chipotle's": "not in OpenStreetMap by name"
+  "run:Terrain Park": "not in OpenStreetMap by name"
+  "lift:Magic Carpet": "not in OpenStreetMap by name"
+  "lift:Kirkup Cat": "a snowcat, not a lift on the map"
