@@ -194,7 +194,7 @@ export function resortClosing(status: ResortStatus | undefined, now: number): { 
   return { opens, closes, minutesLeft: toMin(closes) - minutes, phase: hoursPhase({ opens, closes }, minutes) };
 }
 
-export type Freshness = 'fresh' | 'stale' | 'expired' | 'unavailable' | 'none';
+export type Freshness = 'fresh' | 'stale' | 'expired' | 'unavailable' | 'no-source' | 'none';
 
 /**
  * Joins annotated collections from several resorts into one. Neighbouring resorts' extracts overlap, so the same
@@ -235,6 +235,7 @@ export function resortsInView<T extends { bbox: [number, number, number, number]
 export function freshness(status: ResortStatus | undefined, now = Date.now()): Freshness {
   if (!status) return 'none';
   if (!status.ok) return 'unavailable';
+  if (status.no_source) return 'no-source';
   const age = now - Date.parse(status.fetched_at);
   if (age >= EXPIRED_AFTER_MS) return 'expired';
   return age >= STALE_AFTER_MS + (status.refresh_minutes ?? 0) * 60_000 ? 'stale' : 'fresh';

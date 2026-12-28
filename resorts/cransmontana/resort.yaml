@@ -1,0 +1,16 @@
+id: cransmontana
+name: Crans-Montana
+country: CH
+timezone: Europe/Zurich
+website: https://www.mycma.ch/etat-des-installations/
+bbox: [7.45, 46.29, 7.555, 46.38]
+center: [7.5, 46.335]
+zoom: 11.5
+ski_areas:
+  - relation/3162703
+status_sources:
+  - key: infosnow
+    name: Infosnow (Crans-Montana)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=141&tab=map-wi2
+    stop_at: <svg
+matching_last_verified: 2026-12-28

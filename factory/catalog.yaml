@@ -2166,12 +2166,12 @@ resorts:
     lifts: 35
     osm: [relation/3412584, relation/3412583]
     website: https://www.jungfrau.ch/de-ch/jungfrau-ski-region/grindelwald-wengen/
-    platform: unknown
+    platform: own site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    status_url: https://www.jungfrau.ch/api/live-data/resort?locale=de
+    checked: 2026-12-28
     scope: Grindelwald-Wengen and First. Mürren-Schilthorn (39 km) has its own operator and stays out.
-    note: No per-lift or per-run states in the pages fetched from its site.
+    note: Built from the JSON behind its slope report, which also has Mürren-Schilthorn.
 
   - id: granddomaine
     name: Le Grand Domaine (Valmorel, Saint-François-Longchamp)
@@ -2246,12 +2246,12 @@ resorts:
     lifts: 38
     osm: [way/601136048, way/601136179, way/1210030245]
     website: https://andermatt-sedrun-disentis.ch
-    platform: unknown
+    platform: own site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    status_url: https://live.andermatt-sedrun-disentis.ch
+    checked: 2026-12-28
     scope: "One: Andermatt, Sedrun and Disentis are linked and share a pass."
-    note: No per-lift or per-run states in the pages fetched from its site.
+    note: Built from the live dashboard, ten small pages; they carry no update time.
 
   - id: alp2500
     name: Alp 2500 (La Molina, Masella)
@@ -2299,11 +2299,11 @@ resorts:
     lifts: 19
     osm: [relation/9050227]
     website: https://www.obersaxen-mundaun.ch
-    platform: unknown
+    platform: infosnow
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=53&tab=map-wi
+    checked: 2026-12-28
+    note: Built with the shared Infosnow adapter (map 53).
 
   - id: rosakhutor
     name: Rosa Khutor
@@ -2391,11 +2391,11 @@ resorts:
     lifts: 24
     osm: [relation/3162703]
     website: https://www.crans-montana.ch/
-    platform: unknown
+    platform: infosnow
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: robots.txt disallows the site.
+    status_url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=141&tab=map-wi2
+    checked: 2026-12-28
+    note: Built with the shared Infosnow adapter (map 141).
 
   - id: elcolorado
     name: El Colorado - Farellones
@@ -2523,11 +2523,11 @@ resorts:
     lifts: 30
     osm: [way/660210948]
     website: https://www.villars-diablerets.ch/
-    platform: unknown
+    platform: infosnow
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=60&tab=map-wi
+    checked: 2026-12-28
+    note: Built with the shared Infosnow adapter (map 60), without Glacier 3000, which is on the same map. The Meilleret runs are unnamed in OSM and have no status.
 
   - id: niseko
     name: Niseko United
@@ -2799,11 +2799,11 @@ resorts:
     lifts: 16
     osm: [relation/3578623]
     website: https://www.meiringen-hasliberg.ch/
-    platform: unknown
+    platform: siscontrol
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://api.siscontrol.ch/api/webreport/meiringen
+    checked: 2026-12-28
+    note: "Blocked: siscontrol answers 401 without a key. The resort page only embeds it."
 
   - id: leysin
     name: Leysin - Les Mosses
@@ -2812,12 +2812,12 @@ resorts:
     lifts: 25
     osm: [way/1138615003, way/1138617897]
     website: https://leysin.ch/
-    platform: unknown
+    platform: mowi
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    status_url: https://info.mowi.space/realTimeInfo/672a285d17192ce41f860a4c/en
+    checked: 2026-12-28
     scope: "One: Leysin and Les Mosses share a pass, and neither reaches 50 km alone."
-    note: No per-lift or per-run states in the pages fetched from its site.
+    note: Built with the new shared Mowi adapter. The feed has no update time.
 
   - id: ax3domaines
     name: Ax 3 Domaines

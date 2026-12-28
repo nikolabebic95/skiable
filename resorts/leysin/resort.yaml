@@ -1,0 +1,17 @@
+id: leysin
+name: Leysin–Les Mosses
+country: CH
+timezone: Europe/Zurich
+website: https://www.alpesvaudoises.ch
+bbox: [6.98, 46.33, 7.14, 46.44]
+center: [7.06, 46.383]
+zoom: 12
+ski_areas:
+  - way/1138615003 # Leysin
+  - way/1138617897 # Les Mosses and La Lécherette, on the same pass
+status_sources:
+  # The live part of the Mowi map on https://www.alpesvaudoises.ch/fr/Z55/tlml-info-live. It doesn't say when it was updated.
+  - key: mowi
+    name: Mowi (Leysin – Les Mosses – La Lécherette)
+    url: https://info.mowi.space/realTimeInfo/672a285d17192ce41f860a4c/en
+matching_last_verified: 2026-12-28

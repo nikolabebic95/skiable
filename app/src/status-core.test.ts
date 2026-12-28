@@ -107,6 +107,7 @@ describe('freshness', () => {
     expect(freshness(statusOf([], minutesAgo(10)), NOW)).toBe('fresh');
     expect(freshness(statusOf([], minutesAgo(45)), NOW)).toBe('stale');
     expect(freshness(statusOf([], minutesAgo(12 * 60)), NOW)).toBe('expired');
+    expect(freshness({ ...statusOf([], minutesAgo(12 * 60)), no_source: true }, NOW)).toBe('no-source');
   });
 
   it('allows a throttled resort its refresh interval before calling it stale', () => {

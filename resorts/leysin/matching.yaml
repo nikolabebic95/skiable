@@ -1,0 +1,44 @@
+# Most Leysin runs have no name in OpenStreetMap, so runs were matched by lying on Mowi's line for the item (2026-12-28).
+# The long keys are Mowi's ids, used where several items share a name.
+match:
+  "lift:Fer - Brion - Tête d’Aï": [way/30324175, way/48740091]
+  "lift:Jardin des neiges": [way/437273698] # unnamed in OSM, starts at the same point
+  "lift:Baby Lécherette": [way/327180047]
+  # Without way/30281860, way/404548825 and way/404548827, from the middle station of the Leysin - Tête d'Aï chair to the village: Mowi has one state for
+  # the whole run, and the operator's notice of 2026-12-28 said that part was closed while Mowi said open.
+  "run:Bleue Leysin": [way/30324177, way/63407951, way/63407947, way/783115037, way/48740069, way/48740079, way/30286617, way/47092196, way/1468514596, way/1516891431, way/48740064, way/63407958, way/783115036, way/124785295, way/47092472, way/63407965, way/63407962, way/48740074, way/912969675]
+  "run:Noire Leysin": [way/98297871]
+  "run:Rouge Leysin": [way/48740082, way/98297878]
+  "run:Noire": [way/48740086]
+  "run:Rouge": [way/98297905]
+  "run:Rte de Mayen": [way/63407960, way/912969677]
+  "run:Bleue Mayen": [way/1457073588, way/98297884, way/331897570, way/98297860]
+  "run:Poteaux": [way/48740095, way/71433102, way/48740066] # way/48740093 is shared with Brion
+  "run:Brion": [way/48740093, way/331897572, way/63407968, way/98328720]
+  "run:Choulet": [way/48740061, way/48740062]
+  "run:Choulet - Solepraz": [way/48740101]
+  "run:Solepraz Rouge": [way/48740102, way/912969678, way/912969679]
+  "run:Solepraz noire": [way/399935285]
+  "run:Les Parchets I": [way/524496148, way/1474637200, way/912969680, way/524496149] # one item for OSM's 21 and the black 20 beside it
+  "run:Les Parchets II": [way/524496150, way/1474637193]
+  "run:6752c637619784d06a146c5c": [way/1474637194] # Le Crettex, red, 23
+  "run:6752c637619784d06a146c5d": [way/30324174, way/1474637196, way/1474637197] # Le Crettex, blue, 24
+  "run:Crettex - Dorchaux": [way/1094282085, way/1474637191]
+  "run:Dorchaux I": [way/1474637205]
+  "run:Dorchaux II": [way/1474637204, way/48829116]
+  "run:Dorchaux III": [way/48829119, way/48829118]
+  "run:Dorchaux": [way/1474637201, way/1474637202, way/1094282084] # 29, OSM "Dorchaux-Cherne"
+  "run:6752c637619784d06a146c64": [way/48829115] # L'Arsat, red, 30
+  "run:6752c637619784d06a146c65": [way/48829114, way/1474637203] # L'Arsat, blue, 31
+  "run:6752c637619784d06a146c67": [way/524494384] # Praz - Cornet, red, 32
+  "run:6752c637619784d06a146c68": [way/524494385, way/524494392] # Praz - Cornet, blue, 33; Mowi's line includes OSM's 34
+  "run:La Lècherette": [way/524494388] # 35; 37 and 39 aren't in the live list
+  "run:6752c637619784d06a146c6c": [way/524494387] # La Mossette, blue, 36
+  "run:6752c637619784d06a146c6d": [way/524494386] # La Mossette, red, 38
+ignore:
+  "lift:Solepraz": not in OpenStreetMap
+  "lift:Tobogganing": the lift of the snow tubing park, not in OpenStreetMap
+  "lift:Les Parchets II": not in OpenStreetMap
+  "run:Le Fer": not in OpenStreetMap
+  "run:Solepraz Bouquetins": its line in OpenStreetMap (way/48740100) is shared about equally with Choulet - Solepraz
+  "run:6752c637619784d06a146c60": Le Crettex, a second short piece of 24 that isn't in OpenStreetMap

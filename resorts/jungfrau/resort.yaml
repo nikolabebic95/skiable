@@ -1,0 +1,16 @@
+id: jungfrau
+name: Jungfrau Region
+country: CH
+timezone: Europe/Zurich
+website: https://www.jungfrau.ch/de-ch/jungfrau-ski-region/pistenbericht/
+bbox: [7.905, 46.565, 8.1, 46.68]
+center: [7.99, 46.62]
+zoom: 10.5
+ski_areas:
+  - relation/3412584
+  - relation/3412583
+status_sources:
+  - key: report
+    name: Jungfrau Ski Region slope report
+    url: https://www.jungfrau.ch/api/live-data/resort?locale=de
+matching_last_verified: 2026-12-28

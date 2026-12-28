@@ -1,0 +1,44 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# OSM maps many runs twice, as a numbered line and as an area with its own name. An area gets the run whose line lies in it.
+match:
+  "lift:J": [way/28748560, way/28748510] # one source item for the two parallel drag lifts
+  "lift:Tapis Frience": [way/1462648176]
+  "lift:19M": [way/28748761] # not 20M "Ruvine - Meilleret"
+  "run:01": [way/1454294255, way/1454294254, way/690946218, relation/19893343] # Bretaye to Col de Soud; the line is called "04 Montjoie", the area "Populaire-Bretaye"
+  "run:Montjoie": [way/690946220, way/690949551, way/94583311] # below Col de Soud only
+  "run:06": [way/690949552, way/690949553, way/690949554, relation/2998692]
+  "run:08": [way/690949564, relation/2998690]
+  "run:10": [way/690949569, relation/2998700, way/225673460]
+  "run:15": [way/671071430, relation/2998703]
+  "run:16": [way/690950776, way/690950777, way/690950779, way/690950780, way/225673456]
+  "run:17": [way/690950766, way/690950767, way/690950768, way/690950769, relation/2998691]
+  "run:18": [relation/2998696, way/690950770] # the "Slalom Piste" line runs down this area
+  "run:24": [way/690946216, way/1593962702, relation/17595572]
+  "run:40": [way/690946189, relation/19880141]
+  "run:41": [way/690946203, way/1593962698, relation/2998701]
+  "run:42": [way/690946208, way/225673512]
+  "run:43": [way/690946193, way/225673514]
+  "run:45": [way/690946194, way/690946195, way/1594035475, way/1593834719, way/1593941380, relation/2998702]
+  "run:46": [way/690946204, way/1593962696, way/690946201, relation/23098084]
+  "run:49": [way/690946209, way/225673442] # the area is called "Ruvines" but lies at Les Chaux, so it isn't P26
+  "run:Ecureil": [relation/2998699]
+ignore:
+  "lift:A": the rack railway, not a ski lift in OpenSkiData
+  "lift:BVB Villars - Col de Soud": the rack railway
+  "lift:BVB Col de Soud - Bretaye": the rack railway
+  "lift:18M": not in OpenStreetMap
+  "lift:Tapis Palace Villars (supérieur)": OpenStreetMap has three small lifts at Palace without matching names
+  "lift:Tapis Palace Villars (inférieur)": OpenStreetMap has three small lifts at Palace without matching names
+  "lift:Tapis Palace Villars (grand)": OpenStreetMap has three small lifts at Palace without matching names
+  "run:02": the area called "Lapins" in OpenStreetMap holds the lines called "Montjoie", so its run isn't certain
+  "run:16b": OpenStreetMap has only the easy Lac Noir run
+  "run:P21": the Meilleret runs have no names or numbers in OpenStreetMap
+  "run:P23": the Meilleret runs have no names or numbers in OpenStreetMap
+  "run:P24": the Meilleret runs have no names or numbers in OpenStreetMap
+  "run:P25": the Meilleret runs have no names or numbers in OpenStreetMap
+  "run:P26": the Meilleret runs have no names or numbers in OpenStreetMap
+  "run:P27": the Meilleret runs have no names or numbers in OpenStreetMap
+  "run:P27a": the Meilleret runs have no names or numbers in OpenStreetMap
+  "run:P28": the Meilleret runs have no names or numbers in OpenStreetMap
+  "run:P29": the Meilleret runs have no names or numbers in OpenStreetMap
+  "run:P31": the Meilleret runs have no names or numbers in OpenStreetMap

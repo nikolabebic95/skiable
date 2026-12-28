@@ -1,0 +1,47 @@
+id: andermatt
+name: Andermatt-Sedrun-Disentis
+country: CH
+timezone: Europe/Zurich
+website: https://www.andermatt-sedrun-disentis.ch
+bbox: [8.58, 46.59, 8.86, 46.735]
+center: [8.71, 46.66]
+zoom: 10
+# Ten small pages per fetch.
+min_interval_minutes: 30
+ski_areas:
+  - way/601136048
+  - way/601136179
+  - way/1210030245
+  - way/1577481733
+status_sources:
+  - key: anlagen-gemsstock
+    name: Andermatt-Sedrun-Disentis live dashboard (Gemsstock, lifts)
+    url: https://live.andermatt-sedrun-disentis.ch/anlagen/gemsstock
+  - key: pisten-gemsstock
+    name: Andermatt-Sedrun-Disentis live dashboard (Gemsstock, pistes)
+    url: https://live.andermatt-sedrun-disentis.ch/pisten/gemsstock
+  - key: anlagen-andermatt-oberalppass
+    name: Andermatt-Sedrun-Disentis live dashboard (Andermatt-Oberalppass, lifts)
+    url: https://live.andermatt-sedrun-disentis.ch/anlagen/andermatt-oberalppass
+  - key: pisten-andermatt-oberalppass
+    name: Andermatt-Sedrun-Disentis live dashboard (Andermatt-Oberalppass, pistes)
+    url: https://live.andermatt-sedrun-disentis.ch/pisten/andermatt-oberalppass
+  - key: anlagen-oberalppass-dieni
+    name: Andermatt-Sedrun-Disentis live dashboard (Oberalppass-Dieni, lifts)
+    url: https://live.andermatt-sedrun-disentis.ch/anlagen/oberalppass-dieni
+  - key: pisten-oberalppass-dieni
+    name: Andermatt-Sedrun-Disentis live dashboard (Oberalppass-Dieni, pistes)
+    url: https://live.andermatt-sedrun-disentis.ch/pisten/oberalppass-dieni
+  - key: anlagen-sedrun
+    name: Andermatt-Sedrun-Disentis live dashboard (Sedrun, lifts)
+    url: https://live.andermatt-sedrun-disentis.ch/anlagen/sedrun
+  - key: pisten-sedrun
+    name: Andermatt-Sedrun-Disentis live dashboard (Sedrun, pistes)
+    url: https://live.andermatt-sedrun-disentis.ch/pisten/sedrun
+  - key: anlagen-disentis
+    name: Andermatt-Sedrun-Disentis live dashboard (Disentis, lifts)
+    url: https://live.andermatt-sedrun-disentis.ch/anlagen/disentis
+  - key: pisten-disentis
+    name: Andermatt-Sedrun-Disentis live dashboard (Disentis, pistes)
+    url: https://live.andermatt-sedrun-disentis.ch/pisten/disentis
+matching_last_verified: 2026-12-28

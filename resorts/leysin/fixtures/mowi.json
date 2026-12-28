@@ -1,0 +1,290 @@
+{
+ "pois": {
+  "list": {
+   "675177af97e0810534f8c105": {
+    "name": "Leysin - Berneuse",
+    "primaryService": "aerialway_gondola",
+    "isOpen": true
+   },
+   "6751783c97e0810534f8c333": {
+    "name": "Aï - Berneuse",
+    "primaryService": "aerialway_chair_lift",
+    "isOpen": true
+   },
+   "6751788697e0810534f8c3ca": {
+    "name": "Chaux-de-Mont",
+    "primaryService": "aerialway_chair_lift",
+    "isOpen": true
+   },
+   "6751789e97e0810534f8c461": {
+    "name": "Leysin - Tête d’Aï",
+    "primaryService": "aerialway_chair_lift",
+    "isOpen": true
+   },
+   "675178b697e0810534f8c4f8": {
+    "name": "Fer - Brion - Tête d’Aï",
+    "primaryService": "aerialway_chair_lift",
+    "isOpen": true
+   },
+   "675178de97e0810534f8c58f": {
+    "name": "Choulet-Le Fer",
+    "primaryService": "aerialway_chair_lift",
+    "isOpen": true
+   },
+   "6751792997e0810534f8c626": {
+    "name": "Solepraz",
+    "primaryService": "aerialway_chair_lift",
+    "isOpen": false
+   },
+   "6751794697e0810534f8c6bd": {
+    "name": "Babylift Berneuse",
+    "primaryService": "ski_lift",
+    "isOpen": true
+   },
+   "6751796297e0810534f8c754": {
+    "name": "Vallée Blanche",
+    "primaryService": "ski_lift",
+    "isOpen": false
+   },
+   "6751797c97e0810534f8c7eb": {
+    "name": "Jardin des neiges",
+    "primaryService": "ski_lift",
+    "isOpen": false
+   },
+   "675179b997e0810534f8c90b": {
+    "name": "Télécorde d’Aï",
+    "primaryService": "ski_lift",
+    "isOpen": true
+   },
+   "675179d197e0810534f8c9a2": {
+    "name": "Tobogganing",
+    "primaryService": "ski_lift",
+    "isOpen": false
+   },
+   "675179e997e0810534f8ca39": {
+    "name": "Les Parchets I",
+    "primaryService": "ski_lift",
+    "isOpen": true
+   },
+   "67517a0097e0810534f8cad0": {
+    "name": "Les Parchets II",
+    "primaryService": "ski_lift",
+    "isOpen": false
+   },
+   "67517a1997e0810534f8cb67": {
+    "name": "Le Crettex",
+    "primaryService": "ski_lift",
+    "isOpen": true
+   },
+   "67517a2e97e0810534f8cbfe": {
+    "name": "Dorchaux I",
+    "primaryService": "ski_lift",
+    "isOpen": true
+   },
+   "67517a4397e0810534f8cc95": {
+    "name": "Dorchaux II",
+    "primaryService": "ski_lift",
+    "isOpen": true
+   },
+   "67517a5697e0810534f8cd2c": {
+    "name": "Picatchou",
+    "primaryService": "ski_lift",
+    "isOpen": true
+   },
+   "67517a6997e0810534f8cdc3": {
+    "name": "Dorchaux III",
+    "primaryService": "ski_lift",
+    "isOpen": true
+   },
+   "67517a7b97e0810534f8ce5a": {
+    "name": "L’Arsat",
+    "primaryService": "ski_lift",
+    "isOpen": true
+   },
+   "67517a8d97e0810534f8cef1": {
+    "name": "Pra Cornet",
+    "primaryService": "ski_lift",
+    "isOpen": true
+   },
+   "67517aa097e0810534f8cf88": {
+    "name": "Les Eraisis",
+    "primaryService": "ski_lift",
+    "isOpen": true
+   },
+   "67517ab397e0810534f8d01f": {
+    "name": "La Mossette",
+    "primaryService": "ski_lift",
+    "isOpen": false
+   },
+   "67517ac697e0810534f8d0b6": {
+    "name": "Baby Lécherette",
+    "primaryService": "ski_lift",
+    "isOpen": true
+   }
+  }
+ },
+ "tracks": {
+  "list": {
+   "6752c637619784d06a146c43": {
+    "name": "Bleue Leysin",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c44": {
+    "name": "Noire Leysin",
+    "typology": "alpine_skiing",
+    "isOpen": false
+   },
+   "6752c637619784d06a146c45": {
+    "name": "Rouge Leysin",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c46": {
+    "name": "Noire",
+    "typology": "alpine_skiing",
+    "isOpen": false
+   },
+   "6752c637619784d06a146c49": {
+    "name": "Rouge",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c4e": {
+    "name": "Rte de Mayen",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c4f": {
+    "name": "Bleue Mayen",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c50": {
+    "name": "Poteaux",
+    "typology": "alpine_skiing",
+    "isOpen": false
+   },
+   "6752c637619784d06a146c51": {
+    "name": "Brion",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c52": {
+    "name": "Le Fer",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c53": {
+    "name": "Choulet",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c55": {
+    "name": "Solepraz Bouquetins",
+    "typology": "alpine_skiing",
+    "isOpen": false
+   },
+   "6752c637619784d06a146c56": {
+    "name": "Choulet - Solepraz",
+    "typology": "alpine_skiing",
+    "isOpen": false
+   },
+   "6752c637619784d06a146c57": {
+    "name": "Solepraz Rouge",
+    "typology": "alpine_skiing",
+    "isOpen": false
+   },
+   "6752c637619784d06a146c58": {
+    "name": "Solepraz noire",
+    "typology": "alpine_skiing",
+    "isOpen": false
+   },
+   "6752c637619784d06a146c5a": {
+    "name": "Les Parchets I",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c5b": {
+    "name": "Les Parchets II",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c5c": {
+    "name": "Le Crettex",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c5d": {
+    "name": "Le Crettex",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c5f": {
+    "name": "Crettex - Dorchaux",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c60": {
+    "name": "Le Crettex",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c61": {
+    "name": "Dorchaux I",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c62": {
+    "name": "Dorchaux II",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c63": {
+    "name": "Dorchaux III",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c64": {
+    "name": "L'Arsat",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c65": {
+    "name": "L'Arsat",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c66": {
+    "name": "Dorchaux",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c67": {
+    "name": "Praz - Cornet",
+    "typology": "alpine_skiing",
+    "isOpen": false
+   },
+   "6752c637619784d06a146c68": {
+    "name": "Praz - Cornet",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c69": {
+    "name": "La Lècherette",
+    "typology": "alpine_skiing",
+    "isOpen": true
+   },
+   "6752c637619784d06a146c6c": {
+    "name": "La Mossette",
+    "typology": "alpine_skiing",
+    "isOpen": false
+   },
+   "6752c637619784d06a146c6d": {
+    "name": "La Mossette",
+    "typology": "alpine_skiing",
+    "isOpen": false
+   }
+  }
+ }
+}

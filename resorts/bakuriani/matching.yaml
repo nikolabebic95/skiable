@@ -1,0 +1,15 @@
+# Checked against the piste map of mta.ski/en/resorts/bakuriani, which draws each item under its id: by position, and by which lift ends a run connects. The privately run Crystal area and the lifts in the town are not on mta.ski, so they have no status.
+match:
+  "run:Mitarbi 1": [way/463856721] # Mitarbi
+  "run:103e1bb6-f004-417b-8686-21ddc8008cad": [way/662743823] # Mitarbi-Kokhta: top of Mitarbi to the bottom of Mitarbi 3
+  "run:cf18a3a4-bd34-4979-aec1-2035c55b8190": [way/662743825] # Mitarbi-Kokhta: "Mitarbi - Kohkta", top of Mitarbi 3 to Kokhta
+  "run:Didveli 1": [way/442469243] # Didveli
+  "run:Oto": [way/1253645542] # unnamed on the map, from the top to the bottom of the Slope Style lift
+  "run:Half Pipe 1": [way/1079519899] # unnamed on the map, from the top to the bottom of the Half Pipe lift
+ignore:
+  "run:Slope Style": "no clear match on the map (probably missing in OpenStreetMap)"
+  "run:Lado": "no clear match on the map (probably missing in OpenStreetMap)"
+  "run:Toboggan": "no clear match on the map (probably missing in OpenStreetMap)"
+  "run:Ski Cross": "no clear match on the map (probably missing in OpenStreetMap)"
+  "run:Tsakadze": "no clear match on the map (probably missing in OpenStreetMap)"
+  "run:Half Pipe 2": "no clear match on the map (probably missing in OpenStreetMap)"
