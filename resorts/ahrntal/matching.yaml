@@ -1,0 +1,60 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or would misplace.
+# Keys: "<run|lift>:<name on the page>". Values: OpenStreetMap ids (npm run find -- ahrntal <text>).
+# The API has start and end coordinates for most items; "by position" means they decided the match.
+# Verified against OpenSkiData / OSM 2026-12-28.
+match:
+  # Klausberg
+  "lift:Klaussee I | K1": [way/29202175]
+  "lift:Klaussee II | K2": [way/29202173]
+  "lift:Steinhauslift": [way/327139062]
+  "lift:Bruggerlift": [way/327138778]
+  "lift:Klausiland | Zauberteppich (81m)": [way/679241490] # no name in OSM; the one that is 81 m long
+  "run:Talabfahrt Klausberg": [way/1239885258, way/1239889982] # number 1
+  "run:Lärchen | Sonnen": [way/1312797177]
+  "run:Almboden": [way/29202177, way/774975414, way/1239872916] # not Dino Funline and Abendleite, which have "Almboden" in their names
+  "run:Goasleitn | Steinhauslift": [way/774983724, way/1312797190] # number 6
+  "run:Klaussee II | K2": [way/50649704, way/774983727]
+  "run:Snowpark K2 | Lower Park": [way/51048440]
+  "run:Snowpark K2 | Upper Park": [way/51048442]
+
+  # Speikboden
+  "lift:Family-Funpark | Toni": [way/300289819] # number 7
+  "run:Talabfahrt | Speikboden": [way/93842870, way/818895897] # "Michl" in OSM, the only run to the valley station
+  "run:Alm": [way/774944602, way/824273911] # number 2a
+  "run:Speiky | Alm-Express": [way/892966203, way/824250260] # number 2b
+  "run:Smiley | Alm-Express": [way/1312797192]
+  "run:Sonnenpiste | Seenock": [way/29202668] # number 3a
+  "run:Speedy | Seenock": [way/29202667] # number 3b
+  # By position: OSM has the numbers of these two the other way round (4a and 4b).
+  "run:Bernhard Glück": [way/674389245]
+  "run:Zirm | Bernhard Glück": [way/824259028]
+  "run:Gamslaiten | Sonnklar": [way/674389238]
+  "run:Tottomandl 1": [way/29202664, way/774944604, way/824273912, way/824273913] # number 6a
+  "run:Tottomandl 2": [way/824259030] # number 6b
+  "run:Family-Funpark | Toni": [way/774944609, way/818895893, way/774944610] # number 7
+  "run:Rodel- und Skiroute | Luttach": [relation/12145461, way/892966202] # number 9
+  "run:Rodel- und Skiroute | Weißenbach": [relation/12145463] # number 10
+
+  # Rein in Taufers, by position: OSM has no names for its runs
+  "lift:Rein in Taufers - Pichler Sessellift": [way/51046043]
+  "lift:Rein in Taufers – Berger Schlepplift": [way/51046051]
+  "run:Rein in Taufers – Pichler": [way/51046044, way/51046046]
+  "run:Rein in Taufers – Berger": [way/51046052]
+
+ignore:
+  "lift:Klausiland | Zauberteppich (21m)": not in OpenStreetMap
+  "lift:Kids Area | Zauberteppich": not in OpenStreetMap
+  "lift:Family-Funpark | Leni": not in OpenStreetMap; the carpet with its number 8 there is the snow tubing one, elsewhere
+  "run:Family-Funpark | Leni": not in OpenStreetMap; the runs with its number 8 there are the snow tubing area, elsewhere
+  "run:Kinderskipark | Klausiland": a children's area, not in OpenStreetMap
+  "run:Rodelbahn Klausberg": a toboggan run; OpenStreetMap has it in one relation with a ski run
+  "run:Rodelbahn Klausberg – St. Johann": a toboggan run
+  "run:Hosenscheisserweg | K2": not in OpenStreetMap
+  "run:Murmelweg | K2": not in OpenStreetMap
+  "run:Latschenpiste | K2": not in OpenStreetMap
+  "run:Speedline | K2": a speed measuring track, not in OpenStreetMap
+  "run:Speedline - Speedcheck": a speed measuring track, not in OpenStreetMap
+  "run:Snowpark | Seenock": not in OpenStreetMap
+  "run:Skimovie": a filmed slalom track, not in OpenStreetMap
+  'run:Family Skilift Weißenbach "Kiddi"': OpenStreetMap has 1a and 1b at this lift; which is which isn't known
+  'run:Family Skilift Weißenbach "Maxi"': OpenStreetMap has 1a and 1b at this lift; which is which isn't known

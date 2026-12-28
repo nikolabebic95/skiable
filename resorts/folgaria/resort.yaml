@@ -1,0 +1,26 @@
+id: folgaria
+name: Alpe Cimbra
+country: IT
+timezone: Europe/Rome
+website: https://www.alpecimbra.it
+bbox: [11.147, 45.863, 11.34, 45.97]
+center: [11.24, 45.917]
+zoom: 12
+# Folgaria-Fiorentini and Lavarone: one ski pass and website, not linked by lift
+ski_areas:
+  - way/336229660
+  - way/540707095
+status_sources:
+  - key: lifts_folgaria
+    name: alpecimbra.it – Impianti Folgaria-Fiorentini
+    url: https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/impianti-ski-area-folgaria-fiorentini/120-0.html
+  - key: lifts_lavarone
+    name: alpecimbra.it – Impianti Lavarone
+    url: https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/impianti-ski-center-lavarone/159-0.html
+  - key: runs_folgaria
+    name: alpecimbra.it – Piste Folgaria-Fiorentini
+    url: https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/piste-skiarea-folgaria-fiorentini/48-0.html
+  - key: runs_lavarone
+    name: alpecimbra.it – Piste Lavarone
+    url: https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/piste-ski-center-lavarone/157-0.html
+matching_last_verified: 2026-12-28

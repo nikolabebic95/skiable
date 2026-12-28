@@ -1,0 +1,22 @@
+id: vialattea
+name: Via Lattea
+country: IT
+timezone: Europe/Rome
+website: https://www.vialattea.it
+bbox: [6.74, 44.9, 6.93, 45.035]
+center: [6.84, 44.967]
+zoom: 12
+# Sestriere, Sauze d'Oulx, Sansicario and Claviere. Montgenèvre, the French part, is not included.
+ski_areas:
+  - way/45438174
+  - way/45438173
+  - way/45438175
+  - way/49393402
+status_sources:
+  # Montgenèvre's snow page lists the whole area, sector by sector. The French page, because the English one translates
+  # the names by machine. Everything after "Nordique" is about other activities.
+  - key: official
+    name: montgenevre.com – Infos neige
+    url: https://montgenevre.com/hiver/en-direct/infos-neige
+    stop_at: 'ws-digisnow-sector-title">Nordique'
+matching_last_verified: 2026-12-28
