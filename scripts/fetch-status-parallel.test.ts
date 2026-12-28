@@ -149,6 +149,14 @@ describe('fetching many resorts', () => {
     expect(summary.map((s) => [s.resort, s.ok])).toEqual(ids.map((id) => [id, true]));
   });
 
+  it("links to a source's page instead of its data when it has one", async () => {
+    network();
+    resorts({ a: ['https://api.test/a', 'https://other.test/a'] });
+    fake.sources.a[0].page_url = 'https://site.test/a';
+    await fetchStatus(['a']);
+    expect(published('a').source.map((s) => s.url)).toEqual(['https://site.test/a', 'https://other.test/a']);
+  });
+
   it('never sends a website two requests at once, and fetches a shared source once', async () => {
     const seen = network();
     const ids = resorts({
