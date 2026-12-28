@@ -1,0 +1,39 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+# Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
+match:
+  # Stretches that have their own lines on the map, told apart by height
+  "run:Lily (Upper)": [way/261872568]
+  "run:Lily (Lower)": [way/261873486] # Lower Lily
+  "run:McHenry (Upper)": [way/261451777]
+  "run:McHenry (Lower)": [way/1313893107]
+  "run:Clipper (Upper)": [way/1466227990]
+  "run:Clipper (Lower)": [way/1466227991, way/1467192187]
+  "run:Deer Hollow (Upper)": [way/261450433]
+  "run:Deer Hollow (Lower)": [way/1139600303, way/1139600302, way/875650366]
+  # These cross and share short pieces, so by name they would also take each other's lines
+  "run:Age of Reason (Lower)": [way/1333611164]
+  "run:Age of Reason (Mid)": [way/1333611164]
+  "run:Age of Reason (Upper)": [way/1333611164]
+  "run:Carbenite (Lower)": [way/1333611165]
+  "run:Carbenite (Upper)": [way/1333611165]
+  "run:Green Monster (Lower)": [way/1317321437]
+  "run:Green Monster (Mid)": [way/1317321437]
+  "run:Green Monster (Upper)": [way/1317321437]
+  "run:Solace": [way/261447174, way/261448817] # not the unnamed trail it crosses
+  # One item in the feed, eight chutes on the map
+  "run:Daly Chutes": [way/1550169563, way/1550169564, way/1550169565, way/1385152838, way/1385152840, way/261449729, way/1385152839, way/261449727]
+  # Lifts
+  "lift:East Village Gondola": [way/1525900413, way/844333128]
+
+ignore:
+  "run:McHenry (Mid)": "between the two lines on the map; unclear which it belongs to"
+  "run:Short Line": "not in OpenStreetMap; Shortline there is a run at Park City"
+  "lift:East Village Gondola Mid Station": "a station of East Village Gondola, which the feed lists too"
+  # Nothing on the map with that name
+  "run:Ottobahn": "not in OpenStreetMap"
+  "run:Son of Rattler": "not in OpenStreetMap"
+  "run:DT's Trees": "not in OpenStreetMap"
+  "run:Four Ply": "not in OpenStreetMap"
+  "run:Gumby Glade": "not in OpenStreetMap"
+  "run:Pirate King": "not in OpenStreetMap"
+  "run:Deertrail": "not in OpenStreetMap"
