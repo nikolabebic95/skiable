@@ -1,0 +1,60 @@
+# Checked by name, position, difficulty and length against the lines on the map (OpenSkiData 2026-12-24).
+match:
+  "lift:hachi/林間ペアリフト": [way/1568529371]
+  "lift:hachi/ファミリートリプルリフト": [way/97189992]
+  "lift:hachi/中央ペアリフト": [way/97190003]
+  "lift:hachi/中央トリプルリフト": [way/97189997]
+  "lift:hachi/中央クワッドリフト": [way/97190006]
+  "lift:hachi/鉢伏頂上トリプルリフト": [way/452147333]
+  "lift:hachi/千石平トリプルリフト": [way/452147334]
+  "lift:hachi/ハチハイランドリフト": [way/452147335]
+  "lift:hachi/高丸ペアリフト": [way/452147336]
+  "lift:hachi/大久保ダウンヒルペアリフト": [way/1568529370]
+  "lift:hachi/大久保第1リフト": [way/1568529368]
+  "lift:hachikita/旅館街ペアリフト": [way/449142613]
+  "lift:hachikita/旅館街シングルリフト": [way/449142615]
+  "lift:hachikita/ファミリーペアリフト": [way/449142611]
+  "lift:hachikita/野間クワッドリフト": [way/449142608]
+  "lift:hachikita/中央クワッドリフト": [way/449142587]
+  "lift:hachikita/マロニエペアリフト": [way/449142605]
+  "lift:hachikita/北壁ペアリフト": [way/449142599]
+  "lift:hachikita/パノラマペアリフト": [way/449142596]
+  "lift:hachikita/北壁トリプルリフト": [way/449142602]
+  "run:hachi/中央ゲレンデクワッドコース": [way/97190002]
+  "run:hachi/中央ゲレンデトリプルコース": [way/97189995]
+  "run:hachi/中央ゲレンデペアコース": [way/97189998]
+  "run:hachi/ハイランドビューコース": [way/452147332]
+  "run:hachi/スーパースターコース": [way/452147330]
+  "run:hachi/千石平コース": [way/452147331]
+  "run:hachi/ハチハイランドコース": [way/1568529373]
+  "run:hachi/ファミリーゲレンデ": [way/97190001]
+  "run:hachi/大久保ゲレンデ": [way/1568529369]
+  "run:hachikita/パノラマゲレンデ": [way/452149617]
+  "run:hachikita/中央ゲレンデ": [way/1568512911]
+  "run:hachikita/ファミリーゲレンデ": [way/1568512912]
+  "run:hachikita/野間ゲレンデ": [way/452149616]
+  "run:hachikita/スカイロード(上部)": [way/452149624]
+  "run:hachikita/スカイロード(下部)": [way/452149625]
+  "run:hachikita/樹氷コース": [way/452149622]
+  "run:hachikita/北壁": [way/452149618]
+  "run:hachikita/アルペンコース": [way/452149623]
+  "run:hachikita/チャレンジ迂回コース": [way/452149621]
+  "run:hachikita/アルペン林間コース": [way/452149626]
+  "run:hachikita/山麓林間コース": [way/452149627]
+  "run:hachikita/ネイチャーゾーン": [way/452149620]
+ignore:
+  "lift:hachi/大久保第2リフト": "not on the map"
+  "run:hachi/ハチ林間コース": "not on the map"
+  "run:hachi/ダウンヒルコース": "not on the map"
+  "lift:hachikita/アルペンペアリフト": "not on the map"
+  "run:hachikita/チャレンジコース": "not on the map"
+  "run:hachi/THE PARKS": "a park or attraction, not on the map"
+  "run:hachi/ミニデュアルスラローム": "a park or attraction, not on the map"
+  "run:hachi/ハチキッズパーク": "a park or attraction, not on the map"
+  "run:hachi/スノーランド": "a park or attraction, not on the map"
+  "run:hachikita/ミニスノーパーク": "a park or attraction, not on the map"
+  "run:hachikita/クッションキッカー トンデミー": "a park or attraction, not on the map"
+  "run:hachikita/タイムチャレンジ": "a park or attraction, not on the map"
+  "run:hachikita/パノラマこぶコース": "a park or attraction, not on the map"
+  "run:hachikita/上級者向けトレーニングこぶコース": "a park or attraction, not on the map"
+  "run:hachikita/ハチ北キッズパーク": "a park or attraction, not on the map"
