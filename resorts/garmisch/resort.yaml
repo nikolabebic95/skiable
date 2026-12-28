@@ -1,0 +1,24 @@
+id: garmisch
+name: Garmisch-Classic
+country: DE
+timezone: Europe/Berlin
+website: https://zugspitze.de/en/Our-mountain-worlds/The-areas/Garmisch-Classic
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.045, 47.430, 11.112, 47.486]
+center: [11.078, 47.458]
+zoom: 13
+# Hausberg, Kreuzeck and Alpspitze. The Zugspitze glacier is a resort of its own (zugspitze): there is no ski connection,
+# and both number their runs from 1. Eckbauer has another operator, and the Wank is no longer a ski area.
+ski_areas:
+  - relation/18842423
+status_sources:
+  # The Intermaps JSON behind the interactive map linked from https://zugspitze.de/en/Service-information/Facilities.
+  - key: intermaps
+    name: Intermaps (Garmisch-Classic)
+    url: https://winter.intermaps.com/zugspitzbahn_garmisch/data?lang=en
+  # Today's hours per lift. Shared with zugspitze, so it is fetched once for both.
+  - key: hours
+    name: zugspitze.de facilities
+    url: https://zugspitze.de/en/Service-information/Facilities
+    optional: true
+matching_last_verified: 2026-12-28

@@ -1,0 +1,15 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+match:
+  # Named a little differently on the map
+  "run:Janeway Junction": [way/33067199] # Janeway Jct.
+  "run:The Chute": [way/32683666] # Chute
+  "lift:Tyro Tube": [way/1373017263] # Tryo Tube
+  "lift:Gondola": [way/30907748] # Summit Gondola
+  # Glades the map draws twice, as a line and as the area around it, with two spellings
+  "run:Free Fall Gully": [way/885645021, way/1575915102] # and Freefall Gully
+  "run:Moondance": [way/1575915099, way/885645025] # and Moon Dance
+  "run:Shred Wood Forest": [way/436299989, way/885645026] # and Shredwood Forest
+  "run:Why Not": [way/885645023, way/1575915100] # and Why Now
+
+ignore:
+  "run:Stevek": "not in OpenStreetMap"

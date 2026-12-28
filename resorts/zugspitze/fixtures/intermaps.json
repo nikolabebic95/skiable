@@ -1,0 +1,23 @@
+{"lifts":[
+{"id": "L_33678", "status": "closed", "popup": {"title": "Seilbahn Zugspitze", "subtitle": "Gondola lift"}},
+{"id": "L_34070", "status": "closed", "popup": {"title": "Gletscherbahn", "subtitle": "Gondola lift"}},
+{"id": "L_34422", "status": "closed", "popup": {"title": "A 6er Sesselbahn Sonnenkar", "subtitle": "6-person chairlift"}},
+{"id": "L_34424", "status": "open", "popup": {"title": "Zahnradbahn", "subtitle": "Funicular"}},
+{"id": "L_34425", "status": "closed", "popup": {"title": "B Weißes Tal", "subtitle": "Ski lift"}},
+{"id": "L_34426", "status": "closed", "popup": {"title": "C 6er Sesselbahn Wetterwandeck", "subtitle": "6-person chairlift"}},
+{"id": "L_34427", "status": "closed", "popup": {"title": "D Brunntal", "subtitle": "Ski lift"}}
+],"slopes":[
+{"id": "R_34431", "status": "closed", "popup": {"title": "1 Aspen Run", "subtitle": "Slopes, Intermediate"}},
+{"id": "R_34432", "status": "closed", "popup": {"title": "10 Super G", "subtitle": "Slopes, Intermediate"}},
+{"id": "R_34433", "status": "closed", "popup": {"title": "11 Brunntal", "subtitle": "Slopes, Intermediate"}},
+{"id": "R_34434", "status": "closed", "popup": {"title": "12 Gletscherabfahrten", "subtitle": "Slopes, Easy"}},
+{"id": "R_34435", "status": "closed", "popup": {"title": "13 Zufahrt Weißes Tal", "subtitle": "Slopes, Easy"}},
+{"id": "R_34436", "status": "closed", "popup": {"title": "2 Sonnenkar", "subtitle": "Slopes, Intermediate"}},
+{"id": "R_34437", "status": "closed", "popup": {"title": "3 Weißes Tal", "subtitle": "Slopes, Easy"}},
+{"id": "R_34438", "status": "closed", "popup": {"title": "4 Oberes Weißes Tal", "subtitle": "Slopes, Easy"}},
+{"id": "R_34439", "status": "closed", "popup": {"title": "5 Weißes Tal Süd", "subtitle": "Slopes, Intermediate"}},
+{"id": "R_34440", "status": "closed", "popup": {"title": "6 Zufahrt Sonn Alpin", "subtitle": "Slopes, Easy"}},
+{"id": "R_34441", "status": "closed", "popup": {"title": "7 Wetterwandeck West", "subtitle": "Slopes, Intermediate"}},
+{"id": "R_34442", "status": "closed", "popup": {"title": "8 Wetterwandeck", "subtitle": "Slopes, Easy"}},
+{"id": "R_34443", "status": "closed", "popup": {"title": "9 Panoramaabfahrt", "subtitle": "Slopes, Intermediate"}}
+],"lastUpdate":"2026-12-28T09:21:14"}

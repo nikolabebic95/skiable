@@ -1,0 +1,55 @@
+id: hochoetzkuehtai
+name: Hochoetz-Kühtai
+country: AT
+timezone: Europe/Vienna
+website: https://www.hochoetz-kuehtai.com
+# [west, south, east, north] incl. a small margin around the runs and lifts of both mountains
+# (down to the Acherkogelbahn valley station in Oetz).
+bbox: [10.895, 47.19, 11.05, 47.24]
+center: [10.972, 47.215]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# The joint area, and its two parts Hochoetz and Kühtai.
+ski_areas:
+  - relation/7718003
+  - way/539220542
+  - way/539220541
+# The Intermaps JSON behind the interactive map of both mountains.
+status_sources:
+  - key: intermaps
+    name: Intermaps (Hochoetz-Kühtai)
+    url: https://winter.intermaps.com/kuehtai_hochoetz/data?lang=en
+# Kept by hand; the feed has no hours. Kühtai's are on the page below. Hochoetz's are the hours most of its lifts have on
+# https://www.oetztal.com/de/live-infos/status, the holiday start times from
+# https://www.oetztal.com/en/activities/winter/skiing-snowboarding/hochoetz-ski-area and the season from
+# https://www.skischule-hochoetz.at/fileadmin/user_upload/winter/allgemein/bbo_saisonzeiten_26-27.pdf.
+hours:
+  source:
+    name: Bergbahnen Kühtai – Betriebszeiten
+    url: https://www.kuehtai.info/winter/betriebszeiten/
+  periods:
+    - sector: Kühtai
+      from: 2026-11-27
+      to: 2027-04-11
+      opens: "09:00"
+      closes: "16:00"
+      note: drag lifts until 16:15
+    - sector: Hochoetz
+      from: 2026-12-04
+      to: 2026-12-23
+      opens: "09:00"
+      closes: "16:15"
+      note: Wetterkreuz and Balbach lifts until 16:00
+    - sector: Hochoetz
+      from: 2026-12-24
+      to: 2027-01-10
+      opens: "08:30"
+      closes: "16:15"
+      note: gondola from Oetz; Brunnenkopf and Kühtaile from 8:45, other lifts from 9:00; Wetterkreuz and Balbach lifts until 16:00
+    - sector: Hochoetz
+      from: 2027-01-11
+      to: 2027-04-11
+      opens: "09:00"
+      closes: "16:15"
+      note: Wetterkreuz and Balbach lifts until 16:00
+matching_last_verified: 2026-12-28

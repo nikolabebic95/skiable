@@ -1,0 +1,35 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- gradonna <text>).
+# Ids claimed by overrides are never handed out automatically, so a way shared by two pistes is listed under both.
+# Verified against OpenSkiData 2026-12-28.
+match:
+  # Several runs share a number; the feed only tells them apart by difficulty, as OSM does.
+  "run:6 R_102052": [way/230513347]
+  "run:6 R_102053": [way/31184994]
+  # The intermediate 17 is the valley run to Matrei; its last ways are easy in OSM, but no easy 17 is in the feed.
+  "run:17 R_102064": [way/1037350577, way/1576742383, way/568730127, way/48165857, way/773874302, way/661655021, way/48165525, way/1576742382, way/48137623]
+  "run:17 R_102065": [way/118386500, way/1563044638, way/568730128, way/1576739263, way/568730125]
+  "run:17a R_102077": [way/1576739265, way/234302955]
+  "run:17a R_102078": [way/118388591]
+  "run:17a R_102079": [way/234302951, way/48165768]
+  "run:20 R_102067": [way/773874301, way/1037350576]
+  "run:20 R_102068": [way/258797090]
+  # OSM names it "Skiroute 15" without a ref.
+  "run:15": [way/1576745447]
+  # Two lifts are called Glocknerblick: the drag lift and the 6-seater chairlift.
+  "lift:L_102037": [way/31140159]
+  "lift:L_102082": [way/723034998]
+  # OSM calls it "Figol".
+  "lift:Figollift": [way/25818018]
+ignore:
+  "run:7": no piste 7 in OpenStreetMap
+  "run:17b": no piste 17b in OpenStreetMap
+  "run:19": no piste 19 in OpenStreetMap
+  "run:16": OpenStreetMap has two "Skivariante 16" far apart (way/1576745448 and way/1576741136); can't tell which one the feed means
+  "run:Kinderland": kids' area isn't in OpenStreetMap
+  "lift:Gamslift": not in OpenStreetMap
+  "lift:Happeck": not in OpenStreetMap
+  "lift:Zauberteppich II": OpenStreetMap's Zauberteppich II (way/343329007) is on the Matrei side, while this one seems to belong with Zauberteppich I Kals
+  "lift:Zauberteppich I Kals": can't tell which carpet in OpenStreetMap it is
+  "lift:Zauberteppich Gradonna": can't tell which carpet in OpenStreetMap it is
+  "lift:Zauberteppich Kinderland": can't tell which carpet in OpenStreetMap it is
