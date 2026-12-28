@@ -1,0 +1,23 @@
+document.getElementById('infosnowContainer').innerHTML='<div class="isBox">
+<div class="isBreakBox"><div id="isCBoxTit317_-6" class="isH1">Saison / Betriebszeiten</div><div class="isCBox" id="isCBox317_-6"><div class="isC_NF">
+<div>19.12.2026 - 04.04.2027: (Hauptsaison)</div>
+<div>Betriebszeiten:</div>
+<div>Mo - So : 09:30 - 16:00 Uhr</div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit317_1" class="isH1">Anlagen (2/3 offen)</div><div class="isCBox" id="isCBox317_1"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/1.svg" title="Ponylift" /><div class="isTxt">Ponylift</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" title="Skilift" /><div class="isTxt">Tscheischa</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" title="Skilift" /><div class="isTxt">Cawetta</div></div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit317_2" class="isH1">Pisten (4/9 offen)</div><div class="isCBox" id="isCBox317_2"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" title="Skipiste - blau" /><div class="isTxt">Cawetta 1</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/15.svg" title="Skipiste - schwarz" /><div class="isTxt">Tscheischa 1</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" title="Skipiste - rot" /><div class="isTxt">Cawetta 2</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/15.svg" title="Skipiste - schwarz" /><div class="isTxt">Tscheischa 2</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" title="Skipiste - blau" /><div class="isTxt">Joufer-Piste</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/15.svg" title="Skipiste - schwarz" /><div class="isTxt">Tscheischa 3</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen techn." /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/1.svg" title="Ponylift" /><div class="isTxt">Ponylift</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="geschlossen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/167.svg" title="Gebietsverbindung" /><div class="isTxt">Verbindung Tscheischa - Cawetta</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="offen" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/167.svg" title="Gebietsverbindung" /><div class="isTxt">Verbindung Cawetta - Pony</div></div>
+</div></div></div>
+<div class="isD">Letzte Änderung: 28.12.2026 04:04 Uhr</div></div>';

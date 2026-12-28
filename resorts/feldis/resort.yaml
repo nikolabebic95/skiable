@@ -1,0 +1,16 @@
+id: feldis
+name: Feldis
+country: CH
+timezone: Europe/Zurich
+website: https://viamala.ch/informieren/aktuelles/wintersportberichte/feldis.html
+bbox: [9.398, 46.787, 9.463, 46.807]
+center: [9.431, 46.797]
+zoom: 13
+ski_areas:
+  - relation/9053171
+status_sources:
+  - key: infosnow
+    name: Infosnow (Feldis)
+    url: https://infosnow.ch/web-js/?type=ajax&lang=de&saison=1&xid=68
+    page_url: https://viamala.ch/informieren/aktuelles/wintersportberichte/feldis.html
+matching_last_verified: 2026-12-28

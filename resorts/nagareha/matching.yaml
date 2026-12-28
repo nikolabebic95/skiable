@@ -1,0 +1,8 @@
+# Checked by name, difficulty and length against the lines on the map and against the official course map.
+match:
+  "run:テクニカルコース": [way/1486782953]
+  "run:ジャイアントコース": [way/1486782951]
+  "run:パノラマコース": [way/1486782952]
+  "run:第1ゲレンデ": [way/1486782958]
+  "run:第2ゲレンデ": [way/1486782954, way/1486782955]
+  "run:山頂ゲレンデ": [way/1486782959, way/1486782960, way/1486782961, way/1486782962]

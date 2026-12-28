@@ -1,0 +1,28 @@
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# Pistes 1 to 11 are found by their number.
+match:
+  "lift:Weglosen-Seebli": [way/22995262]
+  "lift:Sternen": [way/26800391]
+  "lift:Hesisbol": [way/22995264]
+  "lift:Spirstock": [way/22995265]
+  "lift:Fuederegg": [way/329766519]
+  "lift:Förderband (KABI-Kinderland)": [way/329767270]
+  "lift:Überdachtes Förderband (KABI-Kinderland)": [way/1591403286]
+  "lift:Laucheren": [way/22995266]
+  "lift:Laucherenstöckli": [way/308686014]
+  "lift:Roggen": [way/29148706]
+  "lift:St. Johannesberg": [way/29148771]
+  "run:Fuederegg": [way/1348698970, way/1348698971]
+  "run:Roggen": [way/46869242, way/46869244, way/46869248, way/46869277] # unnamed on the map, from the Roggenstock lift's top to its bottom
+  "run:St. Johannesberg": [way/46869625, way/46869620, way/46869609] # unnamed on the map, down this lift
+ignore:
+  "lift:Kulm": in the Ibergeregg area; ibergeregg has it from Mythenregion
+  "lift:Alpstubli": see Kulm
+  "run:Standard/Kulm": in the Ibergeregg area; ibergeregg has its pistes from Mythenregion
+  "run:Hinteregg / Loseggen": see Standard/Kulm
+  "run:Abfahrtsroute Illgau (Skisafari)": a ski route in the Ibergeregg area; ibergeregg has it from Mythenregion
+  "run:Abfahrsroute Ibergeregg": see Abfahrtsroute Illgau
+  "run:Abfahrtsroute Laucheren": see Abfahrtsroute Illgau
+  "run:Trainingspiste": not named on the map
+  "run:Kinderlift": not named on the map
+  "run:Schwändi": the map has two unnamed lines near the hamlet of Schwändi, and nothing says which it is
