@@ -1,0 +1,35 @@
+# Checked against each item's area and difficulty in the source and the lines around it on the map (OpenSkiData 2026-12-24).
+match:
+  "run:Winkelreid": [way/53800609, way/1348416820] # "Winkelried"
+  "run:Powderhorn": [way/53769969] # "Powerderhorn"
+  "run:Pioneer Beginner's Area": [way/1151055582] # "Pioneer", along the Pioneer lift
+  "run:Werner Chute": [way/1256346746] # "Werner", a double black off Longhorn
+  "run:Fifth Chute Zdarsky": [way/1151027341] # "Zdarsky", between Stauffenberg and Fabian
+  "run:Hunziker Main": [way/1316315772] # "Hunziker", from Highline Ridge into Hunziker Bowl
+  "run:Kachina 1": [way/1253088001] # "K1" to "K5" on the map, from Highline Ridge
+  "run:Kachina 2": [way/1253088002]
+  "run:Kachina 3": [way/1253088003]
+
+ignore:
+  "lift:Pika Peak": "not in OpenStreetMap by name"
+  "run:Blitz Trees": "the map only has West Blitz Trees, which has its own status"
+  "run:Upper Castor": "the map only has Castor, which has its own status"
+  "run:Inferno": "the map only has Lower Inferno, which has its own status"
+  "run:Rubezahl Gully": "the map only has Rubezahl, which has its own status"
+  "run:Twin Trees Tributary": "can't tell if it's Twin Trees Chute on the map"
+  "run:Edelweiss": "not in OpenStreetMap by name"
+  "run:Edelweiss Glade": "not in OpenStreetMap by name"
+  "run:Edelweiss Gully": "not in OpenStreetMap by name"
+  "run:Pollux": "not in OpenStreetMap by name"
+  "run:Showdown": "not in OpenStreetMap by name"
+  "run:Sir Arnold Lunn": "not in OpenStreetMap by name"
+  "run:Snakedance": "not in OpenStreetMap by name"
+  "run:Wayne Abbey": "not in OpenStreetMap by name"
+  "run:Winston": "not in OpenStreetMap by name"
+  "run:Top-A-Papa": "not in OpenStreetMap by name"
+  "run:Walkyries Bowl": "not in OpenStreetMap by name"
+  "run:Eagle Nest": "not in OpenStreetMap by name"
+  "run:Saddle": "not in OpenStreetMap by name"
+  "run:She Gone": "not in OpenStreetMap by name"
+  "run:Slap Shot": "not in OpenStreetMap by name"
+  "run:Z Chute": "not in OpenStreetMap by name"

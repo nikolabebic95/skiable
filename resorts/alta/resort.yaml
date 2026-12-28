@@ -1,0 +1,18 @@
+id: alta
+name: Alta
+country: US
+timezone: America/Denver
+website: https://www.alta.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-111.654, 40.560, -111.595, 40.598]
+center: [-111.624, 40.579]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1023308077 # Alta
+# The official status page has its data in its HTML, with the time each lift and run was last edited.
+status_sources:
+  - key: official
+    name: Alta lift and terrain status (alta.com)
+    url: https://www.alta.com/lift-terrain-status
+matching_last_verified: 2026-12-28
