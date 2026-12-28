@@ -1,0 +1,18 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+match:
+  "lift:11053": [way/27386624] # La Breya 1
+  "lift:11055": [way/146719515] # La Breya 2
+  "lift:11056": [way/135427669] # Petite Breya
+  "lift:11054": [way/67477508] # Lac
+  "run:11079": [way/814397685, way/1230019373, way/1230019372, way/1230019367, way/1230019364, way/1282340563, way/711621482, way/135425047, way/432979711, way/35975720, way/432979712, way/1363500383, way/432979709] # La Bleue
+  "run:11084": [way/907769074] # Le Lac
+  "run:11080": [way/1230019365, way/156835445, way/1230019374] # Combe 1
+  "run:11081": [way/156835449] # Combe 2
+  "run:11085": [way/156835446, way/317580277, way/317580282] # Petite Breya
+  "run:11083": [way/147633748, way/314834738, way/217519249, way/217519248, way/135425046, way/432979730, way/135425049, way/1023885214, way/135425038, way/227347707, way/135425043] # Le Vallon
+  "run:11082_1": [way/147633749, way/156835453] # La Noire
+  "run:14182": [way/907769076] # 8 Combe des Arolles
+  "run:14183": [way/907769075] # 9 Le Renard
+  "run:14184": [way/907769077] # 10 Couloir des Mélèzes
+ignore:
+  "run:1532484": 11. La Crête is not in OpenStreetMap
