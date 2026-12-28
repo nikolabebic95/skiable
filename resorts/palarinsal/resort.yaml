@@ -1,0 +1,18 @@
+id: palarinsal
+name: Pal Arinsal
+country: AD
+timezone: Europe/Andorra
+website: https://www.palarinsal.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [1.441, 42.523, 1.517, 42.582]
+center: [1.480, 42.552]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/4638280
+status_sources:
+  - key: official
+    name: Pal Arinsal – Snow report (palarinsal.com)
+    url: https://www.palarinsal.com/en/resort/snow-report
+    stop_at: <footer
+matching_last_verified: 2026-12-28
