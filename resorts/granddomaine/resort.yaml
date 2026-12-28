@@ -1,0 +1,20 @@
+id: granddomaine
+name: Le Grand Domaine (Valmorel, Saint-François-Longchamp)
+country: FR
+timezone: Europe/Paris
+website: https://www.valmorel.com/
+bbox: [6.33, 45.38, 6.49, 45.50]
+center: [6.41, 45.44]
+zoom: 12
+ski_areas:
+  - relation/5993118
+# The interactive map linked by Saint-François-Longchamp's own piste page, for both stations: https://lumiplay.link/interactive-map/saint-francois-valmorel/fr
+# Valmorel's own site no longer shows its old Skiplan bulletin; it has Digisnow's widgets, whose feed needs a login.
+status_sources:
+  - key: lumiplay
+    name: Le Grand Domaine – Interactive map (lumiplay.link)
+    url: https://public.lumiplay.link/interactive-map/v1/map/d2d1dd82-f742-4342-9270-1c3479d4f372/dynamicPoiData?lang=fr
+  - key: lumiplay_names
+    name: Le Grand Domaine – Interactive map, names (lumiplay.link)
+    url: https://public.lumiplay.link/interactive-map/v1/map/d2d1dd82-f742-4342-9270-1c3479d4f372/staticPoiData?lang=fr
+matching_last_verified: 2026-12-28

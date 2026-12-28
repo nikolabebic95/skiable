@@ -1,0 +1,15 @@
+id: saintlary
+name: Saint-Lary
+country: FR
+timezone: Europe/Paris
+website: https://www.saintlary.com/
+bbox: [0.22, 42.79, 0.34, 42.87]
+center: [0.28, 42.83]
+zoom: 12
+ski_areas:
+  - relation/2926613
+status_sources:
+  - key: official
+    name: saintlary.com – Infos neige
+    url: https://www.saintlary.com/hiver/infos-pratiques/infos-neige/
+matching_last_verified: 2026-12-28
