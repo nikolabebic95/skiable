@@ -135,15 +135,15 @@ describe('a request that fails', () => {
 describe('crawl_delay_seconds', () => {
   afterEach(() => vi.useRealTimers());
 
-  it('spaces requests to the same host, but not to other hosts', async () => {
+  it('spaces requests to the same website, with or without www, but not to others', async () => {
     vi.useFakeTimers();
     const times: [string, number][] = [];
     vi.stubGlobal('fetch', vi.fn(async (url: string) => (times.push([new URL(url).host, Date.now()]), new Response('ok'))));
     const t0 = Date.now();
     const get = (url: string) => politeFetch({ url, crawl_delay_seconds: 10 });
-    const all = Promise.all([get('https://slow.test/a'), get('https://slow.test/b'), get('https://other.test/c')]);
+    const all = Promise.all([get('https://slow.test/a'), get('https://www.slow.test/b'), get('https://other.test/c')]);
     await vi.runAllTimersAsync();
     await all;
-    expect(times.map(([h, t]) => [h, t - t0])).toEqual([['slow.test', 0], ['other.test', 0], ['slow.test', 10_000]]);
+    expect(times.map(([h, t]) => [h, t - t0])).toEqual([['slow.test', 0], ['other.test', 0], ['www.slow.test', 10_000]]);
   });
 });
