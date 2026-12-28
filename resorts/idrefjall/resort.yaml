@@ -1,0 +1,17 @@
+id: idrefjall
+name: Idre Fjäll
+country: SE
+timezone: Europe/Stockholm
+website: https://www.idrefjall.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.80, 61.865, 12.89, 61.91]
+center: [12.845, 61.890]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1241932808
+status_sources:
+  - key: official
+    name: Idre Fjäll weather, slopes and lifts
+    url: https://www.idrefjall.se/en/about-us/information/weather/
+matching_last_verified: 2026-12-28

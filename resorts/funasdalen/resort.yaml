@@ -1,0 +1,24 @@
+id: funasdalen
+name: Funäsdalen
+country: SE
+timezone: Europe/Stockholm
+website: https://funasdalen.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.53, 62.54, 12.57, 62.56]
+center: [12.550, 62.551]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1248906213
+status_sources:
+  - key: official
+    name: Funäsdalen lifts and slopes
+    url: https://funasdalen.se/pa-plats/
+matching_last_verified: 2026-12-28
+hours:
+  source:
+    name: Funäsdalen opening hours
+    url: https://funasdalen.se/pa-plats/
+  periods:
+    - { from: 2026-12-18, to: 2027-02-07, opens: "09:00", closes: "15:00", note: "Wednesdays also 18:00-20:00, Fridays until 18:00" }
+    - { from: 2027-02-08, to: 2027-04-18, opens: "09:00", closes: "16:00", note: "Wednesdays also 18:00-20:00 until 10 March, Fridays until 18:00 until 12 March and on 26 March" }

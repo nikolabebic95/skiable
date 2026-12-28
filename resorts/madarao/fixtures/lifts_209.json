@@ -1,0 +1,14 @@
+{
+  "results": [
+    {"id":1404,"name":"第1リフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-26T00:03:40.000000Z"},
+    {"id":1405,"name":"第2クワッドリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"16:15","updateDate":"2026-12-26T08:00:27.000000Z"},
+    {"id":1406,"name":"第3リフト","status":"SUSPENDED","start_time":"9:30","end_time":"15:45","updateDate":"2026-06-30T05:04:23.000000Z"},
+    {"id":1407,"name":"第5リフト","status":"SUSPENDED","start_time":"9:00","end_time":"15:45","updateDate":"2026-02-23T07:02:52.000000Z"},
+    {"id":1408,"name":"スーパークワッドリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"15:45","updateDate":"2026-12-27T08:01:21.000000Z"},
+    {"id":1409,"name":"第11リフト","status":"TODAY_CLOSED","start_time":"8:45","end_time":"15:50","updateDate":"2026-12-27T08:01:21.000000Z"},
+    {"id":1410,"name":"第12リフト","status":"SUSPENDED","start_time":"8:45","end_time":"15:50","updateDate":"2026-03-22T07:29:30.000000Z"},
+    {"id":1411,"name":"第13リフト","status":"SUSPENDED","start_time":"9:15","end_time":"15:30","updateDate":"2026-02-28T07:49:23.000000Z"},
+    {"id":1412,"name":"第15リフト","status":"TODAY_CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-27T08:01:21.000000Z"},
+    {"id":4252,"name":"ムービングベルト","status":"TODAY_CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-27T03:03:12.000000Z"}
+  ]
+}

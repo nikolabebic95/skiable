@@ -1,0 +1,9 @@
+{
+  "results": [
+    {"id":1861,"name":"第1ペア","status":"TODAY_CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-27T22:46:51.000000Z"},
+    {"id":1862,"name":"第2ペア","status":"TODAY_CLOSED","start_time":"10:00","end_time":"15:00","updateDate":"2026-12-24T05:58:20.000000Z"},
+    {"id":1863,"name":"第3クワッド","status":"TODAY_CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-26T23:08:57.000000Z"},
+    {"id":1864,"name":"第5クワッド（野尻湖ﾃﾗｽ観光ﾘﾌﾄ）","status":"TODAY_CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-26T23:08:57.000000Z"},
+    {"id":1865,"name":"第6ペア","status":"TODAY_CLOSED","start_time":"8:45","end_time":"16:00","updateDate":"2026-12-24T05:58:20.000000Z"}
+  ]
+}
