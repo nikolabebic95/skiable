@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { attention, carryForward, resortHours, undated, withinInterval } from './fetch-status.ts';
+import { attention, carryForward, lastItemsOf, resortHours, undated, withinInterval } from './fetch-status.ts';
 import { sourceTime } from './lib/hours.ts';
 import type { Hours, HoursPeriod, ResortConfig, ResortStatus, SourceItem, StatusAdapter } from './lib/types.ts';
 
@@ -24,6 +24,15 @@ describe('a failed status fetch', () => {
   it('has nothing to keep when there was no good status before', () => {
     expect(carryForward(null, 'x', 'y')).toBeNull();
     expect(carryForward(status(false), 'x', 'y')).toBeNull();
+  });
+});
+
+describe('a failed optional source', () => {
+  it("doesn't bring back an item that another source has now", () => {
+    const item = (source_name: string) => ({ kind: 'run' as const, source_name, status: 'open' as const, source_key: 'report' });
+    const prev = { ...status(true), items: ['A', 'B'].map((n) => ({ ...item(n), osm_ids: ['way/1'], match: 'name' as const })) };
+    expect(lastItemsOf(['report'], prev, [{ kind: 'run', source_name: 'A', status: 'closed' }])).toEqual([item('B')]);
+    expect(lastItemsOf(['hours'], prev, [])).toEqual([]);
   });
 });
 

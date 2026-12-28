@@ -23,6 +23,9 @@ export interface SourceItem {
   basis?: string;
   /** Today's operating hours of this item, when the source publishes them per item. */
   hours?: Hours;
+  /** The optional status source (StatusSourceConfig.key) this item comes from. When that source fails, the item keeps its
+   *  last good status; without this it would disappear. */
+  source_key?: string;
 }
 
 /** Operating hours in the resort's local time, "HH:MM" (24 h). */
@@ -68,7 +71,8 @@ export interface StatusSourceConfig {
   crawl_delay_seconds?: number;
   /** Stop downloading at this text, for a large page whose data comes first; the response ends just before it. */
   stop_at?: string;
-  /** Supplementary source (e.g. an operating-hours page): when it fails, the adapter simply doesn't get it. */
+  /** Supplementary source (e.g. an operating-hours page): when it fails, the adapter doesn't get it, and the
+   *  items it supplied last time (SourceItem.source_key) keep that status. */
   optional?: boolean;
   /** For a response shared by several resorts: just this resort's part of it, to save as its fixture. */
   fixture_url?: string;
@@ -84,8 +88,9 @@ export interface StatusAdapter {
   sourceChangedAt?(raw: RawResponses, config: ResortConfig, lastModified?: Record<string, string>): string | undefined;
   /** The part of the resort `sourceChangedAt` says nothing about, e.g. "the Swiss side". */
   undatedPart?: string;
-  /** Pure function: raw responses -> normalized items. Must not do I/O. */
-  parse(raw: RawResponses, config: ResortConfig): SourceItem[];
+  /** Pure function: raw responses -> normalized items. Must not do I/O. Calls `failed` for an optional source whose
+   *  response it can't read, instead of throwing, so that it counts as one that didn't answer. */
+  parse(raw: RawResponses, config: ResortConfig, failed?: (sourceKey: string, why: string) => void): SourceItem[];
   /** Resort-wide operating hours the source publishes (pure, like parse); fetch-status picks today's. */
   hours?(raw: RawResponses, config: ResortConfig): HoursPeriod[];
   /** When the source says it was last updated (pure, like parse). The status is as old as that, however recently it was
@@ -135,6 +140,7 @@ export interface StatusEntry {
   sector?: string;
   basis?: string;
   hours?: Hours;
+  source_key?: string;
   /** OSM ids this item was joined to (empty when unmatched). */
   osm_ids: string[];
   match: 'override' | 'ref' | 'name' | 'fuzzy' | 'ignored' | 'none';
@@ -146,7 +152,8 @@ export interface ResortStatus {
   fetched_at: string;
   source: { name: string; url: string }[];
   error?: string;
-  /** Set when the latest fetch failed and this is the last good status, republished; `error` says why. */
+  /** Set when the latest fetch failed and this is the last good status, republished, or has a part from it (then
+   *  `fetched_at` is that part's); `error` says why. */
   failed_at?: string;
   /** When fetching started to fail, for a resort without a good status. */
   failing_since?: string;

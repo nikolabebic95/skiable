@@ -222,7 +222,7 @@ export function matchItems(
   const unmatched: UnmatchedInfo[] = [];
 
   for (const it of items) {
-    const base = { kind: it.kind, source_name: it.source_name, source_id: it.source_id, status: it.status, sector: it.sector, ...(it.basis ? { basis: it.basis } : {}), ...(it.hours ? { hours: it.hours } : {}) };
+    const base = { kind: it.kind, source_name: it.source_name, source_id: it.source_id, status: it.status, sector: it.sector, ...(it.basis ? { basis: it.basis } : {}), ...(it.hours ? { hours: it.hours } : {}), ...(it.source_key ? { source_key: it.source_key } : {}) };
     const keys = itemKeys(it);
 
     const ignoreKey = keys.find((k) => overrides.ignore && k in overrides.ignore);
