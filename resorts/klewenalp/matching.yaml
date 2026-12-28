@@ -1,0 +1,6 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+match:
+  "lift:A": [way/23093079]
+  "run:4": [way/397931583, way/652792950]
+  # By number alone this would also take in snowshoe trails.
+  "run:14": [way/49997118, way/784853323]

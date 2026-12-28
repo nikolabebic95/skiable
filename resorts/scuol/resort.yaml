@@ -1,0 +1,16 @@
+id: scuol
+name: Scuol (Motta Naluns)
+country: CH
+timezone: Europe/Zurich
+website: https://www.bergbahnen-scuol.ch/
+bbox: [10.23, 46.785, 10.35, 46.855]
+center: [10.29, 46.82]
+zoom: 12
+ski_areas:
+  - relation/3498298
+status_sources:
+  - key: infosnow
+    name: Infosnow (Scuol)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=178&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

@@ -731,7 +731,7 @@ resorts:
       - https://www.infosnow.ch/~apgmontagne/?id=174&tab=map-wi
       - https://www.cervinia.it/impianti
     names_matched: {lifts: 32/60, runs: 91/146}
-    checked: 2026-12-25
+    checked: 2026-12-28
     scope: "One: Zermatt and Cervinia are connected, but each country has its own operator and status page."
     note: The map covers the Zermatt side best; cervinia.it lists the Italian side.
     batch: infosnow-1
@@ -2260,11 +2260,11 @@ resorts:
     lifts: 35
     osm: [relation/19938775, relation/19938694]
     website: https://www.masella.com/
-    platform: unknown
+    platform: custom
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://api.pirineu365.cat/api/v1/web/stations/15/report
+    checked: 2026-12-28
+    note: "Built 2026-12-28 with its own adapter: La Molina from the pirineu365 API, Masella from https://www.masella.com/ca/infoneu. The same API has Vall de Nuria (16), Vallter (17), Espot (18), Port Aine (19) and Boi Taull (20)."
 
   - id: jacksonhole
     name: Jackson Hole
@@ -2878,11 +2878,11 @@ resorts:
     lifts: 27
     osm: [way/1107815765]
     website: https://www.levi.fi/
-    platform: unknown
+    platform: panoraama
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://www.panoraama.com/levi/skimaps/levi_script.php
+    checked: 2026-12-28
+    note: Built 2026-12-28 on the shared Panoraama adapter. The file has no date, so a freeze would go unnoticed.
 
   - id: loon
     name: Loon Mountain
