@@ -1,0 +1,18 @@
+id: vallter
+name: Vallter
+country: ES
+timezone: Europe/Madrid
+website: https://pirineu365.cat/vallter/inici/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [2.239, 42.414, 2.271, 42.437]
+center: [2.255, 42.425]
+zoom: 13.5
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/7811657
+status_sources:
+  - key: pirineu365
+    name: Vallter snow report (pirineu365.cat)
+    url: https://api.pirineu365.cat/api/v1/web/stations/17/report?days_offset=0&format=json&language=ca
+    page_url: https://pirineu365.cat/vallter/en-directe/infoneu/
+matching_last_verified: 2026-12-28

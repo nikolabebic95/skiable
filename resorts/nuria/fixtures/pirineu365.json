@@ -1,0 +1,77 @@
+{
+ "data": {
+  "updated": "28/12/2026 08:30",
+  "skislopes": {
+   "items": [
+    {
+     "name": "Eina",
+     "open_status": "open"
+    },
+    {
+     "name": "Finestrelles",
+     "open_status": "open"
+    },
+    {
+     "name": "Roc Malé",
+     "open_status": "open"
+    },
+    {
+     "name": "Coma del Clot",
+     "open_status": "open"
+    },
+    {
+     "name": "Funicular",
+     "open_status": "open"
+    },
+    {
+     "name": "Les Creus",
+     "open_status": "open"
+    },
+    {
+     "name": "Del Bac",
+     "open_status": "closed"
+    },
+    {
+     "name": "Mulleres",
+     "open_status": "closed"
+    },
+    {
+     "name": "Soleia",
+     "open_status": "open"
+    },
+    {
+     "name": "Pala Bèstia",
+     "open_status": "closed"
+    },
+    {
+     "name": "Pala Boja",
+     "open_status": "closed"
+    }
+   ]
+  },
+  "skilifts": {
+   "items": [
+    {
+     "name": "Roc Malé",
+     "open_status": "open"
+    },
+    {
+     "name": "TC De La Pala",
+     "open_status": "open"
+    },
+    {
+     "name": "Finestrelles",
+     "open_status": "open"
+    },
+    {
+     "name": "Telefèric de la Coma del Clot",
+     "open_status": "open"
+    },
+    {
+     "name": "Cabana Pastors",
+     "open_status": "open"
+    }
+   ]
+  }
+ }
+}

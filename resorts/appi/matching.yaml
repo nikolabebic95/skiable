@@ -1,0 +1,64 @@
+# Checked by name and height against the lines on the map (OpenSkiData 2026-12-24) and the resort's own course map.
+# Every item is listed, because the source splits a course into other parts than OpenStreetMap does. By way and never by
+# relation, because the parts of a course share one.
+match:
+  "lift:11": [way/261598033] # セントラルクワッド
+  "lift:12": [way/1130628000] # セントラル第2リフト
+  "lift:13": [way/261598046] # セントラル第5リフト
+  "lift:01": [way/261598057] # ビスタクワッド
+  "lift:02": [way/261598056] # ザイラークワッド
+  "lift:05": [way/261598053] # ザイラー第2リフト
+  "lift:07": [way/261598058] # 安比ゴンドラ
+  "lift:09": [way/261598043] # セントラル第3リフト
+  "run:12": [way/1130920684] # カルガモコース
+  "run:13": [way/1057255967, way/1131152502] # カケスコース
+  "run:18": [way/1131109048] # カッコウコース 下部
+  "run:27": [way/1057255958] # イヌワシコース
+  "run:28": [way/1057255959] # ヤマガラコース
+  "run:29": [way/1057255951] # セキレイコース
+  "run:31": [way/1057255948] # ザイラーロングコース 上部
+  "run:32": [way/1131109059] # ザイラーロングコース 中部
+  "run:34": [way/1131109058] # 第1ザイラーコースA
+  "run:35": [way/1057255950] # 第1ザイラーコースB
+  "run:36": [way/1057255949] # 第1ザイラーコースC
+  "run:38": [way/1057255947, way/1130920689] # 第2ザイラーコースA
+  "run:39": [way/1469799714, way/1130920678] # 第2ザイラーコースB
+  "run:40": [way/1057255946] # 第2ザイラーコースC
+  "run:44": [way/1130920679] # セカンド第1コース 上部迂回
+  "run:45": [way/1130920680] # セカンド第3コース
+  "run:47": [way/1057255943] # セカンド第2コース
+  "run:50": [way/1057255956] # スノーパーク
+  "run:57": [way/1057255960] # 西森アタック
+  "run:58": [way/261595835] # ブラボー
+  "run:59": [way/1131109054] # クルーズ1
+  "run:60": [way/480942295] # クルーズ2
+  "run:61": [way/91202001] # ドラゴンテイル
+  "run:01": [way/1057255953] # ハヤブサコース 上部
+  "run:02": [way/1131109049] # ハヤブサコース 中部
+  "run:03": [way/1131109045] # ハヤブサコース 下部
+  "run:08": [way/1131109056] # オオタカコース 下部
+ignore:
+  "run:04": "the map has one line for several parts, and they can differ" # オオタカコース 第4上部
+  "run:05": "the map has one line for several parts, and they can differ" # オオタカコース 第4下部
+  "run:06": "the map has one line for several parts, and they can differ" # オオタカコース 第3上部
+  "run:07": "the map has one line for several parts, and they can differ" # オオタカコース 第3下部
+  "run:09": "the map has one line for several parts, and they can differ" # 白樺ゲレンデ 中央
+  "run:10": "the map has one line for several parts, and they can differ" # 白樺ゲレンデ ホテル側
+  "run:11": "the map has one line for several parts, and they can differ" # 白樺ゲレンデ 安比ゴンドラ側
+  "run:14": "the map has one line for several parts, and they can differ" # カッコウコース 最上部
+  "run:15": "the map has one line for several parts, and they can differ" # カッコウコース 中間部
+  "run:19": "the map has one line for several parts, and they can differ" # キツツキコース 最上部
+  "run:20": "the map has one line for several parts, and they can differ" # キツツキコース 中間部
+  "run:23": "the map has one line for several parts, and they can differ" # ヤマバトコース 上部
+  "run:24": "the map has one line for several parts, and they can differ" # ヤマバトコース 中部
+  "run:25": "the map has one line for several parts, and they can differ" # ヤマバトコース 下部
+  "run:26": "the map has one line for several parts, and they can differ" # ヤマバトコース 最下部
+  "run:41": "the map has one line for several parts, and they can differ" # セカンド第1コース 上部
+  "run:42": "the map has one line for several parts, and they can differ" # セカンド第1コース 中部
+  "run:43": "the map has one line for several parts, and they can differ" # セカンド第1コース 下部
+  "run:16": "can't tell which line on the map it is" # カッコウコース 第5乗場方向
+  "run:17": "can't tell which line on the map it is" # カッコウコース 第6乗場方向
+  "run:21": "can't tell which line on the map it is" # キツツキコース 西森ハウス方向
+  "run:22": "can't tell which line on the map it is" # キツツキコース 第6乗場方向
+  "run:30": "can't tell which line on the map it is" # セキレイコース 連絡
+  "run:46": "can't tell which line on the map it is" # セカンド第1コース 中部迂回

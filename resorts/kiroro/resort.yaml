@@ -1,0 +1,17 @@
+id: kiroro
+name: Kiroro
+country: JP
+timezone: Asia/Tokyo
+website: https://www.kiroro.co.jp/en/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.980, 43.048, 141.031, 43.078]
+center: [141.006, 43.063]
+zoom: 13
+ski_areas:
+  - way/1081650641
+# The page refreshes its lifts from /wp-json/kiroro/v1/lifts/en, but that address answers us with 403.
+status_sources:
+  - key: official
+    name: Kiroro lift and trail status
+    url: https://www.kiroro.co.jp/dashboard/
+matching_last_verified: 2026-12-28

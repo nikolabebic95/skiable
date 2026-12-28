@@ -1,0 +1,141 @@
+{
+ "data": {
+  "updated": "28/12/2026 08:35",
+  "skislopes": {
+   "items": [
+    {
+     "name": "Enllaç de Clots",
+     "open_status": "closed"
+    },
+    {
+     "name": "La Font",
+     "open_status": "open"
+    },
+    {
+     "name": "Passeig de Port Ainé",
+     "open_status": "open"
+    },
+    {
+     "name": "Pic de l'Orri - Bellavista",
+     "open_status": "open"
+    },
+    {
+     "name": "Planells de l'Olla",
+     "open_status": "open"
+    },
+    {
+     "name": "Prat del Clots",
+     "open_status": "open"
+    },
+    {
+     "name": "La Rabasta",
+     "open_status": "open"
+    },
+    {
+     "name": "Pic de l'Orri - l'Olla",
+     "open_status": "open"
+    },
+    {
+     "name": "Variant de La Rabasta",
+     "open_status": "closed"
+    },
+    {
+     "name": "Variant Pic de l'Orri - l'Olla",
+     "open_status": "closed"
+    },
+    {
+     "name": "Baixant de Port Ainé",
+     "open_status": "open"
+    },
+    {
+     "name": "Carena",
+     "open_status": "open"
+    },
+    {
+     "name": "Carrerada 1",
+     "open_status": "open"
+    },
+    {
+     "name": "Carrerada 2",
+     "open_status": "closed"
+    },
+    {
+     "name": "El Gall Fer",
+     "open_status": "closed"
+    },
+    {
+     "name": "Enllaç de l'Olla",
+     "open_status": "closed"
+    },
+    {
+     "name": "Enllaç Estadi I",
+     "open_status": "closed"
+    },
+    {
+     "name": "Enllaç Estadi II",
+     "open_status": "closed"
+    },
+    {
+     "name": "Enllaç Obaga des d'Estadi",
+     "open_status": "closed"
+    },
+    {
+     "name": "L'Estadi",
+     "open_status": "open"
+    },
+    {
+     "name": "Variant l'Enllaç de l'Olla",
+     "open_status": "closed"
+    },
+    {
+     "name": "Baixant del bosc",
+     "open_status": "open"
+    },
+    {
+     "name": "Barranc de Comalforn",
+     "open_status": "closed"
+    },
+    {
+     "name": "El Tub de l'Olla",
+     "open_status": "closed"
+    },
+    {
+     "name": "Mesegué - Utgé",
+     "open_status": "closed"
+    }
+   ]
+  },
+  "skilifts": {
+   "items": [
+    {
+     "name": "Cinta de la Font II",
+     "open_status": "open"
+    },
+    {
+     "name": "Cinta de la Font I",
+     "open_status": "open"
+    },
+    {
+     "name": "TSD Jet Cim",
+     "open_status": "open"
+    },
+    {
+     "name": "TC Roní",
+     "open_status": "open"
+    },
+    {
+     "name": "TK L'Olla",
+     "open_status": "closed"
+    },
+    {
+     "name": "TK Pla de l'Olla",
+     "open_status": "open"
+    },
+    {
+     "name": "TK Clots",
+     "open_status": "open"
+    }
+   ]
+  }
+ }
+}
