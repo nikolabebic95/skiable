@@ -1,0 +1,23 @@
+document.getElementById('infosnowContainer').innerHTML='<div class="isBox">
+<div class="isBreakBox"><div id="isCBoxTit80_-6" class="isH1">Saison / Heures d\'exploitation</div><div class="isCBox" id="isCBox80_-6"><div class="isC_NF">
+<div>03.12.2026 - 04.04.2027: hiver 2026-2027 (Saison principale)</div>
+<div>Heures d\'exploitation: 09:00 Heure jusqu\'à 16:30 Heure</div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit80_1" class="isH1">Installations (4/4 ouvert)</div><div class="isCBox" id="isCBox80_1"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="ouvert" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/9-8.svg" title="Télécabine - 8 Personnes" /><div class="isTxt">Les Marécottes - La Creusaz</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="ouvert" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/6.svg" title="Télésiege - 4 personnes" /><div class="isTxt">X • Le Vélard</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="ouvert" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/2.svg" title="Téléski" /><div class="isTxt">Y • Le Luisin</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="ouvert" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/58.svg" title="Tapis roulante" /><div class="isTxt">Z • Tapis débutants La Creusaz</div></div>
+</div></div></div>
+<div class="isBreakBox"><div id="isCBoxTit80_2" class="isH1">Pistes (7/9 ouvert)</div><div class="isCBox" id="isCBox80_2"><div class="isC">
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="ouvert" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" title="Piste de ski - rouge" /><div class="isTxt">1 • Eau Neuve (piste damée) (5.0 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="fermé" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" title="Piste de ski - rouge" /><div class="isTxt">2 • Eau Neuve (itinéraire non damé)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="ouvert" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" title="Piste de ski - bleue" /><div class="isTxt">3 • Perrons (6.0 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="ouvert" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" title="Piste de ski - rouge" /><div class="isTxt">4 • Les Lettons (3.0 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="ouvert" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" title="Piste de ski - rouge" /><div class="isTxt">5 • Tsanté (1.0 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="ouvert" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/14.svg" title="Piste de ski - rouge" /><div class="isTxt">6 • Le 7 (2.0 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="ouvert" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" title="Piste de ski - bleue" /><div class="isTxt">7 • Vélard (1.0 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/3.svg" title="fermé" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/15.svg" title="Piste de ski - noire" /><div class="isTxt">8 • Grand Reck (2.0 km)</div></div>
+<div class="isRec"><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/state/3/1.svg" title="ouvert" /><img class="isIco" src="https://infosnow.ch/~apgmontagne/pub/pics/svg/color/13.svg" title="Piste de ski - bleue" /><div class="isTxt">9 • Jardin des neiges (enfants-débutants) (0.5 km)</div></div>
+</div></div></div>
+<div class="isD">Mise à jour: 28.12.2026 22:15 Heure</div></div>';

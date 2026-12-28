@@ -1,0 +1,16 @@
+id: avers
+name: Avers
+country: CH
+timezone: Europe/Zurich
+website: https://www.avers.ch/
+bbox: [9.532, 46.438, 9.564, 46.454]
+center: [9.548, 46.446]
+zoom: 14
+ski_areas:
+  - way/1227175529
+status_sources:
+  - key: infosnow
+    name: Infosnow (Avers)
+    url: https://infosnow.ch/web-js/?type=ajax&lang=de&saison=1&xid=317
+    page_url: https://viamala.ch/informieren/aktuelles/wintersportberichte/avers.html
+matching_last_verified: 2026-12-28
