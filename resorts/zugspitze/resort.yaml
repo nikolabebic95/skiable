@@ -1,0 +1,23 @@
+id: zugspitze
+name: Zugspitze
+country: DE
+timezone: Europe/Berlin
+website: https://zugspitze.de/en/winter/skiarea/zugspitze
+# [west, south, east, north] incl. a small margin around the runs and lifts (not the cogwheel train down to Garmisch)
+bbox: [10.938, 47.396, 11.010, 47.461]
+center: [10.985, 47.408]
+zoom: 14
+# The glacier, plus the train and cable cars that lead up to it.
+ski_areas:
+  - relation/12276184
+status_sources:
+  # The Intermaps JSON behind the interactive map linked from https://zugspitze.de/en/winter/skiarea/zugspitze.
+  - key: intermaps
+    name: Intermaps (Zugspitze)
+    url: https://winter.intermaps.com/zugspitzplatt/data?lang=en
+  # Today's hours per lift, and run 30. Shared with garmisch, so it is fetched once for both.
+  - key: hours
+    name: zugspitze.de facilities
+    url: https://zugspitze.de/en/Service-information/Facilities
+    optional: true
+matching_last_verified: 2026-12-28

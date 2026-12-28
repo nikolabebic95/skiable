@@ -1,0 +1,19 @@
+id: malbun
+name: Malbun
+country: LI
+timezone: Europe/Vaduz
+website: https://www.bergbahnen.li
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [9.594, 47.087, 9.628, 47.113]
+center: [9.610, 47.100]
+zoom: 14
+ski_areas:
+  - relation/10832574
+status_sources:
+  # The Infosnow report embedded in bergbahnen.li. Malbun has an Intermaps feed too
+  # (https://winter.intermaps.com/malbun/data?lang=en), but it isn't kept up to date: on 2026-12-28 it was four days old
+  # and had the Hochegg chairlift closed while it was running.
+  - key: infosnow
+    name: Infosnow (Bergbahnen Malbun)
+    url: https://www.infosnow.ch/~apgmontagne/?tab=web&xid=66&saison=1&lang=de
+matching_last_verified: 2026-12-28

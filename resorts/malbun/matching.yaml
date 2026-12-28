@@ -1,0 +1,6 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- malbun <text>).
+# Verified against OpenSkiData 2026-12-24.
+match:
+  # The free children's area. Its magic carpet is the lift on the map.
+  "lift:malbi-park": [way/263494384] # Malbi-teppich
