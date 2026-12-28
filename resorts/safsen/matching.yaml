@@ -1,0 +1,13 @@
+# Checked against the official piste map (OpenSkiData 2026-12-24).
+match:
+  "lift:D": [way/104997548] # Parkenliften, still Brantenliften in OpenStreetMap: the T-bar next to Familjeliften
+  "lift:G": [way/1042043294] # the only magic carpet
+
+ignore:
+  "run:Virvelvinden": "OpenStreetMap has one unnamed run in that part, and it could also be Gläntan"
+  "run:Gläntan": "OpenStreetMap has one unnamed run in that part, and it could also be Virvelvinden"
+  "run:Formel Filurius": "Not in OpenStreetMap"
+  "run:Filuriusbacken (skidskoleområdet)": "OpenStreetMap has Filuriland and Kidspark there, and it isn't clear which is which"
+  "run:Barnens Skidland": "OpenStreetMap has Filuriland and Kidspark there, and it isn't clear which is which"
+  "run:Lilla parken": "Not in OpenStreetMap"
+  "run:Big Criss Cross": "Not in OpenStreetMap"
