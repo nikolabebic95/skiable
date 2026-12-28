@@ -1,0 +1,16 @@
+id: nagareha
+name: Hida Nagareha
+country: JP
+timezone: Asia/Tokyo
+website: https://hida-nagareha.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [137.224, 36.303, 137.249, 36.329]
+center: [137.236, 36.316]
+zoom: 14
+ski_areas:
+  - way/103280609
+status_sources:
+  - key: official
+    name: Hida Nagareha courses and lifts
+    url: https://hida-nagareha.com/ski-area/
+matching_last_verified: 2026-12-28
