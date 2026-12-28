@@ -1,0 +1,9 @@
+{
+  "results": [
+    {"id":1770,"name":"Aリフト","status":"TODAY_CLOSED","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-28T08:10:51.000000Z"},
+    {"id":1771,"name":"Bリフト","status":"SUSPENDED","start_time":"","end_time":"","updateDate":"2026-12-26T21:03:37.000000Z"},
+    {"id":1772,"name":"Cリフト","status":"TODAY_CLOSED","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-28T08:10:51.000000Z"},
+    {"id":1773,"name":"Dリフト","status":"SUSPENDED","start_time":"","end_time":"","updateDate":"2026-12-26T21:03:37.000000Z"},
+    {"id":1774,"name":"Eリフト","status":"SUSPENDED","start_time":"","end_time":"","updateDate":"2026-12-26T21:03:37.000000Z"}
+  ]
+}

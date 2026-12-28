@@ -1,0 +1,16 @@
+{
+  "results": [
+    {"id":663,"name":"パノラマコース","status":"OPEN","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-26T03:16:44.000000Z"},
+    {"id":664,"name":"グランプリコース","status":"OPEN","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-26T03:16:44.000000Z"},
+    {"id":665,"name":"スーパーコース","status":"OPEN","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-26T03:16:44.000000Z"},
+    {"id":855,"name":"テクニカルコース","status":"CLOSED","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-26T03:16:44.000000Z"},
+    {"id":666,"name":"チャンピオンダイナミックコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-26T03:13:24.000000Z"},
+    {"id":668,"name":"チャンピオンエキスパートコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-26T03:13:24.000000Z"},
+    {"id":667,"name":"ウッディーコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-26T03:13:24.000000Z"},
+    {"id":669,"name":"とおみゲレンデ","status":"OPEN","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-26T03:16:44.000000Z"},
+    {"id":837,"name":"とおみゲレンデ（早朝営業）","status":"CLOSED","start_time":"7:00","end_time":"8:00","updateDate":"2026-12-26T03:16:44.000000Z"},
+    {"id":838,"name":"とおみゲレンデ（ナイター営業）","status":"CLOSED","start_time":"18:00","end_time":"21:30","updateDate":"2026-11-21T01:43:02.000000Z"},
+    {"id":890,"name":"とおみゲレンデ（上部）","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-26T03:13:24.000000Z"},
+    {"id":845,"name":"非圧雪ツリーエリア","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-11-21T01:43:02.000000Z"}
+  ]
+}

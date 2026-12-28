@@ -1,0 +1,11 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+match:
+  # Ried has number 5 in OpenStreetMap at its lower end, where it is 3 on the source's map.
+  "run:3": [way/586804288, way/1149526827]
+  "run:5": [way/1349525817]
+  # From the top of the Moosalp-Express to the foot of the Unterrat lift; the run OpenStreetMap has as 11 and 12 is 12.
+  "run:11": [way/586871658]
+  "run:12": [way/1150148260, way/1150148261]
+  "run:13": [way/946751095]
+ignore:
+  "lift:Pinocchio-Lift (nur Skischule)": "not in OpenStreetMap"

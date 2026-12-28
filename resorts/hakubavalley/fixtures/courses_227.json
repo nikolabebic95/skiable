@@ -1,0 +1,17 @@
+{
+  "results": [
+    {"id":151,"name":"TSUGAPOW DBD","status":"CLOSED","start_time":"","end_time":"","updateDate":"2025-04-13T07:22:13.000000Z"},
+    {"id":561,"name":"御殿場コース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2025-04-26T23:02:35.000000Z"},
+    {"id":682,"name":"鐘の鳴る丘ゲレンデ","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T05:01:57.000000Z"},
+    {"id":683,"name":"しらかばゲレンデ","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-04-05T22:18:59.000000Z"},
+    {"id":684,"name":"チャンピオンゲレンデ","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-24T01:25:35.000000Z"},
+    {"id":339,"name":"栂の森ゲレンデ","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T05:01:57.000000Z"},
+    {"id":324,"name":"林間コース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-24T01:25:35.000000Z"},
+    {"id":325,"name":"馬の背コース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2025-04-02T09:52:28.000000Z"},
+    {"id":889,"name":"ハンの木高速コース","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-11-30T10:39:23.000000Z"},
+    {"id":1942,"name":"親の原ゲレンデ","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-04-05T22:18:59.000000Z"},
+    {"id":1957,"name":"丸山ゲレンデ","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-27T22:08:19.000000Z"},
+    {"id":1958,"name":"鐘の鳴る丘第２ゲレンデ","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-04-05T22:18:59.000000Z"},
+    {"id":1959,"name":"からまつゲレンデ","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-11-30T10:39:23.000000Z"}
+  ]
+}

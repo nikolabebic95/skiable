@@ -1,0 +1,18 @@
+{
+  "results": [
+    {"id":8,"name":"観光第一エクスプレス","status":"SUSPENDED","start_time":"8:30","end_time":"17:00","updateDate":"2026-12-26T11:25:26.000000Z"},
+    {"id":9,"name":"観光第二エクスプレス","status":"SUSPENDED","start_time":"8:45","end_time":"16:50","updateDate":"2026-12-26T11:25:26.000000Z"},
+    {"id":10,"name":"観光第三エクスプレス","status":"TODAY_CLOSED","start_time":"8:45","end_time":"17:00","updateDate":"2026-12-27T13:28:06.000000Z"},
+    {"id":11,"name":"北丸山ファミリーペアリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"16:30","updateDate":"2026-12-28T12:52:36.000000Z"},
+    {"id":12,"name":"サンライズエクスプレス","status":"TODAY_CLOSED","start_time":"8:30","end_time":"17:30","updateDate":"2026-12-27T13:28:06.000000Z"},
+    {"id":3451,"name":"中央ファミリーリフト","status":"SUSPENDED","start_time":"8:30","end_time":"17:00","updateDate":"2026-12-26T11:25:26.000000Z"},
+    {"id":13,"name":"チロルトリプルリフト","status":"SUSPENDED","start_time":"9:00","end_time":"17:00","updateDate":"2026-12-26T11:25:26.000000Z"},
+    {"id":14,"name":"中央高速トリプルリフト","status":"SUSPENDED","start_time":"9:20","end_time":"16:00","updateDate":"2026-12-26T11:25:26.000000Z"},
+    {"id":15,"name":"グリーンリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"17:00","updateDate":"2026-12-27T13:28:06.000000Z"},
+    {"id":171,"name":"中央山頂高速リフト","status":"TODAY_CLOSED","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-27T13:28:06.000000Z"},
+    {"id":166,"name":"ハツカ石第1トリプルリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"17:00","updateDate":"2026-12-27T13:28:06.000000Z"},
+    {"id":167,"name":"ハツカ石ファミリートリプルリフト","status":"TODAY_CLOSED","start_time":"9:00","end_time":"17:00","updateDate":"2026-12-27T13:28:06.000000Z"},
+    {"id":168,"name":"ハツカ石ファミリーペアリフト","status":"TODAY_CLOSED","start_time":"8:30","end_time":"17:00","updateDate":"2026-12-27T13:28:06.000000Z"},
+    {"id":169,"name":"ハツカ石スーパーリフト","status":"SUSPENDED","start_time":"9:00","end_time":"16:00","updateDate":"2026-12-26T11:25:26.000000Z"}
+  ]
+}

@@ -15,10 +15,13 @@ status_sources:
   - key: scripti
     name: Tahko slopes and lifts (panoraama.com)
     url: https://panoraama.com/tahko/rinnekartta/hs_scripti.php
+    crawl_delay_seconds: 8
   - key: hi
     name: Tahko lift hours today (panoraama.com)
     url: https://panoraama.com/tahko/rinnekartta/paivan_tarkistettu.php
+    crawl_delay_seconds: 8
   - key: ri
     name: Tahko slope hours today (panoraama.com)
     url: https://panoraama.com/tahko/rinnekartta/ri_paivan_tarkistettu.php
+    crawl_delay_seconds: 8
 matching_last_verified: 2026-12-28

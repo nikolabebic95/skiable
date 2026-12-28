@@ -17,19 +17,25 @@ status_sources:
   - key: isoyllas_scripti
     name: Ylläsjärvi slopes and lifts (panoraama.com)
     url: https://www.panoraama.com/yllas/huolto/isoyllas_scripti.php?vmu=6
+    crawl_delay_seconds: 8
   - key: isoyllas_hi
     name: Ylläsjärvi lift hours today (panoraama.com)
     url: https://www.panoraama.com/yllas/huolto/isoyllas_hi_paivan_tarkistettu.php?vmu=6
+    crawl_delay_seconds: 8
   - key: isoyllas_ri
     name: Ylläsjärvi slope hours today (panoraama.com)
     url: https://www.panoraama.com/yllas/huolto/isoyllas_ri_paivan_tarkistettu.php?vmu=6
+    crawl_delay_seconds: 8
   - key: yllasski_scripti
     name: Äkäslompolo slopes and lifts (panoraama.com)
     url: https://www.panoraama.com/yllas/huolto/yllasski_scripti.php?vmu=6
+    crawl_delay_seconds: 8
   - key: yllasski_hi
     name: Äkäslompolo lift hours today (panoraama.com)
     url: https://www.panoraama.com/yllas/huolto/yllasski_hi_paivan_tarkistettu.php?vmu=6
+    crawl_delay_seconds: 8
   - key: yllasski_ri
     name: Äkäslompolo slope hours today (panoraama.com)
     url: https://www.panoraama.com/yllas/huolto/yllasski_ri_paivan_tarkistettu.php?vmu=6
+    crawl_delay_seconds: 8
 matching_last_verified: 2026-12-25

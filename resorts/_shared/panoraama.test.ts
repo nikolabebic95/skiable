@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { panoraamaAdapter, type PanoraamaMap } from './panoraama.ts';
+import { loadResortConfig, resortIds } from '../../scripts/lib/resorts.ts';
 
 const map: PanoraamaMap = { base: 'base', today: { run: 'runs' }, prefix: 'hs', run: '_ri', lift: '_hi' };
 /** One row's assignments, as in the files. */
@@ -47,5 +48,11 @@ describe('panoraama adapter', () => {
     const at = (base: string, other: string) => adapter.sourceChangedAt({ base: `var paivitysaika='${base}';`, other: `var paivitysaika='${other}';` });
     expect(at('28.12.26 18:04', '27.12.2026 10:01')).toBe('2026-12-27T10:01');
     expect(at('28.12.26 18:04', '')).toBeUndefined();
+  });
+
+  it('asks for its files slowly, at every resort', () => {
+    const sources = resortIds([]).flatMap((id) => loadResortConfig(id).status_sources.filter((s) => s.url.includes('panoraama.com')));
+    expect(sources.length).toBeGreaterThan(20);
+    expect(sources.filter((s) => (s.crawl_delay_seconds ?? 0) < 8).map((s) => s.url)).toEqual([]);
   });
 });

@@ -15,10 +15,13 @@ status_sources:
   - key: scripti
     name: Ruka slopes and lifts (panoraama.com)
     url: https://www.panoraama.com/ruka/huolto/hs_scripti.php
+    crawl_delay_seconds: 8
   - key: hi
     name: Ruka lift hours today (panoraama.com)
     url: https://www.panoraama.com/ruka/huolto/paivan_tarkistettu.php
+    crawl_delay_seconds: 8
   - key: ri
     name: Ruka slope hours today (panoraama.com)
     url: https://www.panoraama.com/ruka/rinnekartta/ri_paivan_tarkistettu.php
+    crawl_delay_seconds: 8
 matching_last_verified: 2026-12-28

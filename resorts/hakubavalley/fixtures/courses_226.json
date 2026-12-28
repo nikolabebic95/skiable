@@ -1,0 +1,19 @@
+{
+  "results": [
+    {"id":207,"name":"モーグルコース","status":"COMING_SOON","start_time":"","end_time":"","updateDate":"2026-12-25T22:45:41.000000Z"},
+    {"id":206,"name":"スカイビューコース","status":"CLOSED","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-28T01:19:11.000000Z"},
+    {"id":205,"name":"里見尾根コース","status":"OPEN","start_time":"17:00","end_time":"","updateDate":"2026-12-28T01:19:11.000000Z"},
+    {"id":204,"name":"里見中央ゲレンデ","status":"CLOSED","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-28T01:19:11.000000Z"},
+    {"id":203,"name":"里見若栗アクセスライン","status":"CLOSED","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-27T08:44:16.000000Z"},
+    {"id":202,"name":"若栗林間コース","status":"CLOSED","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-27T08:44:16.000000Z"},
+    {"id":201,"name":"ラビットコース","status":"CLOSED","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-27T08:44:16.000000Z"},
+    {"id":200,"name":"若栗中央ゲレンデ","status":"CLOSED","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-27T08:44:16.000000Z"},
+    {"id":199,"name":"エキスパートコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-28T01:19:11.000000Z"},
+    {"id":198,"name":"スネークコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-28T01:19:11.000000Z"},
+    {"id":197,"name":"ハイウェイコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-28T01:19:11.000000Z"},
+    {"id":196,"name":"カモシカコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-28T01:19:11.000000Z"},
+    {"id":195,"name":"はくのりファミリーコース","status":"CLOSED","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-27T08:44:16.000000Z"},
+    {"id":3979,"name":"はくのりクロスコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-12-28T01:19:11.000000Z"},
+    {"id":3980,"name":"ちびっこ広場","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-27T01:42:28.000000Z"}
+  ]
+}
