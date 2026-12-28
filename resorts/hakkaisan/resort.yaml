@@ -1,0 +1,17 @@
+id: hakkaisan
+name: Muikamachi Hakkaisan
+country: JP
+timezone: Asia/Tokyo
+website: https://www.princehotels.co.jp/ski/hakkaisan/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.971, 37.103, 139, 37.13]
+center: [138.985, 37.117]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas.
+ski_areas:
+  - way/626844179
+status_sources:
+  - key: official
+    name: Muikamachi Hakkaisan courses and lifts (princehotels.co.jp)
+    url: https://www.princehotels.co.jp/ski/hakkaisan/winter/coursemap/
+matching_last_verified: 2026-12-28

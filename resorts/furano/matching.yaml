@@ -1,0 +1,42 @@
+# Checked against the resort's piste map, https://furapuri.com/ski/map-data.svg, and the file names of Prince's course pictures,
+# which carry the names the map uses. OpenStreetMap has no course codes, so every lift and course is listed.
+match:
+  "lift:A": [way/475431614] # 富良野 ロープウェー
+  "lift:B": [way/507273152] # 富良野ダウンヒル第1高速リフト
+  "lift:C": [way/507273151] # プリンス ロマンスリフト
+  "lift:D": [way/507273148] # 富良野ダウンヒル第2 ロマンスリフト
+  "lift:E": [way/475431615] # 富良野ダウンヒル第3 ロマンスリフト
+  "lift:F": [way/303769182] # 北の峰第1 高速リフト
+  "lift:G": [way/475619375] # 北の峰第2 ロマンスリフト
+  "lift:H": [way/475418179] # 連絡リフト
+  "lift:K": [way/475418178] # 北の峰ゴンドラ
+  "lift:2": [way/667042942] # KITANOMINE ZONEスノーエスカレーター
+  "run:A1": [way/507273142] # A1コース
+  "run:A2": [way/507273144] # A2コース
+  "run:A3": [way/507273134] # A3コース
+  "run:A4": [way/507273136] # A4コース
+  "run:B1": [way/667342805, way/667047170, way/667047169] # B1コース
+  "run:B2": [way/507273150] # B2コース
+  "run:C1": [way/507273149, way/667050297] # C1コース
+  "run:C2": [way/507273145] # C2コース
+  "run:D1": [way/667342800] # D1コース
+  "run:D2": [way/507273140] # D2コース
+  "run:D3": [way/667342801] # D3コース
+  "run:E1": [way/507273141] # E1コース
+  "run:E2": [way/507273143] # E2コース
+  "run:F1": [way/667078042, way/667099043] # F1コース
+  "run:F2": [way/507322344] # F2コース
+  "run:F4": [way/507322346] # F4コース
+  "run:F5": [way/507322350] # F5コース
+  "run:F6": [way/507322354] # F6コース
+  "run:F7": [way/507322357] # F7コース
+  "run:G1": [way/507322348, way/667344195] # G1コース
+  "run:G2": [way/507322342] # G2コース
+  "run:G3": [way/507322340] # G3コース
+  "run:H1": [way/507273138, way/205071586, way/507273137] # H1コース
+  "run:K1": [way/507322337, way/667069894, way/667069892, way/667069895, way/667342804] # K1コース
+  "run:K2": [way/667069893] # K2コース
+  "run:K4": [way/507322339] # K4コース
+ignore:
+  "lift:1": "the snow escalator on the Furano side is not in OpenStreetMap"
+  "run:K3": "a steep shortcut beside K1, not in OpenStreetMap"
