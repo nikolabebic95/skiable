@@ -1,0 +1,16 @@
+id: ebenalp
+name: Ebenalp
+country: CH
+timezone: Europe/Zurich
+website: https://www.ebenalp.ch/
+bbox: [9.394, 47.274, 9.438, 47.304]
+center: [9.416, 47.289]
+zoom: 13
+ski_areas:
+  - relation/19451117
+status_sources:
+  - key: official
+    name: Luftseilbahn Wasserauen-Ebenalp
+    url: https://www.ebenalp.ch/winter/winterkarte
+    stop_at: '<div id="app"' # the data comes first; the other 860 KB is the map
+matching_last_verified: 2026-12-28

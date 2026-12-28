@@ -1,0 +1,16 @@
+id: graechen
+name: Grächen
+country: CH
+timezone: Europe/Zurich
+website: https://www.graechen.ch/
+bbox: [7.837, 46.166, 7.878, 46.219]
+center: [7.857, 46.192]
+zoom: 13
+ski_areas:
+  - relation/9142702
+status_sources:
+  - key: official
+    name: Touristische Unternehmung Grächen
+    url: https://www.graechen.ch/de/Info-Service/Lifte
+    stop_at: pimcore_area_teaser-double # the lists come first; the rest is teasers and the menu
+matching_last_verified: 2026-12-28

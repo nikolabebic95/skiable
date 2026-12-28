@@ -1,0 +1,22 @@
+id: hochstuckli
+name: Sattel-Hochstuckli
+country: CH
+timezone: Europe/Zurich
+website: https://www.sattel-hochstuckli.ch/
+bbox: [8.63, 47.054, 8.673, 47.083]
+center: [8.652, 47.068]
+zoom: 13
+ski_areas:
+  - relation/9080780
+status_sources:
+  - key: official
+    name: Sattel-Hochstuckli
+    url: https://www.sattel-hochstuckli.ch/de/live/live.html
+matching_last_verified: 2026-12-28
+hours:
+  source:
+    name: Sattel-Hochstuckli
+    url: https://www.sattel-hochstuckli.ch/de/fahrplan-preise/
+  periods:
+    - { opens: "09:00", closes: "16:00", from: 2026-12-19, to: 2027-03-07 }
+    - { item: "Drehgondelbahn Sattel - Mostelberg", opens: "08:45", closes: "16:30", from: 2026-12-19, to: 2027-03-07 } # Saturdays until 23:00

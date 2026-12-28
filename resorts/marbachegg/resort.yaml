@@ -1,0 +1,15 @@
+id: marbachegg
+name: Marbachegg
+country: CH
+timezone: Europe/Zurich
+website: https://www.marbachegg.ch/
+bbox: [7.89, 46.829, 7.923, 46.854]
+center: [7.906, 46.841]
+zoom: 13
+ski_areas:
+  - relation/9206148
+status_sources:
+  - key: official
+    name: Sportbahnen Marbachegg
+    url: https://www.marbachegg.ch/de/bahnen/anlagen
+matching_last_verified: 2026-12-28
