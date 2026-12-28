@@ -1,0 +1,21 @@
+# Checked against each item's lift and difficulty in the report and its line on the map (OpenSkiData 2026-12-24).
+match:
+  "run:Upper Richards Run": [way/208425175] # one line for both halves
+  "run:Lower Richards Run": [way/208425175]
+  "run:So. Turtle Creek": [way/624146744]
+  "run:No. Turtle Creek": [way/208426793]
+  "run:Wild Child Chutes": [way/624146734] # Wild Child
+  "run:North Star Bowl": [way/624146766] # North Star
+
+ignore:
+  "lift:Rainbow Magic Carpet": "can't tell which of the two unnamed carpets by Lift 7 it is"
+  # The report has three of each, the map four lines all called South Chutes and three called North Chutes
+  "run:South Chute # 1": "can't tell which of the map's South Chutes it is"
+  "run:South Chute # 2": "can't tell which of the map's South Chutes it is"
+  "run:South Chutes": "can't tell which of the map's South Chutes it is"
+  "run:North Chutes # 1": "can't tell which of the map's North Chutes it is"
+  "run:North Chutes # 2": "can't tell which of the map's North Chutes it is"
+  "run:North Chute": "can't tell which of the map's North Chutes it is"
+  "run:Lower Creek Trail": "no line of its own; the map's Creek Trail has the status of Creek Trail"
+  "run:Blackjack": "not in OpenStreetMap, only North and South Blackjack"
+  "run:Castle Rock": "not in OpenStreetMap"
