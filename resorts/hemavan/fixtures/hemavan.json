@@ -1,0 +1,1865 @@
+{
+ "generatedAt": "2026-12-28T20:27:27.438Z",
+ "today": "2026-12-28",
+ "skiAreaHours": {
+  "state": "open",
+  "intervals": [
+   {
+    "opens": "10:00",
+    "closes": "19:00"
+   }
+  ]
+ },
+ "summary": {
+  "lifts": {
+   "open": 8,
+   "total": 10,
+   "unknown": 0
+  },
+  "slopes": {
+   "open": 18,
+   "total": 42,
+   "groomed": 17,
+   "unknown": 0
+  }
+ },
+ "areas": [
+  {
+   "_id": "skiarea-centrum",
+   "title": "Centrumområdet"
+  },
+  {
+   "_id": "skiarea-gondol",
+   "title": "Gondolområdet / Solkatten"
+  },
+  {
+   "_id": "skiarea-kungs",
+   "title": "Kungs"
+  },
+  {
+   "_id": "skiarea-syterbyn",
+   "title": "Syterbyn"
+  }
+ ],
+ "lifts": [
+  {
+   "code": "A",
+   "name": "Syterliften",
+   "areaId": "skiarea-syterbyn",
+   "place": {
+    "businessPeriods": [
+     {
+      "endDate": "2027-05-02",
+      "name": "Vintersäsongen 2026-2027",
+      "openingPeriods": [
+       {
+        "endDate": "2027-02-19",
+        "exceptions": [
+         {
+          "closes": null,
+          "closes2": null,
+          "date": "2026-12-18",
+          "opens": null,
+          "opens2": null,
+          "status": "closed"
+         }
+        ],
+        "startDate": "2026-12-18",
+        "weekSchedule": {
+         "friday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         }
+        }
+       },
+       {
+        "endDate": "2027-05-02",
+        "exceptions": null,
+        "startDate": "2027-02-20",
+        "weekSchedule": {
+         "friday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         }
+        }
+       }
+      ],
+      "startDate": "2026-12-18"
+     }
+    ]
+   },
+   "state": {
+    "status": "closed",
+    "updatedAt": "2026-12-24T07:14:44.800Z"
+   }
+  },
+  {
+   "code": "B",
+   "name": "Lämmeltåget",
+   "areaId": "skiarea-gondol",
+   "place": {
+    "businessPeriods": [
+     {
+      "endDate": "2027-05-02",
+      "name": "Vintersäsong 2026–2027",
+      "openingPeriods": [
+       {
+        "endDate": "2027-02-19",
+        "exceptions": [
+         {
+          "closes": "14:00",
+          "closes2": null,
+          "date": "2026-12-24",
+          "opens": "10:00",
+          "opens2": null,
+          "status": "open"
+         }
+        ],
+        "startDate": "2026-12-18",
+        "weekSchedule": {
+         "friday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         }
+        }
+       },
+       {
+        "endDate": "2027-05-02",
+        "exceptions": [
+         {
+          "closes": "20:00",
+          "closes2": null,
+          "date": "2027-02-25",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "20:00",
+          "closes2": null,
+          "date": "2027-03-04",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "20:00",
+          "closes2": null,
+          "date": "2027-03-11",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "20:00",
+          "closes2": null,
+          "date": "2027-03-25",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "20:00",
+          "closes2": null,
+          "date": "2027-04-01",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "20:00",
+          "closes2": null,
+          "date": "2027-04-06",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "20:00",
+          "closes2": null,
+          "date": "2027-04-08",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         }
+        ],
+        "startDate": "2027-02-20",
+        "weekSchedule": {
+         "friday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         }
+        }
+       }
+      ],
+      "startDate": "2026-12-18"
+     }
+    ]
+   },
+   "state": {
+    "status": "open",
+    "updatedAt": "2026-12-23T07:00:46.631Z"
+   }
+  },
+  {
+   "code": "C",
+   "name": "Solkattsliften",
+   "areaId": "skiarea-gondol",
+   "place": {
+    "businessPeriods": [
+     {
+      "endDate": "2027-05-02",
+      "name": "Vintersäsong 2026–2027 ",
+      "openingPeriods": [
+       {
+        "endDate": "2027-02-19",
+        "exceptions": [
+         {
+          "closes": "14:00",
+          "closes2": null,
+          "date": "2026-12-24",
+          "opens": "10:00",
+          "opens2": null,
+          "status": "open"
+         }
+        ],
+        "startDate": "2026-12-18",
+        "weekSchedule": {
+         "friday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         }
+        }
+       },
+       {
+        "endDate": "2027-05-02",
+        "exceptions": null,
+        "startDate": "2027-02-27",
+        "weekSchedule": {
+         "friday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         }
+        }
+       }
+      ],
+      "startDate": "2026-12-18"
+     }
+    ]
+   },
+   "state": {
+    "status": "open",
+    "updatedAt": "2026-12-18T07:01:36.752Z"
+   }
+  },
+  {
+   "code": "D",
+   "name": "Hemavan Gondol",
+   "areaId": "skiarea-gondol",
+   "place": {
+    "businessPeriods": [
+     {
+      "endDate": "2027-05-02",
+      "name": "Vintersäsong 2026–2027",
+      "openingPeriods": [
+       {
+        "endDate": "2027-02-19",
+        "exceptions": [
+         {
+          "closes": "14:00",
+          "closes2": null,
+          "date": "2026-12-24",
+          "opens": "10:00",
+          "opens2": null,
+          "status": "open"
+         }
+        ],
+        "startDate": "2026-12-18",
+        "weekSchedule": {
+         "friday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         }
+        }
+       },
+       {
+        "endDate": "2027-05-02",
+        "exceptions": null,
+        "startDate": "2027-02-20",
+        "weekSchedule": {
+         "friday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         }
+        }
+       }
+      ],
+      "startDate": "2026-12-18"
+     }
+    ]
+   },
+   "state": {
+    "status": "open",
+    "updatedAt": "2026-12-26T12:54:50.408Z"
+   }
+  },
+  {
+   "code": "E",
+   "name": "Lillprinsen",
+   "areaId": "skiarea-kungs",
+   "place": {
+    "businessPeriods": [
+     {
+      "endDate": "2027-05-02",
+      "name": "Vintersäsong 2026–2027",
+      "openingPeriods": [
+       {
+        "endDate": "2027-02-19",
+        "exceptions": [],
+        "startDate": "2026-12-18",
+        "weekSchedule": {
+         "friday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         }
+        }
+       },
+       {
+        "endDate": "2027-05-02",
+        "exceptions": null,
+        "startDate": "2027-02-20",
+        "weekSchedule": {
+         "friday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         }
+        }
+       }
+      ],
+      "startDate": "2026-12-18"
+     }
+    ]
+   },
+   "state": {
+    "status": "open",
+    "updatedAt": "2026-12-26T11:31:16.669Z"
+   }
+  },
+  {
+   "code": "F",
+   "name": "Kungsliften",
+   "areaId": "skiarea-kungs",
+   "place": {
+    "businessPeriods": [
+     {
+      "endDate": "2027-05-02",
+      "name": "Vintersäsong 2026–2027",
+      "openingPeriods": [
+       {
+        "endDate": "2027-02-19",
+        "exceptions": [],
+        "startDate": "2026-12-18",
+        "weekSchedule": {
+         "friday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         }
+        }
+       },
+       {
+        "endDate": "2027-05-02",
+        "exceptions": [
+         {
+          "closes": "14:00",
+          "closes2": null,
+          "date": "2027-05-02",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         }
+        ],
+        "startDate": "2027-02-20",
+        "weekSchedule": {
+         "friday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         }
+        }
+       }
+      ],
+      "startDate": "2026-12-18"
+     }
+    ]
+   },
+   "state": {
+    "status": "closed",
+    "updatedAt": "2026-12-27T07:08:16.890Z"
+   }
+  },
+  {
+   "code": "G",
+   "name": "Länken",
+   "areaId": "skiarea-kungs",
+   "place": {
+    "businessPeriods": [
+     {
+      "endDate": "2027-05-02",
+      "name": "Vintersäsong 2026–2027 ",
+      "openingPeriods": [
+       {
+        "endDate": "2027-02-19",
+        "exceptions": [],
+        "startDate": "2026-12-18",
+        "weekSchedule": {
+         "friday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         }
+        }
+       },
+       {
+        "endDate": "2027-05-02",
+        "exceptions": [
+         {
+          "closes": "21:00",
+          "closes2": null,
+          "date": "2027-05-01",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         }
+        ],
+        "startDate": "2027-02-20",
+        "weekSchedule": {
+         "friday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         }
+        }
+       }
+      ],
+      "startDate": "2026-12-18"
+     }
+    ]
+   },
+   "state": {
+    "status": "open",
+    "updatedAt": "2026-12-18T07:01:49.129Z"
+   }
+  },
+  {
+   "code": "H",
+   "name": "Lilla Lämmeln",
+   "areaId": "skiarea-centrum",
+   "place": {
+    "businessPeriods": [
+     {
+      "endDate": "2027-05-02",
+      "name": "Vintersäsong 2026–2027",
+      "openingPeriods": [
+       {
+        "endDate": "2027-02-19",
+        "exceptions": [
+         {
+          "closes": "14:00",
+          "closes2": null,
+          "date": "2026-12-24",
+          "opens": "10:00",
+          "opens2": null,
+          "status": "open"
+         }
+        ],
+        "startDate": "2026-12-18",
+        "weekSchedule": {
+         "friday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         }
+        }
+       },
+       {
+        "endDate": "2027-04-11",
+        "exceptions": null,
+        "startDate": "2027-02-20",
+        "weekSchedule": {
+         "friday": {
+          "closes": "19:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "19:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "19:00",
+          "opens": "09:00",
+          "status": "open"
+         }
+        }
+       },
+       {
+        "endDate": "2027-05-02",
+        "exceptions": null,
+        "startDate": "2027-04-12",
+        "weekSchedule": {
+         "friday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         }
+        }
+       },
+       {
+        "endDate": "2026-12-13",
+        "exceptions": null,
+        "startDate": "2026-11-27",
+        "weekSchedule": {
+         "friday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "monday": {
+          "status": "closed"
+         },
+         "saturday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "thursday": {
+          "status": "closed"
+         },
+         "tuesday": {
+          "status": "closed"
+         },
+         "wednesday": {
+          "status": "closed"
+         }
+        }
+       }
+      ],
+      "startDate": "2026-11-27"
+     }
+    ]
+   },
+   "state": {
+    "status": "open",
+    "updatedAt": "2026-12-18T07:01:55.058Z"
+   }
+  },
+  {
+   "code": "I",
+   "name": "Centrumliften",
+   "areaId": "skiarea-centrum",
+   "place": {
+    "businessPeriods": [
+     {
+      "endDate": "2027-05-02",
+      "name": "Vintersäsong 2026–2027",
+      "openingPeriods": [
+       {
+        "endDate": "2026-12-13",
+        "exceptions": null,
+        "startDate": "2026-11-27",
+        "weekSchedule": {
+         "friday": {
+          "closes": "19:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "monday": {
+          "status": "closed"
+         },
+         "saturday": {
+          "closes": "19:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "thursday": {
+          "status": "closed"
+         },
+         "tuesday": {
+          "status": "closed"
+         },
+         "wednesday": {
+          "status": "closed"
+         }
+        }
+       },
+       {
+        "endDate": "2027-02-19",
+        "exceptions": [
+         {
+          "closes": "16:00",
+          "closes2": null,
+          "date": "2026-12-23",
+          "opens": "10:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "19:00",
+          "closes2": null,
+          "date": "2026-12-27",
+          "opens": "10:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "19:00",
+          "closes2": null,
+          "date": "2026-12-28",
+          "opens": "10:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "19:00",
+          "closes2": null,
+          "date": "2026-12-29",
+          "opens": "10:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "16:00",
+          "closes2": null,
+          "date": "2026-12-30",
+          "opens": "10:00",
+          "opens2": null,
+          "status": "open"
+         }
+        ],
+        "startDate": "2026-12-18",
+        "weekSchedule": {
+         "friday": {
+          "closes": "19:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "19:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "16:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "19:00",
+          "opens": "10:00",
+          "status": "open"
+         }
+        }
+       },
+       {
+        "endDate": "2027-05-02",
+        "exceptions": [
+         {
+          "closes": "19:00",
+          "closes2": null,
+          "date": "2027-03-29",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "19:00",
+          "closes2": null,
+          "date": "2027-03-30",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "19:00",
+          "closes2": null,
+          "date": "2027-03-31",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "19:00",
+          "closes2": null,
+          "date": "2027-04-01",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         },
+         {
+          "closes": "21:00",
+          "closes2": null,
+          "date": "2027-05-01",
+          "opens": "09:00",
+          "opens2": null,
+          "status": "open"
+         }
+        ],
+        "startDate": "2027-02-20",
+        "weekSchedule": {
+         "friday": {
+          "closes": "19:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "19:00",
+          "opens": "09:00",
+          "status": "open"
+         }
+        }
+       }
+      ],
+      "startDate": "2026-11-27"
+     }
+    ]
+   },
+   "state": {
+    "status": "open",
+    "updatedAt": "2026-12-25T07:10:12.319Z"
+   }
+  },
+  {
+   "code": "J",
+   "name": "Fjällforsliften",
+   "areaId": "skiarea-centrum",
+   "place": {
+    "businessPeriods": [
+     {
+      "endDate": "2027-05-02",
+      "name": "Vintersäsong 2026–2027",
+      "openingPeriods": [
+       {
+        "endDate": "2027-02-19",
+        "exceptions": [],
+        "startDate": "2026-12-18",
+        "weekSchedule": {
+         "friday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "14:00",
+          "opens": "10:00",
+          "status": "open"
+         }
+        }
+       },
+       {
+        "endDate": "2027-05-02",
+        "exceptions": null,
+        "startDate": "2027-02-20",
+        "weekSchedule": {
+         "friday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "monday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "saturday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "sunday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "thursday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "tuesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         },
+         "wednesday": {
+          "closes": "17:00",
+          "opens": "09:00",
+          "status": "open"
+         }
+        }
+       }
+      ],
+      "startDate": "2026-12-18"
+     }
+    ]
+   },
+   "state": {
+    "status": "open",
+    "updatedAt": "2026-12-23T10:32:12.772Z"
+   }
+  }
+ ],
+ "slopes": [
+  {
+   "number": 2,
+   "name": "Sytervyn",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 13,
+   "name": "Rödingen",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 14,
+   "name": "Glidaren",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 15,
+   "name": "Fjällämmeln",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 17,
+   "name": "Mortsen",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 18,
+   "name": "Träningspasset",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 19,
+   "name": "Jungfrurännan",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 20,
+   "name": "Hemresan",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 21,
+   "name": "Direkten",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 22,
+   "name": "Kungspassagen",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 23,
+   "name": "Hotellstråket",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-27T07:09:02.001Z"
+   }
+  },
+  {
+   "number": 5,
+   "name": "Bäcken",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-18T05:55:20.040Z"
+   }
+  },
+  {
+   "number": 24,
+   "name": "Snedspåret",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-18T05:56:32.018Z"
+   }
+  },
+  {
+   "number": 25,
+   "name": "Madeleine",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 26,
+   "name": "Carl Philip",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": true,
+    "groomed": false,
+    "updatedAt": "2026-12-24T10:21:29.262Z"
+   }
+  },
+  {
+   "number": 27,
+   "name": "Videstigen",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-18T07:05:54.361Z"
+   }
+  },
+  {
+   "number": 28,
+   "name": "Orren",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 29,
+   "name": "Myrstigen",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-25T07:11:23.119Z"
+   }
+  },
+  {
+   "number": 30,
+   "name": "Ripslaget",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 31,
+   "name": "Bäckravinen",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 32,
+   "name": "Norrstråket",
+   "kind": "slope",
+   "areaId": "skiarea-centrum",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-22T07:03:39.896Z"
+   }
+  },
+  {
+   "number": 33,
+   "name": "Mossan",
+   "kind": "slope",
+   "areaId": "skiarea-centrum",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-23T07:01:14.465Z"
+   }
+  },
+  {
+   "number": 6,
+   "name": "Gnagaren",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-18T05:55:29.297Z"
+   }
+  },
+  {
+   "number": 34,
+   "name": "Centrumbacken",
+   "kind": "slope",
+   "areaId": "skiarea-centrum",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-25T08:04:05.206Z"
+   }
+  },
+  {
+   "number": 35,
+   "name": "Hotellbacken",
+   "kind": "slope",
+   "areaId": "skiarea-centrum",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-18T07:02:27.407Z"
+   }
+  },
+  {
+   "number": 36,
+   "name": "Snabbrännan",
+   "kind": "slope",
+   "areaId": "skiarea-centrum",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-12-18T07:04:56.867Z"
+   }
+  },
+  {
+   "number": 37,
+   "name": "Lilla skogis",
+   "kind": "slope",
+   "areaId": "skiarea-centrum",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-12-18T07:05:03.784Z"
+   }
+  },
+  {
+   "number": 38,
+   "name": "Familjebacken",
+   "kind": "slope",
+   "areaId": "skiarea-centrum",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-18T07:02:55.239Z"
+   }
+  },
+  {
+   "number": 39,
+   "name": "Skistreeten",
+   "kind": "slope",
+   "areaId": "skiarea-centrum",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-18T07:03:04.849Z"
+   }
+  },
+  {
+   "number": 40,
+   "name": "Fjällforsbacken",
+   "kind": "slope",
+   "areaId": "skiarea-centrum",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-23T10:31:50.610Z"
+   }
+  },
+  {
+   "number": 7,
+   "name": "Lenny",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-18T05:55:36.236Z"
+   }
+  },
+  {
+   "number": 8,
+   "name": "Snobben",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-18T05:55:51.041Z"
+   }
+  },
+  {
+   "number": 9,
+   "name": "Drottningen",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-12-18T07:05:16.403Z"
+   }
+  },
+  {
+   "number": 10,
+   "name": "Prinsen",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-18T05:56:01.580Z"
+   }
+  },
+  {
+   "number": 11,
+   "name": "Björkbacken",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 12,
+   "name": "Mellanbacken",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-12-18T07:05:27.298Z"
+   }
+  },
+  {
+   "number": null,
+   "name": "Skicross",
+   "kind": "skicross",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-12-21T06:59:00.146Z"
+   }
+  },
+  {
+   "number": null,
+   "name": "Hemavan Snowpark",
+   "kind": "snowpark",
+   "areaId": "skiarea-centrum",
+   "state": {
+    "open": true,
+    "groomed": true,
+    "updatedAt": "2026-12-18T05:54:53.445Z"
+   }
+  },
+  {
+   "number": 1,
+   "name": "Syterbacken",
+   "kind": "slope",
+   "areaId": "skiarea-syterbyn",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 4,
+   "name": "Anslutning tillbaka till Gondolen",
+   "kind": "slope",
+   "areaId": "skiarea-syterbyn",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-10-14T14:55:51.613Z"
+   }
+  },
+  {
+   "number": 3,
+   "name": "Syterstråket",
+   "kind": "slope",
+   "areaId": "skiarea-gondol",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-11-18T22:18:54.964Z"
+   }
+  },
+  {
+   "number": 16,
+   "name": "Victoriafallet",
+   "kind": "slope",
+   "areaId": "skiarea-kungs",
+   "state": {
+    "open": false,
+    "groomed": false,
+    "updatedAt": "2026-11-18T22:19:07.547Z"
+   }
+  }
+ ],
+ "report": {
+  "publishedAt": "2026-12-28T06:47:47.046Z"
+ }
+}

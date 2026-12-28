@@ -1,0 +1,13 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the official piste map of December 2026.
+# OpenStreetMap has the names, but no slope numbers. The runs below have no name there and were matched by their course.
+match:
+  "run:3": [way/1595134056] # "Syterstråket" in the feed, Västlöpan on the piste map and in OpenStreetMap
+  "run:4": [way/1595134053] # "Anslutning tillbaka till Gondolen" in the feed, Woodstock on the piste map and in OpenStreetMap
+  "run:21": [way/1360834043] # Direkten
+  "run:22": [way/1360071046] # Kungspassagen, with the start it shares with Direkten
+  "run:24": [way/1360071256] # Snedspåret
+  "run:27": [way/1360072239, way/1360072237] # Videstigen
+  "run:29": [way/1360073684] # Myrstigen
+  "run:30": [way/1360071041] # Ripslaget
+  "run:31": [way/1360072238, way/1360833856] # Bäckravinen, above and below Norrstråket
+  "run:Hemavan Snowpark": [way/1360071044, way/1360071045] # drawn in two parts, between Centrumliften and Hotellbacken
