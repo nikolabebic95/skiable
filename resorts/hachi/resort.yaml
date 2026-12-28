@@ -1,0 +1,18 @@
+id: hachi
+name: Hachi Kogen & Hachikita
+country: JP
+timezone: Asia/Tokyo
+website: https://www.hachi-hachikita.co.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [134.519, 35.370, 134.566, 35.414]
+center: [134.542, 35.392]
+zoom: 13
+ski_areas:
+  - way/1220421289 # Hachi Kogen
+  - way/449158039 # Hachikita
+# What https://www.hachi-hachikita.co.jp/hachi/slope.html and /hachikita/slope.html load: both areas in one answer.
+status_sources:
+  - key: official
+    name: Hachi and Hachikita slope and lift status
+    url: https://www.hachi-hachikita.co.jp/sys/ajaxconnections/index/
+matching_last_verified: 2026-12-28
