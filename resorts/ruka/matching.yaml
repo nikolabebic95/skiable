@@ -1,0 +1,13 @@
+# Checked against the official slope map (OpenSkiData 2026-12-24). OpenStreetMap has the official numbers and letters.
+match:
+  "run:14": [way/1327477207] # Ruka Park Iso Linja, a park
+  "run:15": [way/1327477209] # Ruka Park Pieni Linja, a park
+  "run:23": [way/1327849074] # Ruka Park Junior, a park
+  "lift:L": [way/1146805667]
+  "lift:T": [way/1146805656] # both are called Taikamatto 50m
+  "lift:U": [way/1146805663]
+  "lift:R": [way/263397194] # Masto I
+
+ignore:
+  "run:22": "Rosa and Rudolf Family Park is not in OpenStreetMap"
+  "run:25b": "the superpipe is not in OpenStreetMap"

@@ -1,0 +1,23 @@
+# Checked against the official slope map (OpenSkiData 2026-12-24). OpenStreetMap has most of the numbers, but no names.
+match:
+  "run:1": [way/32563022] # Rome; OpenStreetMap has 1 on slope 13 as well
+  "run:2": [way/32563027, way/32563039] # Luppo; OpenStreetMap has 2 on slopes 10 and 18 as well
+  "run:10": [way/116017807] # Minipark
+  "run:13": [way/218496304] # Tenku
+  "run:18": [way/116017805] # Kuukkelin kurvi
+  "lift:1": [way/32563020, way/32563021] # two lifts side by side, reported as one
+  "lift:3": [way/263360938]
+  "lift:4": [way/116017806]
+  "lift:6": [way/32563025, way/32563026] # two lifts side by side, reported as one
+
+ignore:
+  "run:9": "not in OpenStreetMap"
+  "run:11": "Iso-Syöte SnowPark: OpenStreetMap's 11 is a freeride slope elsewhere"
+  "run:12": "not in OpenStreetMap"
+  "run:14": "not in OpenStreetMap"
+  "run:15": "Freeride Park is not in OpenStreetMap"
+  "run:16": "not in OpenStreetMap"
+  "run:17": "not in OpenStreetMap"
+  "lift:2": "OpenStreetMap has one carpet, and it's not clear whether it is 2 or 5"
+  "lift:5": "OpenStreetMap has one carpet, and it's not clear whether it is 2 or 5"
+  "lift:7": "the new chairlift is not in OpenStreetMap"

@@ -1,0 +1,18 @@
+id: isosyote
+name: Iso-Syöte
+country: FI
+timezone: Europe/Helsinki
+website: https://www.isosyote.fi
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [27.59, 65.619, 27.64, 65.637]
+center: [27.615, 65.628]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - skimap.org/14292 # it has no OpenStreetMap id
+# The data files behind the slope map on the resort's website. See adapter.ts.
+status_sources:
+  - key: scripti
+    name: Iso-Syöte slopes and lifts (panoraama.com)
+    url: https://www.panoraama.com/isosyote/huolto/isosyote_scripti.js
+matching_last_verified: 2026-12-28
