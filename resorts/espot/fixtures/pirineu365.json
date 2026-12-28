@@ -1,0 +1,121 @@
+{
+ "data": {
+  "updated": "28/12/2026 08:35",
+  "skislopes": {
+   "items": [
+    {
+     "name": "Debutants",
+     "open_status": "open"
+    },
+    {
+     "name": "Múixing",
+     "open_status": "closed"
+    },
+    {
+     "name": "Accés al camí del llop",
+     "open_status": "closed"
+    },
+    {
+     "name": "Accés cota 2000",
+     "open_status": "open"
+    },
+    {
+     "name": "Bruseres",
+     "open_status": "open"
+    },
+    {
+     "name": "Camí del Llop",
+     "open_status": "closed"
+    },
+    {
+     "name": "Clots de la bassa",
+     "open_status": "closed"
+    },
+    {
+     "name": "L'Obaga",
+     "open_status": "open"
+    },
+    {
+     "name": "L'Orri",
+     "open_status": "closed"
+    },
+    {
+     "name": "La Font",
+     "open_status": "open"
+    },
+    {
+     "name": "La Pista",
+     "open_status": "open"
+    },
+    {
+     "name": "La Solana",
+     "open_status": "open"
+    },
+    {
+     "name": "Estadi",
+     "open_status": "open"
+    },
+    {
+     "name": "La Pala d'Eixe",
+     "open_status": "closed"
+    },
+    {
+     "name": "La Quatre",
+     "open_status": "open"
+    },
+    {
+     "name": "La Rampa",
+     "open_status": "open"
+    },
+    {
+     "name": "La Roca",
+     "open_status": "closed"
+    },
+    {
+     "name": "Pletillo",
+     "open_status": "closed"
+    },
+    {
+     "name": "La Dos",
+     "open_status": "closed"
+    },
+    {
+     "name": "La Tres",
+     "open_status": "closed"
+    },
+    {
+     "name": "La U",
+     "open_status": "closed"
+    },
+    {
+     "name": "Tub de La Pala",
+     "open_status": "closed"
+    }
+   ]
+  },
+  "skilifts": {
+   "items": [
+    {
+     "name": "Debutants I",
+     "open_status": "open"
+    },
+    {
+     "name": "Debutants II",
+     "open_status": "open"
+    },
+    {
+     "name": "TSD Bosc",
+     "open_status": "open"
+    },
+    {
+     "name": "TSD La Roca",
+     "open_status": "open"
+    },
+    {
+     "name": "TK La Font",
+     "open_status": "open"
+    }
+   ]
+  }
+ }
+}

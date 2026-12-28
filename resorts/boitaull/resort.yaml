@@ -1,0 +1,18 @@
+id: boitaull
+name: Boí Taüll
+country: ES
+timezone: Europe/Madrid
+website: https://pirineu365.cat/boitaull/inici/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [0.856, 42.456, 0.897, 42.49]
+center: [0.877, 42.472]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/2928027
+status_sources:
+  - key: pirineu365
+    name: Boí Taüll snow report (pirineu365.cat)
+    url: https://api.pirineu365.cat/api/v1/web/stations/20/report?days_offset=0&format=json&language=ca
+    page_url: https://pirineu365.cat/boitaull/en-directe/infoneu/
+matching_last_verified: 2026-12-28

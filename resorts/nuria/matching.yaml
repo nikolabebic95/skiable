@@ -1,0 +1,7 @@
+# Checked against Vall de Núria's piste map (OpenSkiData 2026-12-24).
+match:
+  "lift:TC De La Pala": [way/33115434]
+  "lift:Telefèric de la Coma del Clot": [way/250938522]
+  "lift:Cabana Pastors": [way/259978422]
+  "lift:Finestrelles": [way/259979055]
+  "lift:Roc Malé": [way/206017772]
