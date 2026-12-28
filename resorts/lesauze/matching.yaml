@@ -1,0 +1,35 @@
+# Hand matching for items the automatic matcher can't place, or would place wrongly.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- lesauze <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+match:
+  "run:C": [way/531718374, way/281204255] # "Piste C"
+  "run:H": [way/550903625, way/1426472490] # "Piste H"
+  "run:B": [way/1426403897, way/531718375] # "Piste B"
+  "run:Les Amoureux": [way/281204256] # "Piste des Amoureux"
+  "run:Ticky": [way/281204249] # "La Ticky"
+  "run:Les Bergères": [way/251702698, way/1426398432] # the lower part is misspelt "Les Begères"
+  # These meet at the top of Le Dôme, on short lines that carry the ways of two or more of them.
+  "run:Fontaine Ronde": [way/281204244]
+  "run:Accroland": [way/281204242]
+  "run:Tête dure": [way/281204259]
+  "run:Liaison La Rente": [way/281204262] # the red one by Les Vallons, not the blue one of the same name below L'Alp
+  "lift:TK Fours": [way/229804777] # "Col de Fours"
+  "lift:TK La Rente": [way/229804779]
+  "lift:TK Les Amoureux": [way/251701993]
+  "lift:TSF de L'Alp": [way/229231593]
+  "lift:TK Le Dome": [way/229231594]
+  "lift:TK Le Jouquet": [way/251702988]
+  "lift:TK Les Bergeres": [way/229231595]
+  "lift:TSF Sauze": [way/229804787]
+  "lift:TK Les Clots": [way/229804781]
+  "lift:TSD6 Brec": [way/251701863]
+  "lift:Tapis débutant Pré-L'Adroit": [way/229804786]
+ignore:
+  "run:Cote 2000": 'the nearest name on the map is "Côte 2200", and nothing shows that it is the same run'
+  "run:Stade de Géant": 'the map has a "Stade", which may be another one'
+  "run:Retour Rente": 'not in OpenStreetMap under this name; it may be the blue "Liaison La Rente"'
+  "run:Bas de B": 'not in OpenStreetMap under this name; "Piste B" is one line and has the state of B'
+  "run:Haut de Rente": "not in OpenStreetMap under this name"
+  "run:La Ricco": "not in OpenStreetMap under this name"
+  "lift:TK Bologne": "not in OpenStreetMap under this name"
+  "lift:TK Pré-Guérin": "not in OpenStreetMap under this name"

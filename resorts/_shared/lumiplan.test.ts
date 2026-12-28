@@ -50,6 +50,12 @@ describe('Lumiplan adapter', () => {
     expect(() => lumiplanAdapter({ sectors: ['BAS', 'MILIEU'] }).parse(both, config)).toThrow(/MILIEU/);
   });
 
+  it('joins a sector title that comes in two parts, so that two operators can have a sector of the same name', () => {
+    const two = (operator: string, run: string) => BASIC.replace('>BAS<', `>${operator} -</h2><h2 class="bloc_title_text">VILLAGE<`).replace('>Jas<', `>${run}<`);
+    const items = lumiplanAdapter({ sectors: ['Nord - VILLAGE'] }).parse(page(two('Nord', 'Mur') + two('Sud', 'Bois')), config);
+    expect(items.map((i) => [i.sector, i.source_name])).toEqual([['Nord - VILLAGE', 'TC Jas'], ['Nord - VILLAGE', 'Mur']]);
+  });
+
   it('leaves out what is neither a lift nor a piste', () => {
     const extras = sector('HAUT', [['Snowpark', 'SNOWPARK', 'opened'], ['Boucle', 'CROSS_COUNTRY_SKIING_GREEN', 'opened']], []);
     expect(adapter.parse(page(BASIC + extras), config)).toHaveLength(2);

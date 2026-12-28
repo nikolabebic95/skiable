@@ -52,7 +52,8 @@ export function lumiplanAdapter({ sectors }: { sectors?: string[] } = {}) {
       const items: SourceItem[] = [];
       const seen = new Set<string>();
       $('.bloc_pistes_remontees .meteo_card').each((_, card) => {
-        const sector = clean($(card).find('.bloc_title_text').first().text());
+        // A bulletin for several operators has the title in two parts, "Megève -" and "ROCHEBRUNE".
+        const sector = clean($(card).find('.bloc_title_text').toArray().map((el) => $(el).text()).join(' '));
         seen.add(sector);
         if (sectors && !sectors.includes(sector)) return;
         let group = '';
