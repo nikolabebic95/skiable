@@ -1,0 +1,31 @@
+id: ukkohalla
+name: Ukkohalla
+country: FI
+timezone: Europe/Helsinki
+website: https://ukkohalla.fi
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [28.23, 64.728, 28.275, 64.752]
+center: [28.253, 64.74]
+zoom: 14
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/263378346
+status_sources:
+  - key: official
+    name: Ukkohalla slopes and lifts
+    url: https://ukkohalla.fi/hiihtokeskus/rinteet/
+hours:
+  source:
+    name: Ukkohalla – Aukioloajat
+    url: https://ukkohalla.fi/info/aukioloajat-ja-yhteystiedot/
+  periods:
+    - { from: 2026-12-21, to: 2027-01-06, opens: "10:00", closes: "19:00" }
+    - { from: 2026-12-24, to: 2026-12-24, opens: "10:00", closes: "14:00" }
+    - { from: 2026-12-25, to: 2026-12-25, opens: "12:00", closes: "19:00" }
+    - { from: 2026-12-31, to: 2026-12-31, opens: "10:00", closes: "22:00" }
+    - { from: 2027-01-06, to: 2027-01-06, opens: "10:00", closes: "17:00" }
+    - { from: 2027-01-07, to: 2027-02-20, opens: "12:00", closes: "19:00", note: "Saturdays 10:00–19:00, Sundays 10:00–17:00" }
+    - { from: 2027-02-21, to: 2027-03-13, opens: "10:00", closes: "19:00" }
+    - { from: 2027-03-14, to: 2027-04-04, opens: "10:00", closes: "17:00", note: Fridays and Saturdays until 19:00 }
+    - { from: 2027-03-28, to: 2027-03-28, opens: "10:00", closes: "19:00" }
+matching_last_verified: 2026-12-28

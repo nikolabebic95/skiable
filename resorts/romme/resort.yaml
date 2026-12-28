@@ -1,0 +1,18 @@
+id: romme
+name: Romme
+country: SE
+timezone: Europe/Stockholm
+website: https://www.rommealpin.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [15.376, 60.372, 15.433, 60.398]
+center: [15.404, 60.385]
+zoom: 13
+# OpenStreetMap id of the OpenSkiData ski area; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1228623236
+# The page with all runs and lifts, which also gives today's hours. See adapter.ts.
+status_sources:
+  - key: idag
+    name: Romme today (rommealpin.se)
+    url: https://www.rommealpin.se/sv/romme-idag/
+matching_last_verified: 2026-12-28

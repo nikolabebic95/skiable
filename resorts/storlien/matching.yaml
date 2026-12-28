@@ -1,0 +1,9 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the resort's own map,
+# which gives the lengths: Slalomliften 1 is 1020 m and 2 is 647 m, Skurdalsliften 1 is 640 m and 2 is 566 m.
+match:
+  "lift:Slalomliften lång": [way/261155858]
+  "lift:Slalomliften kort": [way/261156306]
+  "lift:Skurdalsliften lång": [way/261156607]
+  "lift:Skurdalsliften kort": [way/261156666]
+  # The off-piste area is a 2 as well, in the map's own list of areas
+  "run:2": [way/1589930094, relation/22756638]
