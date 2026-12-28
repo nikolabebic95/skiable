@@ -1,0 +1,34 @@
+# Checked against the official slope maps of both sides (OpenSkiData 2026-12-24). OpenStreetMap has few of the numbers.
+match:
+  "run:2": [way/41428206, way/41428207]
+  "run:7": [way/41339707] # Turistirinne
+  "run:8": [way/41339713, way/1155268639]
+  "run:9": [way/41339706, way/41428217] # Iso Tahko and its unnamed lower part
+  "run:10": [way/41339705, way/41428216, way/41339711] # Pitkä Tahko, in three unnamed parts
+  "run:11": [way/41339710, way/41428214, way/41428215] # Panorama and its unnamed lower parts
+  "run:12": [way/41428213, way/41428211] # Hallelujah and its unnamed lower part
+  "run:13": [way/41339709] # Aurinkolasku
+  "run:15": [way/572779067] # Tahko Freestyle Park, a park
+  # OpenStreetMap has the name Pollenpotku on the easy way down from lift 7, which is s7 on the official map
+  "run:17": [way/572779072]
+  "run:s7": [way/572779073]
+  "run:18": [way/572779071] # Hornantuutti
+  "run:20": [way/572779070, way/572779069] # Lännen Lyhyt
+  "run:24": [way/572704111] # Lännen Helppo, along lift 9
+  "run:s1": [way/572779081]
+  "run:s2a": [way/572779076]
+  "run:s2b": [way/572779075]
+  "run:s3": [way/572779082]
+  "run:s4": [way/572779068]
+  "run:s5": [way/572779074]
+  "run:s8": [way/572779064]
+  "lift:1": [way/41339697] # the chairlift; OpenStreetMap still has the T-bars that stood here
+  "lift:2": [way/41339698] # the four-seat chairlift, 15 in OpenStreetMap, whose 2 is one of those T-bars
+  "lift:4 & 5": [way/41339699, way/41426720] # two lifts side by side, reported as one
+  "lift:8 & 13": [way/49782675, way/41339700] # the same
+
+ignore:
+  "run:5": "Tahko Fun Line is not in OpenStreetMap"
+  "run:25": "Tahko Kids Slopestyle is not in OpenStreetMap"
+  "run:s6": "not in OpenStreetMap"
+  "run:s9": "OpenStreetMap draws it as one line with the lower part of 13"

@@ -1,0 +1,24 @@
+id: tahko
+name: Tahko
+country: FI
+timezone: Europe/Helsinki
+website: https://www.tahko.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [27.989, 63.281, 28.044, 63.303]
+center: [28.017, 63.292]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1321816209
+# The data files behind the slope map on the resort's website. See adapter.ts.
+status_sources:
+  - key: scripti
+    name: Tahko slopes and lifts (panoraama.com)
+    url: https://panoraama.com/tahko/rinnekartta/hs_scripti.php
+  - key: hi
+    name: Tahko lift hours today (panoraama.com)
+    url: https://panoraama.com/tahko/rinnekartta/paivan_tarkistettu.php
+  - key: ri
+    name: Tahko slope hours today (panoraama.com)
+    url: https://panoraama.com/tahko/rinnekartta/ri_paivan_tarkistettu.php
+matching_last_verified: 2026-12-28
