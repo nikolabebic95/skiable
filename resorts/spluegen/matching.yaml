@@ -1,0 +1,27 @@
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# A 95 m piece at the top of the Tamboalp lift (way/1360345412) is named after run 7 but numbered 9, so it has no status.
+match:
+  "lift:A": [way/31745015] # Splügen-Blachtaboda
+  "lift:B": [way/71881063] # Blachtaboda-Tanatzhöhi
+  "lift:C": [way/31745288] # Lift 3 / Tanatz
+  "lift:D": [way/222978529] # Bodmenstafel
+  "lift:E": [way/31745016] # Tamboalp
+  "lift:F": [way/334617057] # Zauberteppich lang
+  "run:1": [way/646420716, way/31745032, way/904506158] # Talpiste
+  "run:2": [way/646420713, way/31745290, way/904506151] # Blachtaboda
+  "run:3": [way/904506152] # Funpiste
+  "run:4": [way/31745287] # Tanatz
+  "run:5": [way/1360345417, way/1360345416] # Tröglipiste
+  "run:5a": [way/646420712] # Tröglipiste Freeride
+  "run:6a": [way/31745021, way/904506144, way/904506164] # Tanatz - Bodmenstafel
+  "run:6b": [way/214747855, way/1533607395, way/214747856, way/132375515, way/646420715, way/633932688, way/132375516, way/178479996, way/31745028] # Bodmenstafel - Tal
+  "run:7": [way/904506147] # Tamboalp
+  "run:8": [way/31745017] # Tanatz-Traverse
+  "run:9": [way/646420708, way/1360345411, way/904506145] # Sesselpiste
+  "run:10": [way/31745023] # Alpetli
+  "run:11": [way/646420711, way/646420709, way/646420710] # Kanonenrohr-Traverse
+  "run:12": [way/31745025] # Lattenstafel
+  "run:13": [way/907134727, way/31745027, way/646420706] # Bodmenstafel
+  "run:14": [way/904506160, way/1360345408, way/904506157, way/178479997] # Hüscherabach
+ignore:
+  "lift:G": the children's area; an unnamed 40 m lift there may be it, but nothing says so

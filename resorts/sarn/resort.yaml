@@ -1,0 +1,16 @@
+id: sarn
+name: Sarn-Heinzenberg
+country: CH
+timezone: Europe/Zurich
+website: https://www.sarn-heinzenberg.ch/
+bbox: [9.363, 46.714, 9.408, 46.736]
+center: [9.386, 46.725]
+zoom: 13
+ski_areas:
+  - relation/9053170
+status_sources:
+  - key: infosnow
+    name: Infosnow (Sarn-Heinzenberg)
+    url: https://infosnow.ch/web-js/?type=ajax&lang=de&saison=1&xid=400
+    page_url: https://viamala.ch/informieren/aktuelles/wintersportberichte/sarn-heinzenberg.html
+matching_last_verified: 2026-12-28

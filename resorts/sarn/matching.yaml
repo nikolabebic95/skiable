@@ -1,0 +1,18 @@
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# OpenStreetMap's eleven runs have no names or numbers here, and the resort publishes no piste map with names. Only Parsiras is certain: one line passes the place and the restaurant of that name (swisstopo), and the next is 600 m away.
+match:
+  "lift:Alp Sarn": [way/27178650]
+  "lift:Lescha-Dultschegnas": [way/27178649]
+  "run:Parsiras": [way/27178653]
+ignore:
+  "lift:Kinderskilift": not on the map
+  "lift:Zauberteppich": not on the map
+  "run:Combras": the map has unnamed lines only, and nothing says which one this is
+  "run:Stafel": the map has unnamed lines only, and nothing says which one this is
+  "run:Älplipiste": the map has unnamed lines only, and nothing says which one this is
+  "run:Blaue Piste": the map has unnamed lines only, and nothing says which one this is
+  "run:Stivetta": the map has unnamed lines only, and nothing says which one this is
+  "run:Rüs": the map has unnamed lines only, and nothing says which one this is
+  "run:Cuolumbass": the map has unnamed lines only, and nothing says which one this is
+  "run:Plattas": the map has unnamed lines only, and nothing says which one this is
+  "run:Waldpiste": the map has unnamed lines only, and nothing says which one this is
