@@ -1,0 +1,74 @@
+# Checked against each item's area and lift in the report, and the heights of the lines on the map (OpenSkiData 2026-12-24).
+match:
+  "lift:Pine Marten": [way/40016034]
+  "lift:Lava Tube": [way/910655533]
+  "lift:Rainbow": [way/134866492]
+  "lift:Summit": [way/40016027]
+  "lift:Sunrise": [way/40016031]
+  "lift:Northwest": [way/40016036]
+  "lift:Outback": [way/40016037]
+  "run:Sun Dog": [way/775110293]
+  "run:West Bowls & Glades": [way/1305483533] # "West Bowls" on the map
+  "run:Backside Bowls & Glades": [way/1305489132] # "Back Bowls" on the map
+  "run:Seaside": [way/219484673] # the terrain park, not the run of the same name above it
+  "run:DSQ": [way/278750507] # shares a stretch with Sunshine
+  "run:Sunshine": [way/775110283]
+  # The report splits these runs in parts, and so does the map: the higher line is the upper part
+  "run:Avalanche (Upper)": [way/160695440]
+  "run:Avalanche (Lower)": [way/160695436]
+  "run:Canyon (upper)": [way/1559246520]
+  "run:Canyon (lower)": [way/341109681]
+  "run:Ed's Garden (upper)": [way/163902408]
+  "run:Ed's Garden (lower)": [way/163681302, way/163681303]
+  "run:Leeway (upper)": [way/219484671]
+  "run:Leeway (lower)": [way/219484676]
+  "run:Carnival (upper)": [way/1306297462] # way/1559265632 lies between the parts and could be either
+  "run:Carnival (lower)": [way/775110275]
+  "run:I-5 (upper)": [way/163681304, way/1306297460]
+  "run:I-5 (lower)": [way/163681310]
+  "run:Atkeson's Zoom (upper)": [way/209483172]
+  "run:Atkeson's Zoom (lower)": [way/163902418]
+  "run:Boomerang (upper)": [way/209712006]
+  "run:Boomerang (lower)": [way/278750508]
+  "run:Brookie's Run (upper)": [way/163902416]
+  "run:Brookie's Run (lower)": [way/163902394]
+  "run:Downunder West (upper)": [way/163902411]
+  "run:Downunder West (lower)": [way/278750506]
+  "run:Osprey Way (upper)": [way/163902417]
+  "run:Osprey Way (lower)": [way/1305626019, way/163902405]
+  "run:Sparks Lake Run (upper)": [way/1305477684, way/163902402]
+  "run:Sparks Lake Run (lower)": [way/766516493]
+  "run:Sunrise Getback (upper)": [way/775110302]
+  "run:Sunrise Getback (middle)": [way/1559265633]
+  "run:Sunrise Getback (lower)": [way/163681305] # "Sunrise Getaback" on the map
+
+ignore:
+  "lift:Chipmunk Carpet": "not in OpenStreetMap by name; can't tell if it's Otter Mountain Carpet"
+  "run:Osprey Way (middle)": "can't tell it from the stretch shared with Brookie's Run"
+  "run:Cliffhanger (upper)": "the map has one line for all its parts, and they can differ"
+  "run:Cliffhanger (middle)": "the map has one line for all its parts, and they can differ"
+  "run:Cliffhanger (lower)": "the map has one line for all its parts, and they can differ"
+  "run:Iceberg (upper)": "the map has one line for all its parts, and they can differ"
+  "run:Iceberg (lower)": "the map has one line for all its parts, and they can differ"
+  "run:Flying Dutchman (upper)": "the map has one line for all its parts, and they can differ"
+  "run:Flying Dutchman (lower)": "the map has one line for all its parts, and they can differ"
+  "run:Jet Stream (upper)": "the map has one line for all its parts, and they can differ"
+  "run:Jet Stream (lower)": "the map has one line for all its parts, and they can differ"
+  "run:Wanoga Way (upper)": "the map has one line for all its parts, and they can differ"
+  "run:Wanoga Way (lower)": "the map has one line for all its parts, and they can differ"
+  "run:Kangaroo (upper)": "the map has one line for all its parts, and they can differ"
+  "run:Kangaroo (lower)": "the map has one line for all its parts, and they can differ"
+  "run:Avalanche West": "not in OpenStreetMap by name"
+  "run:Bev's East": "not in OpenStreetMap by name"
+  "run:Cloudchaser Access": "not in OpenStreetMap by name"
+  "run:East Healy": "not in OpenStreetMap by name"
+  "run:Chicken Foot": "not in OpenStreetMap by name"
+  "run:Volcano Adventure Zone": "not in OpenStreetMap by name"
+  "run:Rainbow Adventure Zone": "not in OpenStreetMap by name"
+  "run:Start Park": "a terrain park, not in OpenStreetMap by name"
+  "run:Short Sands": "a terrain park, not in OpenStreetMap by name"
+  "run:Cannon Beach": "a terrain park, not in OpenStreetMap by name"
+  "run:Pacific City": "a terrain park, not in OpenStreetMap by name"
+  "run:Peace Park": "a terrain park, not in OpenStreetMap by name"
+  "run:Halfpipe": "a terrain park, not in OpenStreetMap by name"
+  "run:Progression Park": "a terrain park, not in OpenStreetMap by name"

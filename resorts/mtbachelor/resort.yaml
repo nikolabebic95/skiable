@@ -1,0 +1,19 @@
+id: mtbachelor
+name: Mt. Bachelor
+country: US
+timezone: America/Los_Angeles
+website: https://www.mtbachelor.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-121.73, 43.95, -121.64, 44.025]
+center: [-121.687, 43.989]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1306486693 # Mt. Bachelor
+# The list the official lift and trail report loads its table from (no key). Each lift and trail has the time it was
+# last edited. See resorts/_shared/powdr.ts.
+status_sources:
+  - key: official
+    name: Mt. Bachelor lift and trail report (mtbachelor.com)
+    url: https://api.mtbachelor.com/api/v1/dor/lift-trail-report
+matching_last_verified: 2026-12-28

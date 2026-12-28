@@ -1,0 +1,51 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+match:
+  # Two runs with one name on the map, told apart by height and difficulty
+  "run:Tempest (Upper)": [way/199371371]
+  "run:Tempest (Lower)": [way/199375040]
+  "run:Downdraft": [way/199384585]
+  "run:Lower Downdraft": [way/199384576]
+  "run:Upper North Woods": [way/263844331] # North Woods
+  # The map also spells its lowest part Dreammaker
+  "run:Dream Maker": [way/1497470012, way/199387861, way/199387867]
+  # The feed adds the lift's number
+  "lift:South Ridge Express #2": [way/181218175]
+  "lift:Quantum Leap Triple #3": [way/181218317]
+  "lift:Locke Mountain Triple #4": [way/198546887]
+  "lift:Alera Group Competition Lift #5": [way/715995010] # Gould Academy Surface Lift, the resort's only T-bar
+  "lift:North Peak Express #6": [way/181218315]
+  "lift:Chondola #7": [way/181218173]
+  "lift:Spruce Peak Triple #8": [way/181218316]
+  "lift:White Cap Quad #9": [way/181218314]
+  "lift:White Heat Quad #10": [way/198546880]
+  "lift:Little White Cap Quad #11": [way/198546885]
+  "lift:Aurora Peak Quad #12": [way/198546883]
+  "lift:Jordan Mountain Double #13": [way/198546886]
+  "lift:Jordan 8 Lift #14": [way/198546884]
+  "lift:OZ Quad #15": [way/198546882]
+  "lift:Lower Sundance Surface Lift #16": [way/1098881879]
+  "lift:Middle Sundance Surface Lift #17": [way/1098881878]
+  "lift:Upper Sundance Surface Lift #18": [way/181218174]
+  "lift:Merrill Hill Triple #19": [way/870598057]
+  "lift:Barker 6 #1": [way/1146791995]
+
+ignore:
+  "run:Upper Chutzpah": "the map has one line for both halves, and they can differ"
+  "run:Lower Chutzpah": "the map has one line for both halves, and they can differ"
+  "run:Upper Hard Ball": "the map has one line for both halves, and they can differ"
+  "run:Lower Hard Ball": "the map has one line for both halves, and they can differ"
+  "run:Upper Airglow": "the map has one line for both halves, and they can differ"
+  "run:Lower Airglow": "the map has one line for both halves, and they can differ"
+  "run:Upper Vortex": "the map has one line for both halves, and they can differ"
+  "run:Lower Vortex": "the map has one line for both halves, and they can differ"
+  "run:Upper Caramba": "the map has one line for both halves, and they can differ"
+  "run:Lower Caramba": "the map has one line for both halves, and they can differ"
+  "run:Upper Risky Business": "the map has one line for both halves, and they can differ"
+  "run:Lower Risky Business": "the map has one line for both halves, and they can differ"
+  "run:Upper Wizard's Gulch": "the map has one line for both halves, and they can differ"
+  "run:Lower Wizard's Gulch": "the map has one line for both halves, and they can differ"
+  "run:Cutoff": "not in OpenStreetMap"
+  "run:Starstruck": "not in OpenStreetMap"
+  "run:Starwood": "not in OpenStreetMap"
+  "run:Hollywood": "not in OpenStreetMap"
+  "run:Ski Back": "not in OpenStreetMap"

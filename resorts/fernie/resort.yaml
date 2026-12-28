@@ -1,0 +1,27 @@
+id: fernie
+name: Fernie Alpine Resort
+country: CA
+# The East Kootenay keeps Alberta's time (UTC-6 all year), not the rest of British Columbia's.
+timezone: America/Edmonton
+website: https://skifernie.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-115.137, 49.427, -115.076, 49.487]
+center: [-115.106, 49.457]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1388612283 # Fernie Alpine Resort
+# There is no current list of open runs: reportData/trailGroomReport.json (as used for Kimberley) was last changed in
+# December 2025, the open runs page is empty, /conditions/trail-report/ is the summer bike trails, and the grooming
+# report says what was groomed, not what is open. So the runs' status is the official terrain status, by area.
+status_sources:
+  - key: official
+    name: Fernie lift and terrain status (skifernie.com)
+    url: https://skifernie.com/refresh/refresh.php
+    # After the lifts and terrain come the weather, the written report and the grooming.
+    stop_at: snowReportWeatherUpperMtnHigh
+  - key: hours
+    name: Fernie lift hours (skifernie.com)
+    url: https://skifernie.com/wp-content/themes/kallyas-child/reportData/liftReport.json
+    optional: true
+matching_last_verified: 2026-12-28

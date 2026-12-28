@@ -1,0 +1,18 @@
+id: sugarloaf
+name: Sugarloaf
+country: US
+timezone: America/New_York
+website: https://www.sugarloaf.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-70.342, 45.025, -70.291, 45.074]
+center: [-70.316, 45.050]
+zoom: 12.5
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/18484946 # Sugarloaf
+# The data behind the site's own report page; see resorts/_shared/boyne.ts.
+status_sources:
+  - key: boyne
+    name: Sugarloaf mountain report (sugarloaf.com)
+    url: https://www.sugarloaf.com/api/reportpal?resortName=sl&useReportPal=true
+matching_last_verified: 2026-12-28

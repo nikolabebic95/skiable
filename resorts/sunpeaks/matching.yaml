@@ -1,0 +1,62 @@
+# Checked against OpenSkiData (names, difficulties, elevations) and the grooming report's areas 2026-12-28.
+match:
+  "lift:Burfield Chairlift": [way/85730843]
+  "lift:Crystal Chairlift": [way/854343271] # Crystal Quad
+  "lift:Elevation Chairlift": [way/258228860]
+  "lift:Morrisey Express Chairlift": [way/85730852]
+  "lift:Morrisey Platter": [way/85730856] # Morrisey Platter Poma Lift
+  "lift:Orient Chairlift": [way/657740361]
+  "lift:Sunburst Express Chairlift": [way/85730823]
+  "lift:West Bowl Express Chairlift": [way/1099859832]
+  "lift:Village Platter": [way/85730860] # Platter Poma Lift, the platter that starts in the village
+
+  # Upper and Lower in the report, one line on the map
+  "run:5 Mile Upper": [way/372682764, way/1315585308]
+  "run:5 Mile Lower": [way/372682764]
+  "run:Chute Upper": [way/372682783]
+  "run:Chute Lower": [way/372682783]
+  "run:Cruiser Upper": [way/372682785]
+  "run:Cruiser Lower": [way/372682785]
+  "run:Exhibition Upper": [way/372682795]
+  "run:Exhibition Lower": [way/372682795]
+  "run:Munro Ridge Upper": [way/372682830]
+  "run:Munro Ridge Lower": [way/372682830]
+  "run:Sun Downer Upper": [way/372682848]
+  "run:Sun Downer Lower": [way/372682848]
+  "run:Sundance Upper": [way/372682851]
+  "run:Sundance Lower": [way/372682851]
+  "run:Three Bears Upper": [way/372682761]
+  "run:Three Bears Lower": [way/372682761]
+  # Two lines on the map: 1729 to 1608 m, then down to 1257 m
+  "run:Homesteader Upper": [way/372682862]
+  "run:Homesteader Lower": [way/372682810]
+
+  "run:Lone Fir Centre": [way/372682813]
+  "run:Chikamichi": [way/372682782]
+  "run:PV X-Course": [way/1595458262]
+  "run:Skunk": [way/1301524804] # Skunk Glades
+  "run:Freddy's": [way/878023624] # Freddy's Nightmare
+
+  # Runs that share a stretch: each only gets its own line, not the other's
+  "run:Crystal Lane": [way/1177242816, way/372682787]
+  "run:The Sticks": [way/362692999]
+  "run:Second Growth": [way/1315632445, way/372682835]
+  "run:Grand Return": [way/1178368093, way/372682799]
+  "run:Mid-Life Crisis": [way/372682818]
+  "run:Whyte's Ride": [way/776302183]
+  "run:Short Draw": [way/776302187]
+
+ignore:
+  "lift:Learning Zone Carpet": "the map has three carpets and doesn't say which one this is"
+  "lift:Lower Carpet": "the map has three carpets and doesn't say which one this is"
+  "lift:Upper Carpet": "the map has three carpets and doesn't say which one this is"
+  "run:Downtown": "not in OpenStreetMap"
+  "run:Gil's Area": "a whole area; the map has several Gil's lines and Inner Gil's has its own status"
+  "run:Terrain Park - Base Camp": "not in OpenStreetMap"
+  "run:Terrain Park - Basic Training": "not in OpenStreetMap"
+  "run:Terrain Park - Flight School": "not in OpenStreetMap"
+  "run:Bling Glades": "not in OpenStreetMap"
+  "run:Ca M'a Fait Plaisir Glades": "not in OpenStreetMap, only the run of the same name, which has its own status"
+  "run:Cześć Glades": "not in OpenStreetMap, only the run of the same name, which has its own status"
+  "run:Hasta La Vista Glades": "not in OpenStreetMap, only the run of the same name, which has its own status"
+  "run:Ralph's Reach Glades": "not in OpenStreetMap, only the run of the same name, which has its own status"

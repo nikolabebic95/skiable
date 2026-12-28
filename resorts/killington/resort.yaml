@@ -1,0 +1,17 @@
+id: killington
+name: Killington
+country: US
+timezone: America/New_York
+website: https://killington.com
+# [west, south, east, north] incl. a small margin around the runs and lifts, without Pico next door
+bbox: [-72.825, 43.588, -72.752, 43.635]
+center: [-72.79, 43.611]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1228774360 # Killington
+status_sources:
+  - key: official
+    name: Killington lifts & trails status (killington.com)
+    url: https://killington.com/lifts-and-trails-status
+matching_last_verified: 2026-12-28

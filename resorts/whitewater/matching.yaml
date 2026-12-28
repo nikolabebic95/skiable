@@ -1,0 +1,32 @@
+# Checked against OpenSkiData (names, difficulties, elevations) and the report's areas 2026-12-28.
+match:
+  "lift:Raven Chair": [way/1039462415]
+  "lift:Glory Chair": [way/326976587] # Glory Ridge
+
+  # Blue from 1991 to 1782 m, then green down to the base
+  "run:Upper Sluice Box": [way/322380189]
+  "run:Lower Sluice Box": [way/322185984]
+  # Upper and Lower in the report, one line on the map
+  "run:Upper Jackpot": [way/326023371]
+  "run:Upper Silverledge": [way/326023370] # Silver Ledge
+  "run:Lower Silverledge": [way/326023370]
+  "run:Upper Bonanza": [way/322380188]
+  "run:Lower Bonanza": [way/322380188]
+  "run:Upper Motherlode": [way/326166963, way/1148417421]
+  "run:Lower Motherlode": [way/326166963, way/1148417421]
+  "run:Upper Ramble On": [way/475723213]
+  "run:Lower Ramble On": [way/475723213]
+
+  # Avalanche closure areas. Goat's is two lines, split where Lower Goat's Ski Way comes in
+  "run:Upper Goat's": [way/1574321971]
+  "run:Lower Goat's": [way/1574321973]
+  "run:Upper Powder Keg": [way/1148417422] # Powder Keg Bowl
+  "run:Trash Traverse": [way/479973444] # Trash Chutes Traverse
+
+ignore:
+  "run:Sleeper Ski Way": "not in OpenStreetMap"
+  "run:Gold Pan": "not in OpenStreetMap"
+  "run:Glory Ski Way": "not in OpenStreetMap"
+  "run:Shrine Ski Way": "not in OpenStreetMap"
+  "run:Blasters Ridge": "not in OpenStreetMap"
+  "run:Joker Line": "an avalanche closure line, not the run Joker, which is listed on its own"

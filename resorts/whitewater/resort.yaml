@@ -1,0 +1,27 @@
+id: whitewater
+name: Whitewater
+country: CA
+timezone: America/Vancouver
+website: https://whitewatermountainresort.com
+bbox: [-117.193, 49.422, -117.122, 49.461]
+center: [-117.157, 49.441]
+zoom: 13.3
+ski_areas:
+  - way/475723205 # Whitewater Ski Resort
+status_sources:
+  - key: official # what the lift & grooming status page loads
+    name: Whitewater lift & grooming status (whitewatermountainresort.com)
+    url: https://whitewatermountainresort.com/lifts-json/
+    crawl_delay_seconds: 10 # robots.txt
+matching_last_verified: 2026-12-28
+
+# Operating hours, hand-maintained from the resort's page. Update each season.
+hours:
+  source:
+    name: Whitewater hours of operation
+    url: https://whitewatermountainresort.com/hours-operation/
+  periods:
+    - {from: 2026-12-11, to: 2027-04-04, opens: "09:30", closes: "16:00"}
+    - {item: Summit Chair, from: 2026-12-11, to: 2027-04-04, opens: "09:30", closes: "15:30"}
+    - {item: Glory Chair, from: 2026-12-11, to: 2027-04-04, opens: "09:45", closes: "15:15"}
+    - {item: Hummer Handle Tow, from: 2026-12-11, to: 2027-04-04, opens: "09:30", closes: "15:50"}

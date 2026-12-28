@@ -1,0 +1,32 @@
+# Runs with parts in the list share one line on the map, so they have no status: on 2026-12-28 the top of Rosa was open
+# and the bottom closed.
+match:
+  "run:13": [way/374491349] # Bradford BVLD
+
+  "lift:NORTHSTAR EXPRESS QUAD": [way/101303240] # North Star Express
+  "lift:OWLETTE MAGIC CARPET": [way/258236371] # Owlette
+
+ignore:
+  "run:Dreadnaught (Top)": "the map has one line for all its parts, and they can differ"
+  "run:Dreadnaught (Bottom)": "the map has one line for all its parts, and they can differ"
+  "run:Rosa (Top)": "the map has one line for all its parts, and they can differ"
+  "run:Rosa (Bottom)": "the map has one line for all its parts, and they can differ"
+  "run:Mambo": "the map has one line for all its parts, and they can differ"
+  "run:Mambo (Right)": "the map has one line for all its parts, and they can differ"
+  "run:Stemwinder": "the map has one line for all its parts, and they can differ"
+  "run:Stemwinder (Bottom)": "the map has one line for all its parts, and they can differ"
+  "run:Twilight": "the map has one line for all its parts, and they can differ"
+  "run:Twilight (Top)": "the map has one line for all its parts, and they can differ"
+  "run:Caper": "the map divides it differently, and its parts can differ"
+  "run:Caper (Upper)": "the map divides it differently, and its parts can differ"
+  "run:Caper (Lower)": "the map divides it differently, and its parts can differ"
+  "run:1a": "not in OpenStreetMap" # Canada Way
+  "run:19": "not in OpenStreetMap" # Jack the Bear
+  "run:20": "not in OpenStreetMap" # White Pine
+  "run:21": "not in OpenStreetMap" # Robinson's Ridge
+  "run:23": "not in OpenStreetMap" # Midwinder
+  "run:35": "not in OpenStreetMap" # Pyx
+  "run:47": "not in OpenStreetMap" # Dean Glades
+  "run:58": "not in OpenStreetMap" # Ruff
+  "run:65": "not in OpenStreetMap" # Waldie's Way
+  "run:67": "not in OpenStreetMap" # Shooter

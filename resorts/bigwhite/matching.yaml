@@ -1,0 +1,27 @@
+# Checked against OpenSkiData (names, difficulties, elevations) and the grooming report's lifts 2026-12-28.
+match:
+  "lift:Snow Ghost Express 6 Pack": [way/94329772]
+  "lift:Falcon Double Chair": [way/99811005]
+  "lift:Tube Park Lift": [way/269444360] # Mega Snow Coaster Tube Ride
+  "lift:Beginner Area Lifts": [way/258640308, way/258640309] # Kids Carpet, Magic Carpet
+
+  "run:Lower Speculation": [way/374365244] # Speculation
+  "run:Distributor (Upper)": [way/374365249] # Upper Distributor
+  "run:Distributor (Lower)": [way/374365224] # Distributor
+  "run:Trappers Trail": [way/94330532] # Trapper's
+  "run:TELUS Park": [way/771682532]
+  # The top of both runs is reported under the Alpine T-Bar, the rest under the Bullet
+  "run:Alpine Sun Run": [way/327502740]
+  "run:Sun Run": [way/327502745]
+  "run:Alpine Highway 33": [way/327502741]
+  "run:Highway 33": [way/327502741, way/327502743]
+
+ignore:
+  "run:Nordic Trails": "cross-country trails"
+  "run:Ice Skating Rink": "not a ski run"
+  "run:Kid’s Carpet Beginner Area": "the map has a Bunny Hill beside another carpet, not certain it is this one"
+  "run:Woodpecker": "not in OpenStreetMap"
+  "run:Home Run": "not in OpenStreetMap"
+  "run:Enchanted Forest": "not in OpenStreetMap"
+  "run:The General": "not in OpenStreetMap"
+  "run:Black Bear Glades": "not in OpenStreetMap, only the run Black Bear"

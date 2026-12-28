@@ -1,0 +1,25 @@
+# Checked against each item's sector on the status page and its line's position and height on the map (OpenSkiData 2026-12-24).
+match:
+  "lift:Téléski secteur débutant sommet": [way/198548302] # Téléski secteur débutant, at the summit
+  "lift:Tapis magique sommet": [way/198548298] # Tapis Magique, at the summit
+  # Haut is the upper part, Bas the lower
+  "run:La Desjardins (Haut)": [way/198649245]
+  "run:La Desjardins (Bas)": [way/198649211]
+  "run:La Combe (Haut)": [way/198649232]
+  "run:La Combe (Bas)": [way/198649218]
+  "run:La Misaine (Haut)": [way/198707278]
+  "run:La Misaine (Bas)": [way/198707285]
+  "run:La 42 (Haut)": [way/198869403, way/198548304]
+  "run:La 42 (Bas)": [way/198650719]
+  "run:La Charlevoix accès C (Haut)": [way/198548305]
+  "run:La Charlevoix accès D (Bas)": [way/198548303]
+  # The map calls them zones
+  "run:Hors-piste - secteur 1,2,3,4": [way/993528429, way/993528430, way/993528431, way/993587817, way/993528432]
+  "run:Hors-piste - secteur 5": [way/993528433]
+
+ignore:
+  "lift:Tapis magique base": "the map has two carpets at the base, both without a name"
+  "run:Brise-Glace": "not in OpenStreetMap by name"
+  "run:La Pente-École": "not in OpenStreetMap by name"
+  "run:La Pellerin": "not in OpenStreetMap by name"
+  "run:Off-piste - ascent trails": "routes for walking up"

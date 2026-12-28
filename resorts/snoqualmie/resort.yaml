@@ -1,0 +1,20 @@
+id: snoqualmie
+name: The Summit at Snoqualmie
+country: US
+timezone: America/Los_Angeles
+website: https://www.summitatsnoqualmie.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-121.465, 47.376, -121.390, 47.453]
+center: [-121.421, 47.415]
+zoom: 11.8
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/6855067 # Alpental
+  - way/1361868120 # Three Summits
+  - way/1499174311 # Summit West
+# The data behind the site's own report page; see resorts/_shared/boyne.ts.
+status_sources:
+  - key: boyne
+    name: Summit at Snoqualmie mountain report (summitatsnoqualmie.com)
+    url: https://www.summitatsnoqualmie.com/api/reportpal?resortName=ss&useReportPal=true
+matching_last_verified: 2026-12-28

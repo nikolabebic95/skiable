@@ -289,9 +289,10 @@ resorts:
     platform: vail
     tier: A
     status_url: https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
-    checked: 2026-12-25
+    checked: 2026-12-28
     scope: "Separate from Deer Valley: neighbours without a shared ticket, on different platforms."
     batch: vail-2
+    note: Built with the shared Vail Resorts adapter. The terms ban showing the site's content on other websites without permission. Built by Nikola's decision of 2026-12-28. The page counts 44 lifts, its list has 42.
 
   - id: vail
     name: Vail
@@ -463,8 +464,9 @@ resorts:
     platform: vail
     tier: A
     status_url: https://www.skiheavenly.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: vail-2
+    note: Built with the shared Vail Resorts adapter. The terms ban showing the site's content on other websites without permission. Built by Nikola's decision of 2026-12-28.
 
   - id: damuelsmellau
     name: Damüls-Mellau-Faschina
@@ -536,8 +538,9 @@ resorts:
     platform: vail
     tier: A
     status_url: https://www.northstarcalifornia.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: vail-2
+    note: Built with the shared Vail Resorts adapter. The terms ban showing the site's content on other websites without permission. Built by Nikola's decision of 2026-12-28.
 
   - id: okemo
     name: Okemo
@@ -562,8 +565,9 @@ resorts:
     platform: vail
     tier: A
     status_url: https://www.skicb.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: vail-2
+    note: Built with the shared Vail Resorts adapter. The terms ban showing the site's content on other websites without permission. Built by Nikola's decision of 2026-12-28.
 
   - id: stowe
     name: Stowe
@@ -575,8 +579,9 @@ resorts:
     platform: vail
     tier: A
     status_url: https://www.stowe.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: vail-2
+    note: Built with the shared Vail Resorts adapter. The terms ban showing the site's content on other websites without permission. Built by Nikola's decision of 2026-12-28.
 
   - id: valdifiemme
     name: Val di Fiemme / Obereggen
@@ -618,9 +623,8 @@ resorts:
     platform: vail
     tier: A
     status_url: https://www.mountsnow.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx
-    names_matched: {lifts: 0/19, runs: 78/87}
-    checked: 2026-12-25
-    note: None of the 19 OSM lift names matched, so lifts will need aliases.
+    checked: 2026-12-28
+    note: Built with the shared Vail Resorts adapter. The terms ban showing the site's content on other websites without permission. Built by Nikola's decision of 2026-12-28. The page counts 19 lifts, its list has 18.
     batch: vail-2
 
   - id: plosegitschberg
@@ -804,9 +808,8 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://powdermountain.com/conditions
-    names_matched: {lifts: 8/17, runs: 106/196}
-    checked: 2026-12-25
-    note: JSON in the page, with openingStatus per lift and trail. montblancnaturalresort.com (Chamonix) uses the same field names.
+    checked: 2026-12-28
+    note: Built with its own adapter from the Lumiplan data in the conditions page. The members' lifts and their runs aren't in it. Terms allow personal use only. Built by Nikola's decision of 2026-12-28.
     batch: north-america-1
 
   - id: davosklosters
@@ -849,10 +852,9 @@ resorts:
     website: https://arosalenzerheide.swiss/
     platform: own-site
     tier: C
-    status_url: https://arosalenzerheide.swiss/en/Lenzerheide/Winter/Skiing-and-Snowboarding-Lenzerheide/Winter-sports-report
-    names_matched: {lifts: 28/46, runs: 134/189}
-    checked: 2026-12-25
-    note: "Its website terms (clause 10) forbid any use of its data or information without written permission: https://arosalenzerheide.swiss/2-pdf/AGB/agb-arosa-lenzerheide-en.pdf"
+    status_url: https://arosalenzerheide.swiss/en/Lenzerheide/Up-to-date/Winter-sports-report
+    checked: 2026-12-28
+    note: Built with its own adapter from the winter sports report, one page for both sides. Terms (clause 10) restrict reuse; built by Nikola's decision of 2026-12-28.
 
   - id: sunpeaks
     name: Sun Peaks Resort
@@ -864,9 +866,9 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status
-    names_matched: {lifts: 7/12, runs: 131/204}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: north-america-3
+    note: Built with its own adapter. The page doesn't say when its states last changed. Terms want written consent for republishing. Built by Nikola's decision of 2026-12-28.
 
   - id: sanbernardo
     name: Espace San Bernardo (La Rosière, La Thuile)
@@ -1016,9 +1018,9 @@ resorts:
     status_url:
       - https://api.coppercolorado.com/api/v1/dor/agent-friendly/lifts
       - https://api.coppercolorado.com/api/v1/dor/agent-friendly/trails
-    names_matched: {lifts: 20/26, runs: 133/146}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: powdr-1
+    note: Built with the shared Powdr adapter from the list behind the official lift and trail report, /api/v1/dor/lift-trail-report on the same host.
 
   - id: killington
     name: Killington
@@ -1030,9 +1032,9 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://killington.com/lifts-and-trails-status
-    names_matched: {lifts: 14/22, runs: 138/146}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: north-america-4
+    note: Built with its own adapter from the status page. Pico isn't included. Terms ban automated reading; built by Nikola's decision of 2026-12-28.
 
   - id: oberstdorf-kleinwalsertal
     name: Oberstdorf - Kleinwalsertal
@@ -1088,10 +1090,10 @@ resorts:
     status_url:
       - https://api.snowbird.com/api/v1/dor/agent-friendly/lifts
       - https://api.snowbird.com/api/v1/dor/agent-friendly/trails
-    names_matched: {lifts: 10/15, runs: 164/187}
-    checked: 2026-12-25
+    checked: 2026-12-28
     scope: "Separate from Alta: connected, but two operators and two status pages."
     batch: powdr-1
+    note: Built with the shared Powdr adapter from the list behind the official lift and trail report, /api/v1/dor/lift-trail-report on the same host.
 
   - id: mammoth
     name: Mammoth Mountain
@@ -1153,9 +1155,8 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://www.bigwhite.com/mountain-conditions/lift-status-hours
-    names_matched: {lifts: 9/18}
-    checked: 2026-12-25
-    note: Lifts only.
+    checked: 2026-12-28
+    note: Built with its own adapter; the runs come from https://www.bigwhite.com/mountain-conditions/grooming-report
     batch: north-america-7
 
   - id: aletsch
@@ -1224,10 +1225,9 @@ resorts:
     website: https://www.skifernie.com
     platform: rcr
     tier: B
-    status_url: https://skifernie.com/conditions/snow-report/
-    names_matched: {lifts: 10/11}
-    checked: 2026-12-25
-    note: Lifts confirmed, but few run names matched.
+    status_url: https://skifernie.com/refresh/refresh.php
+    checked: 2026-12-28
+    note: Built with the shared RCR adapter. Its run list was last changed in December 2025, so runs get the state of the terrain area of the same name, and most have none. The terms restrict reuse. Built by Nikola's decision of 2026-12-28.
     batch: rcr-1
 
   - id: snowbasin
@@ -1256,9 +1256,9 @@ resorts:
     status_url:
       - https://api.mtbachelor.com/api/v1/dor/agent-friendly/lifts
       - https://api.mtbachelor.com/api/v1/dor/agent-friendly/trails
-    names_matched: {lifts: 6/15, runs: 112/135}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: powdr-1
+    note: Built with the shared Powdr adapter from the list behind the official lift and trail report, /api/v1/dor/lift-trail-report on the same host.
 
   - id: sunvalley
     name: Sun Valley (Bald Mountain)
@@ -1315,9 +1315,8 @@ resorts:
     platform: own-site
     tier: C
     status_url: https://skiwhitefish.com/snowreport/
-    names_matched: {lifts: 12/17, runs: 90/128}
-    checked: 2026-12-25
-    note: "Its owner's website terms forbid reading the site by script and republishing it: https://www.foleyentertainmentgroup.com/terms-of-use/"
+    checked: 2026-12-28
+    note: "Built with its own adapter. Its owner's terms ban automated reading and republishing: https://www.foleyentertainmentgroup.com/terms-of-use/. Built by Nikola's decision of 2026-12-28."
     batch: north-america-5
 
   - id: adelbodenlenk
@@ -1553,10 +1552,10 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://www.alta.com/lift-terrain-status
-    names_matched: {lifts: 5/12, runs: 96/117}
-    checked: 2026-12-25
+    checked: 2026-12-28
     scope: "Separate from Snowbird: connected, but two operators and two status pages."
     batch: north-america-1
+    note: Built with its own adapter from the data in the status page. Its terms ban bots and scrapers without written consent and mention blocking or legal action. Built by Nikola's decision of 2026-12-28.
 
   - id: vemdalen
     name: Vemdalen
@@ -1645,9 +1644,9 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://www.skitaos.com/weather
-    names_matched: {lifts: 11/13, runs: 72/110}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: north-america-2
+    note: Built with its own adapter from the lists in the weather page, which name 101 of the 120 slopes it counts.
 
   - id: tamarack
     name: Tamarack Resort
@@ -1689,9 +1688,9 @@ resorts:
     status_url:
       - https://skikimberley.com/conditions/snow-report/
       - https://skikimberley.com/conditions/grooming-report/
-    names_matched: {lifts: 4/5, runs: 10/62}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: rcr-1
+    note: Built with the shared RCR adapter. Runs come from reportData/trailGroomReport.json, saved each morning. Its header counts 55 open runs, its list 63. The terms restrict reuse. Built by Nikola's decision of 2026-12-28.
 
   - id: corvatschdiavolezza
     name: Corvatsch-Furtschellas and Diavolezza-Lagalb
@@ -1751,9 +1750,9 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://whitewatermountainresort.com/lift-grooming-status
-    names_matched: {lifts: 5/5, runs: 35/93}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: north-america-7
+    note: Built with its own adapter from /lifts-json/. It only gives grooming for 44 of the 52 runs, so those have no status. Terms want written consent for republishing. Built by Nikola's decision of 2026-12-28.
 
   - id: bardonecchia
     name: Bardonecchia
@@ -1943,7 +1942,7 @@ resorts:
     status_url: https://www.sauze.com/ski/bulletin-neige/
     checked: 2026-12-28
     batch: france-2
-    note: Built with its own adapter.
+    note: "Taken off the map: its site answers a PC, but refuses every request from the GitHub servers that fetch our status (403 since the first run, 2026-12-28). The adapter is in #74's history."
 
   - id: massif
     name: Le Massif de Charlevoix
@@ -1955,9 +1954,9 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://www.lemassif.com/fr/montagne/hiver/remontees-pistes-et-damage
-    names_matched: {lifts: 7/9, runs: 52/60}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: north-america-4
+    note: Built with its own adapter from the status page, which has no update time, so a frozen page would go unnoticed. Terms ban crawling; built by Nikola's decision of 2026-12-28.
 
   - id: lesorres
     name: Les Orres
@@ -2011,9 +2010,9 @@ resorts:
     website: https://bigskyresort.com
     platform: boyne
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+    status_url: https://www.bigskyresort.com/api/reportpal?resortName=bs&useReportPal=true
+    checked: 2026-12-28
+    note: Built with the shared Boyne adapter from the data behind the site's report page. Boyne's terms forbid scraping; built by Nikola's decision of 2026-12-28.
 
   - id: vialattea
     name: Vialattea (Sestriere, Sauze d'Oulx, Sansicario, Claviere)
@@ -2036,12 +2035,12 @@ resorts:
     lifts: 39
     osm: [relation/19325191]
     website: https://www.valdallos.com/
-    platform: skiplan, digisnow
+    platform: lumiplan, digisnow
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=val-d-allos&lang=fr&isSoir=false
+    checked: 2026-12-28
     scope: "One: Pra Loup and Val d'Allos are connected."
-    note: praloup.ski links Skiplan and digisnow.app; robots.txt on both disallows everything. Nothing found for Val d'Allos.
+    note: Built with the shared Lumiplan adapter for Val d'Allos La Foux only. Pra-Loup has no status because its states come only from the Digisnow feed, which needs a login.
 
   - id: grandmassif
     name: Le Grand Massif
@@ -2115,11 +2114,11 @@ resorts:
     lifts: 70
     osm: [relation/3160540]
     website: https://www.serre-chevalier.com/
-    platform: digisnow
+    platform: own-site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Links digisnow.app, whose robots.txt disallows everything.
+    status_url: https://www.serre-chevalier.com/fr/domaine-skiable/plan-pistes-interactif
+    checked: 2026-12-28
+    note: Built with its own adapter from the Websenso request behind the site's list of runs and lifts.
 
   - id: laax
     name: Laax (Flims Laax Falera)
@@ -2181,12 +2180,12 @@ resorts:
     lifts: 53
     osm: [relation/5993118]
     website: https://www.valmorel.com/
-    platform: skiplan
+    platform: lumiplay
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    status_url: https://lumiplay.link/interactive-map/saint-francois-valmorel/fr
+    checked: 2026-12-28
     scope: "One: Valmorel and Saint-François-Longchamp are connected."
-    note: valmorel.com links Skiplan, whose robots.txt disallows everything. legranddomaine.fr timed out.
+    note: Built with the shared Lumiplay adapter from the map that Saint-François-Longchamp's piste page links, which covers both stations.
 
   - id: silverstar
     name: SilverStar Mountain Resort
@@ -2355,9 +2354,9 @@ resorts:
     website: https://www.sundayriver.com/
     platform: boyne
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+    status_url: https://www.sundayriver.com/api/reportpal?resortName=sr&useReportPal=true
+    checked: 2026-12-28
+    note: Built with the shared Boyne adapter from the data behind the site's report page. Boyne's terms forbid scraping; built by Nikola's decision of 2026-12-28.
 
   - id: purgatory
     name: Purgatory
@@ -2381,9 +2380,9 @@ resorts:
     website: https://www.sugarloaf.com/
     platform: boyne
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+    status_url: https://www.sugarloaf.com/api/reportpal?resortName=sl&useReportPal=true
+    checked: 2026-12-28
+    note: Built with the shared Boyne adapter from the data behind the site's report page. Boyne's terms forbid scraping; built by Nikola's decision of 2026-12-28.
 
   - id: cransmontana
     name: Crans-Montana
@@ -2458,11 +2457,11 @@ resorts:
     lifts: 27
     osm: [relation/2926613]
     website: https://www.saintlary.com/
-    platform: skiplan, digisnow
+    platform: own-site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Links Skiplan and digisnow.app; robots.txt on both disallows everything.
+    status_url: https://www.saintlary.com/hiver/infos-pratiques/infos-neige/
+    checked: 2026-12-28
+    note: Built with its own adapter from the resort's snow report page.
 
   - id: montsainteanne
     name: Mont-Sainte-Anne
@@ -2604,10 +2603,10 @@ resorts:
     website: https://www.summitatsnoqualmie.com/
     platform: boyne
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    status_url: https://www.summitatsnoqualmie.com/api/reportpal?resortName=ss&useReportPal=true
+    checked: 2026-12-28
     scope: "One: several base areas, one operator and ticket."
-    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+    note: Built with the shared Boyne adapter from the data behind the site's report page. Boyne's terms forbid scraping; built by Nikola's decision of 2026-12-28. Compared only while everything was still closed.
 
   - id: ahrntal
     name: Skiworld Ahrntal (Klausberg, Speikboden)
@@ -2856,8 +2855,8 @@ resorts:
     platform: digisnow
     tier: C
     status_url: unknown
-    checked: 2026-12-25
-    note: Its status page has no states in the HTML; it links digisnow.app, whose robots.txt disallows everything.
+    checked: 2026-12-28
+    note: Not built because its states come only from the Digisnow feed, which needs a login.
 
   - id: folgaria
     name: Alpe Cimbra (Folgaria-Lavarone)
@@ -2894,9 +2893,9 @@ resorts:
     website: https://www.loonmtn.com/
     platform: boyne
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Boyne site. No states in the HTML of its report page; the Boyne conditions feed that Loon links (globalconditionsfeed.azurewebsites.net) is disallowed by robots.txt.
+    status_url: https://www.loonmtn.com/api/reportpal?resortName=lm&useReportPal=true
+    checked: 2026-12-28
+    note: Built with the shared Boyne adapter from the data behind the site's report page. Boyne's terms forbid scraping; built by Nikola's decision of 2026-12-28.
 
   - id: whistler
     name: Whistler Blackcomb

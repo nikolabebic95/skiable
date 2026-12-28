@@ -1,0 +1,79 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- serrechevalier <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+match:
+  "lift:Télécabine PROREL 1": [way/1033578499]
+  "lift:Télécabine PROREL 2": [way/22797806]
+  "lift:Télécorde PRA LONG": [way/253975089]
+  "lift:Télésiège CROIX LA NORE": [way/320330585]
+  "lift:Télésiège ROCHER BLANC": [way/22797801]
+  "lift:Téléski PITCHOUNETS": [way/22797810]
+  "lift:Téléski STADE": [way/22797786]
+  "lift:Téléski TOURON": [way/52996772]
+  "lift:Tapis RATIER": [way/253972517]
+  "lift:Télécabine RATIER": [way/220111918]
+  "lift:Téléphérique SERRE CHEVALIER": [way/53028298]
+  "lift:Télésiège AIGUILLETTE": [way/22797789]
+  "lift:Télésiège BLETONET": [way/22797811]
+  "lift:Télésiège COMBES": [way/22797814]
+  "lift:Télésiège GRAND SERRE": [way/22797796]
+  "lift:Télésiège OREE DU BOIS": [way/22797784]
+  "lift:Télésiège PROREL": [way/22797804]
+  "lift:Téléski BOIS DES COQS 1": [way/22797807]
+  "lift:Téléski BOIS DES COQS 2": [way/253972540]
+  "lift:Téléski CHAMPCELLA": [way/53028299]
+  "lift:Téléski GRAND ALPE": [way/22797798]
+  "lift:Téléski PRE RATIER 1": [way/22797785] # "Exercice Ratier 1"
+  "lift:Téléski PRE RATIER 2": [way/22797791] # "Exercice Ratier 2"
+  "lift:Téléski REPLAT": [way/253654835]
+  "lift:Tapis ARAVET 1": [way/253972514]
+  "lift:Tapis ARAVET 2": [way/253972515]
+  "lift:Tapis MEA": [way/1473372783] # has no name on the map; the only carpet at the foot of the Méa drag lift
+  "lift:Télécabine ARAVET": [way/33130933]
+  "lift:Télécabine PONTILLAS": [way/1134105407]
+  "lift:Télécorde VILLENEUVE": [way/1041720109] # "Télécorde de Fréjus", the only rope tow in Villeneuve
+  "lift:Télésiège CASSE DU BOEUF": [way/22797812]
+  "lift:Télésiège CLOT GAUTHIER": [way/22797797]
+  "lift:Télésiège COTE CHEVALIER": [way/587524859]
+  "lift:Télésiège FORET": [way/22797788]
+  "lift:Télésiège VALLONS": [way/97092013]
+  "lift:Téléski AICHE": [way/254513183]
+  "lift:Téléski ALPAGE": [way/49302085]
+  "lift:Téléski BARRES": [way/22797800]
+  "lift:Téléski BEZ": [way/236982363]
+  "lift:Téléski CHAZELAY": [way/254513190]
+  "lift:Téléski CLOT": [way/22797803]
+  "lift:Téléski EYCHAUDA": [way/253972509]
+  "lift:Téléski MEA": [way/22797815]
+  "lift:Téléski MICKEY": [way/236250560]
+  "lift:Téléski PRE DE JEANNE": [way/1452950525]
+  "lift:Tapis CHARMETTES": [way/368481004]
+  "lift:Télésiège AYA": [way/19652503]
+  "lift:Télésiège BACHAS": [way/22797816]
+  "lift:Télésiège CIBOUIT": [way/22797787]
+  "lift:Télésiège CUCUMELLE": [way/19652500]
+  "lift:Télésiège EYCHAUDA": [way/22797790]
+  "lift:Télésiège LAUZIERES": [way/236559696]
+  "lift:Télésiège YRET": [way/19652498]
+  "lift:Téléski ETOILE": [way/19652501] # "Clot de l'Étoile"
+  "lift:Téléski PRE CHABERT": [way/22381792]
+  "run:TROIS CROIX": [way/664369236, way/1099822261] # "3 Croix"
+  "run:ROUTE ARAVET": [way/656735415, way/660217830, way/1473363288] # "Aravet"
+  # Cibouit has a black and a red run.
+  "run:NOIRE CIBOUIT": [way/22381786, way/1544573927, way/1544573928, way/1104022102]
+  "run:ROUGE CIBOUIT": [way/236559701, way/1238525505, way/1238525506, way/1104022100]
+  "run:ROUGE YRET": [way/236559707, way/656220081, way/1104013447]
+  # Pairs that share a short piece on the map, which would give each the other's status. Each has only its own ways.
+  "run:PELVOUX": [way/253975080, way/1097719941, way/1097719938]
+  "run:CONDAMINE": [way/1097719940, way/660235694]
+  "run:AIGUILLETTE": [way/30755591]
+  "run:EDUITS": [way/660441342, way/30755615, way/660441343, relation/14620368]
+  "run:CABANE": [way/259101544, way/1238522572, way/1464874321, way/1100594022]
+  "run:LAC": [way/1100594018, way/1464874324, relation/20051785]
+  "run:CASSE DU BOEUF": [way/568771402, relation/14647155]
+  "run:MARTEAU": [way/660172944, way/660172943, way/1238535870, way/1238535871]
+  "run:CLOT GAUTHIER": [relation/14649922, way/34079959, way/253972504]
+  "run:SELLETTES": [relation/20051784, way/34077999, way/34079958]
+ignore:
+  "lift:Téléski CHANTELOUBE": the map has a Chanteloube 1 and a Chanteloube 2, and the resort only one, next to a Téléski ECOLE
+  "lift:Téléski ECOLE": may be one of the map's two Chanteloube lifts, but nothing says which
