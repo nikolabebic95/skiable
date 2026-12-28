@@ -1,0 +1,4 @@
+# Checked against the resort's piste plan (https://www.chasseral-snow.ch/plan-des-pistes/) and the lines on the map (OpenSkiData as
+# extracted 2026-12-28). The source has no run states.
+match:
+  "lift:Savagnières": [way/151536182, way/151536181] # two lifts side by side, "Sava I + II" on the plan

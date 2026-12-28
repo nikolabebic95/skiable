@@ -29,7 +29,7 @@ interface States {
   items: { id: number; openingStatus?: string; openingTimesReal?: Period[] }[];
 }
 interface Names {
-  items: { data: { id: number; name: string; type: string; trailType?: string; trailLevel?: string; openingTimesTheoretic?: Period[] } }[];
+  items: { data: { id: number; name: string; type: string; trailType?: string; trailLevel?: string; liftType?: string; openingTimesTheoretic?: Period[] } }[];
   resorts: { name: string; sectors: { itemIds: string[] }[] }[];
 }
 
@@ -72,7 +72,7 @@ export function lumiplayAdapter() {
       const names = read<Names>('lumiplay_names');
       const byId = new Map(names.items.map(({ data }) => [String(data.id), data]));
 
-      const items: { item: SourceItem; level?: string }[] = [];
+      const items: { item: SourceItem; detail?: string }[] = [];
       for (const station of names.resorts) {
         for (const id of station.sectors.flatMap((s) => s.itemIds)) {
           const data = byId.get(id);
@@ -90,7 +90,7 @@ export function lumiplayAdapter() {
               sector: station.name,
               ...(hours && { hours }),
             },
-            level: data.trailLevel?.toLowerCase(),
+            detail: (data.trailLevel ?? data.liftType)?.toLowerCase().replaceAll('_', ' '),
           });
         }
       }
@@ -98,12 +98,12 @@ export function lumiplayAdapter() {
         if (!items.some(({ item }) => item.kind === kind && item.status !== 'unknown')) throw new Error(`${config.id}: no ${kind}s with a state in the "lumiplay" response`);
       }
 
-      // Different items can share a name; the station tells them apart, and within a station the colour.
+      // Different items can share a name; the station tells them apart, and within a station the colour or the kind of lift.
       const sameName = (a: SourceItem, b: SourceItem) => a.kind === b.kind && canonicalName(a.source_name) === canonicalName(b.source_name);
-      return items.map(({ item, level }) => {
+      return items.map(({ item, detail }) => {
         const others = items.filter((o) => o.item !== item && sameName(o.item, item));
         if (!others.length) return item;
-        const suffix = level && others.some((o) => o.item.sector === item.sector) ? `${item.sector}, ${level}` : item.sector;
+        const suffix = detail && others.some((o) => o.item.sector === item.sector) ? `${item.sector}, ${detail}` : item.sector;
         return { ...item, source_name: `${item.source_name} (${suffix})` };
       });
     },

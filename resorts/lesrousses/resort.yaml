@@ -1,0 +1,21 @@
+id: lesrousses
+name: Les Rousses
+country: FR
+timezone: Europe/Paris
+website: https://www.lesrousses.com/
+bbox: [5.985, 46.395, 6.142, 46.495]
+center: [6.07, 46.445]
+zoom: 12
+ski_areas:
+  - relation/3161169 # Les Tuffes and La Dôle, partly in Switzerland
+  - way/758334415 # Les Jouvencelles
+  - way/1227293450 # La Serra
+# The interactive map the official site embeds: https://www.lesrousses.com/sejourner/informations-pratique/infos-pistes-station-des-rousses/infos-pistes-ski-alpin/
+status_sources:
+  - key: lumiplay
+    name: Les Rousses – Interactive map (lumiplay.link)
+    url: https://public.lumiplay.link/interactive-map/v1/map/db867d03-591c-43e4-ab47-e3584312e642/dynamicPoiData?lang=fr
+  - key: lumiplay_names
+    name: Les Rousses – Interactive map, names (lumiplay.link)
+    url: https://public.lumiplay.link/interactive-map/v1/map/db867d03-591c-43e4-ab47-e3584312e642/staticPoiData?lang=fr
+matching_last_verified: 2026-12-28
