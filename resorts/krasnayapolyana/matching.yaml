@@ -1,0 +1,49 @@
+# Hand matching, checked by code, name, position, altitude and length, 2026-12-28. OpenStreetMap has an older set of run codes,
+# so some of its lines carry a code that the resort now uses for another run.
+match:
+  "run:2B": [way/246099127, way/551941212, way/551939671, relation/6910167]
+  "run:2C": [way/335252942, relation/6927655] # not the other "2C", which starts 110 m higher and is three times as long
+  "run:2D_n": [way/246099117]
+  # One line from 1186 to 961 m for the middle and the lower part, so both share it: open if either is.
+  "run:2D_m": [way/1284449759, way/551713225, relation/6927659]
+  "run:2D_l": [way/1284449759, way/551713225, relation/6927659]
+  "run:2G": [way/394907658]
+  "run:2H": [way/246099119]
+  "run:3A": [way/246099115, way/468289695, way/335252944, way/468289694, way/246348704]
+  "run:3B": [way/335252936]
+  "run:3D": [way/335255060, way/468289693, way/468289692] # "3G" on OpenStreetMap, but red and from 1836 to 1731 m, like 3D
+  "run:3G": [way/401178102]
+  "run:4A": [way/468289701, way/246031637, relation/6905559]
+  # "4H" on OpenStreetMap runs from the end of its "4S" to the start of 13B, which is the rest of 4S (to 1500 m) and 11H.
+  "run:4S": [way/315908141, relation/6927663, way/470150771]
+  "run:11H": [way/1099058520, way/473714767, way/473714769, way/470150771]
+  "run:5A": [way/468289708, way/246031635, relation/6905562]
+  "run:5B": [way/246031639, relation/6905561]
+  "run:8A_h": [way/335255061, way/401178103, way/394907659, way/470150723]
+  "run:8E": [way/335255062, relation/6910168]
+  "run:11E": [way/315908146] # the off-piste one of five lines named 11E
+  "run:11G_h": [way/394907657]
+  "run:11G_l": [way/394907657]
+  "run:12A": [way/968384989, way/968384991, way/315908143, relation/6927677]
+  "run:13A": [way/315908144, relation/6927672]
+  "run:13B": [way/968482293, way/470150760, way/472338182, way/470150754, way/470150757, way/470150755, way/470150761, way/472338180, relation/6927664, relation/6927675, way/470150753]
+  "run:13C": [way/315908139, relation/6927665]
+  "run:13K": [way/335263905, way/470150763] # "11E" on OpenStreetMap, but blue and from 1234 to 999 m, like 13K
+ignore:
+  "run:2A": not on OpenStreetMap
+  "run:2E": not on OpenStreetMap under this code
+  "run:2F": not on OpenStreetMap under this code; may be the long "2C", but that isn't certain
+  "run:4B": not on OpenStreetMap
+  "run:snowpark1_1_1": snow park, not on OpenStreetMap
+  "run:8A_l": the part below 960 m isn't on OpenStreetMap
+  "run:8B": not on OpenStreetMap
+  "run:snowpark2_1_1": snow park, not on OpenStreetMap
+  "run:13T": not on OpenStreetMap under this code
+  "run:11C": not on OpenStreetMap under this code
+  "run:11K": not on OpenStreetMap under this code
+  "run:14A": not on OpenStreetMap
+  "run:14B": not on OpenStreetMap
+  "run:15A": not certain; OpenStreetMap has an unnamed children's slope near here
+  "lift:K16": not on OpenStreetMap
+  "lift:K15": conveyor, not on OpenStreetMap
+  "lift:T1": conveyor, not on OpenStreetMap

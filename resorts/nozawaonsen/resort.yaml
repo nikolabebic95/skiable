@@ -1,0 +1,16 @@
+id: nozawaonsen
+name: Nozawa Onsen
+country: JP
+timezone: Asia/Tokyo
+website: https://nozawaski.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.440, 36.895, 138.498, 36.939]
+center: [138.469, 36.917]
+zoom: 13
+ski_areas:
+  - way/938550591
+status_sources:
+  - key: official
+    name: Nozawa Onsen course and lift status
+    url: https://nozawaski.com/winter/course/
+matching_last_verified: 2026-12-28
