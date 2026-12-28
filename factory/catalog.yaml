@@ -1028,9 +1028,9 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://killington.com/lifts-and-trails-status
-    names_matched: {lifts: 14/22, runs: 138/146}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: north-america-4
+    note: Built with its own adapter from the status page. Pico isn't included. Terms ban automated reading; built by Nikola's decision of 2026-12-28.
 
   - id: oberstdorf-kleinwalsertal
     name: Oberstdorf - Kleinwalsertal
@@ -1953,9 +1953,9 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://www.lemassif.com/fr/montagne/hiver/remontees-pistes-et-damage
-    names_matched: {lifts: 7/9, runs: 52/60}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: north-america-4
+    note: Built with its own adapter from the status page, which has no update time, so a frozen page would go unnoticed. Terms ban crawling; built by Nikola's decision of 2026-12-28.
 
   - id: lesorres
     name: Les Orres
