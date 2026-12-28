@@ -1,0 +1,90 @@
+# Checked by number, colour, length and place against OpenSkiData 2026-12-24. The feed lists sections of one run separately.
+# Where OpenStreetMap has one line for several sections, they share it, and it shows open if any of them is.
+match:
+  # Lifts
+  "lift:wengen-21": [way/30080579] # the chairlift
+  "lift:wengen-32": [way/400874377] # the drag lift
+  "lift:wengen-14": [way/27255186, way/288709911] # the whole gondola
+  "lift:wengen-15": [way/27255186]
+  "lift:wengen-16": [way/288709911]
+  "lift:wengen-17": [way/25075912]
+  "lift:first-4": [way/25076686]
+  "lift:first-3": [way/1526161604]
+  "lift:first-5": [way/675817101]
+  "lift:first-12": [way/332935161, way/332935162] # a pair of drag lifts
+  "lift:first-17": [way/1578253466] # the conveyor next to them
+  # Männlichen
+  "run:wengen-136": [way/52331690] # 1 Grathula
+  "run:wengen-101": [way/52331685] # 2 Wasserwendi
+  "run:wengen-3": [way/673701844, way/52331687, way/384437554] # 3 Männlichen
+  "run:wengen-2": [way/52331683] # 3, Männlichenlift to Holenstein
+  "run:wengen-1": [way/52331683, way/1236645500, way/1236645499] # 3, Holenstein to Grund
+  "run:wengen-102": [way/52331708] # Eggboden
+  "run:wengen-103": [way/673701834] # 5 Distelboden
+  "run:wengen-104": [way/52331691, way/1372624576, way/384229177, way/52331692, way/254635065] # Läger
+  "run:wengen-105": [way/52331711, way/52331710] # Sattelegg
+  "run:wengen-106": [way/673701860, way/52331709, way/1372636751] # Gummi Süd
+  "run:wengen-107": [way/155328717] # Bärhaag
+  "run:wengen-109": [way/98625896, way/1372674071] # Rohr
+  "run:wengen-110": [way/52331701, way/670742482] # Honegg-Seeli
+  "run:wengen-97": [way/52331702] # Inberg
+  "run:wengen-98": [way/301987789, way/670742481] # Gummi Nord
+  # Kleine Scheidegg to Grindelwald
+  "run:wengen-18": [way/52331703, way/673701879, way/1372674072] # 21
+  "run:wengen-8": [way/158694610, way/1372674073] # 21
+  "run:wengen-7": [way/372108314] # 21
+  "run:wengen-113": [way/158683995, way/98626151] # 22
+  "run:wengen-5": [way/52331682] # 22
+  "run:wengen-4": [way/318273143, way/1408724229] # 22
+  "run:wengen-111": [way/673701821, way/673701897, way/673701896, way/673701820, way/372764387] # 23
+  "run:wengen-112": [way/464721207] # 23
+  "run:wengen-99": [way/158686724] # Schattwald
+  "run:wengen-114": [way/98626853, way/378213684, way/98626852] # Phenix
+  "run:wengen-115": [way/52331679] # 26 Punchball, the arm from Eigergletscher
+  "run:wengen-116": [way/372108313]
+  "run:wengen-117": [way/52331681, way/566821790, way/1135274124]
+  "run:wengen-118": [way/384437557] # 31, the black one
+  "run:wengen-102728": [way/378213682] # 31, the easy one
+  "run:wengen-119": [way/52331680]
+  "run:wengen-120": [way/372108312]
+  "run:wengen-121": [way/372090872]
+  # Wengen
+  "run:wengen-11": [way/372093360] # 36
+  "run:wengen-10": [way/372093361, way/384437559, way/670568324, way/670568323, way/670568341, way/670568340, way/384437558, way/372108311, way/1428239796] # 36
+  "run:wengen-9": [way/1235506035, way/670568347, way/52331686, way/372675237, way/670568346] # 36
+  "run:wengen-129": [way/52331677, way/670568317, way/670568315] # 45, down to the railway bridge
+  "run:wengen-125": [way/670568314] # 45, below the bridge
+  # First
+  "run:first-180": [way/1354416952, way/1322451877, way/1354418743] # Oberjoch, blue
+  "run:first-181": [way/397703368, way/1354735079] # Oberjoch, red
+  "run:first-175": [way/31342274, way/1053270984, way/31342277, way/1354416954] # Berme
+  "run:first-177": [way/31342263, way/1356483790, way/1356483791] # Gemsberg
+  "run:first-179": [way/31342262, way/31342271, way/31342272, way/1348290654, way/1354255392, way/1348293156] # Furggi
+  "run:first-170": [way/467898496, way/397703367] # Bort direkt
+  "run:first-135": [way/1234869213, way/1234869214, way/69078365] # Mühlebach to Kirche
+  "run:first-187": [way/397698954] # Bodmi
+ignore:
+  "run:wengen-100": "Gratbort: 620 m long, and the only unnamed black 1 on the map is 1.5 km"
+  "run:wengen-137": "a 550 m section of 3 that OpenStreetMap doesn't tell apart"
+  "run:wengen-189": "8b: not in OpenStreetMap"
+  "run:wengen-108": "Loogler: not in OpenStreetMap"
+  "run:wengen-1021311": "a 13 variant that OpenStreetMap doesn't tell apart"
+  "run:wengen-1021312": "a 13 variant that OpenStreetMap doesn't tell apart"
+  "run:wengen-1021313": "an Inberg variant, not in OpenStreetMap"
+  "run:wengen-1021314": "an arm of Punchball that can't be told apart in OpenStreetMap"
+  "run:wengen-1021315": "an arm of Punchball that can't be told apart in OpenStreetMap"
+  "run:wengen-1021316": "an arm of Punchball that can't be told apart in OpenStreetMap"
+  "run:wengen-1000": "36 Bumps: not in OpenStreetMap"
+  "run:wengen-1021310": "42a: not in OpenStreetMap"
+  "run:first-5665": "Oberjoch Steilhang: not in OpenStreetMap"
+  "run:first-2021168": "3a: OpenStreetMap has only 3 Berme"
+  "run:first-993": "Hohwald - Bärgelegg: not in OpenStreetMap"
+  "run:first-5659": "5a: OpenStreetMap has only 5 Bort direkt"
+  "run:first-188": "Stählisboden - Mühlebach: not in OpenStreetMap by name"
+  "run:first-174": "Tirrli: not in OpenStreetMap"
+  "run:first-183": "Faxhubel Ost: not in OpenStreetMap"
+  "run:first-173": "Üsserbärgel: not in OpenStreetMap"
+  "run:first-319": "a ski tour, not in OpenStreetMap"
+  "lift:wengen-1": "a railway line in several pieces on the map, most of them away from the slopes"
+  "lift:wengen-6": "a railway line in several pieces on the map, most of them away from the slopes"
+  "lift:wengen-11": "a railway line in several pieces on the map, most of them away from the slopes"
