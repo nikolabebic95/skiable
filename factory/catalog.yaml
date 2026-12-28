@@ -891,13 +891,13 @@ resorts:
     lifts: 54
     osm: [relation/5993424]
     website: https://megeve.com/
-    platform: status-entry
+    platform: lumiplan
     tier: B
-    status_url: https://www.megeve-tourisme.fr/en/informations-pratiques/infos-live/enneigement/
-    names_matched: {lifts: 27/52, runs: 85/103}
-    checked: 2026-12-25
+    status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=megeve&lang=fr&isSoir=false
+    checked: 2026-12-28
     scope: "Separate from the other Evasion Mont Blanc areas (308 km together): shared pass, separate operators and status pages."
     batch: france-2
+    note: Built with resorts/_shared/lumiplan.ts. The town's own page has runs but no lifts.
 
   - id: winterpark
     name: Winter Park Resort
@@ -1943,9 +1943,9 @@ resorts:
     platform: status-entry
     tier: B
     status_url: https://www.sauze.com/ski/bulletin-neige/
-    names_matched: {lifts: 17/20, runs: 25/48}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: france-2
+    note: Built with its own adapter.
 
   - id: massif
     name: Le Massif de Charlevoix
@@ -2491,7 +2491,7 @@ resorts:
     status_url: https://www.montgenevre.com/hiver/en-direct/infos-neige
     checked: 2026-12-28
     scope: "Separate from Vialattea: connected, but two operators and two status pages."
-    note: Adapter resorts/_shared/montgenevre.ts.
+    note: Built with resorts/_shared/montgenevre.ts.
 
   - id: wildkogel
     name: Wildkogel Arena

@@ -107,7 +107,6 @@ match:
   "lift:SG4* SERRA GRANET": [way/49369247, way/1258678033]
   "lift:SG4 GIMONT": [way/49369246]
   "lift:SG2 RAFUYEL": [way/49369271]
-  "lift:SG4. COLLETTO VERDE": [way/189264389] # "Col Bœuf" in OSM, the only one of Claviere's eight lifts left
   "lift:SG4* JOUV.-SPORTINIA": [way/233500945, way/1258678036]
   "lift:SG4 CLOTES": [way/44394866]
   "lift:SG4* ROCCE NERE": [way/44394870]
@@ -135,6 +134,7 @@ match:
   "lift:TP FRAITEVE": [way/44394879]
   "lift:SG4* SKI LODGE SELLETTE": [way/100875595]
 ignore:
+  "lift:SG4. COLLETTO VERDE": not in OSM; "Col Bœuf" there is another lift, which Montgenèvre reports
   "run:91 baby": 'not in OSM; its "Baby" is at Sansicario'
   "run:90 media": not named in OSM
   "run:Rientro M. Sagnalonga": not named in OSM

@@ -1,0 +1,17 @@
+id: lesauze
+name: Le Sauze - Super Sauze
+country: FR
+timezone: Europe/Paris
+website: https://www.sauze.com
+bbox: [6.668, 44.326, 6.742, 44.381]
+center: [6.705, 44.354]
+zoom: 13
+ski_areas:
+  - relation/19550313
+status_sources:
+  # What follows the lifts is about other activities and the rest of the site.
+  - key: official
+    name: sauze.com – Bulletin neige
+    url: https://www.sauze.com/ski/bulletin-neige/
+    stop_at: '<!-- ACTIVITIES -->'
+matching_last_verified: 2026-12-28
