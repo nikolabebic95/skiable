@@ -32,7 +32,7 @@ const STATES: Record<string, { status: ItemStatus; basis?: string }> = {
 const RUN_TYPES = ['alpine_trail', 'terrain_park_trail'];
 
 /** "9:00 a.m. - 4:00 p.m.", "9 am - 3:45 pm" or "9a-2:30P". */
-function hoursOf(s = ''): { opens: string; closes: string } | undefined {
+export function hoursOf(s = ''): { opens: string; closes: string } | undefined {
   const time = String.raw`(\d{1,2})(?::(\d{2}))?\s*([ap])(?:\.?m\b\.?)?`;
   const m = new RegExp(String.raw`^\s*${time}\s*[-–]\s*${time}\s*$`, 'i').exec(s);
   if (!m) return undefined;
