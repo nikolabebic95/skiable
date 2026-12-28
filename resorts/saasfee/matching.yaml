@@ -1,0 +1,73 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- saasfee <text>).
+# Saas-Fee, Saas-Grund and Saas-Almagell all have runs 1 to 6 or 7 in OpenStreetMap, so those are placed by hand.
+# Verified against OpenSkiData 2026-12-28.
+match:
+  # Saas-Fee
+  "run:01": [way/31353582, way/50563074]
+  "run:01a": [way/31416598]
+  # Red, then black.
+  "run:02 R_49681": [way/30724110]
+  "run:02 R_49687": [way/31353352, way/1148782744]
+  "run:02a": [way/1148782745]
+  "run:03": [way/37273694]
+  "run:04 R_49723": [way/52154856, way/149246347, way/50763451, way/779858384, way/26318044, way/30724101]
+  "run:05": [way/148840753]
+  "run:06": [way/26318048]
+  "run:07": [way/31726905]
+  "run:09": [way/78249117, way/779858385, way/26318056]
+  # 10d in OpenStreetMap.
+  "run:10b": [way/1148782738]
+  "run:10c": [way/1271370025]
+  "run:Kalbermatten": [way/779851605, way/1148782743, way/1032513258]
+  "lift:Spielboden": [way/50855155]
+  "lift:Spielboden 2. Sektion": [way/438186992]
+  "lift:Stafelwald 1": [way/26316152]
+  "lift:Stafelwald 2": [way/333727965]
+  "lift:E Leeboden": [way/26316153]
+  "lift:Allalin 2": [way/26316094]
+  "lift:Allalin 3": [way/26316093]
+  "lift:Allalin 4/5": [way/929717088]
+  "lift:Allalin 5": [way/52154854]
+  # Saas-Almagell
+  "run:Stutz": [way/949314831, way/1242804749, way/779858968, way/779858969]
+  "run:Heidbodme": [way/1473714884, way/1242804751, way/482082753, way/482082754, way/482082755, way/482082758, way/127879460, way/127871366]
+  "run:Am Kirchhang": [way/779858966]
+  "run:Furggu": [way/482082756, way/482082757, way/1241739438, way/1473714883]
+  "run:Furggstalden": [way/482082759, way/482082760, way/1473714885]
+  "run:Mittelwald": [way/482082761]
+  # "6 Furggstaldenstrasse" in OpenStreetMap.
+  "run:6": [way/1432315717, way/127879464]
+  "lift:Furggstalden.": [way/81032055]
+  "lift:Furggstalden SL": [way/333694468]
+  "lift:Furggu": [way/333693999]
+  "lift:Heidbodme": [way/127879457]
+  "lift:Mittelwald": [way/333694245]
+  "lift:zum Berg": [way/1473714882]
+  # Saas-Grund, by Infosnow id
+  "run:1382484": [way/46934008, way/1432124982, way/50855171]
+  "run:1382482_2": [way/50855173, way/1476435598]
+  "run:1382462": [way/33042053, way/50855178, way/387620806]
+  "run:1657062": [way/50855157]
+  "run:1382459_1": [way/249408509]
+  "run:1382468": [way/249408511, way/235636092, way/482088064]
+  "run:1382470": [way/482088061, way/1459554376]
+  "run:1382463": [way/33002212, way/50855176, way/387621377]
+  "run:1382464": [way/238325526, way/482088065, way/50855168, way/50855156, way/1444760014, way/1459554369, way/238325525, way/1432259423, way/1444760012, way/238325470, way/33002211, way/238413769, way/238413768, way/759562907, way/586396257]
+  "run:1382466": [way/1229037774]
+  "run:1382472": [way/482088058, way/1467125115]
+  # Saas-Balen
+  "run:1382465": [way/520790143]
+  "run:1382467": [way/238413770, way/1446982683, way/1446982681, way/1241747750, way/1241747751]
+  "lift:1382433": [way/50763457]
+  "lift:1382434": [way/33002191]
+  "lift:1382440": [way/33041630]
+  "lift:1382437": [way/235635452]
+  "lift:1382438": [way/235635448]
+  "lift:1382435": [way/333691487]
+ignore:
+  "run:04 R_49722": Not clear which line it is in OpenStreetMap
+  "lift:Snow Tubing": Not for skiing
+  "lift:Pinoccio-Lift zum Berg": Not in OpenStreetMap
+  "lift:1382436": Not in OpenStreetMap
+  "lift:1382439": Not in OpenStreetMap

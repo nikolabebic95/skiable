@@ -1,0 +1,22 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- sanbernardino <text>).
+# Verified against OpenSkiData 2026-12-28.
+match:
+  "run:B": [way/646495468, way/1098539713, way/1098539714]
+  "run:C": [way/1132484779, way/1098539715]
+  "run:D": [way/646495466]
+  "run:E": [way/646495463]
+  "lift:1": [way/334613394]
+  "lift:2": [way/1098539710]
+  "lift:A": [way/31725767]
+  "lift:B": [way/31725208]
+  "lift:C": [way/31725205]
+  "lift:D": [way/31725184]
+  "lift:E": [way/31725199]
+ignore:
+  "run:13": Not in OpenStreetMap
+  "run:Snowli Park": Children's area, not named in OpenStreetMap
+  "lift:3": Can't tell which of the two unnamed carpets in OpenStreetMap it is
+  "lift:4": Carpet for sledges
+  "lift:F": Not in OpenStreetMap
+  "lift:G": Not in OpenStreetMap

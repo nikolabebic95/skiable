@@ -1,0 +1,22 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- savognin <text>).
+# Verified against OpenSkiData 2026-12-28.
+match:
+  "run:9": [way/54517047, way/454328977]
+  # Short pieces where these cross carry two runs' lines, so by number 17 would also claim all of 21, and 16 all of 20.
+  # 16 and 17 really do share way/326805353.
+  "run:16": [way/31981645, way/326805358, way/558620183, way/326805353, way/31114633]
+  "run:17": [way/326805353, way/94231412]
+  "run:20": [way/558620149, way/31114636, way/558620153, way/558620152]
+  "run:21": [way/558620150, way/558620148, way/31114637, way/558620151]
+  # The source names both sections after their valley station.
+  "lift:Savognin 10-er": [way/695866093]
+  "lift:Tigignas 10-er": [way/186651151]
+  "lift:Tigignas - Park": [way/335305827]
+  "lift:Martegnas 6-er": [way/30081299]
+  "lift:Lartig": [way/30081290]
+  # "Tellerlift" in OpenStreetMap.
+  "lift:Kleinskilift La Nars": [way/818425170]
+  "lift:Zauberteppich La Nars": [way/817932518]
+ignore:
+  "run:6c": Children's piste, not in OpenStreetMap
