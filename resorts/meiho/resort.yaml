@@ -1,0 +1,16 @@
+id: meiho
+name: Meiho
+country: JP
+timezone: Asia/Tokyo
+website: https://www.meihoski.co.jp/winter/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [137.013, 35.938, 137.046, 35.964]
+center: [137.029, 35.951]
+zoom: 14
+ski_areas:
+  - way/1221234009
+status_sources:
+  - key: official
+    name: Meiho courses and lifts
+    url: https://www.meihoski.co.jp/winter/gelande/
+matching_last_verified: 2026-12-28

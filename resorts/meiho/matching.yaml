@@ -1,0 +1,15 @@
+# Checked by name, difficulty and length against the lines on the map and against the official course map.
+# The courses are matched by hand because names are compared without their Greek letter: β900 and γ900 would be the same.
+match:
+  "run:a5000": [way/452777061] # α5000
+  "run:a1400": [way/452777059] # α1400
+  "run:a1100": [way/452777060] # α1100
+  "run:a350": [way/452777058] # α350
+  "run:b1000": [way/452777057] # β1000
+  "run:b900": [way/452777054] # β900
+  "run:b500": [way/452777052] # β500
+  "run:b300": [way/452777056] # β300
+  "run:b200": [way/452777053] # β200
+  "run:g900": [way/452777051] # γ900
+  "run:g800": [way/452777050] # γ800
+  "run:g200": [way/452777055] # γ200
