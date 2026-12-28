@@ -1,0 +1,20 @@
+id: zao
+name: Zao Onsen
+country: JP
+timezone: Asia/Tokyo
+website: https://zaomountainresort.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.377, 38.141, 140.435, 38.181]
+center: [140.406, 38.161]
+zoom: 13
+ski_areas:
+  - way/488305112
+# Neither page says when it was updated.
+status_sources:
+  - key: lifts
+    name: Zao ropeway and lift status
+    url: https://zaomountainresort.com/ropeway-lift-information/
+  - key: courses
+    name: Zao course status
+    url: https://zaomountainresort.com/course-gelande-infomation/
+matching_last_verified: 2026-12-28
