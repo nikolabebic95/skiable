@@ -1898,9 +1898,8 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://www.n-py.com/fr/grand-tourmalet/infos-neige
-    names_matched: {lifts: 22/34, runs: 31/42}
-    checked: 2026-12-25
-    note: N-PY runs other Pyrenees resorts too, all under 50 km, and one adapter may cover them.
+    checked: 2026-12-28
+    note: Built. N-PY runs other Pyrenees resorts too, all under 50 km; the adapter is in resorts/grandtourmalet.
     batch: france-3
 
   - id: isola2000
@@ -1971,9 +1970,9 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://www.lesorres.com/infos-pratiques/infos-neige-et-ouverture-des-pistes
-    names_matched: {lifts: 15/20, runs: 36/48}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: france-3
+    note: Built with its own adapter.
 
   - id: paradiski
     name: Paradiski (La Plagne, Les Arcs, Peisey-Vallandry)

@@ -1,0 +1,15 @@
+# Hand matching for items the automatic matcher can't place, or would misplace.
+# Keys: "<run|lift>:<name on the page>". Values: OpenStreetMap ids (npm run find -- lesorres <text>).
+# Verified against OpenSkiData / OSM 2026-12-28.
+match:
+  # Share a short piece with another run on the map, which would give each the other's status.
+  "run:Cairn": [way/146492544]
+  "run:Crêtes": [way/1167758124, way/146492551, way/1167758118]
+  "run:Clos de Guis": [way/86246205]
+  "run:Pralonguet": [way/98104447]
+
+  # Named differently.
+  "run:Faucon": [way/98104487]
+
+  # One item on the page, two parallel drag lifts on the map.
+  "lift:Galopins": [way/95976556, way/95976561]
