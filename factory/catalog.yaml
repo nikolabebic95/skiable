@@ -2264,7 +2264,7 @@ resorts:
     tier: C
     status_url: https://api.pirineu365.cat/api/v1/web/stations/15/report
     checked: 2026-12-28
-    note: "Built 2026-12-28 with its own adapter: La Molina from the pirineu365 API, Masella from https://www.masella.com/ca/infoneu. The same API has Vall de Nuria (16), Vallter (17), Espot (18), Port Aine (19) and Boi Taull (20)."
+    note: "Built 2026-12-28 with its own adapter: La Molina from the pirineu365 API (resorts/_shared/pirineu365.ts), Masella from https://www.masella.com/ca/infoneu. The API's other areas (Vall de Nuria, Vallter, Espot, Port Aine, Boi Taull) are built too."
 
   - id: jacksonhole
     name: Jackson Hole
