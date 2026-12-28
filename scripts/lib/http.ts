@@ -80,15 +80,15 @@ export function requestBudget(maxAtOnce: number, maxMs: number, retryPausesMs = 
   };
 }
 
-const nextSlotByHost = new Map<string, number>();
+const nextSlotBySite = new Map<string, number>();
 
-/** Waits for this host's next free slot; slots are reserved synchronously, so concurrent callers queue up too. */
+/** Waits for this website's next free slot; slots are reserved synchronously, so concurrent callers queue up too. */
 async function honourCrawlDelay(url: string, delaySeconds?: number): Promise<void> {
   if (!delaySeconds) return;
-  const host = new URL(url).host;
+  const site = siteOf(url);
   const now = Date.now();
-  const at = Math.max(now, nextSlotByHost.get(host) ?? 0);
-  nextSlotByHost.set(host, at + delaySeconds * 1000);
+  const at = Math.max(now, nextSlotBySite.get(site) ?? 0);
+  nextSlotBySite.set(site, at + delaySeconds * 1000);
   if (at > now) await new Promise((r) => setTimeout(r, at - now));
 }
 
