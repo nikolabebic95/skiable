@@ -1,0 +1,65 @@
+# Checked against each run's area and difficulty in the feed and its line on the map.
+# Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
+match:
+  "run:Ecstasy": [way/266249824] # spelled Ectasy there
+  "run:Homerun (Full)": [way/1036071253, way/137624990]
+  "run:Homerun (Lower)": [way/137624990]
+  "run:King Con Run": [way/137747413]
+  "run:Ladies' Slalom": [way/137757215]
+  "run:Lower Boa": [way/83586850]
+  "run:Upper Boa": [way/83586850]
+  "run:Lower East Face": [way/266249434] # off Ninety-Nine 90; the other East Face is at Jupiter
+  "run:Upper East Face": [way/266249434]
+  "run:Lower Harmony": [way/1078083831]
+  "run:Upper Harmony": [way/1078083831]
+  "run:Men's Slalom": [way/137757231]
+  "run:Mid-Mountain": [way/137625530]
+  "run:Mid-Mountain Cutoff": [way/880789819]
+  "run:OO2": [way/266245971]
+  "run:One Hundred Turns": [way/266250080]
+  "run:PayDay Run": [way/137624963]
+  "run:Picabo's": [way/137754927]
+  "run:The Abyss": [way/260786237]
+  "run:The Pines": [way/266249817] # not the glade of that name by Bonanza
+  "run:Town Run": [way/137759891, way/37222260, way/612605989, way/612605990]
+  "run:Transitions Terrain Park": [way/260779445]
+  "lift:9990 Express": [way/31770502]
+  "lift:Bonanza Lift": [way/31773295]
+  "lift:Crescent Lift": [way/52181953]
+  "lift:High Meadow": [way/31560114]
+  "lift:Iron Mtn. Express": [way/149841122]
+  "lift:King Con Lift": [way/31773314]
+  "lift:McConkey's Lift": [way/52186624]
+  "lift:Motherlode Lift": [way/52175653]
+  "lift:PayDay Lift": [way/31773248]
+  "lift:Quicksilver CV Side": [way/398430290] # listed once per side, drawn as one gondola
+  "lift:Quicksilver MV Side": [way/398430290]
+  "lift:Silverlode Lift": [way/168077031]
+  "lift:Skyway Gondola": [way/31560006, way/1589918048] # drawn in two sections
+
+ignore:
+  # Listed next to a run of nearly the same name, which has its own line
+  "run:Bonanza Access": "not in OpenStreetMap; Bonanza is another run in the feed"
+  "run:King Con Access": "not in OpenStreetMap; King Con Run is another run in the feed"
+  "run:Middle Crowning Glory": "not drawn separately; Upper and Lower Crowning Glory are other runs in the feed"
+  "run:Paradise Bowl": "not in OpenStreetMap; Paradise and Paradise Chutes are other runs in the feed"
+  "run:Pinecone Bowl": "may be OpenStreetMap's Pinecone; Pinecone Ridge is another run in the feed"
+  "run:Snowonder": "may be OpenStreetMap's Snowdancer; Snow Dancer is another run in the feed"
+  # Nothing on the map with that name
+  "run:Berg's Bowl": "not in OpenStreetMap"
+  "run:The Chutes": "not in OpenStreetMap"
+  "run:Little Kings": "not in OpenStreetMap"
+  "run:Rendezvous Bowl": "not in OpenStreetMap"
+  "run:Lite's Out": "not in OpenStreetMap"
+  "run:Sweet Pea": "not in OpenStreetMap"
+  "run:The Drain": "not in OpenStreetMap"
+  "run:Tube": "not in OpenStreetMap"
+  "run:Stope": "not in OpenStreetMap"
+  "run:Alloy Alley": "not in OpenStreetMap"
+  "run:Half Pipe": "not in OpenStreetMap"
+  "run:Mini Pipe": "not in OpenStreetMap"
+  "run:Tombstone Alley": "not in OpenStreetMap"
+  "lift:Silver Lining": "not in OpenStreetMap"
+  "lift:Sweet Pea": "the carpets on the map have no names"
+  "lift:Mine Cart": "the carpets on the map have no names"
+  "lift:Mule Train": "the carpets on the map have no names"

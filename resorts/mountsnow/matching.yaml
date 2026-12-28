@@ -1,0 +1,29 @@
+# Checked against each run's area and difficulty in the feed and its line on the map.
+match:
+  # Pairs that share a stretch, where each would otherwise get the other's line too
+  "run:Long John": [way/1152513340, way/1227668853, way/1152513334]
+  "run:Low Traverse": [way/263969444]
+  "run:High Traverse": [way/143916390]
+  "run:Junkyard": [way/1356017204]
+  # The names on the map end in the lift's number, which the feed doesn't have
+  "lift:Apollo": [way/255724676]
+  "lift:Bear Trap": [way/143874613]
+  "lift:Bluebird Express": [way/143874600]
+  "lift:Canyon Express": [way/143874617]
+  "lift:Challenger": [way/143874614]
+  "lift:Covered Bridge": [way/255719023]
+  "lift:Discovery Shuttle": [way/255724678]
+  "lift:Gemini": [way/255724677]
+  "lift:Grand Summit Express": [way/143874607]
+  "lift:Grommet": [way/143874609]
+  "lift:Heavy Metal": [way/143874619]
+  "lift:Mercury": [way/255724704]
+  "lift:Nitro Express": [way/143874599]
+  "lift:Outpost": [way/143874598]
+  "lift:Seasons": [way/255718224]
+  "lift:Sunbrook Express": [way/143874608]
+  "lift:Sundance Express": [way/986482283]
+  "lift:Voyager": [way/1227668862]
+
+ignore:
+  "run:Sap Bucket": "not in OpenStreetMap"

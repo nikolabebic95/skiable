@@ -1,0 +1,30 @@
+# The runs are the areas of the terrain status. Only runs the resort names there have a status: "Elk chair runs" says that
+# some of that chair's runs are open, not which.
+match:
+  "run:THE BEAR / BEAR RIDGE": [way/35034839, way/371431334] # Bear, Bear Ridge
+  "run:BOOMERANG / LINDA'S": [way/371431337, way/371431358, way/371431359] # Boomerang, Linda's Run (two parts)
+  "run:THE SADDLES": [way/1513226010, way/1513226009] # Saddle, High Saddle
+  "run:LIZARD BOWL TRAVERSE": [way/371431360] # Lizard Traverse
+  "run:TOWER 6 ROAD / LOWER EASTER": [way/371431369] # Tower 6 Trail
+  # Summer Road ends where the lower part starts. Whether the upper one is included isn't clear, so it has no status.
+  "run:DIAMOND BACK (from Summer RD.)": [way/371433548]
+
+  "lift:DEER TRIPLE CHAIR": [way/31363883] # Deer Chair
+  "lift:ELK QUAD CHAIR": [way/35034836] # Elk Quad
+  "lift:BOOMERANG TRIPLE CHAIR": [way/31363804] # Boomerang
+  "lift:HAUL BACK T-BAR": [way/31364072] # Haul Back
+  "lift:MIGHTY MOOSE PLATTER": [way/35035513] # Mighty Moose
+
+ignore:
+  "run:LOWER CEDAR BOWL": "an area, not a run"
+  "run:UPPER CURRIE BOWL": "an area, not a run"
+  "run:SIBERIA BOWL": "an area, not a run"
+  "run:MOOSE RUNS": "an area, not a run"
+  "run:DEER CHAIR RUNS": "an area, not a run"
+  "run:ELK CHAIR RUNS": "an area, not a run"
+  "run:POLAR CHUTES": "an area, not a run"
+  "run:WEST SIDE": "an area, not a run"
+  "run:CURRIE HEADWALL": "an area, not a run"
+  "run:REVERSE TRAVERSE": "not in OpenStreetMap"
+  "run:BIG BANG": "not in OpenStreetMap"
+  "run:SURPRISE TREES": "not in OpenStreetMap, which has a run Surprize nearby but not its trees"
