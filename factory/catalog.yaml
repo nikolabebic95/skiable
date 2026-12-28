@@ -55,10 +55,10 @@ platforms:
   status-entry: French sites with the same "status entry" markup; the vendor isn't known.
   woody: French tourism CMS. Two resorts show states in the HTML; not confirmed that one adapter fits both.
   own-site: The resort's own page, so one adapter per resort.
-  intermaps: "Used by 10 resorts we have. Adapter: resorts/_shared/intermaps.ts. Decided by Nikola on 2026-12-25: we use it despite its robots.txt, because we fetch rarely and say who we are. This covers Intermaps only. Feeds can freeze (SkiWelt's did), so check lastUpdate."
-  boyne: Five US resorts. Their shared conditions feed is disallowed by robots.txt. One adapter would cover all five if they agree.
+  intermaps: "Used by 10 resorts we have. Adapter: resorts/_shared/intermaps.ts. We use it despite its robots.txt (see left_out). Feeds can freeze (SkiWelt's did), so check lastUpdate."
+  boyne: Five US resorts. One adapter should cover all five, from their shared conditions feed. Its robots.txt disallows it, which no longer rules it out (see left_out).
   lumiplay: French interactive maps. No status in the HTML, and the data address wasn't found.
-  skiplan and digisnow: French vendors whose robots.txt disallows everything.
+  skiplan and digisnow: French vendors. Their robots.txt disallows everything, which no longer rules them out (see left_out).
 excluded:
   - "Yellowstone Club, US (103 km): private club."
   - "Island Lake Cat Skiing, CA (89 km): no lifts."
@@ -71,13 +71,12 @@ smaller_areas:
   note: Operating downhill areas with some mapped runs but under 50 km, by country. These are single OpenSkiData areas before any grouping, so parts of a resort above can be counted here too.
   by_country: {DE: 480, US: 463, JP: 451, AT: 313, CH: 312, CZ: 311, CN: 242, IT: 239, CA: 233, FR: 200, RU: 189, NO: 170, PL: 166, SE: 131, SK: 117, FI: 72, RO: 59, UA: 58, GB: 34, ES: 28, SI: 26, BG: 22, NZ: 21, HU: 20, RS: 17, IR: 16, TR: 16, BA: 15, GR: 15, KR: 14, CL: 14, HR: 14, AR: 13, IS: 12, KG: 11, EE: 9, KZ: 9, NL: 8, AU: 8, GE: 8, MK: 7, BE: 7, ME: 6, LB: 5, LT: 5, UZ: 4, LV: 4, KP: 4, AD: 3, unknown: 3, DK: 3, MA: 3, BY: 3, GL: 3, AM: 3, AZ: 2, IN: 2, CY: 1, PK: 1, AL: 1, XK: 1, IL: 1, LI: 1, IE: 1, PT: 1, MN: 1, BR: 1, LS: 1, ZA: 1, MX: 1}
 left_out:
-  note: Resorts from the batches that aren't on the map yet. Nikola decided on 2026-12-28 that a site's terms no longer keep a resort out, in any country, because the map's data is from OSM and a site only colours it. The links below are the terms found earlier. Sites that refuse our requests stay out.
-  france: "Not built between 2026-12-25 and 2026-12-28 by Nikola's decision, now allowed again: les3vallees, tignes-valdisere, grandbornand, chamonix, devoluy, isola2000, laclusaz, portesdumontblanc, espacediamant, megeve, lesauze, grandtourmalet, lesorres and sanbernardo (Italy and France)."
+  note: Resorts from the batches that aren't on the map yet. Nikola decided on 2026-12-28 that neither a site's terms nor its robots.txt keeps a resort out, in any country: the map's data is from OSM and a site only colours it, and we make one small request about every 30 minutes, say who we are, and will slow down if asked. The links below are the terms found earlier. Sites that refuse our requests (403, 429, captcha, login) stay out.
+  france: "Not built between 2026-12-25 and 2026-12-28 by Nikola's decision, now allowed again: les3vallees, tignes-valdisere, grandbornand, chamonix, devoluy, isola2000, laclusaz, portesdumontblanc, espacediamant, megeve, lesauze, grandtourmalet and lesorres."
   terms_restrict_it:
     parkcity, heavenly, northstar, stowe, crestedbutte, mountsnow: https://www.parkcitymountain.com/policies?tc_1=4
     snowbird, copper, mtbachelor: https://www.powdr.com/terms
     fernie, kimberley: https://skircr.com/tac/privacy-policy/
-    pila: https://pila.it/privacy/privacy-policy/
     powdermountain: https://powdermountain.com/termsofuse
     alta: https://www.alta.com/mountain-policy
     taos: https://www.skitaos.com/terms
