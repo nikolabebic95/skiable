@@ -1015,9 +1015,9 @@ resorts:
     status_url:
       - https://api.coppercolorado.com/api/v1/dor/agent-friendly/lifts
       - https://api.coppercolorado.com/api/v1/dor/agent-friendly/trails
-    names_matched: {lifts: 20/26, runs: 133/146}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: powdr-1
+    note: Built with the shared Powdr adapter from the list behind the official lift and trail report, /api/v1/dor/lift-trail-report on the same host.
 
   - id: killington
     name: Killington
@@ -1087,10 +1087,10 @@ resorts:
     status_url:
       - https://api.snowbird.com/api/v1/dor/agent-friendly/lifts
       - https://api.snowbird.com/api/v1/dor/agent-friendly/trails
-    names_matched: {lifts: 10/15, runs: 164/187}
-    checked: 2026-12-25
+    checked: 2026-12-28
     scope: "Separate from Alta: connected, but two operators and two status pages."
     batch: powdr-1
+    note: Built with the shared Powdr adapter from the list behind the official lift and trail report, /api/v1/dor/lift-trail-report on the same host.
 
   - id: mammoth
     name: Mammoth Mountain
@@ -1255,9 +1255,9 @@ resorts:
     status_url:
       - https://api.mtbachelor.com/api/v1/dor/agent-friendly/lifts
       - https://api.mtbachelor.com/api/v1/dor/agent-friendly/trails
-    names_matched: {lifts: 6/15, runs: 112/135}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: powdr-1
+    note: Built with the shared Powdr adapter from the list behind the official lift and trail report, /api/v1/dor/lift-trail-report on the same host.
 
   - id: sunvalley
     name: Sun Valley (Bald Mountain)
