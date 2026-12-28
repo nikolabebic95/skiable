@@ -16,19 +16,25 @@ status_sources:
   - key: pyha_scripti
     name: Pyhä slopes and lifts (panoraama.com)
     url: https://www.panoraama.com/pyha/huolto/hs_scripti.php
+    crawl_delay_seconds: 8
   - key: pyha_hi
     name: Pyhä lift hours today (panoraama.com)
     url: https://www.panoraama.com/pyha/huolto/paivan_tarkistettu.php
+    crawl_delay_seconds: 8
   - key: pyha_ri
     name: Pyhä slope hours today (panoraama.com)
     url: https://www.panoraama.com/pyha/huolto/paivan_tarkistettu_ri.php
+    crawl_delay_seconds: 8
   - key: luosto_scripti
     name: Luosto slopes and lifts (panoraama.com)
     url: https://www.panoraama.com/luosto/huolto/hs_scripti.php
+    crawl_delay_seconds: 8
   - key: luosto_hi
     name: Luosto lift hours today (panoraama.com)
     url: https://www.panoraama.com/luosto/huolto/paivan_tarkistettu.php
+    crawl_delay_seconds: 8
   - key: luosto_ri
     name: Luosto slope hours today (panoraama.com)
     url: https://www.panoraama.com/luosto/huolto/paivan_tarkistettu_ri.php
+    crawl_delay_seconds: 8
 matching_last_verified: 2026-12-28
