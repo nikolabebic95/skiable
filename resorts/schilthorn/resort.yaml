@@ -1,0 +1,16 @@
+id: schilthorn
+name: Mürren-Schilthorn
+country: CH
+timezone: Europe/Zurich
+website: https://schilthorn.ch/
+bbox: [7.825, 46.537, 7.917, 46.613]
+center: [7.871, 46.575]
+zoom: 12
+ski_areas:
+  - relation/3412585
+status_sources:
+  # The same address as jungfrau, so one request serves both.
+  - key: report
+    name: Jungfrau Ski Region slope report
+    url: https://www.jungfrau.ch/api/live-data/resort?locale=de
+matching_last_verified: 2026-12-28

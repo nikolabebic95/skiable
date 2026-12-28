@@ -1,0 +1,16 @@
+id: anzere
+name: Anzère
+country: CH
+timezone: Europe/Zurich
+website: https://www.anzere.ch/
+bbox: [7.37, 46.285, 7.445, 46.34]
+center: [7.408, 46.313]
+zoom: 12.5
+ski_areas:
+  - way/1027139922
+status_sources:
+  - key: infosnow
+    name: Infosnow (Anzère)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=212&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

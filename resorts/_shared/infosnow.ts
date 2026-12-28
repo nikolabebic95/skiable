@@ -49,6 +49,7 @@ const STATES: Record<string, ItemStatus> = {
   'in Vorbereitung': 'closed',
   'geschlossen Lawinengefahr': 'closed',
   'geschlossen betriebl.': 'closed',
+  'geschlossen atmosph.': 'closed',
 };
 
 export interface InfosnowItem {

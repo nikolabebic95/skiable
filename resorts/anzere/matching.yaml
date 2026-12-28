@@ -1,0 +1,42 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+# The resort renumbered its runs after OpenStreetMap was mapped, so a run's number there is a different run here.
+match:
+  "lift:3": [way/333358242]
+  "lift:4": [way/1421591700]
+  "lift:8": [way/333358075]
+  "lift:12": [way/333358076]
+  "run:1": [way/1028107930, way/559891143, way/1028107927]
+  "run:2": [way/554077358, way/559891144, way/1028107934]
+  "run:3": [way/1028107935, way/49324005, way/395866359, way/559890548]
+  # 6 comes from the middle station and joins 7 below the Luys chairlift line.
+  "run:6": [way/1027640261, way/26584936, way/26601696, way/1028107906]
+  "run:7": [way/1027487686, way/28830541, way/49324012, way/1027700514, way/1026770843, way/1027700513]
+  # 8 and 9 are one run in OpenStreetMap. The stretch where 9 runs into 8 (way/864962086) is one line on our map and gets no status.
+  "run:8": [way/1027653156, way/1235839796, way/1027700536, way/28830801, way/1028107914, way/1028107913, way/1028107908, way/49324013, way/1027700518, way/1026837191, way/1393583505, way/1026837190, way/1027700521, way/1026837189, way/1027700523, way/1027700530, way/1027700524, way/1027700527, way/1027700526, way/395871131, way/1027700531, way/931311042, way/1027700517, way/596632467, way/1027700532]
+  "run:9": [way/559899131, way/1027700539]
+  "run:10": [way/27671322, way/71847055, way/1028107915, way/1028107916, way/1028107925]
+  "run:11": [way/49363516]
+  "run:22": [way/1235839798, way/51066548, way/1026770844]
+  "run:24": [way/1235839792, way/1027653162, way/1027653161, way/930600577, way/1027640253, way/1235839795, way/28830097, way/1235839794, way/1027653154, way/1026604147]
+  "run:25": [way/49324007, way/1027700511, way/1235839799, way/49324008, way/1026770842]
+  "run:26": [way/559895967, way/51191964]
+  "run:27": [way/51191979, way/1027700559, way/1027700540]
+  "run:28": [way/51191961]
+  # Not on the source's map: by name, difficulty and its place in the numbering between 28 and 30.
+  "run:29": [way/1026770853]
+  "run:30": [way/1136432700, way/1258336874, way/49324001]
+  "run:31": [way/1136435783, way/49324018, way/1028107922, way/1028107923, relation/13760195]
+  "run:33": [way/1028107899, way/1027700529]
+  "run:34": [way/1028107898, way/821901117]
+  "run:41": [relation/13758532, way/1027640246, way/1130588557, way/1027487688, way/29434969, way/1235839790, way/1027640244]
+  "run:42": [way/821901119, relation/13760190, way/1028107932, way/1028107933, way/1028107901]
+  "run:44": [way/821901118, way/1027700522]
+  "run:46": [way/1028107920]
+  "run:51": [way/1444544851]
+  "run:52": [way/1444544852]
+ignore:
+  "run:21": "not certain which of the runs at the Turin lift this is"
+  "run:23": "not in OpenStreetMap"
+  "run:43": "not in OpenStreetMap"
+  "run:53": "not in OpenStreetMap"
+  "run:54": "not in OpenStreetMap"

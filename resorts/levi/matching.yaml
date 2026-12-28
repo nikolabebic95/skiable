@@ -1,0 +1,15 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24. OpenStreetMap has the official slope numbers, except for these.
+match:
+  "run:9.1": [way/33513182] # Junior Park, without its number on the map
+  # The children's area: eight short runs, reported as one
+  "run:Leevilandia – Family Park": [way/854933528, way/1378406726, way/1378406727, way/1378406728, way/854933527, way/854933531, way/854933530, way/1378406725]
+  "lift:Leevilandia – Family Park mattohissi 1": [way/854933525]
+  "lift:Leevilandia – Family Park mattohissi 2": [way/854933529]
+  # Two lifts side by side, one line on the map
+  "lift:Leevilandia – Family Park sompahissi 1": [way/1378406780]
+  "lift:Leevilandia – Family Park sompahissi 2": [way/1378406780]
+
+ignore:
+  "run:7.4": "not in OpenStreetMap, or one of its slopes without a number"
+  "run:Early Season Park": "OpenStreetMap has a Fun Park on the front slopes, but whether that is this one isn't clear"
+  "lift:Utsun sompahissi": "not in OpenStreetMap"

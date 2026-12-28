@@ -1,0 +1,20 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+match:
+  "lift:A": [way/4960952]
+  "lift:D": [way/4961021]
+  "lift:E": [way/4961014]
+  "lift:F": [way/884870427]
+  # 1 ends at the Oberdorfbahn, 1b in the village east of it.
+  "run:1": [way/29398652, way/29398654]
+  "run:1b": [way/23551037]
+  "run:8": [way/23551021]
+  "run:8a": [way/395431420]
+  # The last bit at Freienalp, which OpenStreetMap numbers 8a.
+  "run:8b": [way/884870434, way/23551040]
+  # 11a and 11b are the short loops east of 11.
+  "run:11": [way/23551015, way/29352242]
+  "run:11a": [way/23551017]
+  "run:11b": [way/23551016]
+  "run:12": [way/23551022, way/23551049, way/23551050, way/23551023]
+ignore:
+  "run:12a": "one line with run 12 in OpenStreetMap"
