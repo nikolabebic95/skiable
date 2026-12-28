@@ -1,0 +1,20 @@
+# Checked against the official piste map for 2026/27 (OpenSkiData 2026-12-24). OpenStreetMap has some older names.
+match:
+  "run:2": [way/32144986] # Jättebacken, called Lillbacken until 2026
+  "run:4": [way/32145000] # Pelikanen; OpenStreetMap calls it Mittlöpan, but has its number and course
+  "run:6": [way/32144993, way/32144995, way/32144996] # Slalombacken; only one part is numbered
+  "run:9": [way/32145665, way/541199310, way/620928836, way/32145004, way/260291222, way/541199311] # Transporten; only one part is numbered
+  "lift:6-stolslift - Isabergsexpressen": [way/32144990]
+  "lift:Knapplift - Toppliftarna 1": [way/32144989] # both are one line in OpenStreetMap
+  "lift:Knapplift - Toppliftarna 2": [way/32144989]
+  "lift:Knapplift - Jätteliften": [way/32144985] # Superiorliften in OpenStreetMap: F on the map, along Jättebacken
+  "lift:Ankarlift - Norrliften": [way/32145662]
+
+ignore:
+  "run:1": "Bergs backe is new in 2026/27; OpenStreetMap still has the shorter Barnbacken"
+  "run:12": "Funline is not in OpenStreetMap"
+  "lift:Rullband - Isabandet": "New in 2026/27, not in OpenStreetMap"
+  "lift:Rullband - Bergbandet": "New in 2026/27, not in OpenStreetMap"
+  "lift:Rullband - Isabergsbandet": "Not in OpenStreetMap"
+  "lift:Ankarlift - Dalliftarna 1": "OpenStreetMap has both Dalliftarna, and not which is which"
+  "lift:Ankarlift - Dalliftarna 2": "OpenStreetMap has both Dalliftarna, and not which is which"

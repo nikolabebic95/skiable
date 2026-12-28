@@ -1,0 +1,18 @@
+id: riihivuori
+name: Riihivuori
+country: FI
+timezone: Europe/Helsinki
+website: https://www.riihivuori.fi
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [25.68, 62.104, 25.709, 62.117]
+center: [25.6948, 62.1103]
+zoom: 14
+# OpenStreetMap id of the OpenSkiData ski area; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/263283515
+# The page with all slopes and lifts. See adapter.ts.
+status_sources:
+  - key: rinteet
+    name: Riihivuori slopes and lifts (riihivuori.fi)
+    url: https://www.riihivuori.fi/rinteet/
+matching_last_verified: 2026-12-28
