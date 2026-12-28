@@ -1,0 +1,16 @@
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# No run has a name or number on the map. The connections and the pony lift's pistes are clear from where they start and end.
+match:
+  "lift:Ponylift": [way/1569649702]
+  "lift:Tscheischa": [way/334618280]
+  "lift:Cawetta": [way/334617676]
+  "run:Verbindung Tscheischa - Cawetta": [way/1569649698]
+  "run:Verbindung Cawetta - Pony": [way/1569649701]
+  "run:Ponylift": [way/1569649703, way/1569649705]
+ignore:
+  "run:Cawetta 1": one of two unnamed pistes at this lift, and nothing says which is which
+  "run:Cawetta 2": see Cawetta 1
+  "run:Tscheischa 1": one of four unnamed lines at this lift, and nothing says which is which
+  "run:Tscheischa 2": see Tscheischa 1
+  "run:Tscheischa 3": see Tscheischa 1
+  "run:Joufer-Piste": not named on the map

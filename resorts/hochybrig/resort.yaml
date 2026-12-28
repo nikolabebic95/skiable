@@ -1,0 +1,17 @@
+id: hochybrig
+name: Hoch-Ybrig
+country: CH
+timezone: Europe/Zurich
+website: https://www.hoch-ybrig.ch/
+bbox: [8.765, 46.994, 8.812, 47.044]
+center: [8.788, 47.016]
+zoom: 12
+ski_areas:
+  - relation/8033576
+  - way/660172768 # Oberiberg, whose lifts are in the same report
+status_sources:
+  - key: infosnow
+    name: Infosnow (Hoch-Ybrig)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=75&tab=mob-wi2
+    page_url: https://www.hoch-ybrig.ch/
+matching_last_verified: 2026-12-28
