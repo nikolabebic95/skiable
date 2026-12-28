@@ -1,0 +1,38 @@
+# Checked against each run's area and difficulty in the feed and its line on the map.
+match:
+  "run:Fredo's North Face Cliffs": [way/1046111457, way/546202641] # OpenStreetMap has Fredo's and North Face Cliffs separately
+  "run:Little Lizzy": [way/1046111380]
+  "run:Peak": [way/547151029] # The Peak, off the High Lift
+  "run:Rollercoaster": [way/377784021]
+  "run:Upper Keystone": [way/547137150] # drawn as Keystone, above Lower Keystone
+  "lift:High Lift T-Bar": [way/139943658]
+  "lift:Spruce Carpet": [way/546375318]
+
+ignore:
+  # Listed next to a run of nearly the same name, which has its own line
+  "run:Upper Roller Coaster": "not drawn separately; Rollercoaster is another run in the feed"
+  "run:Houston Canyon": "not in OpenStreetMap; Houston is another run in the feed"
+  "run:Middle International": "not drawn separately; Upper and Lower International are other runs in the feed"
+  "run:Upper Third Bowl": "not drawn separately; Third Bowl is another run in the feed"
+  "run:Lower Twister Terrain Park": "not in OpenStreetMap; Lower Twister is another run in the feed"
+  "run:Bubba's Way Jib Park": "not in OpenStreetMap; Bubba's Shortcut is another run in the feed"
+  # Something similar is on the map, but it isn't certain that it's the same
+  "run:Banana High Entrance": "OpenStreetMap has Upper Banana Entrance, which may be another way in"
+  "run:Grounds": "may be OpenStreetMap's Coffey Grounds"
+  "run:Painter Boy Park": "OpenStreetMap has the run Painter Boy and a Ten Peaks Progression Park"
+  "run:Teo 2": "OpenStreetMap has only the traverse to it"
+  # Nothing on the map with that name
+  "run:Short Cut": "not in OpenStreetMap"
+  "run:Ptarmigan": "not in OpenStreetMap"
+  "run:Roosters Run": "not in OpenStreetMap"
+  "run:Windy Gap": "not in OpenStreetMap"
+  "run:Lower North Star": "not in OpenStreetMap"
+  "run:Teocalli Bowl": "not in OpenStreetMap"
+  "run:Ally Loop": "not in OpenStreetMap"
+  "run:Elk Ave.": "not in OpenStreetMap"
+  "run:Grand Traverse": "not in OpenStreetMap"
+  "run:Mary Jo": "not in OpenStreetMap"
+  "run:Topsy": "not in OpenStreetMap"
+  "run:Beginner Area - Aspen Conveyor": "a carpet's learning area, not in OpenStreetMap"
+  "run:Beginner Area - Pine Conveyor": "a carpet's learning area, not in OpenStreetMap"
+  "run:Beginner Area - Spruce Conveyor": "a carpet's learning area, not in OpenStreetMap"

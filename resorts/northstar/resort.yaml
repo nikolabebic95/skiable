@@ -1,0 +1,18 @@
+id: northstar
+name: Northstar California
+country: US
+timezone: America/Los_Angeles
+website: https://www.northstarcalifornia.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-120.161, 39.233, -120.113, 39.285]
+center: [-120.137, 39.259]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/7095958 # Northstar at Tahoe Resort
+# The official status page. The lift and trail list is JSON inside the HTML (FR.TerrainStatusFeed).
+status_sources:
+  - key: official
+    name: Northstar California terrain & lift status (northstarcalifornia.com)
+    url: https://www.northstarcalifornia.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+matching_last_verified: 2026-12-28

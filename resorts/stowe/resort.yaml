@@ -1,0 +1,18 @@
+id: stowe
+name: Stowe
+country: US
+timezone: America/New_York
+website: https://www.stowe.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-72.819, 44.501, -72.761, 44.556]
+center: [-72.79, 44.528]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/620836496 # Stowe Mountain Resort
+# The official status page. The lift and trail list is JSON inside the HTML (FR.TerrainStatusFeed).
+status_sources:
+  - key: official
+    name: Stowe terrain & lift status (stowe.com)
+    url: https://www.stowe.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+matching_last_verified: 2026-12-28
