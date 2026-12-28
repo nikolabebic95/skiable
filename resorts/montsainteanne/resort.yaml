@@ -1,0 +1,22 @@
+id: montsainteanne
+name: Mont-Sainte-Anne
+country: CA
+timezone: America/Toronto
+website: https://mont-sainte-anne.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-70.965, 47.068, -70.885, 47.118]
+center: [-70.924, 47.087]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/22784952 # Mont-Sainte-Anne
+# The script that fills in the conditions page (https://mont-sainte-anne.com/conditions/).
+status_sources:
+  - key: official
+    name: Mont-Sainte-Anne conditions (mont-sainte-anne.com)
+    url: https://mont-sainte-anne.com/refresh/refresh.php
+  - key: hours
+    name: Mont-Sainte-Anne opening calendar (mont-sainte-anne.com)
+    url: https://mont-sainte-anne.com/tarifs-et-horaires-ski-alpin/
+    optional: true
+matching_last_verified: 2026-12-28

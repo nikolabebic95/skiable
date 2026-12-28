@@ -1,0 +1,19 @@
+id: silverstar
+name: SilverStar
+country: CA
+timezone: America/Vancouver
+website: https://www.skisilverstar.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-119.09, 50.332, -119.0, 50.406]
+center: [-119.05, 50.369]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/476840539 # Silver Star Mountain Resort
+# The list the official lift and trail report loads its table from (no key). Each lift and trail has the time it was
+# last edited. See resorts/_shared/powdr.ts.
+status_sources:
+  - key: official
+    name: SilverStar lift and trail report (skisilverstar.com)
+    url: https://api.skisilverstar.com/api/v1/dor/lift-trail-report
+matching_last_verified: 2026-12-28

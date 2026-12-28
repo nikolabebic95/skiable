@@ -29,10 +29,10 @@ describe('Powdr adapter', () => {
   });
 
   it('reads the ways hours are written', () => {
-    const hours = ['9:00 a.m. - 4:00 p.m.', '9 am - 3:45 pm', '9a-2:30P', '12 pm - 8 pm', 'Weekends only', ''];
+    const hours = ['9:00 a.m. - 4:00 p.m.', '9 am - 3:45 pm', '9a-2:30P', '12 pm - 8 pm', '9:00am- 4:00pm daily', '9:00am - 4:30pm daily, 4:00pm - 8:30pm for night skiing', 'Weekends only', ''];
     const items = adapter.parse(report(hours.map((h) => lift(h, { hours: h })), [trail('Run')]), config);
     expect(items.filter((i) => i.kind === 'lift').map((i) => i.hours && `${i.hours.opens}-${i.hours.closes}`)).toEqual([
-      '09:00-16:00', '09:00-15:45', '09:00-14:30', '12:00-20:00', undefined, undefined,
+      '09:00-16:00', '09:00-15:45', '09:00-14:30', '12:00-20:00', '09:00-16:00', undefined, undefined, undefined,
     ]);
   });
 

@@ -2194,11 +2194,11 @@ resorts:
     lifts: 11
     osm: [way/476840539]
     website: https://www.skisilverstar.com/
-    platform: unknown
+    platform: powdr
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Only a link to its own lift and trail status page found, with no states in its HTML. Powdr resort, but no Powdr API link seen.
+    status_url: https://api.skisilverstar.com/api/v1/dor/lift-trail-report
+    checked: 2026-12-28
+    note: Built with the shared Powdr adapter.
 
   - id: 2alpes
     name: Les 2 Alpes
@@ -2233,11 +2233,11 @@ resorts:
     lifts: 13
     osm: [way/1388611703]
     website: https://www.skilouise.com/
-    platform: unknown
+    platform: own
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: The status page embeds https://status.skilouise.com/status, an app with no states in its HTML. Worth a closer look.
+    status_url: https://status.skilouise.com/api/ski-data
+    checked: 2026-12-28
+    note: "Built with its own adapter: the XML list its status page loads."
 
   - id: andermatt
     name: Andermatt-Sedrun-Disentis
@@ -2431,11 +2431,11 @@ resorts:
     lifts: 8
     osm: [way/397735832]
     website: https://www.redresort.com/
-    platform: unknown
+    platform: own
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://www.redresort.com/snow-report/report-data
+    checked: 2026-12-28
+    note: "Built with its own adapter: the JSON its snow report loads. robots.txt asks for a Crawl-delay of 10 s."
 
   - id: grandtarghee
     name: Grand Targhee
@@ -2472,9 +2472,9 @@ resorts:
     website: https://mont-sainte-anne.com/
     platform: rcr
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: RCR site like Fernie, but its conditions page has no states in its HTML.
+    status_url: https://mont-sainte-anne.com/refresh/refresh.php
+    checked: 2026-12-28
+    note: "Built with its own adapter: an RCR script like the one at Fernie, laid out differently."
 
   - id: montgenevre
     name: Montgenèvre

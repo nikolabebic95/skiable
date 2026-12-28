@@ -1,0 +1,19 @@
+# Checked against each item's area and lift in the report, and the heights of the lines on the map (OpenSkiData 2026-12-24).
+match:
+  "run:F.I.S.": [way/66210558]
+  "run:Cloud 9": [way/66209144, way/465358014] # "Cloud Nine" on the map
+  "run:Exhibition (Upper)": [way/66210557]
+  "run:Exhibition (Lower)": [way/66210553]
+  "run:Trinity Trees": [way/1118498782] # shares its last metres with BX Express
+  "run:BX Express": [way/66209124]
+  "lift:Adventure Centre Carpet": [way/874484358, way/874484359] # the map has two carpets side by side with this name, the report one state
+ignore:
+  "run:Big Dipper - Upper": "the map has one line for both parts, and they can differ"
+  "run:Big Dipper - Lower": "the map has one line for both parts, and they can differ"
+  "run:Criss Cross - Uphill Track": "the way up beside Criss Cross, not a run of its own on the map"
+  "run:Jimmie's Home Run": "not in OpenStreetMap by name"
+  "run:Broncos Pitch": "not in OpenStreetMap by name"
+  "run:Campbell's Loop": "not in OpenStreetMap by name"
+  "run:Bannister Terrain Park": "not in OpenStreetMap by name"
+  "run:START Park Terrain Park": "not in OpenStreetMap by name"
+  "run:SilverStar Terrain Park - Main": "not in OpenStreetMap by name"

@@ -1,0 +1,19 @@
+id: red
+name: RED Mountain
+country: CA
+timezone: America/Vancouver
+website: https://www.redresort.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-117.88, 49.08, -117.805, 49.13]
+center: [-117.842, 49.105]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/397735832 # Red Mountain Resort
+# The list the official snow report (https://www.redresort.com/report/) loads its lifts and runs from.
+status_sources:
+  - key: official
+    name: RED Mountain snow report (redresort.com)
+    url: https://www.redresort.com/snow-report/report-data
+    crawl_delay_seconds: 10
+matching_last_verified: 2026-12-28
