@@ -1,0 +1,17 @@
+id: villars
+name: Villars–Gryon–Les Diablerets
+country: CH
+timezone: Europe/Zurich
+website: https://www.alpesvaudoises.ch
+bbox: [7.04, 46.27, 7.21, 46.39]
+center: [7.115, 46.325]
+zoom: 12
+ski_areas:
+  - way/660210948
+status_sources:
+  # In German, the language the adapter knows the states in.
+  - key: infosnow
+    name: Infosnow (Alpes Vaudoises)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=60&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28
