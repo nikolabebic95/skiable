@@ -1,0 +1,73 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or would misplace.
+# Keys: "<run|lift>:<piste number, or name without one>". Values: OpenStreetMap ids (npm run find -- sanbernardo <text>).
+# Verified against OpenSkiData / OSM 2026-12-28.
+match:
+  # La Rosière lifts
+  "lift:MONT-VALAISAN": [way/608989104]
+  "lift:MOULINS": [way/608989102]
+  "lift:EUCHERTS": [way/23255829] # the chairlift, not the magic carpet of that name
+  "lift:LES LUTINS": [way/320459037]
+  "lift:POLETTA": [way/1264152173, way/23656548] # Poletta 1 and 2, end to end; the site has one Poletta
+  # Side by side, and OpenStreetMap calls both "Bellecombe 1". The adapter makes them unknown when they disagree.
+  "lift:BELLECOMBE 1": [way/23656202, way/1029760683]
+  "lift:BELLECOMBE 1 bis": [way/23656202, way/1029760683]
+
+  # La Thuile lifts
+  "lift:VEDETTE": [way/1424077317, way/1569985349] # Vedette 1 and 2
+  "lift:CHALET EXPRESS": [way/23656206]
+  "lift:CHAZ DURA EXPRESS": [way/23656205, way/1264152174]
+  "lift:CHAZ DURA EXP - INTERMEDIA": [way/23656205] # as far as the middle station
+  "lift:PICCOLO SAN BERNARDO EXP.": [way/23255795]
+  "lift:EDELWEISS": [way/242835988] # no name; the 100 m magic carpet beside Baby Nastro 1 and 2
+
+  # La Rosière runs
+  "run:2800": [way/656357041, way/1221820756]
+  # OpenStreetMap also has pieces named after two runs, which would give each the other's state.
+  "run:BOULEAUX": [way/656357043, way/1241743071]
+  "run:COMBE": [way/672265491]
+  "run:BLAIREAU": [way/23819465]
+  "run:TRAVERSETTE": [way/151615671]
+  # Both are "Marmottes" in OpenStreetMap: from the top to Marmottons, and on down to the Petit Bois lift.
+  "run:MARMOTTES": [way/23861039, way/1235009607]
+  "run:MARMOTTES PETIT-BOIS": [way/1223734603, way/1225518433]
+  # Snow parks, which are only matched by hand
+  "run:BOARDERCROSS DU FORT": [way/256303416]
+  "run:FUNCROSS": [way/1054407012, way/1054407013, way/1054407014, way/1054407015, way/1054407016]
+  "run:FAMILY PARK": [way/256303420, way/257128544] # Snowpark Poletta, which is also its id on the site
+  "run:ESPACE LUDIQUE DU PETIT SAINT BERNARD": [way/1235728296]
+
+  # La Thuile runs. These are in parts on the site but not in OpenStreetMap; the adapter makes them unknown when they disagree.
+  "run:6 - LA NOUVA": [way/1236586509, way/47796288]
+  "run:6 LA NOUVA BASSA": [way/1236586509, way/47796288]
+  "run:7 SAN BERNARDO ALTA": &sanbernardo [way/242703419, way/1153070541, way/23856486, way/1234973414, way/242846671, way/1234973416, way/23856480, way/1234973418, way/1234964963, way/918215946]
+  "run:7 SAN BERNARDO BASSA": *sanbernardo
+  "run:18 PONTEILLES ALTA": [way/263220528]
+  "run:18 PONTEILLES BASSA": [way/263220528]
+  "run:20 PROMENADE ALTA": &promenade [way/23859234, way/241933440, way/257135638, way/241812184]
+  "run:20 PROMENADE BASSA": *promenade
+  "run:23 TOURIASSE ALTA": [way/343477942]
+  "run:23 TOURIASSE BASSA": [way/343477942]
+  "run:26 LIAISON ALTA": &liaison [way/257135174, way/1234973415, way/23856485, way/343482620] # not the end shared with 7
+  "run:26 LIAISON BASSA": *liaison
+
+  "run:3 FRANCO BERTHOD": [way/918215947, way/257132926]
+  "run:3 TRE MEDIA": [way/262734348]
+  "run:3 TRE BASSA": [way/243925401]
+  "run:25 BELVEDERE ALTA": [way/242846669]
+  "run:25 BELVEDERE BASSA": [way/262734355]
+  "run:8": [way/47795990, way/1232704952] # one piece in OpenStreetMap is "8, 25", with 25 Belvedere Bassa
+  "run:12": [way/23857991, way/918626842]
+  "run:19": [way/918626862, way/1135188962, way/23859232, way/918626857]
+  "run:19A": [way/47796078] # number 19 in OpenStreetMap, but the red part below the blue one
+  "run:24A": [way/918626861] # Collet, number 34 in OpenStreetMap
+  "run:31": [way/1234810315, way/918626860, way/23859239] # both parts together have the official drop
+  "run:34": [way/241922136, way/343477943, way/1458293895, way/1154641349]
+  "run:36": [way/257129518, way/918215940, way/918215941, way/1234973432]
+
+ignore:
+  "run:CLARINES": not in OpenStreetMap
+  "run:CABRI": not in OpenStreetMap
+  "run:28": probably Raccordo Ponteilles (way/242846674), but that is number 20 in OpenStreetMap and about 100 m shorter
+  "run:32": Pousaz, not in OpenStreetMap
+  "run:9B": Petit Lac, not in OpenStreetMap
+  "run:Snowpark": not in OpenStreetMap

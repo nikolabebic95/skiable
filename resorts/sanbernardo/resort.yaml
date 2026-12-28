@@ -1,0 +1,18 @@
+id: sanbernardo
+name: Espace San Bernardo (La Rosière, La Thuile)
+country: IT/FR
+timezone: Europe/Rome
+website: https://www.larosiere.ski
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [6.794, 45.617, 6.958, 45.715]
+center: [6.876, 45.666]
+zoom: 12
+ski_areas:
+  - relation/5752851
+  - relation/5752780
+# La Rosière's page lists the lifts and runs of La Thuile too, with the same states as www.lathuile.it.
+status_sources:
+  - key: status
+    name: La Rosière
+    url: https://www.larosiere.ski/fr/ouvertures
+matching_last_verified: 2026-12-28

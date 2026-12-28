@@ -1,0 +1,29 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or would misplace.
+# Keys: "<run|lift>:<piste number, or name without one>". Values: OpenStreetMap ids (npm run find -- pila <text>).
+# Verified against OpenSkiData / OSM 2026-12-28.
+match:
+  "lift:Aosta - Pila": [way/44411986, way/917788067, way/917788066] # in three sections
+
+  # Pieces of a run that have its name but not its number.
+  "run:3": [way/107695182, way/917788071]
+  "run:8": [way/107695191, way/1387054960, way/1387054961, way/1387054962]
+  "run:10": [way/107695175, way/917788093]
+  "run:11": [way/44581892, way/917788094, way/917788095]
+  "run:12": [way/107695193, way/917788074]
+  "run:14": [way/107695202, way/917788080, way/917788081]
+  "run:15": [way/44581891, way/44581893, way/44581889, way/107695177, way/917788085, way/917788086, way/917788087, way/917788088, way/917788089]
+  "run:16": [way/44581914, way/44581915, way/917788096, way/917788097, way/917788098]
+  "run:17": [way/107695204, way/44581899, way/917788099] # not "Raccordo Couis-Grimondet", which has the same number
+  "run:27": [way/107695264, way/571354740, way/665034265, way/917788091, way/917788092]
+
+  # Links, placed by the slopes at their ends.
+  "run:Raccordo n. 2-3-4-5": [way/44581904, way/107695184] # from the top of 2 and 3 to the top of 4 and 5
+  "run:Raccordo n. 6-27-9-7": [way/665034264] # from 6 past the end of 27 to the end of 9 and the top of 7
+  "run:Raccordo 15-14": [way/917788084, way/107695271] # Raccordo Grimod-Prè Noir
+
+ignore:
+  "run:Skiweg 9-10-19": no link in OpenStreetMap clearly joins all three
+  "lift:Fun Park Chacard": not in OpenStreetMap
+  "run:28": Fun Park Chacard, not in OpenStreetMap
+  "run:30": Fun Slope, not in OpenStreetMap
+  "run:Raccordo n. 2-3": two links in OpenStreetMap join 2 and 3, and neither is clearly this one
