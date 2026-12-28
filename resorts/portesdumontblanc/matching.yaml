@@ -1,0 +1,59 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Some pieces of run carry two OpenStreetMap ways where runs meet, so a run found by name also takes its neighbour's way.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- portesdumontblanc <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+match:
+  "lift:TSD CHRISTOMET": [way/36113794]
+  "lift:TSD PERTUIS": [way/40842193]
+  "lift:TSF GRANDE RARE": [way/220925225]
+  "lift:TSF JOUTY": [way/40842192]
+  "lift:TSF PRES": [way/36113792]
+  "lift:TSF RAVINE": [way/220934769]
+  "lift:TSF TETE TORRAZ": [way/93506831]
+  "lift:TK BONJOURNAL": [way/93506833]
+  "lift:TK BRONS": [way/40842198]
+  "lift:TK CHARMOTS": [way/93506830]
+  "lift:TK CREVE COEUR": [way/40842186]
+  "lift:TK TORRAZ": [way/152308838]
+  "lift:TP PLAN": [way/319199932]
+  "lift:TK HERNEY 1 & 2": [way/1029443130, way/40842184]
+  "lift:TELECORDE DES LUTINS": [way/1116886623]
+  "run:COUVEE": [way/315443832] # "La Couvée"
+  "run:JORACE": [way/48706093, way/48706086, way/48706088] # "Jorasse"
+  "run:CONTROVERSE": [way/760196567, way/760196566, way/1263504220] # Torraz and Christomet halves
+  "run:TREFFLEANNAISE": [way/1263489652, way/1263490835, way/760192106, way/568302528] # "Tréfléannaise" Bonjournal, Haut and Bas
+  "run:BOENET": [way/1263504219, way/315443824, way/1263490834] # with Haut and Bas
+  "run:ETERLOU": [way/315443859, way/1263504222] # Haut and Bas; not the black link from Varosses
+  "run:VAROSSES": [way/315443823, way/315443841, way/1263504221] # with Haut and Bas
+  "run:GOULET": [way/315443831, way/1249640181] # with Bas
+  "run:RHODOS": [way/315443834, way/1263493026, way/1546816693] # the black one at La Giettaz, not the red one at Combloux
+  # The same names in two sectors.
+  "run:LA CROIX": [way/48706091, way/1433872137] # blue, Combloux
+  "run:CROIX": [way/49010933, way/1116886627, way/49010937, way/50402357, way/50402355] # red, Cordon
+  "run:RAVINE": [way/568312795, way/1134840272] # beside the Ravine lift, not the off-piste one at La Giettaz
+  "run:LUTINS": [way/1116886624]
+  "run:CHARS": [way/1116886621, way/49010934]
+  "run:FIEUX": [way/49010935, way/1484403972]
+  # Without the neighbour's way.
+  "run:7 NAINS": [way/479052577, way/479052578]
+  "run:BEL AVA": [way/1415505915, way/838288410, way/1431960102, way/1431826661, way/1431826662, way/1415505916, way/315443817, way/35272494]
+  "run:BEL AVA BIS": [way/315443820, way/1431820794, way/1431820793]
+  "run:BONJOURNAL": [way/1079304058]
+  "run:GELINOTTE": [way/1080470959, way/315443830, way/1080470958]
+  "run:AIGLE": [way/315443821]
+  "run:GYPAETE": [way/315443827]
+  "run:MOINEAU": [way/315443833]
+  "run:COQ": [way/759664203]
+  "run:PLAINE JOUX": [way/48732967]
+  "run:ETOILE": [way/346245514, way/1134840275]
+  "run:PRES": [way/50405501, way/1134840271]
+  "run:CHEVREUILS": [way/315443826]
+ignore:
+  "run:BABY STADE": not in OpenStreetMap under this name
+  "run:BAGHERA": not in OpenStreetMap under this name; only unnamed runs near the Mowgli lift
+  "run:ECUREUIL": not in OpenStreetMap under this name
+  "run:JARDINEIGE": beginners' area; not in OpenStreetMap under this name
+  "run:CUCHET": not in OpenStreetMap under this name
+  "run:MELEZES BIS": not in OpenStreetMap under this name
+  "run:STADE": not in OpenStreetMap under this name
+  "run:DANDRY": not in OpenStreetMap under this name; its lift is mapped as disused
