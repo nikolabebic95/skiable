@@ -862,9 +862,9 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://www.sunpeaksresort.com/ski-ride/weather-conditions-cams/lifts-trail-status
-    names_matched: {lifts: 7/12, runs: 131/204}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: north-america-3
+    note: Built with its own adapter. The page doesn't say when its states last changed. Terms want written consent for republishing. Built by Nikola's decision of 2026-12-28.
 
   - id: sanbernardo
     name: Espace San Bernardo (La Rosière, La Thuile)
@@ -1151,9 +1151,8 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://www.bigwhite.com/mountain-conditions/lift-status-hours
-    names_matched: {lifts: 9/18}
-    checked: 2026-12-25
-    note: Lifts only.
+    checked: 2026-12-28
+    note: Built with its own adapter; the runs come from https://www.bigwhite.com/mountain-conditions/grooming-report
     batch: north-america-7
 
   - id: aletsch
@@ -1313,9 +1312,8 @@ resorts:
     platform: own-site
     tier: C
     status_url: https://skiwhitefish.com/snowreport/
-    names_matched: {lifts: 12/17, runs: 90/128}
-    checked: 2026-12-25
-    note: "Its owner's website terms forbid reading the site by script and republishing it: https://www.foleyentertainmentgroup.com/terms-of-use/"
+    checked: 2026-12-28
+    note: "Built with its own adapter. Its owner's terms ban automated reading and republishing: https://www.foleyentertainmentgroup.com/terms-of-use/. Built by Nikola's decision of 2026-12-28."
     batch: north-america-5
 
   - id: adelbodenlenk
@@ -1749,9 +1747,9 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://whitewatermountainresort.com/lift-grooming-status
-    names_matched: {lifts: 5/5, runs: 35/93}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: north-america-7
+    note: Built with its own adapter from /lifts-json/. It only gives grooming for 44 of the 52 runs, so those have no status. Terms want written consent for republishing. Built by Nikola's decision of 2026-12-28.
 
   - id: bardonecchia
     name: Bardonecchia

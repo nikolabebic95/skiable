@@ -1,0 +1,15 @@
+id: whitefish
+name: Whitefish
+country: US
+timezone: America/Denver
+website: https://skiwhitefish.com
+bbox: [-114.385, 48.458, -114.309, 48.530]
+center: [-114.347, 48.494]
+zoom: 12.8
+ski_areas:
+  - way/1388573249 # Whitefish Mountain Resort
+status_sources:
+  - key: official
+    name: Whitefish snow report (skiwhitefish.com)
+    url: https://skiwhitefish.com/snowreport/
+matching_last_verified: 2026-12-28

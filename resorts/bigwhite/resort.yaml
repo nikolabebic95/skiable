@@ -1,0 +1,18 @@
+id: bigwhite
+name: Big White
+country: CA
+timezone: America/Vancouver
+website: https://www.bigwhite.com
+bbox: [-118.992, 49.705, -118.902, 49.769]
+center: [-118.947, 49.737]
+zoom: 13
+ski_areas:
+  - way/476836855 # Big White Ski Resort
+status_sources:
+  - key: lifts
+    name: Big White lift status & hours (bigwhite.com)
+    url: https://www.bigwhite.com/mountain-conditions/lift-status-hours
+  - key: runs
+    name: Big White grooming report (bigwhite.com)
+    url: https://www.bigwhite.com/mountain-conditions/grooming-report
+matching_last_verified: 2026-12-28
