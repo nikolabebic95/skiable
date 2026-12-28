@@ -45,8 +45,8 @@ const NO_DATE = '2050-01-01';
 const TIME = /^\d{2}:\d{2}$/;
 
 const PREFIX: Record<ItemKind, RegExp> = {
-  // "1a. Øvre Olympiabakke", "13a.Minicross", "11-Ølkorken", "13 - Turistsenteret", "1 Barnebakken", "Bakke 1 Bestemorbakken"
-  run: /^(?:Bakke\s+)?(\d{1,3}[a-zæøå]?)(?:\s*[.:-]\s*|\s+)(?=\p{L})/iu,
+  // "1a. Øvre Olympiabakke", "13a.Minicross", "11-Ølkorken", "13 - Turistsenteret", "1 Barnebakken", "Bakke 1 Bestemorbakken", "Nr 2 Park for barn"
+  run: /^(?:(?:Bakke|Nr)\s+)?(\d{1,3}[a-zæøå]?)(?:\s*[.:-]\s*|\s+)(?=\p{L})/iu,
   // "A. Olympic Express", "F1. …", "G-Slaattaheisen", "2 - …"; not "T-krok" (a T-bar) or "3-seters stolheis"
   lift: /^(?:([A-ZÆØÅ]{1,2}\d?)\s*\.\s*|((?!T-)[A-ZÆØÅ])\s*-\s*|(\d{1,2})(?:\s*\.\s*|\s+-\s*|-\s+))(?=[\p{L}\d])/u,
 };
@@ -67,6 +67,9 @@ function hoursFor(resort: Resort, today: string): Day | undefined {
 /** What the resort as a whole says, when that overrules the state of each lift and run. */
 function resortWide(resort: Resort, today: string): { status: ItemStatus; basis: string } | undefined {
   const starts = resort.resort_opening_date?.slice(0, 10);
+  const ends = resort.resort_closing_date?.slice(0, 10);
+  // This season's start with last season's end: the switch may well be last season's too.
+  if (starts && ends && ends < starts && starts <= today) return { status: 'unknown', basis: 'the season dates are out of date' };
   if (!resort.resort_open_override) return { status: 'closed', basis: 'the resort is marked as closed' };
   if (!resort.resort_open && starts !== NO_DATE) {
     if (starts && starts > today) return { status: 'closed', basis: `the season starts on ${starts}` };
