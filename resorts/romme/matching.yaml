@@ -1,0 +1,21 @@
+# Checked against the official piste map (OpenSkiData 2026-12-24). Most runs match by number.
+match:
+  "run:Calles Kurvor": [way/201173952, way/201243948]
+  "lift:A": [way/55652976, way/1184844869] # Knappliftarna i Premiären
+  "lift:B": [way/44619781, way/51969109] # Korta Knapparna
+  "lift:C": [way/44553550]
+  "lift:D": [way/44618200]
+  "lift:E": [way/44619780, way/1157960801] # Tvillingarna
+  "lift:F": [way/47119753]
+  "lift:G": [way/1125136068]
+  "lift:H": [way/44627727]
+  "lift:I": [way/47079311]
+  "lift:J": [way/201229785]
+  "lift:M": [way/1089387575, way/1089387576, way/55652975] # three magic carpets, of the lengths the page gives
+  "lift:N": [way/1157902266]
+
+ignore:
+  "run:19": "Lätta Vägen is not in OpenStreetMap"
+  "run:31": "Utsikten is not in OpenStreetMap"
+  "run:42": "Sandins is not in OpenStreetMap"
+  "run:Juniorparken Calles": "Not in OpenStreetMap on its own; it shares number 30 with Calles Kurvor"
