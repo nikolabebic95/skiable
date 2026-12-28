@@ -1,0 +1,126 @@
+# Hand matching for items the automatic matcher can't place, or would misplace.
+# Keys: "<run|lift>:<name in the list>". Values: OpenStreetMap ids (npm run find -- tignes-valdisere <text>).
+# Verified against OpenSkiData / OSM 2026-12-28.
+match:
+  # Names used on both sides of the domain. The list writes one of them with a dot; for exact repeats the adapter adds the
+  # sector as the id. The place and colour decide.
+  "run:GENEPY.": [way/23139905]
+  "run:GENEPY": [way/330481998, way/330283963, way/90427377]
+  "run:FACE.": [way/47377040]
+  "run:FACE": [way/342118175, way/228825845, way/30721500, way/52876769]
+  "run:SIGNAL (PALET)": [way/47478625]
+  "run:SIGNAL (FORNET/ISERAN)": [way/47493504]
+  "run:GLACIER": [way/1589619167, way/1589619168]
+  "run:GLACIERS": [way/30700554, way/210067162]
+  "run:LAC": [way/249353361, way/221981323, way/221981324]
+  "run:LANCHES": [way/1108001493]
+
+  # Two runs share a short piece on the map, which would give each the other's status.
+  "run:3000": [way/32362840]
+  "run:PLAN MILLET": [way/30700556, way/47491919]
+  "run:ST JACQUES": [way/30708417, way/47491849]
+  "run:AROLLAY": [way/1421556957, way/1421556958, way/1421556959, way/1421556960]
+  "run:AIGLON": [way/247881258]
+  "run:ARCELLE": [way/30736403]
+  "run:MARMOTTONS": [way/94376881, way/32362872]
+  "run:MADELEINE": [way/30736396, way/30736397]
+  "run:COL MADELEINE": [way/30708419]
+  "run:COL": [way/30686926]
+  "run:PONT ABATTE": [way/47494170, way/47494171, way/1109647410, way/30676447]
+  "run:MONTET": [way/30676453, way/30686937]
+  "run:LES CHAMPIONS": [way/1585564107]
+  "run:LES TINES": [way/30721468, way/211989420]
+  "run:EDELWEISS": [way/30721478, way/47374117]
+  "run:AIRELLES": [way/47478366]
+  "run:MERLES": [way/47377047]
+
+  # Not the freeride route that starts with Cugnaï, nor a "Joubarbe" above Val Claret, 3 km from this sector.
+  "run:CUGNAI": [way/30708204, way/30708420]
+  "run:JOUBARBE": [way/894504235, way/894504236, way/1154342605]
+
+  # Named differently.
+  "run:PISTE DU CENTRE": [way/1155416298, way/1154843727, way/906642345, way/252917307]
+  "run:PISTE HENRI": [way/751028423, way/89746230, way/330486920, way/1154843735, way/822317310, way/1416847933, way/1416847932, way/822317309, way/89759077]
+  "run:ASTER": [way/252924293, way/252924292]
+  "run:LE MUR": [way/56681526]
+  "run:G.CHICHERIT": [way/247846542]
+  "run:LES ALMES": [way/47374118]
+  "run:PAVOTS": [way/30708757]
+  "run:OEILLET": [way/150203852]
+  "run:TRAV.DES ARSES": [way/53221380]
+  "run:TR DU LAISINANT": [way/30730414]
+  "run:L": [way/392092978]
+  "run:M": [way/30730408, way/32359666, way/822312425, way/822312423, way/822312420]
+  "run:S": [way/224967768]
+  "run:PLAN": [way/1081328881, way/1081328882]
+  "run:VILLAGE": [way/1081328885, way/1081328886]
+  "run:SANTONS": [way/209613098, way/209372386, way/209372387, way/209245176, way/209245175, way/249176784, way/32362863, way/1081328887]
+
+  # The list puts the lift type in front of the name.
+  "lift:FUNICULAIRE": [way/30721456, way/1104054318, way/1104054319]
+  "lift:TP DE GRANDE MOTTE": [way/23140026]
+  "lift:TSD DE LA VANOISE": [way/30721452]
+  "lift:TSD DES LANCHES": [way/23139903]
+  "lift:TC DE TOVIERE": [way/23139559]
+  "lift:TSD DE FRESSE": [way/1097016894]
+  "lift:TSD DU BOLLIN": [way/23139602]
+  "lift:TSD DU PAQUIS": [way/52115230]
+  "lift:TS DU ROSSET": [way/46658412]
+  "lift:TSD DES TUFS": [way/23139614]
+  "lift:TK DE COMBE FOLLE": [way/47377051]
+  "lift:TK DU LAVACHET": [way/23139705]
+  "lift:TAPIS DU CENTRE": [way/30769977]
+  "lift:TAPIS DU CLARET": [way/1101507799]
+  "lift:TSD DU GRATTALU": [way/23139639]
+  "lift:TSD DU TICHOT": [way/23139636]
+  "lift:TS DU COL DES VES": [way/46786154]
+  "lift:TK DU CHARDONNET": [way/47374114]
+  "lift:TK DU COL DU PALET": [way/47478616]
+  "lift:TC DES BOISSES": [way/23139235]
+  "lift:TC BREVIERES": [way/620140257]
+  "lift:TSD DES MERLES": [way/23139700]
+  "lift:TSD DE CHAUDANNES": [way/23139845]
+  "lift:TSD DU MARAIS": [way/1310602047]
+  "lift:TSD PALAFOUR": [way/23139769]
+  "lift:TSD AIGUILLE ROUGE": [way/47377058]
+  "lift:TS DES ALMES": [way/47377567]
+  "lift:TS DU GRAND HUIT": [way/23139849]
+  "lift:TK PAREI": [way/768853503]
+  "lift:FIL NEIGE REPLAT": [way/1155416294]
+  "lift:TSD BELLEVARDE": [way/30721503]
+  "lift:TSD BORSAT": [way/57382041]
+  "lift:TSD FONTAINE FROIDE": [way/23140103]
+  "lift:TSD LOYES": [way/30721506]
+  "lift:TSD MARMOTTES": [way/52116868]
+  "lift:TK LANCHES": [way/1108001492]
+  "lift:TK SNOWPARK": [way/1106804050]
+  "lift:TAPIS CARPE DIEM": [way/1106804053]
+  "lift:TPH FORNET": [way/30676438]
+  "lift:TC VALLON": [way/30676439]
+  "lift:TK SIGNAL": [way/30686918, way/1109647422]
+  "lift:TSD CASCADE": [way/30676443]
+  "lift:TS CEMA": [way/30676442]
+  "lift:TK MONTETS": [way/30676444]
+  "lift:TSD GLACIER": [way/30699671]
+  "lift:TSD MADELEINE": [way/30736402]
+  "lift:TSD MANCHET": [way/30736404]
+  "lift:TK 3000": [way/32362838]
+  "lift:TK SAVONETTE": [way/46821295, way/1106804076]
+  "lift:TAPIS PIM PAM": [way/393892537, way/1109611836]
+  "lift:TAPIS POUM": [way/393798603]
+ignore:
+  "run:DIEBOLD Bas": Listed in two parts; the map has one Diebold and doesn't show where they meet
+  "run:DIEBOLD Haut": Listed in two parts; the map has one Diebold and doesn't show where they meet
+  "run:OK bas": Listed in two parts; the map only has one short piece named OK
+  "run:OK haut": Listed in two parts; the map only has one short piece named OK
+  "run:ORANGE bas": Listed in two parts; the map has Orange as one piece
+  "run:ORANGE haut": Listed in two parts; the map has Orange as one piece
+  "run:STADE OLYMPIQUE": Not on the map under this name; it may be part of the Face de Bellevarde
+  "run:DEPOT": Not on the map
+  "run:CHARTREUX": Not on the map under this name
+  "run:BALMES": Not on the map; only former lifts and couloirs are named after Balme
+  "run:BUIS": Not on the map
+  "run:BERGERIE": Not on the map
+  "run:LAC OUILLETTE": Not on the map under this name
+  "run:ZONE TRANQUILLE DE MADELEINE": Not on the map
+  "lift:TAPIS BALME 1 & 2": Not on the map
