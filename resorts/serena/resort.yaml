@@ -1,0 +1,21 @@
+id: serena
+name: Serena
+country: FI
+timezone: Europe/Helsinki
+website: https://serena.fi
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [24.730, 60.323, 24.742, 60.329]
+center: [24.736, 60.326]
+zoom: 14
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/263245245
+status_sources:
+  - key: official
+    name: Serena slopes and lifts
+    url: https://serena.fi/hiihtokeskus/rinteet-hissit/
+  - key: hours
+    name: Serena opening hours
+    url: https://serena.fi/hiihtokeskus/hiihtokeskuksen-aukioloajat/
+    optional: true
+matching_last_verified: 2026-12-28

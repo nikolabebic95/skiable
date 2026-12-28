@@ -1,0 +1,24 @@
+# Matched by position on the piste map on brnorikura.jp (OpenSkiData 2026-12-24), where the courses have numbers 1-16 in
+# the order of the course list. The map also has closed lifts of the old ski area: no status.
+match:
+  "lift:夢の平クワッドリフト": [way/453417697]
+  "lift:やまぼうしリフト": [way/453417698]
+  "lift:のりくら山麓リフト": [way/453417700]
+  "lift:かもしかリフト": [way/453417696]
+  "run:フィニッシュバーン": [way/453417690] # Finish
+  "run:スカイラブ": [way/453417691] # Skylab
+  "run:テクニカル": [way/453417689] # Technical
+  "run:木の陰": [way/453417684]
+  "run:兎待ち": [way/453417680]
+  "run:林間": [way/453417683]
+  "run:かもしかA": [way/453417674]
+  "run:かもしかB": [way/453417673]
+  "run:迂回": [way/453417675]
+ignore:
+  "run:すずらん": "one line on the map with パラダイス, which opens separately"
+  "run:パラダイス": "one line on the map with すずらん, which opens separately" # Paradise
+  "run:しらかば": "one line on the map with ヨーデル, which opens separately"
+  "run:ヨーデル": "one line on the map with しらかば, which opens separately" # Yodel
+  "run:夢の平": "one line on the map with 鍋つる, which opens separately"
+  "run:鍋つる": "one line on the map with 夢の平, which opens separately"
+  "run:ダウンヒル": "the line in its place runs mostly outside the ski area on the resort's map" # Downhill
