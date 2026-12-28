@@ -1,0 +1,19 @@
+id: powdermountain
+name: Powder Mountain
+country: US
+timezone: America/Denver
+website: https://powdermountain.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-111.813, 41.350, -111.714, 41.418]
+center: [-111.764, 41.384]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1124250244 # Powder Mountain
+# The official conditions page has its data in its HTML, with the time each lift and run last changed. The runs around the
+# members' lifts (Mary's, Village, Raintree, Primetime) aren't in it.
+status_sources:
+  - key: official
+    name: Powder Mountain conditions (powdermountain.com)
+    url: https://powdermountain.com/conditions
+matching_last_verified: 2026-12-28

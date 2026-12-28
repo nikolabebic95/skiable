@@ -44,6 +44,10 @@ const STATES: [RegExp, { status: ItemStatus; basis?: string }][] = [
   [/^CLOSED_CONTEST$/, { status: 'closed', basis: 'closed for a race' }],
   [/^OUT_OF_PERIOD(_|$)/, { status: 'closed', basis: 'out of season' }],
 ];
+/** What one of Lumiplay's states means here. */
+export function lumiplayState(state: string): { status: ItemStatus; basis?: string } {
+  return STATES.find(([pattern]) => pattern.test(state))?.[1] ?? { status: 'unknown' };
+}
 /** Mogul pistes have a type of their own. */
 const PISTES = new Set(['DOWNHILL_SKIING', 'BUMP_TRAIL']);
 
@@ -81,7 +85,7 @@ export function lumiplayAdapter() {
             item: {
               kind,
               source_name: data.name.trim(),
-              ...(STATES.find(([pattern]) => pattern.test(state))?.[1] ?? { status: 'unknown' }),
+              ...lumiplayState(state),
               raw_status: state,
               sector: station.name,
               ...(hours && { hours }),

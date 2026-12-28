@@ -804,9 +804,8 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://powdermountain.com/conditions
-    names_matched: {lifts: 8/17, runs: 106/196}
-    checked: 2026-12-25
-    note: JSON in the page, with openingStatus per lift and trail. montblancnaturalresort.com (Chamonix) uses the same field names.
+    checked: 2026-12-28
+    note: Built with its own adapter from the Lumiplan data in the conditions page. The members' lifts and their runs aren't in it. Terms allow personal use only. Built by Nikola's decision of 2026-12-28.
     batch: north-america-1
 
   - id: davosklosters
@@ -1552,10 +1551,10 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://www.alta.com/lift-terrain-status
-    names_matched: {lifts: 5/12, runs: 96/117}
-    checked: 2026-12-25
+    checked: 2026-12-28
     scope: "Separate from Snowbird: connected, but two operators and two status pages."
     batch: north-america-1
+    note: Built with its own adapter from the data in the status page. Its terms ban bots and scrapers without written consent and mention blocking or legal action. Built by Nikola's decision of 2026-12-28.
 
   - id: vemdalen
     name: Vemdalen
@@ -1644,9 +1643,9 @@ resorts:
     platform: own-site
     tier: B
     status_url: https://www.skitaos.com/weather
-    names_matched: {lifts: 11/13, runs: 72/110}
-    checked: 2026-12-25
+    checked: 2026-12-28
     batch: north-america-2
+    note: Built with its own adapter from the lists in the weather page, which name 101 of the 120 slopes it counts.
 
   - id: tamarack
     name: Tamarack Resort

@@ -1,0 +1,18 @@
+id: taos
+name: Taos Ski Valley
+country: US
+timezone: America/Denver
+website: https://www.skitaos.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-105.469, 36.557, -105.433, 36.601]
+center: [-105.451, 36.579]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/13573224 # Taos Ski Valley
+# The official weather page has the lift and slope lists in its HTML. The Mountain and Lifts & Trails pages don't.
+status_sources:
+  - key: official
+    name: Taos Ski Valley weather and snow report (skitaos.com)
+    url: https://www.skitaos.com/weather
+matching_last_verified: 2026-12-28
