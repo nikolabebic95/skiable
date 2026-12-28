@@ -1,0 +1,20 @@
+id: serrechevalier
+name: Serre Chevalier
+country: FR
+timezone: Europe/Paris
+website: https://www.serre-chevalier.com/
+bbox: [6.478, 44.880, 6.640, 44.982]
+center: [6.559, 44.931]
+zoom: 12
+ski_areas:
+  - relation/3160540
+status_sources:
+  # The request behind the site's own list of runs and lifts, asking for each valley's in one go. Its interactive map is
+  # Digisnow's, which only sends states to a client that signs in.
+  - key: official
+    name: serre-chevalier.com – Ouverture des pistes et remontées mécaniques
+    url: https://api.websenso.com/api/snowreport/onecall/serre-chevalier.com
+    method: POST
+    headers: { Content-Type: application/json, Accept-Language: fr }
+    body: '{"data":{"clusters":{"Briançon/run":{"clusterType":"poi-difficulty","filterBy":"{\"category\":\"slopes\",\"type\":\"alpine\",\"sectorId\":\"BRIANCON-PRA-LONG,BRIANCON-SOMMET\"}","sortBy":"{\"name\":\"ASC\"}"},"Briançon/lift":{"clusterType":"poi-type","filterBy":"{\"category\":\"lifts\",\"sectorId\":\"BRIANCON-PRA-LONG,BRIANCON-SOMMET\"}","sortBy":"{\"name\":\"ASC\"}"},"Chantemerle/run":{"clusterType":"poi-difficulty","filterBy":"{\"category\":\"slopes\",\"type\":\"alpine\",\"sectorId\":\"CHANTEMERLE-GRAND-ALPE,CHANTEMERLE-PROREL,CHANTEMERLE-RATIER\"}","sortBy":"{\"name\":\"ASC\"}"},"Chantemerle/lift":{"clusterType":"poi-type","filterBy":"{\"category\":\"lifts\",\"sectorId\":\"CHANTEMERLE-GRAND-ALPE,CHANTEMERLE-PROREL,CHANTEMERLE-RATIER\"}","sortBy":"{\"name\":\"ASC\"}"},"Villeneuve/run":{"clusterType":"poi-difficulty","filterBy":"{\"category\":\"slopes\",\"type\":\"alpine\",\"sectorId\":\"VILLENEUVE-ARAVET,VILLENEUVE-FREJUS\"}","sortBy":"{\"name\":\"ASC\"}"},"Villeneuve/lift":{"clusterType":"poi-type","filterBy":"{\"category\":\"lifts\",\"sectorId\":\"VILLENEUVE-ARAVET,VILLENEUVE-FREJUS\"}","sortBy":"{\"name\":\"ASC\"}"},"Monêtier/run":{"clusterType":"poi-difficulty","filterBy":"{\"category\":\"slopes\",\"type\":\"alpine\",\"sectorId\":\"MONETIER-BACHAS,MONETIER-SOMMET\"}","sortBy":"{\"name\":\"ASC\"}"},"Monêtier/lift":{"clusterType":"poi-type","filterBy":"{\"category\":\"lifts\",\"sectorId\":\"MONETIER-BACHAS,MONETIER-SOMMET\"}","sortBy":"{\"name\":\"ASC\"}"}}}}'
+matching_last_verified: 2026-12-28

@@ -2035,12 +2035,12 @@ resorts:
     lifts: 39
     osm: [relation/19325191]
     website: https://www.valdallos.com/
-    platform: skiplan, digisnow
+    platform: lumiplan, digisnow
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=val-d-allos&lang=fr&isSoir=false
+    checked: 2026-12-28
     scope: "One: Pra Loup and Val d'Allos are connected."
-    note: praloup.ski links Skiplan and digisnow.app; robots.txt on both disallows everything. Nothing found for Val d'Allos.
+    note: Built with the shared Lumiplan adapter for Val d'Allos La Foux only. Pra-Loup has no status because its states come only from the Digisnow feed, which needs a login.
 
   - id: grandmassif
     name: Le Grand Massif
@@ -2114,11 +2114,11 @@ resorts:
     lifts: 70
     osm: [relation/3160540]
     website: https://www.serre-chevalier.com/
-    platform: digisnow
+    platform: own-site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: Links digisnow.app, whose robots.txt disallows everything.
+    status_url: https://www.serre-chevalier.com/fr/domaine-skiable/plan-pistes-interactif
+    checked: 2026-12-28
+    note: Built with its own adapter from the Websenso request behind the site's list of runs and lifts.
 
   - id: laax
     name: Laax (Flims Laax Falera)
@@ -2855,8 +2855,8 @@ resorts:
     platform: digisnow
     tier: C
     status_url: unknown
-    checked: 2026-12-25
-    note: Its status page has no states in the HTML; it links digisnow.app, whose robots.txt disallows everything.
+    checked: 2026-12-28
+    note: Not built because its states come only from the Digisnow feed, which needs a login.
 
   - id: folgaria
     name: Alpe Cimbra (Folgaria-Lavarone)

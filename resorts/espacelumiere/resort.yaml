@@ -1,0 +1,17 @@
+id: espacelumiere
+name: Espace Lumière (Pra-Loup, Val d'Allos)
+country: FR
+timezone: Europe/Paris
+website: https://www.valdallos.com/
+bbox: [6.525, 44.271, 6.624, 44.380]
+center: [6.575, 44.326]
+zoom: 12
+ski_areas:
+  - relation/19325191
+# Only the Val d'Allos half has a status. Pra-Loup's site only has Digisnow's widgets, which get their states from a feed that needs
+# a login, and its old Skiplan bulletin lists no runs or lifts. Le Seignus, Val d'Allos's other ski area, isn't connected to this one.
+status_sources:
+  - key: lumiplan
+    name: Val d'Allos La Foux – Bulletin (lumiplan.pro)
+    url: https://bulletinv3.lumiplan.pro/bulletin.php?station=val-d-allos&lang=fr&isSoir=false
+matching_last_verified: 2026-12-28
