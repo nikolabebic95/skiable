@@ -1,0 +1,16 @@
+id: ryuoo
+name: Ryuoo Ski Park
+country: JP
+timezone: Asia/Tokyo
+website: https://ryuoo.com/winter/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.446, 36.766, 138.497, 36.796]
+center: [138.471, 36.781]
+zoom: 14
+ski_areas:
+  - way/954656377 # 竜王スキーパーク
+status_sources:
+  - key: official
+    name: Ryuoo lift and course status
+    url: https://ryuoo.com/winter/gelande/
+matching_last_verified: 2026-12-28
