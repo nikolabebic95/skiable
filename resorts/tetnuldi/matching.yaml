@@ -1,0 +1,14 @@
+# The map has the lifts by number (T2, T3 ...); matched by position on the piste map of mta.ski/en/resorts/mestia, which draws each item under its id.
+match:
+  "lift:CHVABIANI": [way/395765940] # T2
+  "lift:JUMBER KAKHIANI": [way/395765941] # T3
+  "lift:GOJI ZUREBIANI": [way/395765942] # T4
+  "lift:BORIS KAKHIANI": [way/395765938] # T-H, the top one
+  "lift:Tsaldashi": [way/395765943] # T6, the drag lift
+  "run:Jumber": [way/395765915, way/878781526] # Jumber Kakhiani 2, the easier of the two
+  "run:Goji 2": [way/395765930] # "Boris Kakhiani 3" on the map, but it runs from the top to the bottom of Goji Zurebiani
+ignore:
+  "run:Goji": "off-piste lines on the map; can't tell which"
+  "run:Boris": "two trails with this name and two lines from the top lift (Boris Kakhiani 4); can't tell which is which"
+  "run:Ioseb": "off-piste lines on the map; can't tell which"
+  "run:Ski Way": "no clear match on the map (probably missing in OpenStreetMap)"

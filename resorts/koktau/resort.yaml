@@ -1,0 +1,13 @@
+id: koktau
+name: Kok Tau
+country: KZ
+timezone: Asia/Almaty
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [76.588, 43.029, 76.616, 43.062]
+center: [76.602, 43.046]
+zoom: 14
+ski_areas:
+  - way/1226879268 # Kok Tau
+# No live status: no website known.
+status_sources: []
+matching_last_verified: 2026-12-28

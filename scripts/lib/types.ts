@@ -104,6 +104,7 @@ export interface ResortConfig {
   zoom: number;
   /** OpenStreetMap source ids of the OpenSkiData ski areas, e.g. "way/319914086", or "skimap.org/510" for one that has none. */
   ski_areas: string[];
+  /** Empty for a resort without a source we can read; without a schedule.yaml it's then shown without status. */
   status_sources: StatusSourceConfig[];
   /** Fetch at most this often (for sources that cost many requests); in between, the last good status is republished. */
   min_interval_minutes?: number;
@@ -149,6 +150,8 @@ export interface ResortStatus {
   failed_at?: string;
   /** When fetching started to fail, for a resort without a good status. */
   failing_since?: string;
+  /** The resort publishes no live status we can read, so it's on the map without one; nothing is wrong. */
+  no_source?: true;
   /** When the source itself last changed, as far as it says. */
   source_updated_at?: string;
   /** The resort's min_interval_minutes, so the app doesn't call a deliberately slower refresh stale. */
@@ -179,6 +182,8 @@ export interface StatusSummary {
   attention_since?: string;
   /** Why a frozen source would go unnoticed here. */
   undated?: string;
+  /** The resort is on the map without live status (see ResortStatus.no_source). */
+  no_source?: true;
   counts: ResortStatus['counts'];
 }
 

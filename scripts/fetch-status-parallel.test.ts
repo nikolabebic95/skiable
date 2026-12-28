@@ -18,11 +18,12 @@ vi.mock('./lib/resorts.ts', async (original) => ({
     config: { id, timezone: 'Europe/Vienna', status_sources: fake.sources[id], min_interval_minutes: fake.interval },
     adapter: {
       parse: (raw: Record<string, string>) => {
+        if (!raw.main) return [];
         if (raw.main === 'garbage') throw new Error('cannot parse');
         return [{ kind: 'run', source_name: raw.main, status: 'open' }];
       },
       // A page named after a time says it was updated then; the others are always up to date.
-      updatedAt: (raw: Record<string, string>) => new Date(Date.parse(raw.main.slice(1)) || Date.now() + 60_000),
+      updatedAt: (raw: Record<string, string>) => new Date(Date.parse(raw.main?.slice(1) ?? '') || Date.now() + 60_000),
       sourceChangedAt: (_raw: unknown, _config: unknown, lastModified: Record<string, string>) => lastModified.main,
     },
     overrides: {},
@@ -185,6 +186,15 @@ describe('fetching many resorts', () => {
     const [summary] = await fetchStatus(ids);
     expect(seen.urls).toEqual([]);
     expect(summary).toMatchObject({ ok: true, attention: expect.stringContaining('may be frozen'), attention_since: last.source_updated_at });
+  });
+
+  it("publishes a resort without a status source as such, not as a failure", async () => {
+    const seen = network();
+    const [summary] = await fetchStatus(resorts({ a: [] }));
+    expect(seen.urls).toEqual([]);
+    expect(summary).toMatchObject({ ok: true, no_source: true });
+    expect(summary!.attention ?? summary!.undated).toBeUndefined();
+    expect(published('a')).toMatchObject({ ok: true, no_source: true, source: [], items: [] });
   });
 
   it('stops fetching when the time is up and keeps the last good status', async () => {

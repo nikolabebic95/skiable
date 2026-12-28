@@ -20,17 +20,20 @@ export interface Health {
   retrying: Row[];
   /** Frozen data would go unnoticed. */
   undated: Row[];
+  /** On the map without live status, on purpose. */
+  noSource: number;
   /** Set when the status job itself has stopped. */
   stoppedSince?: string;
 }
 
 export function statusHealth(resorts: { id: string; name: string }[], index: StatusIndex, now = Date.now()): Health {
-  const health: Health = { problems: [], retrying: [], undated: [] };
+  const health: Health = { problems: [], retrying: [], undated: [], noSource: 0 };
   for (const { id, name } of resorts) {
     const s = index.resorts.find((r) => r.resort === id);
     if (!s) health.problems.push({ name, why: 'missing from the latest status run' });
     else if (s.attention) health.problems.push({ name, why: s.attention, since: s.attention_since, error: s.error });
     else if (!s.ok) health.retrying.push({ name, why: 'the latest try failed; the map shows the last good status', since: s.fetched_at, error: s.error });
+    else if (s.no_source) health.noSource++;
     else if (s.undated) health.undated.push({ name, why: s.undated });
   }
   health.problems.sort((a, b) => (a.since ?? '').localeCompare(b.since ?? ''));
@@ -60,8 +63,8 @@ function list(rows: Row[], cls = '') {
 
 export function renderHealth(resorts: { id: string; name: string }[], index: StatusIndex | undefined): HTMLElement {
   if (!index) return el('section', { class: 'health' }, el('p', { class: 'headline bad' }, "✕ Couldn't load the status of the resorts."));
-  const { problems, retrying, undated, stoppedSince } = statusHealth(resorts, index);
-  const healthy = resorts.length - problems.length - retrying.length - undated.length;
+  const { problems, retrying, undated, noSource, stoppedSince } = statusHealth(resorts, index);
+  const healthy = resorts.length - problems.length - retrying.length - undated.length - noSource;
   return el(
     'section',
     { class: 'health' },
@@ -69,7 +72,7 @@ export function renderHealth(resorts: { id: string; name: string }[], index: Sta
     problems.length
       ? el('p', { class: 'headline bad' }, `✕ ${problems.length} of ${resorts.length} resorts need${problems.length === 1 ? 's' : ''} attention`)
       : !stoppedSince && el('p', { class: 'headline good' }, '✓ Everything is fine: no known problems'),
-    el('p', {}, `${healthy} of ${resorts.length} resorts are healthy${undated.length ? `, and for ${undated.length} we can't tell if they're frozen` : ''}.`),
+    el('p', {}, `${healthy} of ${resorts.length} resorts are healthy${undated.length ? `, and for ${undated.length} we can't tell if they're frozen` : ''}${noSource ? `. ${noSource} ${noSource === 1 ? 'is' : 'are'} on the map without live status` : ''}.`),
     problems.length > 0 && list(problems, 'problems'),
     retrying.length > 0 && el('details', { open: true }, el('summary', {}, `Failed just now (${retrying.length})`), list(retrying)),
     undated.length > 0 &&

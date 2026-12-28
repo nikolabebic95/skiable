@@ -1,0 +1,9 @@
+# Checked against the piste map of mta.ski/en/resorts/goderdzi, which draws each item under its id: by position, and by which lift ends a run connects.
+match:
+  "run:1e2462ec-3158-44e4-b987-ae93e050ca9a": [way/1121922354, way/1121922358] # Zanka: Zanka 1, the long one to the bottom of the gondola
+  "run:Yaila": [way/1121920279, way/1121920280] # Yaila 1
+ignore:
+  "run:9a9d7ba9-2be8-489a-95fa-03e293113d81": "a short link at the top of the gondola, not on the map" # Zanka
+  "run:Borano": "can't tell which of two unnamed runs next to the magic carpet it is"
+  "run:907c505c-5276-4bd4-ad7a-d3b2e65dc367": "a short link at the top of the gondola, not on the map" # Zanka
+  "run:Ski Way": "no clear match on the map (probably missing in OpenStreetMap)"

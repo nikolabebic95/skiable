@@ -1,0 +1,14 @@
+id: elikti
+name: Elikti
+country: KZ
+timezone: Asia/Almaty
+website: https://elikti.kz
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [69.129, 53.219, 69.173, 53.257]
+center: [69.151, 53.238]
+zoom: 13
+ski_areas:
+  - way/370500132 # Elikti
+# No live status: the website says which seasons are on, not which runs or lifts are open.
+status_sources: []
+matching_last_verified: 2026-12-28

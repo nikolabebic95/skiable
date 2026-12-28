@@ -1,0 +1,17 @@
+id: gudauri
+name: Gudauri
+country: GE
+timezone: Asia/Tbilisi
+website: https://mta.ski/en/resorts/gudauri-kobi
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [44.47, 42.452, 44.519, 42.567]
+center: [44.495, 42.503]
+zoom: 12
+ski_areas:
+  - relation/6946649 # Gudauri, including Kobi
+# One page for all resorts of Georgia's state operator, so together they cost one request.
+status_sources:
+  - key: mta
+    name: Mountain Trails Agency (mta.ski)
+    url: https://mta.ski/en/today
+matching_last_verified: 2026-12-28

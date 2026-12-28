@@ -42,9 +42,9 @@ export async function showDebug(resorts: ResortIndexEntry[], root: string): Prom
       el(
         'p',
         {},
-        s ? (s.ok ? `Status OK, fetched ${ago(s.fetched_at)}` : `Status FAILED ${ago(s.fetched_at)}: ${s.error ?? ''}`) : 'No status file',
+        s ? (s.no_source ? 'On the map without live status' : s.ok ? `Status OK, fetched ${ago(s.fetched_at)}` : `Status FAILED ${ago(s.fetched_at)}: ${s.error ?? ''}`) : 'No status file',
       ),
-      c &&
+      c && !s.no_source &&
         el(
           'table',
           { class: 'counts' },

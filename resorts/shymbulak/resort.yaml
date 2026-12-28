@@ -1,0 +1,14 @@
+id: shymbulak
+name: Shymbulak
+country: KZ
+timezone: Asia/Almaty
+website: https://shymbulak.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [77.042, 43.101, 77.133, 43.173]
+center: [77.085, 43.128]
+zoom: 13
+ski_areas:
+  - way/1254871130 # Shymbulak
+# No live status: the website and its API give each lift's operating hours, but not whether it's open.
+status_sources: []
+matching_last_verified: 2026-12-28
