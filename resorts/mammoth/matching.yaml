@@ -1,0 +1,86 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+# Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
+match:
+  # Stretches, told apart by height where they have their own lines
+  "run:Mambo (Upper)": [way/87096658]
+  "run:Mambo (Lower)": [way/87096658]
+  "run:Dry Creek": [way/87217740]
+  "run:Dry Creek (Upper)": [way/1456163730]
+  "run:Dry Creek (Lower)": [way/87174839]
+  "run:Road Runner Lower (Top Half)": [way/87174853]
+  "run:Road Runner Lower (Bottom Half)": [way/103098413]
+  "run:Viva (Upper)": [way/1036886382]
+  "run:Viva (Lower)": [way/1036886381]
+  "run:Ricochet (Upper)": [way/87217741]
+  "run:Ricochet (Lower)": [way/87217745]
+  # Named a little differently on the map
+  "run:St. Moritz": [way/87096639]
+  "run:Comin' Thru": [way/87174837]
+  "run:Old Comeback": [way/1018878024]
+  "run:Wall": [way/87096679]
+  "run:Repeat 22": [way/87217743]
+  "run:Village Ski Back Trail": [way/858680590, way/858680591]
+  "run:Jibs & More (Trail)": [way/87208035]
+  # One item in the feed, several chutes on the map
+  "run:Dropout Chutes": [way/1456163728, way/87276365, way/1456163729]
+  "run:Wipeout Chutes": [way/87276361, way/1456163726, way/1456163727]
+  "run:Avalanche Chutes": [way/1036886380, way/1456163722, way/1456163723]
+  "run:Paranoid Chutes": [way/1456163725, way/1509693159, way/1509693306, way/1509693369] # P1 to P4
+  # Terrain parks, which are not matched by name
+  "run:Main Pipe": [way/87096650]
+  # Lifts, which the feed names with their numbers
+  "lift:Broadway Express 1": [way/10898499]
+  "lift:Stump Alley Express 2": [way/10898450]
+  "lift:Face Lift Express 3": [way/10898390]
+  "lift:Roller Coaster Express 4": [way/10898129]
+  "lift:High 5 Express": [way/10898353]
+  "lift:Unbound Express 6": [way/32921313]
+  "lift:Cloud Nine Express 9": [way/32921513]
+  "lift:Gold Rush Express 10": [way/10898337]
+  "lift:Discovery Express 11": [way/32921397]
+  "lift:Eagle Express 15": [way/32780922]
+  "lift:Canyon Express 16": [way/1211500702]
+  "lift:Schoolyard Express 17": [way/32781181]
+  "lift:Panorama Lower": [way/1525905377]
+  "lift:Panorama Upper": [way/10897351]
+
+ignore:
+  # Part of another item
+  "run:St. Anton (Upper)": "not drawn separately; St. Anton is another run in the feed"
+  "run:St. Anton (Lower)": "not drawn separately; St. Anton is another run in the feed"
+  "run:Road Runner (Middle)": "not drawn separately; Road Runner is another run in the feed"
+  "run:Jibs & More": "the park's features; Jibs & More (Trail) is another run in the feed"
+  # Unsure
+  "run:The Hemlocks": "the map only has Hemlock Bowl; unclear whether it is the same"
+  # Children's adventure zones
+  "run:Twilight Zone": "an adventure zone, not in OpenStreetMap"
+  "run:Woolly's Woods": "an adventure zone, not in OpenStreetMap"
+  "run:Huck's Drop": "an adventure zone, not in OpenStreetMap"
+  "run:Goldie's Flight": "an adventure zone, not in OpenStreetMap"
+  # Nothing on the map with that name
+  "run:Disco Playground": "not in OpenStreetMap"
+  "run:Europa Cup": "not in OpenStreetMap"
+  "run:Exhibition": "not in OpenStreetMap"
+  "run:Jill's Pipe": "not in OpenStreetMap"
+  "run:Outpost Glades": "not in OpenStreetMap"
+  "run:Reds Lake Run": "not in OpenStreetMap"
+  "run:Ricardo Bluffs": "not in OpenStreetMap"
+  "run:Rigley's Bowl": "not in OpenStreetMap"
+  "run:Rusty's": "not in OpenStreetMap"
+  "run:The Hemlocks (Terrain Features)": "not in OpenStreetMap"
+  "run:Walter's": "not in OpenStreetMap"
+  "run:Canyon Connector": "not in OpenStreetMap"
+  "run:Carousel": "not in OpenStreetMap"
+  "run:Milk Run": "not in OpenStreetMap"
+  "run:Relief": "not in OpenStreetMap"
+  "run:School Yard": "not in OpenStreetMap"
+  "run:Sliver": "not in OpenStreetMap"
+  "run:Snake Run": "not in OpenStreetMap"
+  "run:Triangle": "not in OpenStreetMap"
+  "run:Way Home": "not in OpenStreetMap"
+  "run:Wonderland Playground": "not in OpenStreetMap"
+  "run:Dragon's Pass": "not in OpenStreetMap"
+  "run:Eagle Playground": "not in OpenStreetMap"
+  "run:Main Traverse": "not in OpenStreetMap"
+  "run:Roma's Glades": "not in OpenStreetMap"
+  "run:Roma's Road": "not in OpenStreetMap"

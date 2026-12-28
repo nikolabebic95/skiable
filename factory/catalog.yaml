@@ -76,7 +76,7 @@ left_out:
   terms_forbid_it:
     parkcity, heavenly, northstar, stowe, crestedbutte, mountsnow: https://www.parkcitymountain.com/policies?tc_1=4
     serfausfissladis: Terms of serfaus-fiss-ladis.at.
-    mammoth, deervalley, tremblant, abasin, sugarbush, stratton: Alterra's website terms ban bots. Open question whether that covers the MtnPowder feed.
+    sugarbush, stratton: Alterra's website terms ban bots. Open question whether that covers the MtnPowder feed.
     snowbird, copper, mtbachelor: https://www.powdr.com/terms
     fernie, kimberley: https://skircr.com/tac/privacy-policy/
     oberstdorf-kleinwalsertal: https://www.ok-bergbahnen.com/impressum/
@@ -2001,13 +2001,13 @@ resorts:
     lifts: 92
     osm: [way/539407909]
     website: https://www.skiarlberg.at/
-    platform: intermaps
-    tier: C
-    status_url: unknown
-    names_matched: {lifts: 79/86, runs: 133/230}
-    checked: 2026-12-25
+    platform: own-site
+    tier: A
+    status_url: https://www.skiarlberg.at/en/live-info/ski-runs
+    names_matched: {lifts: 84/85, runs: 199/205}
+    checked: 2026-12-28
     scope: "One: connected, one pass, one status page."
-    note: The Intermaps feed (https://skiarlberg.intermaps.com/skiarlberg/data?lang=en) has every lift and run with a state, but no date, so we cannot tell whether it is current. It agreed with the 10 lifts on skiarlberg.at the same day, all open. Tier A if its states are seen to change.
+    note: The site's own lift and run tables, loaded by POST. The Intermaps feed had the same states but lacks six runs. Neither has a date.
 
   - id: bigsky
     name: Big Sky Resort
