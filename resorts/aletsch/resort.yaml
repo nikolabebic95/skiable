@@ -1,0 +1,18 @@
+id: aletsch
+name: Aletsch Arena
+country: CH
+timezone: Europe/Zurich
+website: https://www.aletscharena.ch
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [7.98, 46.34, 8.18, 46.45]
+center: [8.07, 46.4]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily
+ski_areas:
+  - way/1226018440
+# "Statusbericht Winter", rendered by the server. The page says its slopes are updated / set to open daily at 9:00.
+status_sources:
+  - key: statusbericht
+    name: Aletsch Arena – Statusbericht Winter
+    url: https://www.aletscharena.ch/hier-jetzt/live/statusbericht/statusbericht-winter
+matching_last_verified: 2026-12-25

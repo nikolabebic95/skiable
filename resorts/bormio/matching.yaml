@@ -1,0 +1,51 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or would misplace.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- bormio <text>).
+# OSM often has a run twice, as a line and as an area. Its names and letters are partly older than the page's, so the runs
+# were placed with the lengths and altitudes on the operator's page (https://www.bormioski.eu/info-impianti-e-piste/).
+# Verified against OpenSkiData / OSM 2026-12-25.
+match:
+  # OSM calls this platter lift Baby 2000; its 1,948-2,042 m fit the operator's 1,949-2,029 m, at the foot of the park.
+  "lift:The Jungle": [way/322899859]
+  "lift:Pian dei Larici": [way/99016135] # Bormio 2000 - Pian dei Larici
+  "lift:Valbella - 3000": [way/32488148] # Valbella - Bormio 3000
+  "run:A1 Stelvio": [way/758513277, way/768339446]
+  "run:A2 Stelvio": [way/758513278, way/768365024]
+  "run:A3 Stelvio": [way/99014981, way/768365026] # not way/1196009337 "A3-Stelvio 3", which is higher up (2318-2118 m)
+  "run:A4 Stelvio": [way/1132989165, way/1132989164]
+  "run:B1 Heaven 3000": [way/1133541564, way/1108120763, way/1133544513, way/1133544514, way/767637491, way/768330408]
+  "run:B2 Muro Heaven 3000": [way/99016133, way/1133526932, way/1133526934, way/1133526935, way/1373332768, way/1133526936]
+  "run:C1 Bimbi al Sole": [way/1133548193, way/1133548195]
+  "run:C2 Bimbi al Sole": [way/1133548194, way/1592203095]
+  # The area "Bimbi al Sole 3" (way/768334070, 2579-2010 m) covers C2 as well, so it has no status.
+  "run:C3 Bimbi al Sole": [way/32488557, way/808149256, way/1135773930, way/1360977768, way/1360977767]
+  "run:D Cevedale": [way/32488472, way/1133544515]
+  "run:E Ortles": [way/32488471, way/1133554890]
+  "run:F1 Praimont": [way/32488513, way/1133549298, way/1133549300]
+  # The area way/1133564664 is named "Praimont 3" but lies at 2407-2194 m, the lower half of F2 (2532-2184 m).
+  "run:F2 Praimont": [way/1133554891, way/32488514, way/1133554893, way/1133564664]
+  # The area way/768365023 is named "Sant'Ambrogio 2", OSM's other name for this run (2184-1999 m).
+  "run:F3 Praimont": [way/32488626, way/1133931717, way/1133934154, way/1135286716, way/1135286717, way/768365023]
+  "run:G Variante Praimont 1": [way/1592293562, way/393006384, way/1133558109]
+  "run:I Variante Praimont 3": [way/99014978, way/1133564662, way/1133564660, way/1133564661, way/1133890453]
+  # The area "Sant'Ambrogio 1" (way/1133890454, 2413-2196 m) covers the lower part of I as well, so it has no status.
+  "run:J S. Ambrogio": [way/1133890450]
+  "run:K Muro Stella Alpina": [way/99016134, way/1133560990]
+  "run:L Stella Alpina": [way/32488558, way/768339442]
+  "run:M Betulle": [way/767637488, way/767991975, way/768334068]
+  "run:O La Rocca": [way/1133993923, way/1134617859, way/808149255, way/1133559637, way/1134617860, way/1134966993, way/1360977773, way/1360977772]
+  "run:Q Ermellini 1": [way/1133936021, way/1360977770, way/393006698, way/94707548, way/768339443]
+  "run:R Ermellini 2": [way/1133935308, way/1360977766, way/1360977765, way/1360977764, way/768365022]
+  "run:S Canalino Fontanalonga": [way/32488628, way/1133934761]
+  "run:T Scoiattoli 1": [way/157911594, way/768334071]
+  "run:U Scoiattoli 2": [way/1135764523, way/1108125549, way/1135773926]
+  "run:V Genziana": [way/32488306, way/1135776901, way/1108065657, way/808149257, way/1135778190, way/768365025]
+  "run:W Bosco Basso": [way/83629510, way/768365027]
+  "run:SnowPark The Jungle": [way/707008340, way/808149260, way/1134966995, way/1134966998]
+
+ignore:
+  "run:A1 Cervi": not on the operator's list of Bormio runs, nor in OpenStreetMap here (Cervi is a run at San Colombano)
+  "run:C4 Bimbi al Sole": not on the operator's list, and OpenStreetMap has only three parts
+  "run:B4 Stella Alpina": not on the operator's list; B4 is an older code for L Stella Alpina, which has its own state
+  "run:A Paul Newman": not on the operator's list, nor in OpenStreetMap
+  "run:H Variante Praimont 2": not in OpenStreetMap
+  "run:N Panoramica": not in OpenStreetMap by this name

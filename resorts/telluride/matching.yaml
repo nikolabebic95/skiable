@@ -1,0 +1,68 @@
+# Checked against each trail's lift in the report and its line and height on the map (OpenSkiData 2026-12-24).
+# The report splits many runs into parts with their own states. Where the map has one line for several parts, they are
+# ignored: an open upper part would show the closed lower one as open too.
+match:
+  "lift:Free Gondola – Town to MV": [way/17145067, way/1525904143] # Gondola Line 1 and 2, not the Intercept Gondola
+  "lift:Childrens Magic Carpet": [way/258653396] # Gondola Magic Carpet, the only one in the report's "Village" area
+  # South and north of the Chondola
+  "run:Meadows – South": [way/529858079, way/529858080]
+  "run:Meadows – North": [way/1055162332]
+  # These two share short stretches with each other and with Misty Maiden
+  "run:Village Bypass": [way/530921442]
+  "run:Pick ‘n Gad": [way/530921444]
+  "run:Cake Walk – Upper": [way/97635745]
+  "run:Cake Walk – Lower": [way/530147889]
+  "run:See Forever – Upper": [way/530919255]
+  "run:See Forever (Lift 14 to Lift 6)": [way/530976710]
+  "run:See Forever (Lift 6 to Lift 7)": [way/530467527, way/530467531, way/530467542, way/530921447]
+  "run:Woozley’s Way": [way/97634411, way/530976706, way/530976707, way/530976708]
+  "run:O’Riley’s": [way/1055162343] # O'Reilly's
+  "run:Bail Out": [way/530890349, way/530890357, way/530890373, way/530890375]
+  "run:Lower Bail Out": [way/530890353] # the intermediate one
+  "run:Mine Shaft (below Bail Out)": [way/530890367] # the map's line starts at Bailout
+  "run:Plunge": [way/530467532, way/530467551] # The Plunge
+  "run:Rockslide": [way/530919252] # not the Lynx Loop that shares a stretch
+
+ignore:
+  "lift:Adult Magic Carpet": "can't tell if it's the map's Meadows Magic Carpet"
+  "lift:North Meadows Carpet": "can't tell if it's the map's Meadows Magic Carpet"
+  "run:Children’s Magic Carpet": "the carpet lift, listed again as a trail"
+  "run:Adult Magic Carpet": "the carpet lift, listed again as a trail"
+  "run:North Meadows Carpet": "the carpet lift, listed again as a trail"
+  "run:Misty Maiden – Upper": "one line on the map for all parts"
+  "run:Misty Maiden – Middle": "one line on the map for all parts"
+  "run:Misty Maiden – Lower": "one line on the map for all parts"
+  "run:Boomerang – Upper": "one line on the map with Boomerang – Middle"
+  "run:Boomerang – Middle": "one line on the map with Boomerang – Upper"
+  "run:Hoot Brown Terrain Park – Upper": "one line on the map for both parts"
+  "run:Hoot Brown Terrain Park – Lower": "one line on the map for both parts"
+  "run:Cimarron – Upper": "one line on the map for all parts"
+  "run:Cimarron – Middle": "one line on the map for all parts"
+  "run:Telluride Trail – Lower (below Easy Out)": "one line on the map for both parts"
+  "run:Telluride Trail – Upper (above Easy Out)": "one line on the map for both parts"
+  "run:Lookout – Upper": "one line on the map for both parts"
+  "run:Lookout – Lower": "one line on the map for both parts"
+  "run:Bushwacker – Upper": "one line on the map for both parts"
+  "run:Bushwacker – Lower": "one line on the map for both parts"
+  "run:Double Cabin (Upper)": "one line on the map for both parts"
+  "run:Double Cabin (Lower)": "one line on the map for both parts"
+  "run:Galloping Goose – Upper": "one line on the map for both parts"
+  "run:Galloping Goose – Lower": "one line on the map for both parts; the map's Lower Galloping Goose is another run"
+  "run:Lower Galloping Goose (Upper)": "one line on the map for all parts"
+  "run:Lower Galloping Goose (Middle)": "one line on the map for all parts"
+  "run:Lower Galloping Goose (Lower)": "one line on the map for all parts"
+  "run:Lower Ophir Loop": "can't tell which part of the map's Ophir Loop it is"
+  "run:Mine Shaft": "the map only has the part below Bail Out"
+  "run:Zipper": "can't tell if it's the map's Zipper Rock"
+  "run:Hoot Brown Hike Park": "not in OpenStreetMap"
+  "run:NASTAR": "not in OpenStreetMap"
+  "run:Silver Tip Trees": "not in OpenStreetMap"
+  "run:Stormin’ Norman": "not in OpenStreetMap"
+  "run:Dew Drop – Drain": "not in OpenStreetMap"
+  "run:Silver Glade": "not in OpenStreetMap"
+  "run:Giant Steps": "not in OpenStreetMap"
+  "run:Chongo’s": "not in OpenStreetMap"
+  "run:Heritage Trail": "not in OpenStreetMap"
+  "run:Grouse Glade": "not in OpenStreetMap"
+  "run:Beginner Park": "not in OpenStreetMap"
+  "run:Buzz’s Glade": "not in OpenStreetMap"

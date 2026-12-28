@@ -1,0 +1,19 @@
+id: cerler
+name: Cerler
+country: ES
+timezone: Europe/Madrid
+website: https://www.aramon.com/cerler
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [0.518, 42.537, 0.614, 42.609]
+center: [0.566, 42.565]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/2927134
+# The day's snow report. Without prevision=1 the page switches to the forecast for tomorrow around noon.
+status_sources:
+  - key: aramon
+    name: Cerler – Parte de nieve (aramon.com)
+    url: https://www.aramon.com/cerler/partes/parteNieve?prevision=1
+    stop_at: id="specials-tracks"
+matching_last_verified: 2026-12-25

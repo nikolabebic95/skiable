@@ -1,0 +1,32 @@
+# Checked against each item's chair in the report and its line on the map (OpenSkiData 2026-12-24).
+match:
+  "lift:Chair 2": [way/5847765] # Wenatchee Express
+  "run:Bypass": [way/557857070] # The Bypass
+  "run:Chilli Fries": [way/1330302395] # Chilli Frys
+  "run:KaWham": [way/62226911] # Ka-Wham; Ka-Wham Chutes is another run
+  "run:Lomax": [way/62226663] # Lowmax
+  "run:Upper Chak Chak": [way/62226662] # one line for both halves
+  "run:Lower Chak Chak": [way/62226662]
+  # The report has three parts above Lower Tumwater, the map two, and nothing says where one ends
+  "run:Tumwater 4": [way/62226708, way/62226567]
+  "run:Tumwater 3": [way/62226708, way/62226567]
+  "run:Tumwater 2": [way/62226708, way/62226567]
+  # Off-piste areas
+  "run:Outback": [way/1484808115, way/1330302872] # Otto's Outback, the area and the line through it
+  "run:Windy Ridge": [way/1484808112] # the area, not the traverse below it that's also named after it
+  "run:Microwave": [way/1484808113]
+
+ignore:
+  "run:Strawberry Short Cut": "not in OpenStreetMap"
+  "run:Pika Peak": "not in OpenStreetMap, only its rope tow"
+  "run:Nertz": "not in OpenStreetMap"
+  "run:Hot Dog Hill": "not in OpenStreetMap"
+  "run:Pyramid Park": "not in OpenStreetMap"
+  "run:Tower 10": "not in OpenStreetMap"
+  "run:Bomber Access Road": "not in OpenStreetMap"
+  "run:Windy Ridge Road": "can't tell if it's the map's Windy Ridge/Microwave Traverse"
+  "run:Lower WaWa": "not in OpenStreetMap"
+  "run:Castle Peak": "not in OpenStreetMap"
+  "run:Central Park": "not in OpenStreetMap"
+  "run:LibTech's 100LAPS Park": "can't tell if it's the map's unnamed terrain park"
+  "run:Lil Bombers Park": "can't tell if it's the map's unnamed terrain park"

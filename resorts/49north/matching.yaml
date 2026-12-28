@@ -1,0 +1,32 @@
+# Checked against the resort's 2026-27 trail map (https://www.ski49n.com/mountain-info/trail-map-stats) and OpenSkiData
+# 2026-12-24.
+match:
+  "lift:Northern Spirit High Speed Quad": [way/6205507] # Northern Spirit Express #1
+  "lift:Sunrise Quad": [way/164662208] # Sunrise Quad #5
+  "lift:Silver Lode Double": [way/54673424] # Silver Lode #4
+  "lift:Gold Fever Conveyor": [way/257544081] # Gold Fever #7
+  # Each shares a short line with another run on the map, which must not give it that run's state
+  "run:Tailings": [way/772029835]
+  "run:Valhalla": [way/772029828]
+  "run:Sabre": [way/772029829]
+  "run:Griz": [way/772029855] # Gritz
+  "run:Lost Dutchman": [way/772029837] # Flying Dutchman
+  "run:Gold Pan Alley": [way/772029784] # Gold Pan
+
+ignore:
+  "lift:Dreamer Quad": "not in OpenStreetMap; it replaced Payday in 2026, on another line"
+  "run:Angel Heart Lower": "the map has one line for both halves, and they can differ"
+  "run:Angel Heart Upper": "the map has one line for both halves, and they can differ"
+  "run:Central Basin Glades": "not in OpenStreetMap"
+  "run:West Basin Glades": "not in OpenStreetMap"
+  "run:Asgard": "not in OpenStreetMap"
+  "run:Alpine Steel Lower": "not in OpenStreetMap"
+  "run:Alpine Steel Upper": "not in OpenStreetMap"
+  "run:Double Jack": "not in OpenStreetMap"
+  "run:Gambler": "not in OpenStreetMap"
+  "run:Gambit": "not in OpenStreetMap"
+  "run:Gunslinger Lower": "not in OpenStreetMap"
+  "run:Gunslinger Upper": "not in OpenStreetMap"
+  "run:Silver Spur": "not in OpenStreetMap"
+  "run:Tin Star Lower": "not in OpenStreetMap"
+  "run:Tin Star Upper": "not in OpenStreetMap"

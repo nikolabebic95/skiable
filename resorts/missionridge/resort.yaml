@@ -1,0 +1,32 @@
+id: missionridge
+name: Mission Ridge
+country: US
+timezone: America/Los_Angeles
+website: https://www.missionridge.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-120.437, 47.269, -120.383, 47.298]
+center: [-120.41, 47.284]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/15657511 # Mission Ridge
+# The official mountain report. Lifts and trails are in its HTML.
+status_sources:
+  - key: official
+    name: Mission Ridge mountain report (missionridge.com)
+    url: https://www.missionridge.com/mountain-report/
+    crawl_delay_seconds: 10 # robots.txt
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the mountain report has none). Update each season.
+hours:
+  source:
+    name: Mission Ridge operating schedule
+    url: https://www.missionridge.com/operating-schedule/
+  periods:
+    - opens: "09:00"
+      closes: "16:00"
+    - from: 2026-12-25
+      to: 2026-12-25
+      opens: "11:00"
+      closes: "16:00"

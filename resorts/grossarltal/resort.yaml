@@ -1,0 +1,17 @@
+id: grossarltal
+name: Großarltal-Dorfgastein
+country: AT
+timezone: Europe/Vienna
+website: https://www.grossarltal.info
+bbox: [13.1, 47.215, 13.207, 47.26]
+center: [13.153, 47.238]
+zoom: 12.5
+ski_areas:
+  - way/341992395
+# Intermaps has a feed for these too, but on 2026-12-25 it had items open that the official page had closed and the
+# other way round.
+status_sources:
+  - key: status
+    name: Großarltal – Aktueller Lift- & Pistenstatus
+    url: https://www.grossarltal.info/de/winter/skiurlaub/aktueller-lift-pistenstatus.html
+matching_last_verified: 2026-12-25

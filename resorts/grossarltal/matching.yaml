@@ -1,0 +1,29 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place or would get wrong.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- grossarltal <text>).
+# Checked 2026-12-25.
+# 3b and 4a share a line in OpenStreetMap, as do 1 and 10; the app shows it open if either run is.
+match:
+  "run:3b": [way/784444495, way/23404742, way/1213805306, way/1185556382, way/98497722, way/1274362568]
+  "run:4a": [way/449818261, way/449377707, way/23404741, way/1213805299, way/1213805302]
+  "run:10": [way/32479733, way/1185556389, way/32479735, way/449812430]
+  "run:11": [way/1185605652, way/1213805304, way/1185605649, way/1185605648, way/198062468, way/198062479, way/92908758, way/1213805301]
+  "run:D1c": [way/387712020, way/1053039641]
+  "run:D7a": [way/386979718, way/1053039626, way/1053039620, way/1053039619, way/1053039624, way/1053039623, way/1053039622, way/178996841]
+  "run:D9": [way/237141968, way/1053420096]
+  "run:D11": [way/1185605636, way/449823756, way/178996913]
+  "lift:Kieserlbahn I": [way/1075282499]
+  "lift:Kieserlbahn II": [way/1115265790]
+  "lift:Panoramabahn I": [way/449812434]
+  "lift:Panoramabahn II": [way/23028826]
+  "lift:Harbach": [way/23028827]
+  "lift:chairlift2 Kreuzkogel": [way/29553760]
+  "lift:chairlift6 Kreuzkogel": [way/32479738]
+  "lift:Übungslift Fischbacher": [way/453777507, way/912864134]
+  "lift:63 Stricklift Harbachgraben": [way/1213805300]
+  "lift:Kühageralm": [way/23028823]
+  "lift:Rauchleiten": [way/453779202]
+
+ignore:
+  "run:Skiroute Kreuzkogel": "not in OpenStreetMap"
+
+# No status in the source: Sonnenbahn (58), the conveyor on Fischbacherwiese, D1b, D2a and Heimalm.

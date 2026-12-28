@@ -19,6 +19,14 @@ const parse = (items: InfosnowItem[], options?: InfosnowOptions) =>
 const run = (over: Partial<InfosnowItem>): InfosnowItem => ({ ...RUN, id: '9', name: 'Run', number: '9', ...over });
 
 describe('Infosnow adapter', () => {
+  it("dates a resort by the header of its oldest map, and doesn't guess when one has none", () => {
+    const changedAt = infosnowAdapter({ a: {}, b: {} }).sourceChangedAt;
+    const a = 'Fri, 25 Dec 2026 17:30:09 GMT';
+    expect(changedAt({}, config, { a, b: 'Wed, 23 Dec 2026 16:00:01 GMT' })).toBe('2026-12-23T16:00:01.000Z');
+    expect(changedAt({}, config, { a })).toBeUndefined();
+    expect(changedAt({}, config)).toBeUndefined();
+  });
+
   it.each([
     ['offen', 'open'],
     ['geschlossen', 'closed'],

@@ -1,0 +1,21 @@
+id: telluride
+name: Telluride
+country: US
+timezone: America/Denver
+website: https://tellurideskiresort.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-107.885, 37.879, -107.808, 37.956]
+center: [-107.847, 37.917]
+zoom: 12.5
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/528965906 # Telluride
+# The official snow report. Lifts and trails are in its HTML. Its "Last Updated" is the time the page was built (it moves
+# with every request), so it can't show that the states themselves have stopped changing. Its headline counts
+# 149 trails (63 open) where its list had 157 (64 open) on 2026-12-25; why is unknown, so only the list is used.
+status_sources:
+  - key: official
+    name: Telluride snow report (tellurideskiresort.com)
+    url: https://tellurideskiresort.com/snow-report/
+    crawl_delay_seconds: 10 # robots.txt
+matching_last_verified: 2026-12-25

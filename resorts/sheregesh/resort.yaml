@@ -1,0 +1,19 @@
+id: sheregesh
+name: Sheregesh
+country: RU
+timezone: Asia/Novokuznetsk
+website: https://sheregesh.su
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [87.85, 52.915, 87.98, 52.988]
+center: [87.917, 52.951]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1266093626
+# Lifts only: no source for the runs was found. The lifts are written down once, in the morning, and the page says they
+# won't be updated during the day.
+status_sources:
+  - key: official
+    name: Sheregesh lifts (sheregesh.su)
+    url: https://sheregesh.su/live
+matching_last_verified: 2026-12-25

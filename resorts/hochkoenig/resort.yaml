@@ -1,0 +1,16 @@
+id: hochkoenig
+name: Hochkönig
+country: AT
+timezone: Europe/Vienna
+website: https://www.hochkoenig.at
+bbox: [12.86, 47.34, 13.17, 47.43]
+center: [13.0, 47.385]
+zoom: 11.5
+ski_areas:
+  - way/342008514 # Maria Alm, Hinterreit, Dienten, Mühlbach
+  - relation/16275501 # Hochkeil
+status_sources:
+  - key: status
+    name: Hochkönig – Lifts & Pisten
+    url: https://www.hochkoenig.at/de/winter/skigebiet/lift-und-pistenstatus.html
+matching_last_verified: 2026-12-25

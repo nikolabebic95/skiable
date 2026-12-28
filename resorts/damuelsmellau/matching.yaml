@@ -1,0 +1,45 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- damuelsmellau <text>).
+# "1 R_69197" is one of several runs numbered 1, with its Intermaps id (see adapter.ts).
+# Verified against OpenSkiData 2026-12-24.
+match:
+  # Damüls, Faschina and the ski routes each count from 1. Placed by the name and the lift beside the run.
+  "run:1 R_68637": [way/1471812623, way/1431383703, way/1471812622, way/1431383701, way/1462377612, way/1431383705, way/1431383704]
+  # way/1431383699 is left out: a ski route with the same number.
+  "run:1a": [way/1444329357, way/1431383700, way/1431383697]
+  "run:2 R_68639": [way/1431383706, way/1476513727, way/1431383710]
+  "run:3 R_68640": [way/1460607050, way/1431383716, way/1431383712, way/1431383714, way/1460607049, way/1460607053]
+  "run:4 R_68627": [way/1431383720, way/1431383721]
+  "run:5 R_68628": [way/1431383722]
+  "run:6 R_68642": [way/1431383727]
+  "run:1 R_69197": [way/1422283958, way/49287739, way/1443786935, way/1558604374]
+  "run:2 R_69175": [way/1447735722, way/49286949, way/1348198089]
+  "run:3 R_69170": [way/49287737, way/1442022288, way/1378677730, way/1447174371, way/1378677729]
+  "run:3a R_69199": [way/1491910689, way/49287741, way/1468764094]
+  "run:4 R_69178": [way/1442828931]
+  "run:5 R_69171": [way/49293764]
+  "run:6 R_69179": [way/49293774, way/49293741, way/1442208080, way/49293733, way/470590030, way/49293791, way/470590029]
+  "run:7 R_69172": [way/1446893654, way/1447735725, way/1378748413, way/49293757]
+  "run:8 R_69173": [way/49293748, way/688495021]
+  # way/200950832 has ref 4 but the name of 18, Spitzgrätli.
+  "run:18": [way/75652624, way/200950832]
+  # OpenStreetMap has the numbers of these two swapped: matched by name.
+  "run:27": [way/49272461]
+  "run:28": [way/49272459, way/327488175]
+  # The unnamed beginners' run beside the lift of that name.
+  "run:Hasenlift": [way/49224220]
+  # The only practice lift at the top of the Mellaubahn, unnamed in OpenStreetMap.
+  "lift:Easy Cheesy Lift": [way/1330246222]
+
+ignore:
+  "run:6 R_69161": Skiroute Wannenkopf is not in OpenStreetMap
+  "run:Skiweg Mühlewald": OpenStreetMap has several ways named just "Skiweg", and it isn't clear which is this one
+  "run:Skiweg Uga": OpenStreetMap has several ways named just "Skiweg", and it isn't clear which is this one
+  "run:Skiweg Sunnegg": OpenStreetMap has several ways named just "Skiweg", and it isn't clear which is this one
+  "run:Bunny`s Übungsgelände": A practice slope, not in OpenStreetMap
+  "lift:Skikindergarten": One of three carpets at Faschina; OpenStreetMap has two, without names
+  "lift:Skikindergarten 2": One of three carpets at Faschina; OpenStreetMap has two, without names
+  "lift:Skikindergarten 3": One of three carpets at Faschina; OpenStreetMap has two, without names
+  "lift:Kinderwelt Bunny 1": Not clearly one of the carpets named Indianer 1-3 in OpenStreetMap
+  "lift:Kinderwelt Bunny 2": Not clearly one of the carpets named Indianer 1-3 in OpenStreetMap
+  "lift:Kinderwelt Bunny 3": Not clearly one of the carpets named Indianer 1-3 in OpenStreetMap
