@@ -1,0 +1,17 @@
+id: grandbornand
+name: Le Grand-Bornand
+country: FR
+timezone: Europe/Paris
+website: https://www.legrandbornand.com
+bbox: [6.38, 45.92, 6.54, 46.0]
+center: [6.46, 45.965]
+zoom: 13
+ski_areas:
+  - relation/5994252
+status_sources:
+  # The snowpark and everything after it (fun zones, cross-country, snowshoeing, sledging) isn't needed.
+  - key: official
+    name: legrandbornand.com – Ouvertures des pistes et remontées mécaniques
+    url: https://www.legrandbornand.com/ouvertures-des-pistes-et-remontees-mecaniques/
+    stop_at: 'sector-name">SNOWPARK'
+matching_last_verified: 2026-12-28
