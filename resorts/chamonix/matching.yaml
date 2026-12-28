@@ -1,0 +1,51 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Some pieces of run carry two OpenStreetMap ways where runs meet, so a run found by name also takes its neighbour's way.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- chamonix <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+match:
+  "lift:TPH BREVENT": [way/4821092]
+  "lift:TS PARSA": [way/435032514]
+  "lift:TAPIS SAVOY": [way/249196939]
+  "lift:TK SAVOY": [way/217804698]
+  "lift:TC FLEGERE": [way/25277191]
+  "lift:TSD INDEX": [way/25283855]
+  "lift:TSD AUTANNES": [way/23186402]
+  "lift:TK ARVE": [way/23186405]
+  "lift:TK COL": [way/23186404] # "Col de Balme"
+  "lift:TK DES POSETTES": [way/740929569]
+  "lift:TC LOGNAN": [way/1447077066]
+  "lift:TSD LA HERSE": [way/23266370]
+  "lift:TSD TABE": [way/624174241]
+  "lift:TK MARMOTTONS": [way/1150889370] # "Marmotton", next to "TK Petit Marmottons"
+  "run:STADE GEANT": [way/441950149]
+  "run:PRAZ": [way/369220785, way/434880889, way/434880930, way/434880923, way/585141023] # "Les Praz"
+  "run:POSETTES": [way/52124024, way/252657423, relation/5139202] # "Les Posettes"
+  # The same names in two sectors.
+  "run:BLANCHOTS (BREVENT)": [way/240670200]
+  "run:BLANCHOTS (GRANDS MONTETS)": [way/881059762, way/217431487]
+  "run:ECURIES (DOMAINE DE BALME)": [way/23186411, way/217779744, way/217779740, way/217779739, way/217801722]
+  "run:PYLONES": [way/369220793, way/217807408, way/357794100, way/217807422] # not the off-piste "Pylônes" at Grands Montets
+  # Without the neighbour's way.
+  "run:COMBES": [way/217431072, way/217812980]
+  "run:TRAPPE": [way/217807413, way/217807414]
+  "run:LIBELLULES": [way/253809231]
+  "run:AROLLES": [way/217511715, way/319927884]
+  "run:MARMOTTONS": [way/217812981, way/319927883, way/23186072, way/320180805]
+  "run:BELLE PLACE BAS": [way/258170324]
+  "run:FORET VERTE": [way/123620945, way/1220285512, way/1220285511, way/364907688]
+  # Pieces that are named slightly differently.
+  "run:PIERRE A RIC": [way/23186073, way/325709725, way/217812993, way/379123898, relation/4545768] # "La Pierre à Ric"
+  "run:CAISETS": [way/49802960, way/217801716] # "Les Caisets"
+  "run:COL": [way/217801715, way/217781135, way/325489439] # "Le Col"
+ignore:
+  "lift:FUNI 2000": not in OpenStreetMap
+  "run:MELEZE ROUGE": not in OpenStreetMap under this name
+  "run:VARIANTE CHARLES BOZON": no separate variant in OpenStreetMap
+  "run:STADE": a red run; Balme has four stadiums in OpenStreetMap, none of them red
+  "run:LIAISON ECURIE": no run with this name; two short unnamed links are near Ecuries
+  "run:LES CRECHES": not in OpenStreetMap under this name
+  "run:ESSERTS BAS": not in OpenStreetMap under this name
+  "run:MARMOTTES": not in OpenStreetMap under this name
+  "run:PRADIAN": not in OpenStreetMap under this name
+  "run:LE PRÉ": not in OpenStreetMap under this name
+  "run:ECURIES (GRANDS MONTETS)": a green run at Grands Montets; OpenStreetMap only has the red Ecuries at Balme
