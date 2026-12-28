@@ -1,0 +1,23 @@
+# Checked against the resort's piste map, which has numbers and names.
+match:
+  "lift:Setertrekket": [way/225001759]
+  "lift:Tallerkentrekket": [way/262430541]
+  "lift:Fjellheisen": [way/262430543]
+  "lift:Toppheisen": [way/1121985953]
+  "lift:Veraheisen": [way/262430544]
+  "lift:Tobiasheisen": [way/262430545]
+  "run:Treningsløypen": [way/225001756]
+  "run:Lysløypen": [way/544172442]
+  "run:Bergensløypen": [way/225001757]
+  "run:Eikedalsløypen": [way/544172437]
+  "run:Østre Fjellheisløype": [way/544172439] # number 5 on the piste map; Kolleløypen in OpenStreetMap
+  "run:Pomaløypen": [way/544172435]
+  "run:Seterløypen": [way/225001762]
+  "run:Hardangerløypen": [way/225001761]
+  "run:Tobiasløypen": [way/544172428]
+  "run:Veraløypen": [way/544172429]
+ignore:
+  "lift:Tvillingtrekk 1": "side by side with number 2, and not clear which is which"
+  "lift:Tvillingtrekk 2": "side by side with number 1, and not clear which is which"
+  "run:Thealøypen": "not in OpenStreetMap"
+  "run:Bjørneløypen": "not in OpenStreetMap"
