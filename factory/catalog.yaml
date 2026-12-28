@@ -708,11 +708,11 @@ resorts:
     website: https://www.les3vallees.com/
     platform: own-site
     tier: B
-    status_url: https://www.les3vallees.com/fr/live/ouverture-des-pistes-et-remontees
-    names_matched: {lifts: 126/142, runs: 133/405}
-    checked: 2026-12-25
+    status_url: https://api.itinemap.com/app/44/48/get-tracks
+    checked: 2026-12-28
     scope: "One: connected, one pass, and one site covers it."
     batch: les3vallees-1
+    note: Built. JSON feed (itinemap) behind the official map, with get-lifts next to get-tracks.
 
   - id: zermatt
     name: Zermatt - Breuil-Cervinia - Valtournenche
