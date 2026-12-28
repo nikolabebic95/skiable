@@ -1,0 +1,23 @@
+# Checked against Naeba's course map of the day and Kagura's English trail map. The rest match by name; these have another name
+# on the map, or one that comes back elsewhere.
+match:
+  "lift:naeba H": [way/391700138, way/1088882881] # 第4ロマンスリフト
+  "lift:naeba J": [way/391865130, way/1088882880] # 筍平ロマンスリフト
+  "lift:kagura G": [way/504305350] # かぐら第1ロマンスリフト
+  "lift:kagura MR": [way/92592847] # みつまたロープウェー
+  "run:naeba E1": [way/504298698] # 第5ゲレンデ
+  "run:naeba F1": [way/504298702] # 第8高速リフト北側
+  "run:naeba F2": [way/1517881922] # 第8高速リフト南側
+  "run:naeba G3": [way/1517881621] # 第3ゲレンデ
+  "run:naeba G1": [way/504298704] # 第2ゲレンデ
+  "run:naeba DG1": [way/504298705] # ドラゴンドラ連絡コース; not G1's line, which matching by name took as well
+  "run:kagura E2": [way/613893763] # ゴンドララインコース
+  "run:kagura C1": [way/613893768] # サンシャインコース
+  "run:kagura X2": [way/504305372] # 田代第1高速リフト連絡コース
+  "run:kagura X4": [way/504305361, way/504305362, way/504305368, way/613893748] # かぐら第1高速リフト~田代第1高速リフト連絡コース
+  "run:kagura F3": [way/613893744, way/504305354] # かぐら連絡コース; runs on from X4's junction to the foot of the first high-speed lift
+  "run:kagura F4": [way/1088882876] # ジャイアントコース
+  "run:kagura T1": [way/504305378] # らくらくコース
+  "run:kagura T2": [way/504305382] # 田代第1ゲレンデA
+  "run:kagura T3": [way/504305381] # 田代第1ゲレンデB
+  "run:kagura V2": [way/614568975] # こぶこぶコース

@@ -1,0 +1,3 @@
+# Every other lift and course matches by its name or code; checked by length and height.
+ignore:
+  "run:D3": "三田原連絡ビギナーライン is not in OpenStreetMap"
