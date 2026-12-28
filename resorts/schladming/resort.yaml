@@ -1,0 +1,71 @@
+id: schladming
+name: Schladming-Dachstein
+country: AT
+timezone: Europe/Vienna
+website: https://www.schladming-dachstein.at
+bbox: [13.515, 47.33, 13.882, 47.46]
+center: [13.7, 47.39]
+zoom: 11
+ski_areas:
+  - relation/8896546 # Planai, Hochwurzen, Hauser Kaibling, Reiteralm, Fageralm, Galsterberg, Ramsau
+# Intermaps has a feed for these too, but on 2026-12-25 it had items open that the official pages had closed and the
+# other way round. Two pages for each of seven mountains, hence the longer interval.
+min_interval_minutes: 30
+status_sources:
+  - key: planai-lifts
+    name: Ski amadé – Planai lifts
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/planai/facilities?facility-switch=lifts&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: planai-runs
+    name: Ski amadé – Planai slopes
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/planai/facilities?facility-switch=slopes&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: hochwurzen-lifts
+    name: Ski amadé – Hochwurzen lifts
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/hochwurzen/facilities?facility-switch=lifts&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: hochwurzen-runs
+    name: Ski amadé – Hochwurzen slopes
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/hochwurzen/facilities?facility-switch=slopes&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: hauser-kaibling-lifts
+    name: Ski amadé – Hauser Kaibling lifts
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/hauser-kaibling/facilities?facility-switch=lifts&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: hauser-kaibling-runs
+    name: Ski amadé – Hauser Kaibling slopes
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/hauser-kaibling/facilities?facility-switch=slopes&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: reiteralm-lifts
+    name: Ski amadé – Reiteralm lifts
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/reiteralm/facilities?facility-switch=lifts&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: reiteralm-runs
+    name: Ski amadé – Reiteralm slopes
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/reiteralm/facilities?facility-switch=slopes&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: fageralm-lifts
+    name: Ski amadé – Fageralm lifts
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/fageralm/facilities?facility-switch=lifts&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: fageralm-runs
+    name: Ski amadé – Fageralm slopes
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/fageralm/facilities?facility-switch=slopes&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: galsterberg-lifts
+    name: Ski amadé – Galsterberg lifts
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/galsterberg/facilities?facility-switch=lifts&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: galsterberg-runs
+    name: Ski amadé – Galsterberg slopes
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/galsterberg/facilities?facility-switch=slopes&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: ramsau-lifts
+    name: Ski amadé – Ramsau lifts
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/ramsau/facilities?facility-switch=lifts&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: ramsau-runs
+    name: Ski amadé – Ramsau slopes
+    url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/ramsau/facilities?facility-switch=slopes&ajax=1
+    headers: { X-Requested-With: XMLHttpRequest }
+matching_last_verified: 2026-12-25

@@ -79,8 +79,11 @@ export type RawResponses = Record<string, string>;
 
 export interface StatusAdapter {
   /** When the source itself last changed, if it says so: ISO 8601, in the resort's local time when it has no offset. Only
-   *  used to report a source that seems frozen; it doesn't change the status's age. */
-  sourceChangedAt?(raw: RawResponses, config: ResortConfig): string | undefined;
+   *  used to report a source that seems frozen; it doesn't change the status's age. `lastModified` has the responses'
+   *  Last-Modified headers by source key; often that's only when the page was cached, so check before using it. */
+  sourceChangedAt?(raw: RawResponses, config: ResortConfig, lastModified?: Record<string, string>): string | undefined;
+  /** The part of the resort `sourceChangedAt` says nothing about, e.g. "the Swiss side". */
+  undatedPart?: string;
   /** Pure function: raw responses -> normalized items. Must not do I/O. */
   parse(raw: RawResponses, config: ResortConfig): SourceItem[];
   /** Resort-wide operating hours the source publishes (pure, like parse); fetch-status picks today's. */
@@ -144,6 +147,10 @@ export interface ResortStatus {
   error?: string;
   /** Set when the latest fetch failed and this is the last good status, republished; `error` says why. */
   failed_at?: string;
+  /** When fetching started to fail, for a resort without a good status. */
+  failing_since?: string;
+  /** When the source itself last changed, as far as it says. */
+  source_updated_at?: string;
   /** The resort's min_interval_minutes, so the app doesn't call a deliberately slower refresh stale. */
   refresh_minutes?: number;
   /** The resort's IANA timezone; hours are local times there. */
@@ -159,6 +166,25 @@ export interface ResortStatus {
   items: StatusEntry[];
   /** OSM id -> index into items, for quick lookup in the app. */
   by_osm: Record<string, number>;
+}
+
+/** One resort in the published status/index.json: how the latest run went for it. */
+export interface StatusSummary {
+  resort: string;
+  ok: boolean;
+  fetched_at: string;
+  error?: string;
+  /** Why someone should look at this resort, and since when. */
+  attention?: string;
+  attention_since?: string;
+  /** Why a frozen source would go unnoticed here. */
+  undated?: string;
+  counts: ResortStatus['counts'];
+}
+
+export interface StatusIndex {
+  generated_at: string;
+  resorts: StatusSummary[];
 }
 
 export interface ResortIndexEntry {

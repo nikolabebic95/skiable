@@ -1,0 +1,20 @@
+id: sunshine
+name: Banff Sunshine Village
+country: CA
+# Alberta stopped changing its clocks in 2026: UTC-6 all year.
+timezone: America/Edmonton
+website: https://www.skibanff.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+# (down to the gondola's base at the end of Sunshine Road).
+bbox: [-115.797, 51.063, -115.741, 51.12]
+center: [-115.769, 51.09]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/739168515 # Banff Sunshine Village
+# The official lifts & trails report. The lifts, their hours and the trails are in its HTML.
+status_sources:
+  - key: official
+    name: Banff Sunshine lifts & trails report (skibanff.com)
+    url: https://www.skibanff.com/the-mountain/mountain-report/lifts-trails-report
+matching_last_verified: 2026-12-25

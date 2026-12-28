@@ -1,0 +1,22 @@
+# Checked by the coordinates the source gives for most slopes and lifts (OpenSkiData 2026-12-24). OpenStreetMap has the
+# official slope numbers, except for these.
+match:
+  "run:8": [way/1378175573] # Pomppurinne, a park
+  # Three slopes run together at the bottom. The map numbers all of Tekniikkarinne 9, which is Veikan rinne's number
+  "run:9": [way/151260114] # Veikan rinne
+  "run:16": [way/51100928, way/457283557, way/457283558] # Sporttirinne
+  "run:21": [way/51100923, way/1378175581, way/457283557, way/457283558] # Maailman Cup
+  "run:27": [way/51100931, way/457283558] # Tekniikkarinne
+  "run:14": [way/1378175565] # Ylläs Pro Park, 15 on the map, which has 14 on Hupirinne
+  "run:28": [way/201211132] # Ylläs Snow Park
+  "run:31a": [way/787057622, way/216440084] # Yhdysalareitti Ylläsjärvelle, 31 on the map
+  "run:62": [way/1378175495] # Junior Park
+  "lift:Ylläs 1 ja 2": [way/33433978, way/51441962] # two lifts side by side, reported as one
+  "lift:Jokeri 1 ja 2": [way/33433980, way/51441960] # the same
+  "lift:Ylläs Kids North": [way/1378175522] # a magic carpet, and the map's only one there
+
+ignore:
+  "run:15": "Treenirinne is not in OpenStreetMap"
+  "run:31b": "its place on the official map is on the line that OpenStreetMap numbers 32"
+  "run:36": "Kurun pitkäveto is not in OpenStreetMap"
+  "lift:Vekkuli-vanha": "not in OpenStreetMap, which has one Vekkuli"

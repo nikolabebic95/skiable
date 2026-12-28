@@ -1,0 +1,21 @@
+# Checked against the resort's trail maps (https://www.skicastle.ca/wintermaps/) and OpenSkiData 2026-12-24.
+match:
+  "lift:Sundance (Blue) Chair": [way/151401805] # Sundance Triple Chair
+  "lift:T-Rex": [way/151401801] # T-Rex T-Bar
+  "run:Minus One": [way/840003660] # Minus 1
+  "run:Minus Two": [way/840003661] # Minus 2
+  # From the Tamarack chair's top, one line each way
+  "run:Skyline Traverse North": [way/151454456]
+  "run:Skyline Traverse South": [way/151441595]
+  "run:North Road": [way/151454461, way/1465421913, way/1465421912] # North Run, The Meadows (Noth Run)
+  "run:9 to 5": [way/151454174] # 9-5
+  "run:Ski Daddle Traverse": [way/1465762342] # Ski-Daddle Trail
+  # One run in the report, several lines on the map
+  "run:Stage Coach": [way/842283918, way/842283917] # Stagecoach Upper, Lower
+  "run:Chinook": [way/1465230895, way/1465230894, way/151454545] # Upper, Bowl, Middle; Lower Chinook is its own run
+  "run:Huckleberry Bowl": [way/151441590, way/1465230902] # Upper, Lower
+  "run:OK Corral": [way/840016034, way/1465231829] # upper, Lower
+
+ignore:
+  "run:Tumbleweed Terrain Park": "not in OpenStreetMap, only the run Tumbleweed beside it"
+  "run:Meadows S/M Park": "not in OpenStreetMap, only North Road through the Meadows"

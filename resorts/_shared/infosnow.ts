@@ -2,7 +2,9 @@
 // The page is 1 to 14 MB, nearly all of it the drawing. The items come before it, in the script for the tooltips:
 //   … e.target.id=="651") ){…tipId="62";showTip="Chamanna";showTip+=" &nbsp;&bull;&nbsp;&nbsp;31";showTipIco="14";showTipState="4";showTipStateTxt="ausser Betrieb";}
 // so the sources set `stop_at: <svg` and read only the first 3 to 45 KB (gzipped). 651 is the item's id on the map, 31 its
-// piste number (or a lift's letter), 14 its symbol. The page also says when it last changed, but only at the very end.
+// piste number (or a lift's letter), 14 its symbol. The page also says when it last changed
+// ("Letzte Änderung"), but only at the very end. Its Last-Modified header is that same time (checked on all eight maps on
+// 2026-12-25), and comes before the page.
 //
 // Some maps, like Zermatt's, also have lists of their lifts and pistes (…&type=ajax-raw&tab=map-…/lifts and …/slopes).
 import type { ItemKind, ItemStatus, RawResponses, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
@@ -167,6 +169,11 @@ export function infosnowAdapter(maps: Record<string, InfosnowOptions> = { infosn
         if (!raw[key]) throw new Error(`${config.id}: missing "${key}" response`);
         return checkItems(config.id, key, sourceItems(mapItems(raw[key]), options));
       });
+    },
+    // The oldest of the maps, as each can freeze on its own.
+    sourceChangedAt(_raw, _config, lastModified = {}) {
+      const times = Object.keys(maps).map((key) => lastModified[key]);
+      return times.every((t) => t !== undefined) ? times.map((t) => new Date(t).toISOString()).sort()[0] : undefined;
     },
   } satisfies StatusAdapter;
 }

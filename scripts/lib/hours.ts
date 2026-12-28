@@ -168,3 +168,12 @@ export function validateHoursConfig(h: HoursConfig, where: string): HoursConfig 
   }
   return h;
 }
+
+/** A source's own update time in ms; one without an offset is in the resort's timezone. NaN when it isn't a time. */
+export function sourceTime(time: string, timeZone: string): number {
+  if (/(Z|[+-]\d{2}:\d{2})$/.test(time)) return Date.parse(time);
+  const asUtc = Date.parse(`${time}Z`);
+  if (Number.isNaN(asUtc)) return NaN;
+  const offset = Date.parse(`${new Date(asUtc).toLocaleString('sv-SE', { timeZone }).replace(' ', 'T')}Z`) - Math.floor(asUtc / 1000) * 1000;
+  return asUtc - offset;
+}
