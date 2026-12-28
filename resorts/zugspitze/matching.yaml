@@ -1,0 +1,6 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- zugspitze <text>).
+# Verified against OpenSkiData 2026-12-24 and the official piste map.
+match:
+  "lift:Gletscherbahn": [way/837978514] # Zugspitz-Gletscherbahn
+  "lift:Wetterwandeck": [way/30100452] # Wetterwandeckbahn
