@@ -1,0 +1,15 @@
+id: bearvalley
+name: Bear Valley
+country: US
+timezone: America/Los_Angeles
+website: https://www.bearvalley.com
+bbox: [-120.09, 38.43, -120.00, 38.50]
+center: [-120.04, 38.465]
+zoom: 13
+ski_areas:
+  - relation/16792393 # Bear Valley
+status_sources:
+  - key: official
+    name: Bear Valley lift and trail status (bearvalley.com, by Cal Pass)
+    url: https://app.calipassresorts.com/embed/BV/status
+matching_last_verified: 2026-12-28
