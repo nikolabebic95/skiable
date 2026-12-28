@@ -1,0 +1,29 @@
+id: skiarlberg
+name: Ski Arlberg
+country: AT
+timezone: Europe/Vienna
+website: https://www.skiarlberg.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [10.08, 47.085, 10.30, 47.285]
+center: [10.19, 47.18]
+zoom: 11
+# One area: St. Anton, St. Christoph, Stuben, Zürs, Lech, Warth and Schröcken. Sonnenkopf shares the pass but isn't linked
+# by lift, and the status pages leave it out.
+ski_areas:
+  - way/539407909
+# The full lists behind the "show more" buttons on https://www.skiarlberg.at/en/live-info/cable-cars-lifts and
+# .../ski-runs, which show only 10 rows themselves. They answer POST only. regionId=3 is the whole of Ski Arlberg.
+# The Intermaps feed (https://skiarlberg.intermaps.com/skiarlberg/data?lang=en) had the same states on 2026-12-28, but lacks
+# six of the runs. Neither says when it was updated.
+status_sources:
+  - key: lifts
+    name: Ski Arlberg – cable cars & lifts (skiarlberg.at)
+    url: https://www.skiarlberg.at/en/live-info/table/lifts?regionId=3&loadMore=1&orderState=ASC
+    method: POST
+    headers: { X-Requested-With: XMLHttpRequest }
+  - key: runs
+    name: Ski Arlberg – ski runs (skiarlberg.at)
+    url: https://www.skiarlberg.at/en/live-info/table/slopes?regionId=3&loadMore=1&orderState=ASC&orderDifficulty=ASC
+    method: POST
+    headers: { X-Requested-With: XMLHttpRequest }
+matching_last_verified: 2026-12-28

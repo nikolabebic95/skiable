@@ -1,0 +1,68 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- skiarlberg <text>).
+# Where several items share a way, the app shows it open if any of them is open. Ways listed here aren't matched
+# automatically to anything else.
+# "103 R_41181" is one of two runs numbered 103, with its map id (see adapter.ts).
+# Verified against OpenSkiData 2026-12-24.
+match:
+  # Where two runs meet, OpenSkiData often has a few metres with both numbers, which would give each run the whole of the
+  # other. Then a closed run shows open: 165 did through 170. These have their own ways only, which leaves the right ones
+  # for the other run of each pair.
+  "run:27": [way/29713367, way/92503884, way/29713150, way/569147707, way/138319919, way/197101482, way/1383013834] # 29, 31
+  "run:29": [way/89863296] # 27
+  "run:33": [way/441154331, way/92734997] # 31
+  "run:43": [way/25661758, way/149593017] # 44
+  "run:56": [way/261058476] # 57
+  "run:60": [way/29710732] # 57
+  "run:79": [way/100855771] # 85
+  "run:90": [way/48199771] # 85
+  "run:126": [way/46732257, way/1384771273] # 125
+  "run:128": [way/1384467136, way/1384547343, way/482221371, way/1384547342] # 123
+  "run:156": [way/148855661] # 159
+  "run:157": [way/148994418, way/1383944510, way/1383944506] # 159
+  "run:165": [way/251699528, way/1384195717] # 170
+  "run:181": [way/105896651] # 180
+  "run:243": [way/1249875234, way/568520258, way/568520259, way/568520260, way/148855673, way/381293512] # 210
+  # Without the cross-country, sledging and walking tracks and the timed "Speed Check" that share a few metres with them.
+  "run:64": [way/580582714, way/110063201, way/100867096]
+  "run:140": [way/122998709]
+  "run:145": [way/56222602, way/1383788362, way/258497420]
+  "run:200": [way/166719639, way/1383848535, way/29980090, way/29980095, way/25661399, way/1460163810, way/208439208, way/46732273, way/1383848536, way/1383017482, way/128571937]
+  "run:261": [way/135167328, way/1383514969, way/135166953, way/32570619, way/135166954, way/1383514970, way/167957290]
+  # way/32570619 is "261/286".
+  "run:286": [way/135166958, way/32570619]
+  # Stretches OpenStreetMap only names, or that OpenSkiData leaves out of the ski area (way/67924827, most of piste 1, and
+  # way/1459926092 and way/399725308 of 282).
+  "run:1": [way/54255148, way/1460165156, way/90169701, way/46732245, way/54255150, way/46732244, way/1460165155, way/54255152, way/835485252, way/67924827]
+  "run:25": [way/30071808, way/92503881]
+  "run:31": [way/462628688, way/92734999, way/1385720180, way/29709865, way/583814351, way/51530392, way/138319908, way/1382727918, way/1051578267, way/1382747453, way/569147708, way/1383013835, way/1385720181, way/580672789]
+  "run:52": [way/29713287, way/1382636415, way/46732285, way/29713332, way/713809264]
+  # way/1383876640 and way/1424810934 are "282/290", way/474015518 is "254/257".
+  "run:282": [way/399076776, way/1459926092, way/399725308, way/1383876640, way/1424810934]
+  "run:290": [way/399077933, way/1460163211, way/1558609497, way/135168775, way/1384152336, way/1383876640, way/1424810934]
+  "run:254": [way/442270909, way/1383301336, way/32570987, way/1268459886, way/1383514971, way/1383301337, way/442270937, way/442270940, way/474015518]
+  "run:257": [way/1383569132, way/474015523, way/135166000, way/474015518]
+  # Two runs with the same number: matched by difficulty, and 226 also by which of them is a ski route.
+  "run:103 R_41181": [way/29712319, way/29712517, way/1385099880, way/92734995]
+  "run:103 R_41182": [way/1385389978, way/92113113]
+  "run:226 R_41532": [way/253933667]
+  "run:226 R_41534": [way/253933668]
+  # Snow parks are only matched by hand. "Funslope Galzig": St. Anton's fun slope is on Galzig, by the Osthangbahn.
+  "run:Piste Fun Slope": [way/568535092]
+  "lift:Babylift Zürs": [way/338661671]
+  # Maienseelift II has an item of its own.
+  "lift:Maienseelift I + II": [way/67902052]
+  "lift:Übungslift Flühen": [way/338654664]
+  "lift:Weibermahdbahn": [way/46732281]
+  "lift:Zürserseebahn": [way/149824163]
+  # One name for the two sides of the Falkenkopf in OpenStreetMap; each would get both.
+  "lift:Ski-Schaukel-Falken (Körbersee)": [way/29105310]
+  "lift:Ski-Schaukel-Falken (Spielboden)": [way/29105309]
+ignore:
+  "run:150": piste 150 (easy, 621 m) isn't in OpenStreetMap; by name it would get 144 and 145
+  "run:274 R_41870": OpenStreetMap has one run 274, the Rennstrecke; by name this one would get 267, 271, 272 and 273
+  "run:307 R_136904": ski route 307 isn't in OpenStreetMap (no run with ref 307 or name Sichelmahd)
+  "run:307 R_136844": ski route 307 isn't in OpenStreetMap; its name on the site is just "Skiroute", which would match every ski route
+  "run:Piste Rauzlift": not in OpenStreetMap, which has the lift only
+  "run:Paulis Abenteuerland": a children's area without open or closed on the site; it isn't clear which of the "Paulis" areas in OpenStreetMap it is
+  "lift:Superbabylift": a conveyor in Zürs; OpenStreetMap has several there without a name
