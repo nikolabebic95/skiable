@@ -1,0 +1,16 @@
+id: pila
+name: Pila
+country: IT
+timezone: Europe/Rome
+website: https://pila.it
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [7.283, 45.651, 7.331, 45.734]
+center: [7.307, 45.692]
+zoom: 12
+ski_areas:
+  - relation/3545279
+status_sources:
+  - key: status
+    name: Pila
+    url: https://pila.it/tempo-reale/apertura-piste-impianti/
+matching_last_verified: 2026-12-28
