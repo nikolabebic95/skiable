@@ -1,0 +1,18 @@
+id: parkcity
+name: Park City Mountain
+country: US
+timezone: America/Denver
+website: https://www.parkcitymountain.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-111.604, 40.605, -111.494, 40.704]
+center: [-111.549, 40.654]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/918681867 # Park City Mountain Resort
+# The official status page. The lift and trail list is JSON inside the HTML (FR.TerrainStatusFeed).
+status_sources:
+  - key: official
+    name: Park City Mountain terrain & lift status (parkcitymountain.com)
+    url: https://www.parkcitymountain.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+matching_last_verified: 2026-12-28
