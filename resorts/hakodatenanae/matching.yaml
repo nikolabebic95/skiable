@@ -1,0 +1,13 @@
+# Checked against the official trail map.
+match:
+  "lift:ゴンドラ": [way/257964009]
+  "lift:第1ペアリフト": [way/257964018]
+  "lift:第1高速リフト": [way/257964022]
+  "run:A": [way/506239110] # 小沼
+  "run:B": [way/506239100] # ファミリー
+  "run:C": [way/506239109] # 大沼
+  "run:D": [way/506239101] # からまつ
+  "run:E": [way/506239108] # しらかば
+  "run:F": [way/506239099] # チャンピオン
+  "run:G": [way/506239107] # チャレンジ
+  "run:H": [way/506239104] # とどまつ

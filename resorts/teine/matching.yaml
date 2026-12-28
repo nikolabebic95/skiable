@@ -1,0 +1,27 @@
+# Checked against the course map on the status page.
+match:
+  "lift:Panorama No. 1 Lift": [way/331943619]
+  "lift:Panorama No. 2 Lift": [way/331945092]
+  "lift:Summit Express": [way/331945091]
+  "lift:Paradise Lift": [way/506729406]
+  "lift:Eight Gondola": [way/342422045]
+  "lift:Shirakaba No. 1 Lift": [way/342422237, way/342422238] # lines A and B
+  "lift:Shirakaba No. 2 Lift": [way/342421951]
+  "lift:Shirakaba No. 3 Lift": [way/342421879]
+  "lift:Seikadai No. 1 Lift": [way/342422195]
+  "lift:Snow Escalator": [way/1445314815]
+  "run:City View Cruise": [way/506729388]
+  "run:City View Panorama": [way/506729391]
+  "run:Women's Giant Slalom": [way/506729390]
+  "run:North Face": [way/918333011]
+  "run:Natural": [way/918333012]
+  "run:男女回転": [way/506729393] # no name in OpenStreetMap
+  "run:Paradise": [way/506729397, way/506729399]
+  "run:Rainbow": [way/506729417, way/506729410, way/506729414] # the lower half has no name in OpenStreetMap
+  "run:Shirakaba Sunshine": [way/506729439]
+  "run:Shirakaba Sun Trap": [way/506729436]
+  "run:Shirakaba Sunrise": [way/506729434]
+  "run:Shirakaba Sundance": [way/506729432]
+  "run:Seikadai Ocean Dive": [way/506729426]
+  "run:Seikadai Ocean Cruise": [way/506729428]
+  "run:Seikadai Ocean Stream": [way/506729429]

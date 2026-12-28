@@ -1,0 +1,35 @@
+# Checked against the piste map of 2025 (https://fnugg.no/content/uploads/sites/57/2026/10/L%C3%B8ypekart-2025.jpg). The numbers are those on the map.
+# OpenStreetMap has almost no names here, so nearly everything is matched by its place.
+match:
+  "lift:1": [way/23317848] # Hølen
+  "lift:4": [way/48411164] # Barnebåndet i Ålsheia
+  "lift:5": [way/23317846] # Slettekvævheisen
+  "lift:6": [way/23317845] # Dåfjellheisen
+  "lift:7": [way/23317844] # Koblingsheisen
+  "lift:8": [way/23317843] # Stolheisen, Trollekspressen in OpenStreetMap
+  "lift:9": [way/48483675] # Hulderheimen
+  "lift:10": [way/339253231] # Tautrekket
+  "run:1": [way/339253240] # Huldreheimen
+  "run:2": [way/48483676] # Hytteløypa
+  "run:3": [way/48483667] # Røsen
+  "run:4": [way/48483672] # Snøftesvingen
+  "run:5": [way/325696493, way/48483673] # Turisten
+  "run:6": [way/48483677] # Nåla
+  "run:7": [way/48483668, way/262288540, way/48483680] # Koblingen
+  "run:8": [way/339253235] # Rubå
+  "run:9": [way/48483678] # Dåfjell
+  "run:10": [way/48483671] # Nyestøl
+  "run:12": [way/339253232, way/339253230] # Slettekvæv
+  "run:15": [way/48483683, way/48483682] # Transporten
+  "run:16": [way/48483664] # Dalen
+  "run:19": [way/339253228, way/339253237] # Nordsiå
+ignore:
+  "lift:2": "two parallel lifts; unclear which line is which in OpenStreetMap"
+  "lift:3": "two parallel lifts; unclear which line is which in OpenStreetMap"
+  "run:11": "unclear which line it is in OpenStreetMap"
+  "run:13": "unclear which line it is in OpenStreetMap"
+  "run:14": "unclear which line it is in OpenStreetMap"
+  "run:17": "unclear which line it is in OpenStreetMap"
+  "run:18": "not in OpenStreetMap"
+  "run:20": "not in OpenStreetMap"
+  "run:21": "not in OpenStreetMap"

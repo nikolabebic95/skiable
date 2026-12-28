@@ -1,0 +1,17 @@
+# Checked against the piste map (https://fnugg.no/content/uploads/sites/66/2021/12/L%C3%B8ypekart.jpg). OpenStreetMap has no names or numbers for the runs.
+match:
+  "lift:2": [way/262571420] # Blåstøyttrekket
+  "lift:3": [way/262571419] # Fagerlitrekket
+  "lift:4": [way/262571421] # Bjønnlitrekket
+  "lift:6": [way/270907362] # Bjørgbekktrekket
+  "run:Løype 1": [way/1101869827, way/1101869820, way/1101869821]
+  "run:Bakke 2": [way/1101869830]
+  "run:Løype 3 og 4": [way/1101869829, way/1101869828]
+  "run:Løype 5a og 5": [way/1101869826, way/1101869824, way/1101869823, way/1101869811]
+  "run:Løype 8": [way/1101869819, way/1101869816]
+  "run:Løype 8a": [way/1101869822] # with a stretch of 8, but following 8 would show a closed 8a as open
+  "run:Løype 6 og 7 Barneområde": [way/1101869812, way/1101869813]
+  "run:Løype 9 Park": [way/1101869818]
+ignore:
+  "lift:5": "barnetrekk: one of two children's lifts beside each other, and nothing says which"
+  "lift:7": "Barnetrekk: one of two children's lifts beside each other, and nothing says which"
