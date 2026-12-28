@@ -1,0 +1,24 @@
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# Runs 5 and 6 share two pieces, and so do 6 and 8: those are listed under both, and show the more open of the two.
+# Mattbödeli (2), Berg (11) and Bergli (13) are on the map but not in the source.
+match:
+  "lift:A": [way/294283214] # Elm-Ämpächli
+  "lift:B": [way/48830810] # Pleus
+  "lift:C": [way/48829572] # Schabell
+  "lift:E": [way/150556119] # Bischof
+  "lift:Ämpächli (Übungslift)": [way/150556123] # D, like the next one
+  "lift:Kinder-Arena Ämpächli": [way/1035416184, way/1035416185, way/1035416186]
+  "run:1": [way/885963949, way/886255073, way/885963948, way/885963950, way/255804333, way/236319346, way/883864816, way/883864815, way/883864814, way/883864813, way/883864812, way/883864809, way/883864808, way/885964029, way/1035416188, way/1035416181] # Talabfahrt Steinibach
+  "run:3": [way/1035416180, way/151074364] # Trainings- und Rennpiste Bischof
+  "run:4": [way/151074365, way/1036355002, way/1035416196, way/1036355000, way/884400005, way/884400008, way/884400007, way/1036355005] # Bischof
+  "run:5": [way/1035416192, way/1035416190, way/1035416191, way/151074367] # Blistock
+  "run:5a": [way/151074351, way/1035416198, way/884448432] # Lachen
+  "run:6": [way/255804338, way/884399923, way/884399924, way/1035416206, way/151074368, way/1035416193, way/1035416200, way/1036354999, way/69158727, way/884399958, way/1035416191, way/151074367, way/1035416208] # Pleus
+  "run:6a": [way/884448446, way/1035416204] # Verbindungspiste
+  "run:7": [way/1035416205, way/151074369, way/1036355001, way/1035416199] # Burstplangge
+  "run:8": [way/884399960, way/884399961, way/1036355006, way/151074370, way/884399930, way/1036355003, way/1035416209, way/1035416208] # Rietboden
+  "run:9": [way/151074371] # Schabell
+  "run:9a": [way/884399963] # Mättlistutz
+  "run:10": [way/151074356, way/151074354, way/884399931, way/1036355004] # Vreni-Schneider-Piste
+  "run:12": [way/884144905, way/884144904, way/151074358, way/883864806, way/883864805, way/884843083] # Talabfahrt Stalden
+  "run:Kinder-Arena": [way/1035416213, way/1035416183, way/1035416182, way/1035416212, way/1035416211, way/1035416187] # the unnamed lines at the Kinder-Arena's lifts

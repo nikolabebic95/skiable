@@ -1,0 +1,32 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24. Doubles were told apart with the resort's own map.
+match:
+  "lift:Trädgränsliften 1": [way/261276584]
+  "lift:Trädgränsliften 2": [way/261276585]
+  "lift:Barnliften Bydalen": [way/1564419100]
+  "lift:Transporten": [way/786596854] # named only "K" on the map, the letter of Transportliften
+  # The two children's slopes in Bydalen: 25 beside Lill Arnes, 26 beside Barnliften
+  "run:Barnbacken Lill-Arne": [way/1510214938, way/1564419095]
+  "run:Barnbacken Bydalen": [way/1564419101, way/1564419102]
+  "run:Bydalen Snowpark": [way/1510214944, way/1564419097] # 22 Fun Park
+  # Spelled differently on the map
+  "run:Fäboleden": [way/1564419112]
+  "run:Fäbobacken": [way/1510214898, way/1564419114, way/1564419116]
+  "run:Busvängen": [way/1564419117]
+  "run:Paralellbacken": [way/1564419118]
+  "run:Vargrännan": [way/1510214886]
+  "run:Ostkroken": [way/1564419128]
+
+ignore:
+  "lift:Drom-Jonteliften": "not in OpenStreetMap"
+  "lift:Pluppliften": "not in OpenStreetMap"
+  "run:Barnbacken": "Gräftåvallen's, which has no name in OpenStreetMap; the Barnbacken on the map is Bydalen's 25"
+  "run:Ravinen": "Gräftåvallen's slopes have no names in OpenStreetMap"
+  "run:Skogen": "Gräftåvallen's slopes have no names in OpenStreetMap"
+  "run:Transporten": "Gräftåvallen's slopes have no names in OpenStreetMap"
+  "run:Familjen": "Gräftåvallen's slopes have no names in OpenStreetMap"
+  "run:Hanget": "Gräftåvallen's slopes have no names in OpenStreetMap"
+  "run:Lätten": "Gräftåvallen's slopes have no names in OpenStreetMap"
+  "run:Barnbacken Drommen": "not in OpenStreetMap"
+  "run:Tallvägen": "not in OpenStreetMap, or one of its slopes without a name"
+  "run:Transporten (Ån)": "not in OpenStreetMap"
+  "run:Skicrossbana": "not in OpenStreetMap; it runs beside Dromhanget"
