@@ -1,0 +1,169 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Some pieces of run carry two OpenStreetMap ways where runs meet, so a run found by name also takes its neighbour's way.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- espacediamant <text>).
+# Checked against station, colour and place in OpenSkiData, 2026-12-28.
+match:
+  # Les Saisies
+  "lift:TSD BELLASTA": [way/318935134]
+  "lift:TSD BISANNE": [way/23235519]
+  "lift:TSD COVETAN (Les Saisies)": [way/23235257]
+  "lift:TSD DOUCE": [way/23238252]
+  "lift:TSD LEGETTE": [way/23237783]
+  "lift:TSF BRICHOU": [way/23235287]
+  "lift:TSF CARRETS": [way/23237925]
+  "lift:TSF CHAMOIS": [way/99097028]
+  "lift:TSF CHOZAL": [way/99273691]
+  "lift:TSF GRATTARY": [way/23235293]
+  "lift:TSF JORETS": [way/23237705]
+  "lift:TSF MANANT": [way/23235070]
+  "lift:TK COQS": [way/99273674]
+  "lift:TK FEES": [way/1029398087]
+  "lift:TK FORET": [way/23237784]
+  "lift:TAPIS BOETET": [way/327432334]
+  "lift:TAPIS CHARDONS": [way/327432398, way/1563448351, way/1563448350]
+  "lift:TELECORDE LUCIOLES": [way/737218822]
+  "lift:TELECORDE LUTINS": [way/1563316575]
+  "lift:TELECORDE TROLLS": [way/319132018]
+  "run:BOETET": [way/99273696, way/1516694261, way/1516694238]
+  "run:CHALLIERS": [way/29106560, way/99273687, way/99273679, way/99273695]
+  "run:CHAPELLE": [way/246013782, way/524776503, way/959711016, way/524776501, way/959711015, way/1055328029]
+  "run:SANGLIERS": [way/23235270, way/344817921, way/344817920, way/1055328030]
+  "run:CHENAVELLE": [way/99273663, way/1376495490, way/1376495489, way/1053630586] # "Chenavelles"
+  "run:DROSERA": [way/318935546]
+  "run:LIAISON CREST VOLAND LE CERNIX": [way/675053726, way/1186170634, way/675053722, way/402715237, way/1249908404, way/1249908405, way/1249908406, way/1249908407, way/1249908408, way/32951505, way/255431215, way/1415881603, way/255431216, way/1537333671] # "Liaison Saisie - Crest Voland/Cohennoz", which ends at Le Cernix
+  "run:PLANAY": [way/1035448804, way/368491630, way/1035449954, way/1415957185, way/371857238, way/1415957188, way/788550982, way/1415957189, way/1034621566, way/1034621569, way/1034621565, way/1415957183, way/1034621564]
+  "run:ROSIERES": [way/246054121]
+  "run:SAPIN": [way/32474159] # "Sapins"
+  "run:VARDACHE": [way/32474166]
+  "run:BARME": [way/99273661] # "Balme", the red run beside the Chozal lift, which keeps the same hours
+  "run:BOUQUETINS": [way/246054120, way/1053630587, way/1360606992]
+  "run:GYPAETE": [way/99273664]
+  "run:STADE HIRONDELLES": [way/1516694233] # "Stade", beside Hirondelle
+  # Crest-Voland
+  "lift:TC de la Logère": [way/1388284213]
+  "lift:TSD du Cernix": [way/32951506]
+  "lift:TS des Baches": [way/262123548]
+  "lift:TS du Nant Rouge": [way/262123547]
+  "lift:TK des Reys": [way/246098341]
+  "lift:TK du Grand Bois": [way/246123392]
+  "lift:TK du Stade": [way/246123322]
+  "run:Les Rhodos. (Crest Voland)": [way/327314623]
+  "run:Retour Station (Crest Voland)": [way/246336298]
+  "run:Les Alpages": [way/246195783]
+  "run:Les Baches": [way/517640435, way/33172340, way/788484361, way/517640434]
+  "run:Les Chardons": [way/246269133]
+  "run:Crestvo'Cross Boardercross": [way/1516694254] # "Ski Cross" there
+  # Unnamed, but the only runs of their colour beside the lifts of the same name.
+  "run:Grand Bois": [way/246269136]
+  "run:Prarian": [way/246202097, way/246202098]
+  "run:Stade": [way/246269138, way/1389428408]
+  # Notre-Dame-de-Bellecombe
+  "lift:TS des Gueux": [way/32902938]
+  "lift:TS du Lac": [way/32902940]
+  "lift:TK Combe 1": [way/245896171]
+  "lift:TK Combe 2": [way/245896172]
+  "lift:TK Plan 1": [way/237322534] # "Plan Dessert 1"
+  "lift:TK Plan 2": [way/32902939] # "Plan Dessert 2"
+  "lift:TK Teux": [way/32902935]
+  "lift:TK Vores": [way/31424197]
+  "lift:Telecorde Cretes": [way/737482764] # unnamed, the only rope tow there
+  "run:Biolles 1": [way/245841408] # both are "Biolles"; each ends at its own lift
+  "run:Biolles 2": [way/245841409]
+  "run:Bleue des Gueux": [way/32978265]
+  "run:Noire des Gueux": [way/245896164]
+  "run:Bleue du Lac": [way/245896167]
+  "run:Bleue du Plan": [way/908104223, way/908101374, way/32978635, way/908104224, way/908149492] # "Plan Dessert"
+  "run:Rouge du Plan": [way/245713898]
+  "run:Bleue du Vores": [way/99273693, way/910794255]
+  "run:Rouge du Vores": [way/245751647, way/910794258, way/245751646]
+  "run:Rouge Mont Rond": [way/33172797]
+  "run:Rouvier": [way/245896169] # "Rouge à Rouvier"
+  "run:Les Lapins": [way/245896165]
+  "run:Jonction Praz": [way/31423793] # "Retour Praz-sur-Arly"
+  "run:L'Alpage": [way/32978842] # "Alpages" above the Plan des Fours lift, which keeps the same hours
+  # Praz-sur-Arly
+  "lift:TS La Rosiere": [way/31364705]
+  "lift:TK des 3 Coins": [way/99273685]
+  "lift:TK du Quezet": [way/245602235]
+  "lift:TK La Pierre": [way/31423810]
+  "lift:TK Les Bernards": [way/31423013]
+  "run:Du Soir": [way/262582884]
+  "run:Les Bernards": [way/31425734]
+  "run:Les Berouds": [way/632562110]
+  "run:Les Tendues": [way/262582885, way/31423354]
+  "run:Ban. Rouge (Praz Sur Arly, red)": [way/31425403]
+  "run:Ban Rouge (Praz Sur Arly, black)": [way/31427185]
+  "run:La Boute": [way/31427265, way/31427391, way/908155245]
+  "run:Les Rhodos (Praz Sur Arly)": [way/31426931, way/31426910]
+  # Flumet
+  "lift:TS des Evettes": [way/31426127] # the chairlift, not the carpet
+  "lift:TK Lac": [way/31424598]
+  "run:Le Dahu": [way/910784265, way/238208869]
+  "run:La Gelinotte": [way/245845738, way/31424650]
+  "run:Le Renard": [way/31427985]
+  "run:Le Gypaete": [way/238208870]
+ignore:
+  # The same lift and runs in the lists of two stations.
+  "lift:TSD Covetan (Crest Voland)": the same lift as in Les Saisies' list
+  "run:La Chapelle": the same run as CHAPELLE in Les Saisies' list
+  "run:Les Sangliers": the same run as SANGLIERS in Les Saisies' list
+  # Halves
+  "run:FRETES PARTIE BASSE": the map has one line for both halves, and they can differ
+  "run:FRETES PARTIE HAUTE": the map has one line for both halves, and they can differ
+  "run:LANCHES PARTIE BASSE": the map has one line for both halves, and they can differ
+  "run:LANCHES PARTIE HAUTE": the map has one line for both halves, and they can differ
+  "run:RUAN PARTIE BASSE": the map has one line for both halves, and they can differ
+  "run:RUAN PARTIE HAUTE": the map has one line for both halves, and they can differ
+  "run:PLAN PARTIE BASSE": the map has one line for both halves, and they can differ
+  "run:PLAN PARTIE HAUTE": the map has one line for both halves, and they can differ
+  "run:TROLLIERS - ACCES BRICHOU": the map has one line for both halves, and they can differ
+  "run:TROLLIERS PARTIE HAUTE": the map has one line for both halves, and they can differ
+  # Les Saisies
+  "run:SKI DE NUIT": night skiing, not a run
+  "run:ALPAGES": OpenStreetMap's Alpages is Notre-Dame's, with other hours
+  "run:LES ESSERTS": not in OpenStreetMap under this name; Les Déserts is another run
+  "run:DAGUET": not in OpenStreetMap under this name
+  "run:LES FEES": not in OpenStreetMap under this name
+  "run:LUTINS": not in OpenStreetMap under this name
+  "run:BELLEVUE": not in OpenStreetMap under this name
+  "run:BICHETTE": not in OpenStreetMap under this name
+  "run:CAMPANULES": not in OpenStreetMap under this name
+  "run:MANANT": not in OpenStreetMap under this name
+  "run:TRAVERSEE DES HALLES": not in OpenStreetMap under this name
+  "run:STADE ETERLOU": not in OpenStreetMap under this name
+  "run:COUDRAY VARIANTE FACILE": not in OpenStreetMap under this name
+  "run:FRETES VARIANTE FACILE": not in OpenStreetMap under this name
+  "run:ESPACE DEBUTANT AIGLON": beginners' area; not in OpenStreetMap under this name
+  "run:ESPACE INITIATION BOETET": beginners' area; not in OpenStreetMap under this name
+  "run:ESPACE INITIATION PIERRE A L'ANE": beginners' area; not in OpenStreetMap under this name
+  "run:ESPACE INITIATION MANANT": beginners' area; not in OpenStreetMap under this name
+  "run:ACCES GRATTARY-BRICHOU": a link; not in OpenStreetMap under this name
+  "run:ACCES MARMOTTES-TK GENTIANES": a link; not in OpenStreetMap under this name
+  "run:ACCES SIGNAL-TK GENTIANES": a link; not in OpenStreetMap under this name
+  "run:LIAISON BAS GENTIANES-BAS BISANNE": a link; not in OpenStreetMap under this name
+  "run:LIAISON TROLLIERS-COQS": a link; not in OpenStreetMap under this name
+  "run:LIAISON CARRETS-FORET": a link; not in OpenStreetMap under this name
+  "run:LIAISON CHARDONS-LEGETTE": a link; not in OpenStreetMap under this name
+  "run:LIAISON ECUREUILS-BERGERIE": a link; not in OpenStreetMap under this name
+  "run:LIAISON FORET-CARRETS": a link; not in OpenStreetMap under this name
+  "run:LIAISON RUAN-DROSERA": a link; not in OpenStreetMap under this name
+  "run:LIAISON TROLLIERS-LEZETTE": a link; not in OpenStreetMap under this name
+  "run:LIAISON BELLEVUE-CAVE": a link; not in OpenStreetMap under this name
+  # Crest-Voland
+  "run:Petit bois": not in OpenStreetMap under this name
+  "run:Petits Champions": not in OpenStreetMap under this name
+  "run:Canyon": not in OpenStreetMap, and the source gives no state
+  "run:Crestvo'Park - Snowpark": snow park; not in OpenStreetMap under this name
+  # Notre-Dame-de-Bellecombe
+  "run:Combe 1": only unnamed runs beside the lift, more than one
+  "run:Combe 2": only unnamed runs beside the lift, more than one
+  "run:Opoualand Mont-Rond": children's area; not in OpenStreetMap
+  "run:Retour Station (ND de Bellecombe)": not in OpenStreetMap under this name
+  # Praz-sur-Arly
+  "run:Opoualand": children's area; not in OpenStreetMap
+  "run:Stade de Slalom": not in OpenStreetMap; the Stade Slalom nearby is Megève's
+  # Flumet
+  "run:Mans": not in OpenStreetMap under this name
+  "run:Montagnette": not in OpenStreetMap under this name
+  "run:De L'enfant": not in OpenStreetMap under this name
+  "run:La Petite Caste": OpenStreetMap only has it as an old, abandoned piste
