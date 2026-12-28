@@ -731,7 +731,7 @@ resorts:
       - https://www.infosnow.ch/~apgmontagne/?id=174&tab=map-wi
       - https://www.cervinia.it/impianti
     names_matched: {lifts: 32/60, runs: 91/146}
-    checked: 2026-12-25
+    checked: 2026-12-28
     scope: "One: Zermatt and Cervinia are connected, but each country has its own operator and status page."
     note: The map covers the Zermatt side best; cervinia.it lists the Italian side.
     batch: infosnow-1

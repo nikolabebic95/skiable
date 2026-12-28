@@ -55,10 +55,10 @@ const adapter: StatusAdapter = {
 
     const report = cheerio.load(raw.report ?? '');
     const listed = new Set(items.map((i) => i.source_id));
-    items.push(...runs(report).filter((i) => !listed.has(i.source_id)));
+    items.push(...runs(report).filter((i) => !listed.has(i.source_id)).map((i) => ({ ...i, source_key: 'report' })));
     report('.condition__run').each((_, zone) => {
       const name = clean(report(zone).find('h3').text());
-      items.push({ kind: 'run', source_name: name, ...reading(clean(report(zone).find('.status-text').text())), sector: 'Zones' });
+      items.push({ kind: 'run', source_name: name, ...reading(clean(report(zone).find('.status-text').text())), sector: 'Zones', source_key: 'report' });
     });
     return items;
   },

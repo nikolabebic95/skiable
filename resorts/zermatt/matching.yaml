@@ -25,12 +25,32 @@ match:
   "run:996216": [way/22462841] # 11 Rotweng unten
   "run:614123": [way/905018123, way/905018124, way/905018125] # 15 Tufternkumme
   "run:1086329": [way/1461647517] # 15b Tufternkumme
+  "run:1980588": [way/1469498142] # 19a Moräne Umfahrung: the only loop beside 19 Fluhalp on both maps, on the same side
+  "run:614125": [way/22941632] # 19 Fluhalp without that loop
+  "run:614003": [way/56674721, way/1428926033, way/1428926032, way/263293822, way/1390349115, way/1132496345] # 43 Moos, with 43 Skiroute Moos
   "run:613991": [way/22941637, way/436291242] # 29 Kelle
   "run:614006": [way/53764523] # 29 Kelle Schwarz, 29a on our map
   "run:1018327": [way/1194648013] # 51 Weisse Perle Zufahrt Hirli, Weisse Perle Traverse
   "run:614169": [way/45840254, way/28561377] # 83 Plateau Rosa
   "run:614168": [way/1461645523] # 85.1 Matterhorn Glacier Paradise
   "run:1242242": [way/1461646633] # 85A Matterhorn Glacier Paradise, black: Kilometro Lanciato
+  # Italian pistes that only Infosnow lists
+  "run:613734": [way/835160072] # 1b Trecar
+  "run:613737": [way/95750743] # 3 Crot
+  "run:613742": [way/95750745] # 8 Roisette
+  "run:613743": [way/95750746] # 8a Becca d'Aran
+  "run:613751": [way/1461645522] # 15a Sigari
+  "run:613752": [way/93487757, way/95750739] # 16 Gran Collet
+  "run:614058": [way/29913604] # 3bis Falliniere
+  "run:614061": [way/263293786] # 5bis Vallone 5, two parts there and one here
+  "run:1979723": [way/263293786]
+  "run:614071": [way/366676022] # 9bis Morene del Furggen
+  "run:614074": [way/32205512] # 12 Muro Europa
+  "run:614079": [way/1100651987, way/50249655] # 22 Cieloalto 2
+  "run:614081": [way/86429067] # 24bis Variante Pancheron
+  "run:614087": [way/32120120] # 35 Ventina - Colle Cime Bianche
+  "run:614094": [way/101518906, way/399074832, way/1551199293] # 59 Pista Nera del Cervino
+  "run:614095": [way/263293781] # 62 Gran Roc
   # Breuil-Cervinia lifts
   "lift:FU Breuil-Plan Maison": [way/22341548] # the cable car, B
   "lift:TC Breuil-Plan Maison": [way/114942017] # the gondola, A
@@ -41,6 +61,10 @@ match:
   "lift:Plateau Rosa": [way/22341544] # the cable car from Cime Bianche Laghi
   "lift:Goillet": [way/102661014] # Lago Goillet
   # Breuil-Cervinia pistes
+  "run:3 Plan Torrette-Pre De Veau": [way/440720751]
+  "run:3.0 Pre de Veau-Pirovano": [way/440720752, way/440720753] # drawn from the end of 3 and 11 to the start of 3bis, 12 and 3.00
+  "run:5 Plan Maison-Cervinia": [way/57871629] # below Plan Torrette
+  "run:5A": [way/29913676, way/440725633] # 5a Plan Maison - Plan Torrette on Infosnow
   "run:3.00 Pirovano-Cervinia": [way/29912834, way/54372298, way/54372355, way/1163317131]
   "run:6 Plan Maison": [way/399074833, way/23399743] # 6.00 Plan Maison 1
   "run:6.0 Fornet 1": [way/44333270, way/28531546]
@@ -53,6 +77,7 @@ match:
   "run:8Bis Baby La Vielle 2": [way/44333271]
   "run:13 Ventina Cielo Alto": [way/23399488, way/29999209, way/1053282752, way/50249648, way/23399491, way/1100801638]
   "run:16 Cielo Alto-Cervinia": [way/50249654, way/1100801641, way/50249653] # 16, not 17
+  "run:16Bis Cielo Alto-Cervinia": [way/50249652, way/1152790861] # drawn where our map has 17 Cieloalto-Cervinia
   "run:29Bis Alpe Giomein 1 Alta": [way/23399740] # one piste on our map
   "run:29Bis Alpe Giomein 1 Bassa": [way/23399740]
   # Valtournenche pistes
@@ -67,15 +92,11 @@ ignore:
   "lift:613984": "The Gornergrat railway, which is not on our map"
   "lift:613981": "The Triftji lift is not in OpenStreetMap"
   "lift:824849": "The Grenzlift is not in OpenStreetMap"
-  "run:613988": "31 Platte is not in OpenStreetMap"
+  "run:613988": "31 Platte is not in OpenStreetMap; its 34 Stockhorn starts and ends where 33 Triftji does, not where 31 does"
   "run:613989": "30 Mittelritz is not in OpenStreetMap"
   "run:614119": "10 Paradise is a yellow ski route; our map has only 6a Easy Run via Paradies there, a red piste"
-  "run:1980588": "19a Moräne Umfahrung could be any of several short pistes without a name"
   "lift:Desert": "It isn't clear which of the carpets at Salette this is"
   "run:18 Parco Giochi": "This play area is not in OpenStreetMap"
-  "run:1 Reine Blanche Media": "Our map splits this piste in two, so its middle part has no line of its own"
+  "run:1 Reine Blanche Media": "The middle part runs over the end of the upper line and the start of the lower one on our map, so it has no line of its own"
   "run:5": "The source gives no name"
-  "run:5A": "The source gives no name"
   "run:6 Bassa": "6 Bassa is not in OpenStreetMap"
-  "run:3.0 Pre de Veau-Pirovano": "OpenStreetMap has no piste with this name; its 3.0 is Plan Torrette-Pre de Veau"
-  "run:16Bis Cielo Alto-Cervinia": "16Bis is not in OpenStreetMap; it may be its 17 Cieloalto-Cervinia"

@@ -108,9 +108,10 @@ export function listItems(list: string): InfosnowItem[] {
   return cards.flatMap((card) => {
     const id = /[?&]e=(\d+)/.exec(card)?.[1];
     const symbol = /\/(\d+)\.svg/.exec(card)?.[1];
-    const title = /class="panorama-card__title"(?:[^>]|(?<==)>)*>([^<]*)</.exec(card)?.[1];
+    // An open item's title has a tag in it: 6 <span …>&bull;</span>Easy run.
+    const title = /class="panorama-card__title"(?:[^>]|(?<==)>)*>([^]*?)<\/(?:button|div)>/.exec(card)?.[1];
     if (!id || !symbol || title === undefined) return [];
-    const [, number, name] = /^(?:(\S+) • )?(.*)$/.exec(clean(title))!;
+    const [, number, name] = /^(?:(\S+) • ?)?(.*)$/.exec(clean(title))!;
     const state = clean(/aria-label="([^"]*)" title=/.exec(card)?.[1] ?? '') || (card.includes('panorama-card__icon--closed') ? 'geschlossen' : '');
     return [{ id, name, ...(number ? { number } : {}), symbol, ...(state ? { state } : {}) }];
   });

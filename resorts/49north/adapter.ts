@@ -51,7 +51,7 @@ function chairs(html: string): SourceItem[] {
     .split(',')
     .map(clean)
     .filter(Boolean)
-    .map((name) => ({ kind: 'lift', source_name: name, status: LIFT_NAME.test(name) ? 'open' : 'unknown', raw_status: 'Chairs Operating' }));
+    .map((name) => ({ kind: 'lift', source_name: name, status: LIFT_NAME.test(name) ? 'open' : 'unknown', raw_status: 'Chairs Operating', source_key: 'conditions' }));
 }
 
 const adapter: StatusAdapter = {
