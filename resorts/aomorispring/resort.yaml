@@ -1,0 +1,16 @@
+id: aomorispring
+name: Aomori Spring
+country: JP
+timezone: Asia/Tokyo
+website: https://aomorispring.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.270, 40.665, 140.299, 40.699]
+center: [140.285, 40.683]
+zoom: 13
+ski_areas:
+  - way/677033105
+status_sources:
+  - key: official
+    name: Aomori Spring lift and course status
+    url: https://aomorispring.com/ski/lift-course-status
+matching_last_verified: 2026-12-28
