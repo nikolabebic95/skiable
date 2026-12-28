@@ -1,0 +1,18 @@
+id: sugarbush
+name: Sugarbush
+country: US
+timezone: America/New_York
+website: https://www.sugarbush.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-72.935, 44.12, -72.887, 44.185]
+center: [-72.911, 44.152]
+zoom: 12.5
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1094579154 # Lincoln Peak and Mt. Ellen
+# The MtnPowder feed; see resorts/_shared/mtnpowder.ts. The resort's own site bans bots, so don't fetch it.
+status_sources:
+  - key: mtnpowder
+    name: Sugarbush mountain report (mtnpowder.com)
+    url: https://www.mtnpowder.com/feed?resortId=70
+matching_last_verified: 2026-12-28

@@ -1,0 +1,39 @@
+id: wildkogel
+name: Wildkogel-Arena
+country: AT
+timezone: Europe/Vienna
+website: https://www.wildkogel-arena.at
+# [west, south, east, north] incl. a small margin around the runs and lifts (Neukirchen in the west, Bramberg in the
+# east, down to the Preimis practice lift).
+bbox: [12.245, 47.237, 12.37, 47.305]
+center: [12.305, 47.272]
+zoom: 12.5
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/15023775
+status_sources:
+  - key: official
+    name: Wildkogel-Arena
+    url: https://www.wildkogel-arena.at/de/bergbahnen-wildkogel/anlagen-pisten.html
+# Kept by hand. The page gives the start of operation and the last ride down, not a closing time per lift.
+hours:
+  source:
+    name: Wildkogel-Arena – Öffnungszeiten Winter 2026/27
+    url: https://www.wildkogel-arena.at/de/bergbahnen-wildkogel/oeffnungszeiten-tarife-winter.html
+  periods:
+    - from: 2026-12-05
+      to: 2026-12-08
+      opens: "08:30"
+      closes: "16:30"
+      note: 16:30 is the last ride down from the top stations
+    - from: 2026-12-11
+      to: 2027-01-31
+      opens: "08:30"
+      closes: "16:30"
+      note: 16:30 is the last ride down from the top stations
+    - from: 2027-02-01
+      to: 2027-04-04
+      opens: "08:15"
+      closes: "16:30"
+      note: 16:30 is the last ride down from the top stations
+matching_last_verified: 2026-12-28
