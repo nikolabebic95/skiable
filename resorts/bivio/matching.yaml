@@ -1,0 +1,31 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- bivio <text>).
+# The runs have no names or numbers in OpenStreetMap. They were placed with the official piste map (south is up):
+# https://www.schneesportbivio.ch/fileadmin/user_upload/dokumente/Pistenplan/251029_NEUpistenplan_A4.pdf
+# A line that covers two parts of the same run is open when either part is. One that covers different runs, which can
+# differ in state, gets no status (see ignore).
+# Verified against OpenSkiData 2026-12-28.
+match:
+  "run:1c": [way/396534308]
+  "run:1d": [way/396534308]
+  # They share the top, then 2b crosses under the lift.
+  "run:2a": [way/396535570, way/645098515]
+  "run:2b": [way/396535570, way/645098512]
+  # 6a on the piste map. Its middle is on way/396534314, which also covers 5b.
+  "run:6": [way/396658894, way/396534306, way/396534311]
+  "run:6b": [way/396534311]
+  "run:7": [way/645098510]
+  "lift:Camon": [way/230145655]
+  "lift:Tua": [way/327034832]
+  "lift:Al Cant": [way/327034835]
+  "lift:Zauberteppich": [way/396670119]
+ignore:
+  "run:1a": Shares way/396534293 with 3
+  "run:3": Shares way/396534293 with 1a
+  "run:1b": Shares a line with 5a (way/396535569, way/396534303)
+  "run:5a": Shares a line with 1b (way/396535569, way/396534303)
+  "run:5b": Shares way/396534314 with 6
+  "run:4": Not in OpenStreetMap
+  "run:5c": Not on the piste map or in OpenStreetMap
+  "run:8": Not in OpenStreetMap
+  "run:9": Not separate from 1c and 1d in OpenStreetMap

@@ -1,0 +1,55 @@
+id: saasfee
+name: Saas-Fee
+country: CH
+timezone: Europe/Zurich
+website: https://www.saas-fee.ch/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [7.884, 46.01, 7.999, 46.158]
+center: [7.945, 46.105]
+zoom: 11
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/3609152 # Saas-Fee
+  - relation/9144020 # Saas-Grund
+  - relation/14362071 # Saas-Almagell
+  - way/1227361147 # Saas-Balen
+# Saas-Fee and Saas-Almagell come from the valley's Intermaps feed, Saas-Grund and Saas-Balen from Infosnow; see adapter.ts.
+# winter.intermaps.com's robots.txt disallows the feeds; decided by Nikola on 2026-12-28: we use them, because we fetch rarely
+# and say who we are.
+status_sources:
+  - key: intermaps
+    name: Intermaps (Saas valley)
+    url: https://winter.intermaps.com/saastal/data?lang=en
+  - key: infosnow
+    name: Infosnow (Saas-Grund)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=206&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+# Those of the Alpin Express and, for Saas-Grund, the Kreuzboden gondola.
+hours:
+  source:
+    name: Saas-Fee Bergbahnen – Fahrplan Winter 2026/27
+    url: https://cdn.saas-fee.ch/fileadmin/user_upload/documents/Hohsaas_Bergbahnen/Fahrplan-Bergbahnen-Winter-26-27_DE.pdf
+  periods:
+    - from: "2026-12-04"
+      to: "2027-02-05"
+      opens: "08:30"
+      closes: "16:15"
+      note: Saas-Almagell 09:00–16:00 from 19 December
+    - from: "2027-02-06"
+      to: "2027-04-18"
+      opens: "08:30"
+      closes: "16:30"
+      note: Saas-Almagell 09:00–16:00 until 4 April
+    - from: "2026-12-19"
+      to: "2027-01-31"
+      opens: "09:00"
+      closes: "16:00"
+      sector: Saas-Grund
+    - from: "2027-02-01"
+      to: "2027-04-04"
+      opens: "09:00"
+      closes: "16:15"
+      sector: Saas-Grund

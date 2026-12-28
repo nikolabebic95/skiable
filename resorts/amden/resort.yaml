@@ -1,0 +1,21 @@
+id: amden
+name: Amden
+country: CH
+timezone: Europe/Zurich
+website: https://www.amden-weesen.ch/winter/skigebiet-amden
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [9.139, 47.14, 9.194, 47.175]
+center: [9.167, 47.157]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/9053172 # Arvenbüel
+  - relation/19398875 # Mattstock
+# No hours: the resort's winter pages don't give any, and other sites disagree about the season's dates.
+# winter.intermaps.com's robots.txt disallows the feeds; decided by Nikola on 2026-12-28: we use them, because we fetch rarely
+# and say who we are.
+status_sources:
+  - key: intermaps
+    name: Intermaps (Amden)
+    url: https://winter.intermaps.com/amden/data?lang=en
+matching_last_verified: 2026-12-28

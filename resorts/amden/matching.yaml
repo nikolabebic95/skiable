@@ -1,0 +1,31 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- amden <text>).
+# The runs have no names or numbers in OpenStreetMap. They were placed with the official piste map:
+# https://www.amden-weesen.ch/_Resources/Persistent/fc3ac4973140f55aa2a6ff31e2b8c8f106b0a002/Amden-Winter-20-Web.jpg
+# Verified against OpenSkiData 2026-12-28.
+match:
+  "run:Arven 1": [way/422718879]
+  "run:Bärenfall 1": [way/1417915897]
+  "run:Bärenfall 2": [way/1417915896, way/1418051530]
+  "run:Mattstock 1": [way/1417915898]
+  # Shares the link with Bärenfall 2.
+  "run:Mattstock 2": [way/1418051531, way/1418051530]
+  "run:Leistkamm 3": [way/422718885, way/422718886]
+  "run:Arvenbüel - Sell": [way/422718880]
+  "run:Sell - Arven": [way/422718881]
+  "lift:Mattstock": [way/37727977]
+  "lift:Bärenfall": [way/129371682, way/1521936102]
+  "lift:Arven": [way/85416384]
+ignore:
+  "run:Sell 1": Can't tell it from Sell 2 (way/422718876, way/422718877)
+  "run:Sell 2": Can't tell it from Sell 1 (way/422718876, way/422718877)
+  "run:Leistkamm 1": Can't tell it from Leistkamm 2 (way/422718883, way/422718884)
+  "run:Leistkamm 2": Can't tell it from Leistkamm 1 (way/422718883, way/422718884)
+  "run:Arvenbüel - Leistkamm": Shares way/422718882 with Arven - Arvenbüel
+  "run:Arven - Arvenbüel": Shares way/422718882 with Arvenbüel - Leistkamm
+  "run:Nachtskilauf": Night skiing, not a run of its own
+  "run:Ponlylift-Piste Stock": Not in OpenStreetMap
+  "run:Pinocchio": Not in OpenStreetMap
+  "run:Zauberteppich": Not in OpenStreetMap
+  "lift:Ponylift Stock": Not in OpenStreetMap
+  "lift:Übungslift Zauberteppich": Not in OpenStreetMap

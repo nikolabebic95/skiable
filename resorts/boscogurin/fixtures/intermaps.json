@@ -1,0 +1,27 @@
+{
+  "lifts": [
+    {"id":"L_A11618","number":null,"status":"open","popup":{"title":"Ritzberg","number":null,"subtitle":"4-chair lift"}},
+    {"id":"L_B11619","number":null,"status":"open","popup":{"title":"Sonnenberg","number":null,"subtitle":"4-chair lift"}},
+    {"id":"L_C11620","number":null,"status":"open","popup":{"title":"Stafla","number":null,"subtitle":"T-bar"}},
+    {"id":"L_D11621","number":null,"status":"closed","popup":{"title":"Grossalp","number":null,"subtitle":"T-bar"}},
+    {"id":"L_E11622","number":null,"status":"closed","popup":{"title":"Guriner Furka","number":null,"subtitle":"T-bar"}},
+    {"id":"L_F11623","number":null,"status":"closed","popup":{"title":"Tappeto mobile paese","number":null,"subtitle":"magic carpet"}},
+    {"id":"L_G15762","number":null,"status":"open","popup":{"title":"Förderband Rossboda","number":null,"subtitle":"magic carpet"}}
+  ],
+  "slopes": [
+    {"id":"R_611652","number":null,"status":"open","popup":{"title":"Stafla","number":null,"subtitle":"slope (easy)"}},
+    {"id":"R_111647","number":null,"status":"closed","popup":{"title":"Meschar","number":null,"subtitle":"slope (medium)"}},
+    {"id":"R_211648","number":null,"status":"closed","popup":{"title":"Sandiga Boda","number":null,"subtitle":"slope (medium)"}},
+    {"id":"R_311649","number":null,"status":"closed","popup":{"title":"Putschtschi","number":null,"subtitle":"slope (medium)"}},
+    {"id":"R_411650","number":null,"status":"closed","popup":{"title":"Gelturtschi","number":null,"subtitle":"slope (medium)"}},
+    {"id":"R_511651","number":null,"status":"closed","popup":{"title":"Naatscha","number":null,"subtitle":"slope (medium)"}},
+    {"id":"R_611653","number":null,"status":"open","popup":{"title":"Stafla","number":null,"subtitle":"slope (medium)"}},
+    {"id":"R_711654","number":null,"status":"closed","popup":{"title":"im Stärne","number":null,"subtitle":"slope (medium)"}},
+    {"id":"R_911656","number":null,"status":"open","popup":{"title":"Kramegg","number":null,"subtitle":"slope (medium)"}},
+    {"id":"R_1011657","number":null,"status":"closed","popup":{"title":"Starna","number":null,"subtitle":"slope (medium)"}},
+    {"id":"R_811655","number":null,"status":"closed","popup":{"title":"zum Stägdtschi","number":null,"subtitle":"slope (difficult)"}},
+    {"id":"R_1111658","number":null,"status":"closed","popup":{"title":"Bosco","number":null,"subtitle":"slope (difficult)"}},
+    {"id":"R_1211659","number":null,"status":"closed","popup":{"title":"Boda","number":null,"subtitle":"slope (difficult)"}}
+  ],
+  "lastUpdate": "2026-12-28T03:10:04"
+}

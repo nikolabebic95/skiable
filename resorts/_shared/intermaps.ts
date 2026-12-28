@@ -47,8 +47,8 @@ export interface IntermapsOptions {
   liftNumber?: ReadNumber;
   /** Items whose subtitle matches are dropped. Replaces NON_SKI. */
   nonSki?: RegExp;
-  /** Drops further items, by their title or status. */
-  skip?: (title: string, kind: ItemKind, status: ItemStatus) => boolean;
+  /** Drops further items. */
+  skip?: (title: string, kind: ItemKind, status: ItemStatus, item: IntermapsItem) => boolean;
   /** Removes markers from a title; whitespace is already collapsed, but not yet trimmed. */
   cleanTitle?: (title: string) => string;
   sector?: (kind: ItemKind, number: string | undefined, title: string) => string | undefined;
@@ -146,7 +146,7 @@ export function parseFeed(feed: IntermapsFeed, resortId: string, options: Interm
     if (!title || isNonSki(it, nonSki)) return undefined;
     const raw = rawStatus(it);
     const status = mapStatus(raw);
-    if (skip?.(title, kind, status)) return undefined;
+    if (skip?.(title, kind, status, it)) return undefined;
     const number = kind === 'run' ? runNumber(title, it) : liftNumber?.(title, it);
     const sector = sectorOf?.(kind, number, title);
     const item: SourceItem = {

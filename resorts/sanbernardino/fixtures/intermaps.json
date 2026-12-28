@@ -1,0 +1,37 @@
+{
+  "lifts": [
+    {"id":"L_138118","number":null,"status":"open","popup":{"title":"1. Skilift Pian Cales","number":null,"subtitle":"Ski lift"}},
+    {"id":"L_138123","number":null,"status":"open","popup":{"title":"2. Babylift Campana","number":null,"subtitle":"T-bar lift"}},
+    {"id":"L_138125","number":null,"status":"open","popup":{"title":"3. Förderband Snowli Park","number":null,"subtitle":"Magic carpet"}},
+    {"id":"L_138127","number":null,"status":"open","popup":{"title":"4. Förderband für Schlitten","number":null,"subtitle":"Magic carpet"}},
+    {"id":"L_138134","number":null,"status":"closed","popup":{"title":"A. Fracch-Confin","number":null,"subtitle":"Mono-cable gondola"}},
+    {"id":"L_138137","number":null,"status":"closed","popup":{"title":"B. Tre Omen","number":null,"subtitle":"Ski lift"}},
+    {"id":"L_138141","number":null,"status":"closed","popup":{"title":"C. Rotond","number":null,"subtitle":"Ski lift"}},
+    {"id":"L_138144","number":null,"status":"closed","popup":{"title":"D. Pan de Zucher","number":null,"subtitle":"2-person chairlift"}},
+    {"id":"L_138146","number":null,"status":"closed","popup":{"title":"E. Lares","number":null,"subtitle":"Ski lift"}},
+    {"id":"L_138149","number":null,"status":"closed","popup":{"title":"F. Confin","number":null,"subtitle":"Magic carpet"}},
+    {"id":"L_138153","number":null,"status":"closed","popup":{"title":"G. Capanna Confin","number":null,"subtitle":"Magic carpet"}}
+  ],
+  "slopes": [
+    {"id":"R_138117","number":null,"status":"closed","popup":{"title":"1. Lares","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_138119","number":null,"status":"closed","popup":{"title":"10. Gare","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_138120","number":null,"status":"closed","popup":{"title":"11. Omenit","number":null,"subtitle":"Slopes, Intermediate"}},
+    {"id":"R_138121","number":null,"status":"closed","popup":{"title":"12. Al Mur","number":null,"subtitle":"Slopes, Difficult"}},
+    {"id":"R_138122","number":null,"status":"closed","popup":{"title":"13. Mucia","number":null,"subtitle":"Slopes, Intermediate"}},
+    {"id":"R_138124","number":null,"status":"closed","popup":{"title":"2. Tre Omen","number":null,"subtitle":"Slopes, Intermediate"}},
+    {"id":"R_138126","number":null,"status":"closed","popup":{"title":"3. Pan de Zucher","number":null,"subtitle":"Slopes, Intermediate"}},
+    {"id":"R_138128","number":null,"status":"closed","popup":{"title":"4. San Bernardino","number":null,"subtitle":"Slopes, Intermediate"}},
+    {"id":"R_138129","number":null,"status":"closed","popup":{"title":"5. Fracch","number":null,"subtitle":"Ski routes"}},
+    {"id":"R_138130","number":null,"status":"closed","popup":{"title":"6. Stabi","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_138131","number":null,"status":"closed","popup":{"title":"7. Motton","number":null,"subtitle":"Slopes, Intermediate"}},
+    {"id":"R_138132","number":null,"status":"closed","popup":{"title":"8. Rotond","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_138133","number":null,"status":"closed","popup":{"title":"9. Traversa","number":null,"subtitle":"Slopes, Intermediate"}},
+    {"id":"R_138136","number":null,"status":"open","popup":{"title":"B. Pian Cales - San Bernardino","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_138140","number":null,"status":"closed","popup":{"title":"C. Pian Cales - Acubona","number":null,"subtitle":"Slopes, Easy"}},
+    {"id":"R_138145","number":null,"status":"closed","popup":{"title":"D. Pian Cales - FIS Slalom","number":null,"subtitle":"Slopes, Intermediate"}},
+    {"id":"R_138147","number":null,"status":"closed","popup":{"title":"E. Pian Cales - Wörel","number":null,"subtitle":"Slopes, Intermediate"}},
+    {"id":"R_142679","number":"A.","status":"open","popup":{"title":"Snowli Park","number":"A.","subtitle":"Slopes, Easy"}},
+    {"id":"R_154141","number":"14","status":"closed","popup":{"title":"14 Piste","number":"14","subtitle":"Slopes, Difficult"}}
+  ],
+  "lastUpdate": "2026-12-28T14:17:27"
+}
