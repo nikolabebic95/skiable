@@ -1,0 +1,18 @@
+id: espot
+name: Espot
+country: ES
+timezone: Europe/Madrid
+website: https://pirineu365.cat/espotesqui/inici/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [1.064, 42.534, 1.098, 42.567]
+center: [1.081, 42.55]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/4638630
+status_sources:
+  - key: pirineu365
+    name: Espot snow report (pirineu365.cat)
+    url: https://api.pirineu365.cat/api/v1/web/stations/18/report?days_offset=0&format=json&language=ca
+    page_url: https://pirineu365.cat/espotesqui/en-directe/infoneu/
+matching_last_verified: 2026-12-28
