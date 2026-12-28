@@ -2767,11 +2767,11 @@ resorts:
     osm: [relation/18842423, relation/12276184]
     website: https://zugspitze.de/en/winter/skiarea/garmisch-classic
     platform: intermaps
-    tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    scope: "One: Garmisch-Classic and Zugspitze have one operator."
-    note: The Intermaps feed (https://winter.intermaps.com/zugspitzbahn_garmisch/data?lang=en) covers Garmisch-Classic only, not the Zugspitze glacier, and was last updated the day before the check. Garmisch-Classic alone is 38 km.
+    tier: A
+    status_url: https://winter.intermaps.com/zugspitzbahn_garmisch/data?lang=en
+    checked: 2026-12-28
+    scope: "Two, garmisch and zugspitze: one operator, but no ski connection, and both number their runs from 1."
+    note: The Zugspitze has its own feed, https://winter.intermaps.com/zugspitzplatt/data?lang=en. Garmisch-Classic alone is 38 km.
 
   - id: timberline
     name: Timberline Lodge
