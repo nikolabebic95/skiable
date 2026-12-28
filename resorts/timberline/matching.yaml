@@ -1,0 +1,45 @@
+# Checked against OpenSkiData (names, difficulties, where each line starts and ends) and the order of the grooming report, which
+# goes lift by lift, 2026-12-28.
+match:
+  "lift:Pucci": [way/5275481]
+  "lift:Jeff Flood": [way/48948146]
+  "lift:Summit Pass": [way/45230418] # Summit
+  # The terrain parks are areas on the map, with the same names as the runs they are on
+  "run:Schoolyard Terrain Park": [way/1378401136]
+  "run:Thunder Terrain Park": [way/1378401135]
+  "run:Blossom Terrain Park": [way/1378401134]
+  "run:Conway's Terrain Park": [way/1378401133]
+  "run:Spraypaint Terrain Park": [way/1378401138]
+  "run:Thunder": [way/54583691]
+  "run:Blossom": [way/48946323]
+  "run:Conway's": [way/50427209]
+  "run:Spraypaint": [way/151455223]
+  "run:Paintbrush": [way/50612343]
+  "run:Bonezone": [way/53542866]
+  # The green upper part, and the blue lower part
+  "run:Main Run Pucci-Upper": [way/48948145]
+  "run:Main Run Pucci-Lower": [way/50427213, way/48948147]
+  "run:Mustang Sally-Upper": [way/48946325] # the blue part; the black rest is below
+  "run:Vicky's": [way/50427217]
+  "run:Nona's Bologna": [way/50427212]
+
+ignore:
+  "lift:Heidi's": "a conveyor; not in OpenStreetMap"
+  "lift:Timber Tiger": "a conveyor; not in OpenStreetMap"
+  "lift:Palmer Snowcat": "a snowcat, not a lift"
+  "run:Palmer Snowcat": "the terrain the snowcat goes to; no run of that name in OpenStreetMap"
+  "run:Mustang Sally-Lower": "the map has one line for this and the last pitch, and they can differ"
+  "run:Mustang Sally-Last Pitch": "the map has one line for this and the lower part, and they can differ"
+  "run:Alpine-Upper": "the map has one line for all its parts, and they can differ"
+  "run:Alpine-Lower": "the map has one line for all its parts, and they can differ"
+  "run:Alpine-To Summit Pass": "the map has one line for all its parts, and they can differ"
+  "run:Kruser-Upper": "the map has one line for both halves, and they can differ"
+  "run:Kruser-Lower": "the map has one line for both halves, and they can differ"
+  "run:Glade-Upper": "it's unclear where on the map's line the two halves meet, and they can differ"
+  "run:Glade-Lower": "it's unclear where on the map's line the two halves meet, and they can differ"
+  "run:West Leg Road-Upper": "it's unclear where on the map's line the two halves meet, and they can differ"
+  "run:West Leg Road-Lower": "it's unclear where on the map's line the two halves meet, and they can differ"
+  "run:Snowshoe Trail": "not in OpenStreetMap"
+  "run:Bruno's": "not in OpenStreetMap, only the lift"
+  "run:Schoolyard": "not in OpenStreetMap, only its terrain park"
+  "run:Joszi": "not in OpenStreetMap"
