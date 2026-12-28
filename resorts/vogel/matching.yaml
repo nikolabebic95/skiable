@@ -1,0 +1,26 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or would misplace.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- vogel <text>).
+# Verified against OpenSkiData / OSM 2026-12-25, with the run lengths on the official page.
+match:
+  "lift:štirisedežnica Brunarica": [way/19789796]
+  "lift:vlečnica Storeč": [way/19789797]
+  "lift:4-sedežnica Orlove glave": [way/19789792]
+  "lift:vlečnica Konta": [way/19789795]
+  "lift:vlečnica Kratki plaz": [way/291492818]
+  "lift:gondola / nihalka": [way/19789807] # Nihalka Vogel, the cable car from Ukanc
+  "lift:KKŽ - 10 oseb Zadnji Vogel": [way/19789794]
+  # By name, the matcher would give Storeč its bypass as well.
+  "run:2": [way/291492823, way/474446069]
+  "run:3": [way/291492827]
+  # OSM calls this "Kratki plaz - obvoznica" too, but it leaves from the top of Konta and ends at its foot, and its
+  # 411 m fit Konta's bypass (480 m), while the other ways of that name (870 m) fit Kratki plaz's (940 m).
+  "run:6": [way/474175144]
+  "run:8": [way/291492826, way/474175141, way/474175142]
+  # The page numbers these 13 and 14; in OSM number 14 is Žagarjev graben.
+  "run:13": [relation/3876250] # Žagarjev graben
+  "run:14": [way/474446065] # Snežni park
+
+ignore:
+  "lift:1-sedežnica Šija": marked as disused in OpenStreetMap (way/19789793), so it isn't on the map
+  "run:1": no run called Brunarica in OpenStreetMap, only unnamed ones beside the lift
+  "run:9": no run called Šija - Konta in OpenStreetMap, only unnamed ones in that area

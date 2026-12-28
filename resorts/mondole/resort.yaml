@@ -1,0 +1,23 @@
+id: mondole
+name: Mondolè Ski
+country: IT
+timezone: Europe/Rome
+website: https://www.mondole.it/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [7.71, 44.21, 7.84, 44.30]
+center: [7.774, 44.256]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/45147731
+  - way/45147728
+  - relation/3545207
+# Three connected stations with two operators' pages between them. mondole.it itself has no states.
+status_sources:
+  - key: prato
+    name: Prato Nevoso – Aperture (Prato Nevoso, Frabosa Soprana)
+    url: https://pratonevoso.com/inverno/live/aperture/
+  - key: artesina
+    name: Artesina – Impianti e piste
+    url: https://www.artesina.it/page.asp?pg=mondoleski
+matching_last_verified: 2026-12-25

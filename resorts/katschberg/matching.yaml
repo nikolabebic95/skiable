@@ -1,0 +1,10 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- katschberg <text>).
+# Verified against OpenSkiData 2026-12-24.
+match:
+  "run:19": [way/209225862, way/1453286551]
+  "run:20": [way/367995450, way/206679935, way/177818537, way/206679931, way/177818532, way/35082993, way/1453283901]
+  "run:22": [way/143835095, way/1453283903, way/1453283902]
+
+ignore:
+  "run:24a": A practice slope beside 24, not identifiable in OpenStreetMap

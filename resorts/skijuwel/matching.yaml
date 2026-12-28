@@ -1,0 +1,48 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- skijuwel <text>).
+# Ids claimed by overrides are never handed out automatically, so an override lists every id of its item.
+# Verified against OpenSkiData 2026-12-25. Many runs have no number or name in OpenStreetMap. They were placed by the
+# lifts they start and end at on the resort's own piste map (sgm.skijuwel.com), their difficulty and their drop.
+match:
+  # Magic carpets without a name in OpenStreetMap, each the only one at its place.
+  lift:M7: [way/1462500225] # Markbachjoch, top station
+  lift:S8: [way/1462594127] # Schatzberg, middle station
+  lift:R5: [way/1462650033] # Reith, beside the Brandachlift
+  # Practice runs, each beside its own lift.
+  run:Guggwiesenabfahrt: [way/419790690]
+  run:Schießhüttlabfahrt: [way/1073890172]
+  run:Stenzerabfahrt: [way/419790692, way/419790693, way/419790691]
+  run:Ungnadenabfahrt: [way/419790694]
+  run:Übungslift Tennladen: [way/419790681]
+  run:Riedmann I Abfahrt: [way/419790702, way/419790703]
+  run:Riedmann II Abfahrt: [way/419790704]
+  # Schatzberg
+  run:4: [way/98422347, way/1424458743] # Hohlriederalm, with the branch from the Koglmooslift
+  run:27: [way/26704841, way/1185357080, way/1552537531] # "Skiroute 27 Thierbach"
+  run:28: [way/1424461605] # "Skiroute 28 Mühltal"
+  # Markbachjoch
+  run:20: [way/419790678] # the only black line down the Arenalift, where the race and training centre is
+  run:23: [way/419790679] # top to bottom of the Mittermoosjochlift
+  # Wiedersberger Horn
+  run:44: [way/419339254] # from the Hornboden, red
+  run:46: [way/419339253] # from the bottom of the Hornbodenlift, blue
+  run:46a: [way/1472902359, way/419339257, way/779706845] # on to the middle station, blue
+  run:46b: [way/419339258] # to the bottom of the Gmahbahn, blue
+  run:47: [way/419339255] # to the bottom of the Pöglbahn, red
+  run:47b: [way/53375734, way/984871802] # to the Acherfeldlift, blue
+  run:62: [way/779426520, way/1473225613] # from the Kohlgrubenlift to the bottom of the Muldenlift, blue
+  run:63: [way/779706828, way/419339252] # beside the Hornbodenlift
+  run:67: [way/419242662] # its lower part, to the bottom of the Pöglbahn
+ignore:
+  lift:W13: the middle station of the Pöglbahn, which is one lift in OpenStreetMap and shows the status of W12
+  # OpenStreetMap has one line for each of these pairs, and their statuses can differ (41 open, 41a closed on 2026-12-25).
+  run:41: shares one line (way/419339259) with 41a
+  run:41a: shares one line (way/419339259) with 41
+  run:67a: shares one line (way/419242661) with the upper part of 67
+  run:5a: no line of its own in OpenStreetMap
+  run:44a: can't tell which line is meant
+  run:47a: can't tell which line is meant
+  run:Koglmoosabfahrt: no line beside the Koglmooslift in OpenStreetMap
+  run:Übungslift Niederau: the page doesn't say which practice lift is meant
+  run:Abfahrt Kramsach: not found in OpenStreetMap
+  run:Pfarrerfeldabfahrt: not found in OpenStreetMap

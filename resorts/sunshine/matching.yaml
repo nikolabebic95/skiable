@@ -1,0 +1,30 @@
+# Checked against each item's mountain and grade in the report and its line on the map (OpenSkiData 2026-12-24).
+match:
+  "lift:Gondola": [way/51863591, way/1551467721, way/1528642543] # one gondola in three sections
+  "lift:Jackrabbit Fixed Grip Quad": [way/23259658]
+  "lift:Super Angel Luxury Express Six Pack": [way/23259661]
+  "lift:Wawa Fixed Grip Quad": [way/23259660]
+  "run:Banff Ave": [way/51863597, way/1597051737] # Banff Avenue and Banff Ave, one run
+  "run:Trapper's Trail": [way/93536773, way/55668708] # Trappers
+  "run:N. Pocket": [way/842304636, way/842304635]
+  "run:S. Pocket": [way/842304637]
+  "run:TP Main Chutes": [way/842309737, way/842309743] # Teepee Main Chutes
+  "run:Paris Basin": [way/787173423] # Paris; Paris One, Two and Traverse are separate lines
+  # The map has two stretches of Ecstasy, a black one above a blue one, and only Bronze is blue in the report
+  "run:Bronze Ecstasy": [way/842307936]
+  "run:Silver Ecstasy": [way/686319223]
+  "run:Gold Ecstasy": [way/686319223]
+  "run:Kid's Play Terrain Park": [way/1587496129]
+  "run:Springhill Terrain Park": [way/1587496130]
+  "run:Strawberry Terrain Park": [way/1587496128]
+  "run:Grizzly Terrain Park": [way/686319259, way/686319262] # Grizzly Park and Grizzly XL Park
+
+ignore:
+  "lift:Mitey Mite Conveyor": "can't tell which of the map's two unnamed carpets it is"
+  "lift:Tiny Tigers Conveyor": "can't tell which of the map's two unnamed carpets it is"
+  "run:Mitey Mite Learning Area": "not in OpenStreetMap"
+  "run:Tiny Tigers Learning Area": "not in OpenStreetMap"
+  "run:The Yellowhead": "not in OpenStreetMap by name"
+  "run:Yellowhead North": "not in OpenStreetMap by name"
+  "run:Showboat": "not in OpenStreetMap by name"
+  "run:Divide Terrain Park": "not in OpenStreetMap"

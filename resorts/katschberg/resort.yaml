@@ -1,0 +1,30 @@
+id: katschberg
+name: Katschberg-Aineck
+country: AT
+timezone: Europe/Vienna
+website: https://www.katschi.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [13.585, 47.039, 13.701, 47.097]
+center: [13.643, 47.068]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/29188395
+# The Intermaps JSON behind the interactive map. Same statuses as https://www.katschi.at/live-vom-berg,
+# which has a few more runs and swaps the numbers of two (see adapter.ts).
+status_sources:
+  - key: intermaps
+    name: Intermaps (Katschberg-Aineck)
+    url: https://winter.intermaps.com/katschberg/data?lang=en
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Katschberg – Saisonstart 4. Dezember 2026
+    url: https://www.katschi.at/files/downloads/katschberg-meldung-15-saisonstart-4-dezember-2026.docx
+  periods:
+    - from: "2026-12-04"
+      to: "2027-03-28"
+      opens: "09:00"
+      closes: "16:00"

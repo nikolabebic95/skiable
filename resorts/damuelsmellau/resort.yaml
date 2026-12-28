@@ -1,0 +1,32 @@
+id: damuelsmellau
+name: Damüls-Mellau-Faschina
+country: AT
+timezone: Europe/Vienna
+website: https://www.damuels-mellau.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [9.837, 47.26, 9.966, 47.366]
+center: [9.901, 47.313]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# One area: Damüls, Mellau and Faschina, all joined by lifts and runs.
+ski_areas:
+  - relation/6940815
+# The Intermaps panorama on damuels-mellau.at. It is the only official list of open lifts and runs:
+# https://www.damuels-mellau.at/de/betriebs-fahrzeiten.html sends visitors there.
+status_sources:
+  - key: intermaps
+    name: Intermaps (Damüls-Mellau-Faschina)
+    url: https://winter.intermaps.com/damuels_mellau_faschina/data?lang=en
+matching_last_verified: 2026-12-25
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Damüls-Mellau – Betriebs- & Fahrzeiten
+    url: https://www.damuels-mellau.at/de/betriebs-fahrzeiten.html
+  periods:
+    - from: "2026-12-04"
+      to: "2027-04-04"
+      opens: "09:00"
+      closes: "16:00"
+      note: Mellaubahn opens at 08:30, on weekends at 08:00

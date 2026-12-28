@@ -1,0 +1,19 @@
+id: panorama
+name: Panorama Mountain Resort
+country: CA
+# The East Kootenay keeps Alberta's time (UTC-6 all year), not the rest of British Columbia's.
+timezone: America/Edmonton
+website: https://www.panoramaresort.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-116.253, 50.419, -116.173, 50.466]
+center: [-116.213, 50.443]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/476844342 # Panorama Mountain Resort
+# The official daily snow report. The lifts, their hours and the trails are in its HTML.
+status_sources:
+  - key: official
+    name: Panorama daily snow report (panoramaresort.com)
+    url: https://www.panoramaresort.com/panorama-today/daily-snow-report
+matching_last_verified: 2026-12-25

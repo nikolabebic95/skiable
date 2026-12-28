@@ -1,0 +1,36 @@
+id: shigakogen
+name: Shiga Kogen
+country: JP
+timezone: Asia/Tokyo
+website: https://shigakogen-ski.or.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.47, 36.658, 138.545, 36.789]
+center: [138.507, 36.735]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski areas: the 18 areas the status page lists, on one lift pass.
+ski_areas:
+  - way/937398568 # Sun Valley
+  - way/937398570 # Maruike
+  - way/937398571 # Hasuike
+  - way/937398573 # Giant
+  - way/937398574 # Hoppo Bunadaira
+  - way/937384811 # Nishidateyama
+  - way/937398575 # Higashidateyama
+  - way/937398576 # Terakoya
+  - way/937384810 # Takamagahara Mammoth
+  - way/937384809 # Tannenomori Okojo
+  - way/937384808 # Ichinose Family
+  - way/937384807 # Ichinose Diamond
+  - way/937384806 # Ichinose Yamanokami
+  - way/937384805 # Yakebitaiyama
+  - way/937384804 # Okushiga Kogen
+  - way/937404334 # Kumanoyu
+  - way/937404335 # Yokoteyama
+  - way/937404336 # Shibutoge
+# The tourism association's page has every lift and course. It says nothing about when a state was last changed.
+# The lift association's own page (https://shigakogen-ski.or.jp/lift/) showed the same lift states on 2026-12-26.
+status_sources:
+  - key: official
+    name: Shiga Kogen lifts and courses (shigakogen.gr.jp)
+    url: https://www.shigakogen.gr.jp/lift_information/
+matching_last_verified: 2026-12-25

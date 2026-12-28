@@ -1,0 +1,19 @@
+# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+match:
+  "lift:Kehr's": [way/26982784] # Kehr's Chair
+  "lift:Seventh Heaven": [way/6363087] # 7th Heaven
+
+ignore:
+  "run:Lower Diamond": "not in OpenStreetMap"
+  "run:Hog Wild": "not in OpenStreetMap"
+  "run:Barrier Bowl": "not in OpenStreetMap"
+  # Terrain parks
+  "run:Lower Mavericks Park": "not in OpenStreetMap"
+  "run:Upper Mavericks Park": "not in OpenStreetMap"
+  "run:Midway Park": "not in OpenStreetMap"
+  "run:Training Grounds Park": "not in OpenStreetMap"
+  # The map has two carpets and two rope tows, all without a name
+  "lift:Marmot Carpet": "can't tell which of the two unnamed carpets it is"
+  "lift:Pika Carpet": "can't tell which of the two unnamed carpets it is"
+  "lift:Rope Tow 1": "can't tell which of the two unnamed rope tows it is"
+  "lift:Rope Tow 2": "can't tell which of the two unnamed rope tows it is"

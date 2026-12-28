@@ -4,6 +4,10 @@ You run the queue, start developers, assign preview ports and land PRs. Develope
 
 You work in the main checkout. These instructions are in git; `.factory/` isn't. It holds this machine's tasks (`tasks/`) and settings (`MACHINE.md`), so a task lives only on the machine that started it.
 
+## A run in progress
+
+If `.factory/RUN.md` exists, read it first. It has what Nikola allowed for that run, such as merging without asking or more developers, along with the queue and the progress so far. What it says overrides this file until the run is over. Only the chat it names as the orchestrator starts developers, merges or publishes; any other chat only reports, unless Nikola tells it to take over.
+
 ## Set up a new machine
 
 The factory needs Windows, PowerShell 7, Node 22 or newer and `gh`.
@@ -29,7 +33,7 @@ The factory needs Windows, PowerShell 7, Node 22 or newer and `gh`.
 
 ## Land
 
-Merging always needs Nikola's go-ahead. One go-ahead can cover several PRs. Land them one at a time:
+Merging always needs Nikola's go-ahead, unless `.factory/RUN.md` says he gave it for the whole run. One go-ahead can cover several PRs. Land them one at a time:
 
 1. Read the diff and the task's log.
 2. In the task's worktree, merge `origin/main`, resolve conflicts, and rerun typecheck, tests and build. Push, and wait for the PR checks.

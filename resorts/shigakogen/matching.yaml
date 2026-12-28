@@ -1,0 +1,141 @@
+# Checked by name, ski area, difficulty and length against the lines on the map (OpenSkiData 2026-12-24).
+# Every course is listed: OpenStreetMap has no course numbers, and names like (上部) "upper part", パノラマ and 連絡 "link" come
+# back in several ski areas, so matching by name alone links the wrong ones.
+match:
+  "lift:5": [way/309503828] # 丸池第1トリプル
+  "lift:6": [way/309503829] # 丸池第2ペア
+  "lift:15": [way/92190491] # ブナ平ゴンドラ
+  "lift:16": [way/91658523] # 東館山ゴンドラ
+  "lift:19": [way/255524079] # 西館第2トリプル
+  "lift:36": [way/92189050] # 焼額山第1ゴンドラ
+  "lift:37": [way/92189051] # 焼額山第2ゴンドラ
+  "lift:39": [way/92189045] # 焼額山第2高速
+  "lift:40": [way/456116578] # 焼額山第3高速
+  "lift:45": [way/92189046] # 焼額山第4ロマンス
+  "lift:47": [way/92190502] # 奥志賀高原ゴンドラ
+  "lift:48": [way/309503825] # 奥志賀高原第1ペア
+  "lift:49": [way/92190498] # 奥志賀高原第2高速ペア
+  "lift:50": [way/92190503] # 奥志賀高原第3高速ペア
+  "lift:51": [way/92190504] # 奥志賀高原第4ペア
+  "lift:67": [way/310082417] # 横手山第1スカイA線; the map has one line for A and B
+  "lift:68": [way/310082417] # 横手山第1スカイB線
+  "lift:69": [way/310082418] # 横手山第2スカイ
+  "lift:70": [way/310082420] # 横手山第3スカイ
+  "lift:71": [way/310082421] # 横手山第4ペア
+  "lift:72": [way/310082422] # 横手山第5
+  "lift:73": [way/310082423] # 横手山第6
+  "lift:74": [way/310082419] # 渋峠第1ロマンス
+  "run:1": [way/456207407] # 白熊
+  "run:2": [way/456207408] # メイン
+  "run:10": [way/456207413] # 初級
+  "run:3": [way/456207416] # 丸池A
+  "run:4": [way/456207415] # 丸池B
+  "run:5": [way/456207420] # 丸池C
+  "run:6": [way/456207412, way/456207411] # 丸池第2
+  "run:7": [way/456207414] # 蓮池A
+  "run:9": [way/456207418] # 蓮池ジュニア
+  "run:11": [way/456207421, way/1560641941] # ジャイアント
+  "run:17": [way/456207422] # ジャイアント七曲り
+  "run:14": [way/456207447, way/456207438] # ブナ平
+  "run:16": [way/456207441] # ワールドカップ(上部)
+  "run:18": [way/164256397] # 西館山初級上部
+  "run:18-a": [way/940252353] # 西館山初級下部; the map calls it (上部) too, but it is the lower of the two and their lengths fit
+  "run:18-b": [way/456207442] # 西館山中級上部
+  "run:18-c": [way/456207439] # 西館山中級下部; as 18-a
+  "run:19": [way/456207446] # 西館山高天ヶ原側
+  "run:12-a": [way/456207431] # 東館山オリンピック(上部); the map has one line for the three parts
+  "run:12-b": [way/456207431] # 東館山オリンピック(中部)
+  "run:12-c": [way/456207431] # 東館山オリンピック(下部)
+  "run:13": [way/456207437, way/164014362] # 東館山林間
+  "run:26": [way/456207423] # Eternal
+  "run:27": [way/456207424] # Philosophy
+  "run:28": [way/456207426] # LIPS
+  "run:29": [way/456207428] # 連絡 (寺小屋)
+  "run:15-a": [way/456207448, way/940862279, way/940252351] # 高天ヶ原マンモス(上部)
+  "run:15-b": [way/456207451, way/456207450, way/940862280] # 高天ヶ原マンモス(下部)
+  "run:20": [way/482941705] # タンネの森
+  "run:21-a": [way/456118140] # 一の瀬ファミリー正面(上部)
+  "run:21-b": [way/456118141] # 一の瀬ファミリー正面(下部)
+  "run:22": [way/456118139] # 天狗
+  "run:23": [way/456118138] # パノラマ (一の瀬ファミリー)
+  "run:24": [way/456118137] # パーフェクター
+  "run:30": [way/456207457] # ダイヤモンド
+  "run:31": [way/456207454, way/456207456] # ラビット
+  "run:32": [way/456207458] # モンキー
+  "run:33": [way/456207453] # かもしか
+  "run:35": [way/456116533] # B1 パノラマ (焼額山)
+  "run:36": [way/1446827640, way/456116527] # C2 白樺
+  "run:37": [way/456116530] # C3 ブナ
+  "run:39": [way/456116566] # B2 パノラマイン
+  "run:40": [way/456116580] # C1 唐松
+  "run:42": [way/456116536] # A6 スーパージャイアントスラローム
+  "run:43": [way/456116576] # D2 イースト
+  "run:44": [way/456116543] # A4 オリンピック
+  "run:45": [way/1164587481] # A5 Yakebi Wall
+  "run:46": [way/456116560] # A1 ジャイアントスラローム
+  "run:85": [way/456116549] # D3 ミドル
+  "run:89A": [way/456116554] # A3 ゴンドラ迂回
+  "run:91": [way/456116573] # E1 サウス
+  "run:92": [way/781604546] # A7 Yakebi Valley
+  "run:93": [way/456116522] # D4 イースト連絡
+  "run:96": [way/1446827531] # C4 YAKEBI COAST
+  "run:53": [way/456113027, way/939100962] # 第1ゲレンデ and its area
+  "run:54": [way/456113024, way/939100964] # 第2エキスパート and its area
+  "run:55": [way/456113025, way/939100965] # 第3ゲレンデ and its area
+  "run:56": [way/939097473, way/939100961] # 第4ゲレンデ and its area
+  "run:57": [way/164253700] # 第6ゲレンデ
+  "run:58": [way/456113021] # ダウンヒル
+  "run:58-a": [way/1560641940, way/456113023] # ダウンヒル山麓(初級)
+  "run:58-c": [way/456113019] # ダウンヒル山麓(上級)
+  "run:58-e": [way/456113017] # ダウンヒル(中級)
+  "run:89B": [way/456113020] # ヒルサイド
+  "run:59": [way/456113015] # クマ落とし
+  "run:60": [way/456113026] # 林間 (奥志賀)
+  "run:67-a": [way/456257326] # 馬の背
+  "run:68": [way/456257322] # 熊の湯第3A
+  "run:69": [way/456257327] # 熊の湯第4A
+  "run:70": [way/456257330] # 熊の湯イベント
+  "run:72-a": [way/456257336] # 熊の湯第1A
+  "run:72-b": [way/456257337] # 熊の湯第1モーグル
+  "run:72-c": [way/456257338] # 熊の湯第1白樺
+  "run:72-d": [way/456257328, way/456257329] # 熊の湯第2A
+  "run:72-e": [way/456257333] # 熊の湯第2初級
+  "run:72-g": [way/456257332, way/456257323] # 熊の湯第3初級
+  "run:72-i": [way/456257334] # 熊の湯第4初級
+  "run:72-j": [way/937404337] # 熊の湯・横手山連絡
+  "run:73": [way/456260165] # 横手山第1
+  "run:74": [way/456260167] # 横手山第5
+  "run:75": [way/1560642694] # 横手山第6
+  "run:75-a": [way/456260166] # 横手山第6(外回り)
+  "run:76": [way/456260157, way/164014344] # 横手山第2
+  "run:76-b": [way/456260158] # 横手山第2(道路回り), "around by the road": the map's Route 292, 3.3 km here and 3.7 km on the page
+  "run:77-a": [way/456260161] # 横手山海和A
+  "run:77-b": [way/456260163] # 横手山海和C
+  "run:78-a": [way/456260150] # 横手山ジャンボ(上部)
+  "run:78-b": [way/456260151] # 横手山ジャンボ(下部)
+  "run:79": [way/164014369] # 横手山キング
+  "run:81": [way/456260148] # 渋峠ウェーバー
+  "run:82": [way/456260149] # 渋峠ゲミュート
+
+ignore:
+  "lift:75": "not in OpenStreetMap" # 横手山スカイレーター
+  "lift:76": "the page puts it at Takamagahara and the map's 前山サマーリフト is at Kumanoyu, so it's unclear if they are the same" # 前山リフト
+  "run:8": "no line with this name in OpenStreetMap" # 蓮池B
+  "run:25": "no line with this name in OpenStreetMap" # ジャイアント連絡
+  "run:16-a": "the map has only the upper part" # ワールドカップ下部
+  "run:13-a": "no line with this name in OpenStreetMap" # 東館山・一の瀬ファミリー連絡
+  "run:13-b": "no line with this name in OpenStreetMap" # 東館山・寺小屋連絡
+  "run:24-a": "no line with this name in OpenStreetMap" # 一の瀬ファミリー・寺小屋連絡
+  "run:24-b": "no line with this name in OpenStreetMap" # 一の瀬ファミリー・高天ヶ原連絡
+  "run:47": "no line with this name in OpenStreetMap" # O1 奥志賀連絡
+  "run:87": "no line with this name in OpenStreetMap" # D1 ミドル連絡
+  "run:90": "no line with this name in OpenStreetMap" # A2 ゴンドラ連絡
+  "run:94": "no line with this name in OpenStreetMap" # E2 サウス連絡
+  "run:95": "no line with this name in OpenStreetMap" # 奥志賀焼額山連絡通路
+  "run:61": "no line with this name in OpenStreetMap" # キッズ林間
+  "run:67-b": "no line with this name in OpenStreetMap" # 熊の湯2馬
+  "run:67-c": "no line with this name in OpenStreetMap" # 熊の湯3馬
+  "run:67-d": "no line with this name in OpenStreetMap" # 第4リフト連絡
+  "run:72-f": "no line with this name in OpenStreetMap" # 熊の湯斜カリ
+  "run:76-a": "can't tell which part of the map's 横手山第2ゲレンデ is the forest variant" # 横手山第2(林間)
+  "run:83": "no line with this name in OpenStreetMap" # 渋峠シンプル

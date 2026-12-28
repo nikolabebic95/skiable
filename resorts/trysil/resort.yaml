@@ -1,0 +1,27 @@
+id: trysil
+name: Trysil
+country: 'NO'
+timezone: Europe/Oslo
+website: https://www.skistar.com/en/ski-destinations/trysil/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.137, 61.286, 12.26, 61.338]
+center: [12.198, 61.312]
+zoom: 11.7
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1210019615
+# The lists on https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/, one per area.
+status_sources:
+  - key: turistsentret
+    name: SkiStar (Turistsenteret)
+    url: https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/turistsentret/SimpleView/
+  - key: skihytta
+    name: SkiStar (Skihytta)
+    url: https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/skihytta/SimpleView/
+  - key: hoyfjellssentret
+    name: SkiStar (Høyfjellssenteret/Fageråsen)
+    url: https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/hoyfjellssentretfagerasen/SimpleView/
+  - key: hogegga
+    name: SkiStar (Høgegga)
+    url: https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/hogegga/SimpleView/
+matching_last_verified: 2026-12-25

@@ -1,0 +1,26 @@
+# Checked against the report's difficulties and the lines on the map (OpenSkiData 2026-12-24).
+match:
+  # The resort has two double chairs; besides the replaced Lift #2 (see Angel Express), the map has these two
+  "lift:Lift #1": [way/63707920] # Dream Catcher
+  "lift:Lift #3": [way/257380092] # Liberation Park (#3)
+  "run:Joe's Road": [way/1350923253] # Joes Road
+  # The map has two lines called El Sol: a short advanced one, and the intermediate one it leads into
+  "run:Upper El Sol": [way/776370525]
+  "run:El Sol": [way/776370526]
+
+ignore:
+  "lift:Angel Express": "new in 2026 and 1.6 km long, not in OpenStreetMap; the map's 0.7 km Lift #2 is the one it replaced"
+  "lift:Polar Coaster Carpet": "can't tell if it's one of the map's two carpets"
+  "lift:Ski School Carpet": "can't tell which of the map's two carpets it is"
+  "run:Angel Food": "not in OpenStreetMap"
+  "run:Corkscrew": "not in OpenStreetMap"
+  "run:Domingo": "not in OpenStreetMap, only Upper and Lower Domingo"
+  "run:Middle Domingo": "not in OpenStreetMap, only Upper and Lower Domingo"
+  "run:Heaven Sent": "not in OpenStreetMap"
+  "run:Kofler's Run": "not in OpenStreetMap"
+  "run:Deer Glade": "not in OpenStreetMap"
+  "run:Grouse Blitz": "not in OpenStreetMap"
+  "run:Hell's Gate": "not in OpenStreetMap"
+  "run:Turbulence": "not in OpenStreetMap"
+  "run:Sweet Street": "not in OpenStreetMap"
+  "run:Tank 9 Terrain Park": "not in OpenStreetMap"
