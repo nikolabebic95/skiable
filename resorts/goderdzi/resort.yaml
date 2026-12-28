@@ -1,0 +1,17 @@
+id: goderdzi
+name: Goderdzi
+country: GE
+timezone: Asia/Tbilisi
+website: https://mta.ski/en/resorts/goderdzi
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [42.48, 41.594, 42.531, 41.648]
+center: [42.506, 41.621]
+zoom: 13
+ski_areas:
+  - way/664260697 # Goderdzi Mountain Resort
+# One page for all resorts of Georgia's state operator, so together they cost one request.
+status_sources:
+  - key: mta
+    name: Mountain Trails Agency (mta.ski)
+    url: https://mta.ski/en/today
+matching_last_verified: 2026-12-28

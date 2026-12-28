@@ -1,0 +1,7 @@
+# Matched by length and position: the website's descriptions give KKD-3 670-870 m (950 m long) and KKD-4 860-980 m (900 m), so KKD-4 starts where KKD-3 ends.
+match:
+  "lift:ККД-3": [way/542759163] # the lower chairlift
+  "lift:ККД-4": [way/542759162] # the upper chairlift
+ignore:
+  "lift:БКД-1": "the website doesn't say which of the two drag lifts has this number"
+  "lift:БКД-2": "the website doesn't say which of the two drag lifts has this number"
