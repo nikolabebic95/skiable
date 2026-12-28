@@ -1,0 +1,21 @@
+id: meraker
+name: Meråker
+country: 'NO'
+timezone: Europe/Oslo
+website: https://merakeralpinsenter.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.673, 63.442, 11.703, 63.462]
+center: [11.688, 63.452]
+zoom: 12.7
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/4536378
+status_sources:
+  - key: fnugg
+    name: fnugg.no
+    page_url: https://fnugg.no/meraker/
+    # All resorts in Norway in one response. Keep this the same for every Fnugg resort, so that they share one request.
+    url: https://api.fnugg.no/search?size=300&sourceFields=id,name,resort_open,resort_open_override,resort_opening_date,resort_closing_date,opening_hours,lifts.list,slopes.list
+    # The same response, with only this resort in it.
+    fixture_url: https://api.fnugg.no/search?q=Mer%C3%A5ker%20Alpinsenter&size=1&sourceFields=id,name,resort_open,resort_open_override,resort_opening_date,resort_closing_date,opening_hours,lifts.list,slopes.list
+matching_last_verified: 2026-12-28

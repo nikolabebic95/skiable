@@ -1,0 +1,20 @@
+# Checked against the resort's piste map, which has numbers and names.
+match:
+  "lift:Gol 1": [way/262133163] # the long lift
+  "lift:Familieheisen": [way/1049563738] # the short lift
+  "run:Løvebakken": [way/1120950608, way/1120950607]
+  "run:Svartfallet": [way/1120950614]
+  "run:Full Fart": [way/1120950613]
+  "run:Sinnataggen": [way/1120950604]
+  "run:Gamleløypa": [way/1120950605]
+  "run:Skråbakken": [way/1120950616, way/1120950603]
+  "run:Vaffelbakken": [way/1350429643]
+  "run:Gunvald": [way/1120950617]
+  "run:Hans": [way/1120950618]
+ignore:
+  "run:Råtass": "not clear which of the short runs in the forest"
+  "run:Pinneskogen": "not clear which of the short runs in the forest"
+  "run:Skogshornløypa": "shares part of Skråbakken, and not clear where it goes after that"
+  "run:Grete": "not clear whether the run in OpenStreetMap is this or Ta Turen"
+  "run:Ta Turen": "not clear whether the run in OpenStreetMap is this or Grete"
+  "run:Golparken": "not in OpenStreetMap"

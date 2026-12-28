@@ -1,0 +1,16 @@
+id: ontake
+name: Ontake
+country: JP
+timezone: Asia/Tokyo
+website: https://ontakeskijo.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [137.497, 35.857, 137.546, 35.876]
+center: [137.522, 35.867]
+zoom: 14
+ski_areas:
+  - way/1567821254 # 御嶽スキー場
+status_sources:
+  - key: official
+    name: Ontake lift and course status
+    url: https://ontakeskijo.com/
+matching_last_verified: 2026-12-28

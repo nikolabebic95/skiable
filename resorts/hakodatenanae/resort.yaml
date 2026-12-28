@@ -1,0 +1,16 @@
+id: hakodatenanae
+name: Hakodate Nanae Snowpark
+country: JP
+timezone: Asia/Tokyo
+website: https://hakodate-nanae.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.743, 41.954, 140.771, 41.990]
+center: [140.757, 41.972]
+zoom: 13
+ski_areas:
+  - way/1351168972 # 函館七飯スノーパーク
+status_sources:
+  - key: official
+    name: Hakodate Nanae lift and course status
+    url: https://hakodate-nanae.jp/gelande/
+matching_last_verified: 2026-12-28

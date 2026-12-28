@@ -1,0 +1,16 @@
+id: teine
+name: Sapporo Teine
+country: JP
+timezone: Asia/Tokyo
+website: https://sapporo-teine.com/snow/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [141.191, 43.066, 141.222, 43.109]
+center: [141.207, 43.088]
+zoom: 13
+ski_areas:
+  - way/1083658291 # サッポロテイネ
+status_sources:
+  - key: official
+    name: Sapporo Teine lift and course status
+    url: https://sapporo-teine.com/snow/gelande-report
+matching_last_verified: 2026-12-28
