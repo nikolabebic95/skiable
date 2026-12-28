@@ -1,0 +1,16 @@
+id: norikura
+name: Norikura Kogen
+country: JP
+timezone: Asia/Tokyo
+website: https://www.brnorikura.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [137.588, 36.108, 137.621, 36.126]
+center: [137.605, 36.117]
+zoom: 14
+ski_areas:
+  - way/1201232967
+status_sources:
+  - key: official
+    name: Norikura Kogen lift and course status
+    url: https://www.brnorikura.jp/course/
+matching_last_verified: 2026-12-29
