@@ -1,0 +1,18 @@
+# Checked against the piste maps of 2026 (https://skimapmaster.com/wp-content/uploads/2026/01/Geilo-Ski-Map-PDF.pdf)
+# and 2023 (https://files.skimap.org/v9cz7z07i7wmsplos3ai3rm48i0w.pdf), whose names and numbers the source uses.
+match:
+  "lift:Slaattaheisen": [way/261993200] # the long one of the two drag lifts
+  "lift:Barneheisen": [way/261996020]
+  "lift:Slaatta skibånd": [way/261992762]
+  "lift:Arnetrekket": [way/99731150]
+  "lift:Barnetrekket": [way/261995360]
+  "lift:Havsdalen skibånd 1": [way/261993552]
+  "lift:Vestliaheisen ekspress": [way/31468693]
+  "lift:Trollklubben": [way/1020897768]
+  "lift:Trollklubben skibånd": [way/1149993201]
+  "lift:Kikut skibånd": [way/261996294]
+  "run:27": [way/99731164] # down to the town; Traversen, 27 on the 2026 map, is another run
+ignore:
+  "run:19": "Rypestien: not in OpenStreetMap"
+  "run:55": "Geiloparken: not in OpenStreetMap"
+  "run:61": "Hufseløypa: not in OpenStreetMap"
