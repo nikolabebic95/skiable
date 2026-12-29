@@ -15,6 +15,7 @@ import { parseTimeRange } from '../../scripts/lib/hours.ts';
 //   difficulty (span.color-item blue/red/black + text), number, season]. Lift hours ("08:45 - 16:15") are read;
 //   slopes publish none.
 // Lift and slope numbers restart in each village (two lift 1s, two slope 1s), so they go to raw_status, not source_id.
+// Two slopes are called "Seggiovia Pralongiá", so only those carry their number: "Seggiovia Pralongiá (21 A)".
 
 function rowStatus(classes: string): ItemStatus {
   if (/\bicon-not-checked-circle\b/.test(classes)) return 'closed';
@@ -43,6 +44,15 @@ function parseRows($: cheerio.CheerioAPI, rows: cheerio.Cheerio<any>, kind: 'lif
     });
   });
   return items;
+}
+
+/** Slopes that share a name get "name (number)" as source_id, so matching can tell them apart. */
+function identifyRepeats(items: SourceItem[]): SourceItem[] {
+  const named = (name: string) => items.filter((i) => i.source_name === name).length;
+  return items.map((i) => {
+    const number = i.raw_status?.match(/; no\. (.+)$/)?.[1];
+    return number && named(i.source_name) > 1 ? { ...i, source_id: `${i.source_name} (${number})` } : i;
+  });
 }
 
 function parseFragments(raw: string | undefined, kind: 'lift' | 'run'): SourceItem[] {
@@ -79,7 +89,7 @@ const adapter: StatusAdapter = {
     }
     checkCount(raw.lifts_count, lifts.length, 'lifts');
     checkCount(raw.slopes_count, runs.length, 'slopes');
-    return [...runs, ...lifts];
+    return [...identifyRepeats(runs), ...lifts];
   },
 };
 

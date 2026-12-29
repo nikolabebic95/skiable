@@ -1,15 +1,32 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- arabba <text>).
-# Verified against OpenSkiData 2026-12-09.
+# Checked by number, start and length in the official Dolomiti Superski data (the dss source); "guess" marks the
+# likeliest answer where that doesn't settle it.
+# Verified against OpenSkiData 2026-12-29.
 match:
   "lift:Burz": [way/24310345] # no. 5, OSM "Arabba - Monte Burz" (ref 05)
+  "lift:Malga - Serauta": [way/28461156, way/32548266] # Marmolada stages 1 and 2, OSM "Malga Ciapela-Coston d'Antermoja" and on to Serauta
+  "lift:Serauta- P.Rocca": [way/32548267] # stage 3
+  "lift:La Vizza": [way/20812391] # no. 25, OSM "Vizza"; not Alpenrose (Vauz - La Viza)
+  "lift:Alpenrose": [way/255213779]
   # Runs (Dolomiti Superski numbers = OSM ref):
   "run:Le Pale": [way/263014395, way/48800394] # no. 27, OSM "Bec de Roces" (ref 27), from the top of the Le Pale lift to its bottom
   "run:Variante Le Pale": [way/32126482] # no. 28, OSM "Variante Bec" (ref 28), branches off Bec de Roces
-  "run:Finau": [way/696532896, way/696532897, way/568751054] # no. 65, OSM "Sass del Mul" (ref 65) at the Marmolada; same number and area, name differs
+  "run:Finau": [way/1597387743, way/1597387853] # no. 65
+  "run:Bellunese": [way/102260532, way/568751042, way/1597387742, way/1495928351] # no. 60
   # By name these also took piste 14 (Raccordo) and Alta Badia's "Boe - Campolongo" (22); only the ref 46 / 29 ways:
   "run:Alpenrose": [way/476057389, way/32547910, way/32547911, way/135176815, way/331117757, way/1224058391]
   "run:Raccordo Salere - Alpenrose": [way/1021622339, way/331964379] # ref 14, and the ref 46 way OSM names after this link
   "run:Campolongo": [way/24310357] # no. 29 (ref 29)
+  "run:Salere": [way/1021622343, way/32126456, way/1021643975, way/1021622340, way/48798843, way/1011005830, way/476055691, way/1021622341] # no. 1; the last two, OSM "Collegamento Carpazza" (ref 1), are a guess
+  "run:Sourasass": [way/261752048, way/1017392296, way/402214944, way/1021622348, way/1038344810] # no. 5, OSM also "Sourasas"
+  "run:Antercrëp": [way/24310342, way/1597388254, way/923054922] # no. 7
+  "run:Padon": [way/48832840, way/24310340, way/1021622336, way/1021643973, way/1017396499, way/48796151, way/923054921] # no. 50, OSM also "Padon A"
+  "run:Campo Scuola": [way/1021643972, way/1021643971] # no. 52
+  "run:26 Rientro (Arabba)": [way/32123154]
+  "run:38 Rientro (Arabba)": [way/1122492145, way/51997472, way/476057387] # OSM "Due Baite" (ref 38)
+  "run:Belvedere 1": [way/32212418, way/1021622342] # no. 40
+  "run:Belvedere 2": [way/32547984] # no. 41; not Sass Becè beside it
+  "run:Incisa": [way/30074448] # no. 33, not San Cassiano's Incisa (21)
 ignore:
-  "run:Variante Sole": no. 35 isn't in OpenStreetMap (no run with ref 35 or this name near Arabba)
+  "run:Variante Sole": no. 35 starts just north of this resort's map area; Alta Badia lists it too and colours it there

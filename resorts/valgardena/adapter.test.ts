@@ -15,7 +15,7 @@ describe('valgardena adapter', () => {
     expect(lifts).toHaveLength(74);
     expect(new Set(lifts.map((l) => l.sector)).size).toBe(8);
     expect(items.find((i) => /Skibus|Porta Vescovo|Belvedere/.test(i.source_name))).toBeUndefined();
-    expect(items.every((i) => i.status !== 'unknown' && !i.source_id)).toBe(true);
+    expect(items.every((i) => i.status !== 'unknown')).toBe(true);
   });
 
   it('maps known items with their sector', () => {
@@ -23,6 +23,14 @@ describe('valgardena adapter', () => {
     expect(lifts.find((l) => l.source_name === 'Dantercepies I')).toMatchObject({ status: 'open', raw_status: 'no. 30; icon-check text-success' });
     expect(lifts.filter((l) => l.source_name === 'Panorama').map((l) => l.sector)).toEqual(['Selva - Dantercepies', 'Alpe di Siusi']);
     expect(runs.filter((r) => r.status === 'closed')).toHaveLength(29);
+  });
+
+  it('tells items that share a name apart by difficulty or lift number, and leaves the rest without an id', () => {
+    expect(items.filter((i) => i.source_id).map((i) => i.source_id).sort()).toEqual([
+      'Dantercepies (Easy)', 'Dantercepies (Medium)', 'Panorama (no. 43)', 'Panorama (no. 62)',
+      'Piz Sella 5 (Hard)', 'Piz Sella 5 (Medium)', 'Sef (Easy)', 'Sef (Medium)',
+    ]);
+    expect(runs.filter((r) => r.source_name === 'Val Setus').map((r) => r.source_id)).toEqual([undefined, undefined]);
   });
 
   it('throws on unrecognised input', () => {

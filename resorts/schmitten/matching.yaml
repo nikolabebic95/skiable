@@ -1,12 +1,16 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- schmitten <text>).
-# Verified against OpenSkiData 2026-12-08.
+# Verified against OpenSkiData and the resort's interactive map 2026-12-29.
 match:
   # No number on the resort page; OSM maps it as "Hahnkopf" (ref 7).
   "run:Hahnkopf-Piste": [way/30473155]
-  "run:Dragon tunnel piste": [way/963661741] # OSM: "Drachenpiste"
   "run:Connection Pinzgauer Hütte": [way/542465919, way/759922193] # OSM: "Verbindung Pinzgauer Hütte"
-
-# Not yet in OpenStreetMap (left unmatched so they auto-match once mapped):
-#   run 9a Skiweg Kapellen, run X1 Breiteck Route, lift 23 Bambilift,
-#   beginner runs Magic Carpet / Fallegglift / Enzianlift / Bambilift piste.
+  # Practice slopes, each beside the lift it's named after.
+  "run:Dragon tunnel piste": [way/1597966872] # OSM: "Piste Drachentunnel", lift 27 at the Areitbahn
+  "run:Magic Carpet piste": [way/102414341] # OSM: "Piste Zauberteppich", lift 24
+  "run:Bambilift piste": [way/1597966870, way/1597966871] # OSM: "Käferpark", both at lift 23
+  # From the page's "Highlights" tab.
+  "run:Schmidolins Dragon Park": [way/963661741] # OSM: "Drachenpiste", at the Glocknerbahn
+  "run:Skimovie-Track": [way/712730688] # OSM: "Skimovie Strecke", beside lift 21
+  "run:Snowpark": [way/319926539] # OSM: "Snowpark-Areal"
+  "run:Funslope XXL": [way/319926538, way/540021435, way/540021437, way/712730689, way/712730690, way/712730691, way/712730692]

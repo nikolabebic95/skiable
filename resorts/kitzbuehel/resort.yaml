@@ -19,4 +19,4 @@ status_sources:
     url: https://www.kitzski.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https%3A%2F%2Fsgm.kitzski.at&lang=en&region=kitzski&season=winter
 # After closing, the website often shows more open than during the day, probably tomorrow's plan (watched December 2026).
 evening: live
-matching_last_verified: 2026-12-09
+matching_last_verified: 2026-12-29
