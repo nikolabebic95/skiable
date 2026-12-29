@@ -1,4 +1,5 @@
-# Checked against OpenSkiData (names, difficulties, elevations) and the grooming report's areas 2026-12-28.
+# Checked against OpenSkiData (names, difficulties, elevations) and the grooming report's areas 2026-12-28, and against the
+# 2026-27 trail map 2026-12-29.
 match:
   "lift:Burfield Chairlift": [way/85730843]
   "lift:Crystal Chairlift": [way/854343271] # Crystal Quad
@@ -9,11 +10,14 @@ match:
   "lift:Sunburst Express Chairlift": [way/85730823]
   "lift:West Bowl Express Chairlift": [way/1099859832]
   "lift:Village Platter": [way/85730860] # Platter Poma Lift, the platter that starts in the village
+  "lift:Lower Carpet": [way/258228924] # the lower of the two beside the Village Platter
+  "lift:Upper Carpet": [way/258228923] # Tube Time Lift, the upper one
+  "lift:Learning Zone Carpet": [way/1360222756] # beside the Sunburst Express, unnamed
 
   # Upper and Lower in the report, one line on the map
   "run:5 Mile Upper": [way/372682764, way/1315585308]
-  "run:5 Mile Lower": [way/372682764]
-  "run:Chute Upper": [way/372682783]
+  "run:5 Mile Lower": [way/372682764, way/1121909132]
+  "run:Chute Upper": [way/372682783, way/1221925431]
   "run:Chute Lower": [way/372682783]
   "run:Cruiser Upper": [way/372682785]
   "run:Cruiser Lower": [way/372682785]
@@ -36,6 +40,21 @@ match:
   "run:PV X-Course": [way/1595458262]
   "run:Skunk": [way/1301524804] # Skunk Glades
   "run:Freddy's": [way/878023624] # Freddy's Nightmare
+  "run:Bling Glades": [way/1178098868] # Bluff Glades, between Bluff and Sting
+  "run:Gil's Area": [way/1177340588, way/895715452, way/1177370777, way/1177352147, way/1177352145] # access, traverse, hike and ways out
+  "run:Terrain Park - Basic Training": [way/372682847] # both parks are on Sun Catcher
+  "run:Terrain Park - Flight School": [way/372682847]
+
+  # With their entrances, second lines and loops
+  "run:Agitator": [way/372682767, way/1175512735]
+  "run:Spin Cycle": [way/372682843, way/1175512737]
+  "run:Showboat": [way/372682837, way/1175177970]
+  "run:East Village Ski Way": [way/372682794, way/1549238954, way/1415486086]
+  "run:Chief": [way/776302181, way/776302180, way/776302182]
+  "run:Sunny Side": [way/776302178, way/1499292146]
+  "run:Mid Mountain": [way/776302173, way/776302174]
+  "run:Roller Coaster": [way/1178206872, way/1177315569]
+  "run:Rambler": [way/372682828, way/1320014404]
 
   # Runs that share a stretch: each only gets its own line, not the other's
   "run:Crystal Lane": [way/1177242816, way/372682787]
@@ -47,15 +66,8 @@ match:
   "run:Short Draw": [way/776302187]
 
 ignore:
-  "lift:Learning Zone Carpet": "the map has three carpets and doesn't say which one this is"
-  "lift:Lower Carpet": "the map has three carpets and doesn't say which one this is"
-  "lift:Upper Carpet": "the map has three carpets and doesn't say which one this is"
-  "run:Downtown": "not in OpenStreetMap"
-  "run:Gil's Area": "a whole area; the map has several Gil's lines and Inner Gil's has its own status"
-  "run:Terrain Park - Base Camp": "not in OpenStreetMap"
-  "run:Terrain Park - Basic Training": "not in OpenStreetMap"
-  "run:Terrain Park - Flight School": "not in OpenStreetMap"
-  "run:Bling Glades": "not in OpenStreetMap"
+  "run:Downtown": "the short slope beside the Morrisey Platter, not in OpenStreetMap"
+  "run:Terrain Park - Base Camp": "beside the Village Platter, not in OpenStreetMap"
   "run:Ca M'a Fait Plaisir Glades": "not in OpenStreetMap, only the run of the same name, which has its own status"
   "run:Cześć Glades": "not in OpenStreetMap, only the run of the same name, which has its own status"
   "run:Hasta La Vista Glades": "not in OpenStreetMap, only the run of the same name, which has its own status"
