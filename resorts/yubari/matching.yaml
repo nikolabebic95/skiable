@@ -1,0 +1,7 @@
+# By name.
+match:
+  "lift:Beginners Lift 4": [way/327025717]
+  "lift:Dancers Lift 4": [way/327025713]
+  "lift:Shuttle Gondola 6": [way/327026441]
+ignore:
+  "lift:Swingers Lift 2": "not on the map"
