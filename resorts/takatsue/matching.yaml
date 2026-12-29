@@ -1,0 +1,32 @@
+# By name, checked against the resort's course map, which some names in OpenStreetMap don't fit any more.
+match:
+  "lift:No. 1 Pair Lift": [way/319842669]
+  "lift:No. 2 Pair Lift": [way/319842670]
+  "lift:No. 3 Pair Lift": [way/319842671]
+  "lift:No. 4 Pair Lift": [way/319842672]
+  "lift:No. 6 Single Lift": [way/319842673]
+  "lift:Sky Road 1": [way/319842650]
+  "lift:Sky Road 2": [way/319842651]
+  "lift:Triple 1": [way/319842652]
+  "run:トップヒルコース": [way/319867696]
+  "run:マウンテンコース": [way/319867702]
+  "run:山頂林間コース": [way/319867701] # "マウンテンコース" in OpenStreetMap, but it's the one that winds under the No. 6 lift
+  "run:スラロームコース": [way/319867692]
+  "run:ジャイアントコース": [way/319867690]
+  "run:ロマンスコース": [way/319867703]
+  "run:ブランデートコース": [way/319867700]
+  "run:パラダイスコース": [way/319867698]
+  "run:チャレンジコース": [way/319867695]
+  "run:ジョイフルコース": [way/319867691]
+  "run:セントラルコース": [way/319867694]
+  "run:パノラマコース": [way/319867697]
+  "run:ファミリーコース": [way/319867699]
+ignore:
+  "run:カラマツコース": "OpenStreetMap's (way/319867689) is above the No. 2 lift; the course map has it beside that lift"
+  "run:チャレンジトラバース1": "the map has one line (way/319867693) for this and エンジョイコース, and they open separately"
+  "run:エンジョイコース": "the map has one line (way/319867693) for this and チャレンジトラバース1, and they open separately"
+  "run:チャレンジトラバース2": "not on the map"
+  "run:ファミリー林間コース": "not on the map"
+  "run:スノーパーク": "a park, not on the map"
+  "run:ハーフパイプ": "not on the map"
+  "run:わいわいパーク": "a park, not on the map"

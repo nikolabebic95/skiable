@@ -1,0 +1,16 @@
+# By name, checked against the resort's course map. Most runs are a line and an area in OpenStreetMap.
+match:
+  "lift:Sky Cabin 8": [way/279650752]
+  "lift:Märchen Quad": [way/279650750] # "Marchen No1 Lift" in OpenStreetMap
+  "lift:Echo Quad": [way/1084139721]
+  "lift:Woody Pair": [way/279650753]
+  "run:Forest Trail": [way/1084139722, way/1084139743]
+  "run:Märchen Trail": [way/506713322, way/1084139742, way/1084139724, way/1084139741]
+  "run:Family Trail": [way/1084139729, way/1084139735]
+  "run:Woody Trail": [way/506713314, way/1084139739]
+  "run:Echo Trail": [way/506713309, way/1084139738]
+  "run:Swing Trail": [way/506713311, way/1084139740]
+  "run:Downhill": [way/506713307, way/1084139744]
+ignore:
+  "lift:Snow Escalator": "not on the map"
+  "run:初心者・そりコース": "an area for beginners and sleds, not on the map"

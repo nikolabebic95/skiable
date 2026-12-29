@@ -1,0 +1,27 @@
+# By name; the names in OpenStreetMap are those of the resort's own course list.
+match:
+  "lift:水沢リフト": [way/457400732]
+  "lift:ぎんれい第1リフト": [way/457375711]
+  "lift:ぎんれい第3リフト": [way/457372120]
+  "lift:黒森山リフト": [way/457401046]
+  "lift:ぎんれいクワッドリフト": [way/457372116]
+  "lift:かもしかクワッドリフト": [way/457375717]
+  "run:白樺コース": [way/505832374]
+  "run:水沢コース": [way/505832375]
+  "run:かもしかコース": [way/505832379]
+  "run:かもしかジュニアコース": [way/505832380]
+  "run:ユートピアコース": [way/505832368]
+  "run:駒ケ岳第2コース": [way/505832371]
+  "run:駒ケ岳第3コース": [way/505832365]
+  "run:ぎんれい第2コース": [way/505832367]
+  "run:ぎんれいパラダイス": [way/505832366]
+  "run:水沢チャンピオンコース": [way/505832363]
+  "run:黒森山コース": [way/505832376]
+  "run:かもしか林間コース": [way/505832377]
+ignore:
+  "run:国体コース(上部)": "the map has the upper and the lower half as one line (way/505832373), and they open separately"
+  "run:国体コース(下部)": "the map has the upper and the lower half as one line (way/505832373), and they open separately"
+  "run:スノーパーク": "a park, not on the map"
+  "run:道場パーク": "a park, not on the map"
+  "run:スキルアップコース": "not on the map"
+  "run:ミニクロスコース": "not on the map"

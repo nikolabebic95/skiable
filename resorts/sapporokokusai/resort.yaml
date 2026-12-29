@@ -1,0 +1,16 @@
+id: sapporokokusai
+name: Sapporo Kokusai
+country: JP
+timezone: Asia/Tokyo
+website: https://www.sapporo-kokusai.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [141.056, 43.066, 141.084, 43.080]
+center: [141.070, 43.073]
+zoom: 14
+ski_areas:
+  - way/672881398 # 札幌国際スキー場
+status_sources:
+  - key: official
+    name: Sapporo Kokusai lift and course status
+    url: https://www.sapporo-kokusai.jp/slopes/
+matching_last_verified: 2026-12-29
