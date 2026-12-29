@@ -1,0 +1,16 @@
+id: tateyama
+name: Tateyama Sanroku
+country: JP
+timezone: Asia/Tokyo
+website: https://www.tateyama36.co.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [137.413, 36.558, 137.437, 36.578]
+center: [137.425, 36.568]
+zoom: 14
+ski_areas:
+  - way/1220494270 # 立山山麓スキー場
+status_sources:
+  - key: official
+    name: Tateyama Sanroku lift status
+    url: https://www.tateyama36.co.jp/
+matching_last_verified: 2026-12-29

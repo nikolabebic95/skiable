@@ -1,0 +1,16 @@
+id: joetsukokusai
+name: Joetsu Kokusai
+country: JP
+timezone: Asia/Tokyo
+website: https://jkokusai.co.jp/ski/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.760, 37.016, 138.831, 37.047]
+center: [138.808, 37.036]
+zoom: 14
+ski_areas:
+  - way/949500907 # 上越国際スキー場
+status_sources:
+  - key: official
+    name: Joetsu Kokusai lifts and courses in operation today
+    url: https://jkokusai.co.jp/ski/gelande/
+matching_last_verified: 2026-12-29
