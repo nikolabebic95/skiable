@@ -1,0 +1,16 @@
+# Only ヴォレー has a name in OpenStreetMap: matched by position on the resort's course map, and by its lengths and levels.
+match:
+  "lift:第1クワッドリフト": [way/455174786]
+  "lift:第2ペアリフト": [way/455174788]
+  "lift:第3ペアリフト": [way/455174787]
+  "run:スノーマン": [way/455177723]
+  "run:メール": [way/455177724]
+  "run:メール下部": [way/455177725]
+  "run:レーズン": [way/455177719] # leaves メール below the traverse of ヴォレー
+  "run:プリンセス": [way/455177720] # 780 m in the source; クール ends on it
+  "run:クール": [way/455177718]
+  "run:ヴォレー": [way/455177726, way/455177722] # the second is its traverse to スノーマン and back
+  "run:ラパン": [way/455177729]
+ignore:
+  "run:エビアン": "not on the map"
+  "run:ナチュール": "two lines could be it, and one of them (way/455177715) also covers the beginners' slope below"

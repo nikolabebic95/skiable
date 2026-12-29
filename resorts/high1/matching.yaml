@@ -1,0 +1,32 @@
+# Listed by hand because the website writes the slopes with Roman numerals and OpenStreetMap with digits. OpenStreetMap divides
+# the Zeus slopes differently: Zeus 1 ends where it joins Zeus 2, which goes on to the middle of the website's Zeus III.
+match:
+  "run:Zeus I": [way/535760427]
+  "run:Zeus II": [way/535760428]
+  "run:Zeus III": [way/535760429]
+  "run:Zeus III-1": [way/535760429] # the lower part of Zeus III, all that OpenStreetMap has as Zeus 3
+  "run:Victoria I": [way/535760414]
+  "run:Victoria II": [way/535760413]
+  "run:Victoria III": [way/535760412]
+  "run:Hera I": [way/535760426]
+  "run:Hera II": [way/535760422]
+  "run:Hera III": [way/535760421]
+  "run:Apollo I": [way/535760423]
+  "run:Apollo II": [way/535760424]
+  "run:Apollo III": [way/535760417]
+  "run:Apollo IV": [way/535760416]
+  "run:Apollo V": [way/535760415]
+  "run:Apollo VI": [way/535760418]
+  "run:Athena II": [way/535760420]
+  "run:Athena III": [way/535760419]
+  "lift:Jupiter": [way/535760436]
+  "lift:Zeus": [way/535760435]
+  "lift:Victoria": [way/535760431]
+  "lift:Hera": [way/535760430]
+  "lift:Apollo": [way/535760433]
+  "lift:Athena": [way/535760438]
+  "lift:Valley": [way/632081931]
+  "lift:Mountain": [way/535760437]
+  "lift:Palace": [way/535760439] # High1 Gondola, from the Palace Hotel
+ignore:
+  "run:Athena III-1": "part of Athena III, not separate in OpenStreetMap"

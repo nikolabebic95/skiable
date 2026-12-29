@@ -1,0 +1,16 @@
+id: togari
+name: Togari Onsen
+country: JP
+timezone: Asia/Tokyo
+website: https://togari.jp/winter/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.364, 36.929, 138.395, 36.951]
+center: [138.379, 36.940]
+zoom: 14
+ski_areas:
+  - way/1174493817 # 戸狩温泉スキー場
+status_sources:
+  - key: official
+    name: Togari Onsen lift and course status
+    url: https://togari.jp/winter/gelande/
+matching_last_verified: 2026-12-29
