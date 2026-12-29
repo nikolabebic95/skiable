@@ -1,0 +1,16 @@
+id: tazawako
+name: Tazawako
+country: JP
+timezone: Asia/Tokyo
+website: https://www.tazawako-ski.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.757, 39.756, 140.785, 39.769]
+center: [140.771, 39.763]
+zoom: 14
+ski_areas:
+  - way/1201573017 # たざわ湖スキー場
+status_sources:
+  - key: official
+    name: Tazawako lift and course status
+    url: https://www.tazawako-ski.com/
+matching_last_verified: 2026-12-29

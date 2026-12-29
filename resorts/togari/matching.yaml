@@ -1,0 +1,25 @@
+# Nothing has a name in OpenStreetMap: matched by position on the resort's course map, and by its lengths and levels.
+# The two lifts and the runs of the White Dragon Field are for members only and aren't in the source.
+match:
+  "lift:アーステールリフト": [way/503411292]
+  "lift:アーストップリフト": [way/503411291]
+  "lift:スカイトップリフト": [way/503411290]
+  "lift:スカイテールリフト": [way/503411288]
+  "run:スパイクライン": [way/503411266]
+  "run:フットライン": [way/503411267]
+  "run:バックボーン": [way/503411274] # 1370 m in the source, 1341 m on the map
+  "run:ウイングライン": [way/503411272] # 750 m, 763 m
+  "run:クローライン": [way/503411271] # 320 m, 340 m
+  "run:クラウドライン": [way/503411270] # the one that crosses the lift at the bottom
+  "run:アイズライン": [way/503411273]
+  "run:ファングライン": [way/503411276]
+ignore:
+  "run:スケールライン": "the map has one line (way/503411269) for this and テールライン below it, and they open separately"
+  "run:テールライン": "the map has one line (way/503411269) for this and スケールライン above it, and they open separately"
+  "run:コンタクトラインA": "the map has one line (way/167406886) for A and B, and they open separately"
+  "run:コンタクトラインB": "the map has one line (way/167406886) for A and B, and they open separately"
+  "run:ドラゴンヘッド": "the course map and the course list disagree on which run this is"
+  "run:ブレスライン": "the course map and the course list disagree on which run this is"
+  "run:スパイクテール": "not on the map"
+  "run:ウィスカーライン": "not on the map"
+  "run:ドラゴンパーク": "a park, not on the map"
