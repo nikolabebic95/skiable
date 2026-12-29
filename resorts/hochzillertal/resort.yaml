@@ -18,6 +18,8 @@ status_sources:
   - key: intermaps
     name: Intermaps (Hochzillertal, Hochfügen and Spieljoch)
     url: https://winter.intermaps.com/hochzillertal/data?lang=en
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25
 
 # Operating hours, hand-maintained (the status source has none). Update each season.

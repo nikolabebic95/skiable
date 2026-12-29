@@ -16,6 +16,8 @@ status_sources:
     name: Angel Fire trail & lift status (angelfireresort.com)
     url: https://www.angelfireresort.com/trail-and-lift-status/
     crawl_delay_seconds: 10 # robots.txt
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25
 
 # Operating hours, hand-maintained (the status page only has closing times). Update each season.

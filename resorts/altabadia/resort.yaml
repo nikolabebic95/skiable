@@ -44,4 +44,6 @@ status_sources:
     headers: { Content-Type: application/x-www-form-urlencoded }
     body: tx_zeppelinlistdetailplugin_listdetailplugin%5Bcontent_uid%5D=2520
 min_interval_minutes: 30
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-09

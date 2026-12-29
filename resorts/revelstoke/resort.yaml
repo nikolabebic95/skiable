@@ -18,4 +18,6 @@ status_sources:
     url: https://www.revelstokemountainresort.com/internal/printable-avalanche-report/
     crawl_delay_seconds: 10
     optional: true
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25

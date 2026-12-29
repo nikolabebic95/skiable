@@ -20,4 +20,6 @@ status_sources:
   - key: artesina
     name: Artesina – Impianti e piste
     url: https://www.artesina.it/page.asp?pg=mondoleski
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25

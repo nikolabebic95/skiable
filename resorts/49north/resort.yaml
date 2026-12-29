@@ -19,6 +19,8 @@ status_sources:
     name: 49° North conditions report (ski49n.com)
     url: https://www.ski49n.com/mountain-info/expanded-conditions
     optional: true
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25
 
 # Operating hours, hand-maintained (the status pages have them only as prose). Update each season.

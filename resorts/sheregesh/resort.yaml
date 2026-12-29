@@ -16,4 +16,6 @@ status_sources:
   - key: official
     name: Sheregesh lifts (sheregesh.su)
     url: https://sheregesh.su/live
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25

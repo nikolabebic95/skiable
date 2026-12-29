@@ -20,4 +20,6 @@ status_sources:
   - key: intermaps
     name: Intermaps (Kronplatz)
     url: https://winter.intermaps.com/kronplatz/data?lang=en
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-10

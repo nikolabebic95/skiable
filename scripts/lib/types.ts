@@ -119,6 +119,9 @@ export interface ResortConfig {
   status_sources: StatusSourceConfig[];
   /** Fetch at most this often (for sources that cost many requests); in between, the last good status is republished. */
   min_interval_minutes?: number;
+  /** 'live' for a website that is still useful once the resort has closed: it keeps the day's status, or shows tomorrow's
+   *  plan. Without it, the resort keeps its status from before closing time until it opens the next morning. */
+  evening?: 'live';
   /** Overrides the run colour convention OpenSkiData gives each run, for a resort that marks its runs differently from its region. */
   run_convention?: RunConvention;
   matching_last_verified: string;
@@ -163,6 +166,9 @@ export interface ResortStatus {
   failed_at?: string;
   /** When fetching started to fail, for a resort without a good status. */
   failing_since?: string;
+  /** Set when this is the status from before the resort closed for the day: since when it's published instead of the
+   *  website's, and until when (the next morning's opening). `fetched_at` is still when it was fetched. */
+  kept?: { since: string; until: string };
   /** The resort publishes no live status we can read, so it's on the map without one; nothing is wrong. */
   no_source?: true;
   /** When the source itself last changed, as far as it says. */

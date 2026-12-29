@@ -13,4 +13,6 @@ status_sources:
     name: Infosnow (Corviglia)
     url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=41&tab=map-wi
     stop_at: <svg
+# After closing, the website often shows more open than during the day, probably tomorrow's plan (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25

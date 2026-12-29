@@ -8,7 +8,9 @@
 //   --fixtures parses resorts/<id>/fixtures/* instead of fetching (offline matching work).
 // Env SKIABLE_PREVIOUS_URL=https://<site> compares match reports against the deployed site, and is where a
 // resort's last good status is taken from when its website fails (so the map keeps showing it, marked as failed)
-// or when its min_interval_minutes hasn't passed yet (so it is republished without fetching).
+// or when its min_interval_minutes hasn't passed yet (so it is republished without fetching). It's also where the
+// status from before closing time comes from, which a resort keeps until the morning (scripts/lib/evening.ts). While
+// the lifts are closing, that status waits in app/public/status/<id>.day.json.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { inspect } from 'node:util';
@@ -17,6 +19,7 @@ import { extensionFor, fetchSource, politeFetch, requestBudget, type FetchResult
 import { indexByOsm, itemKey, matchItems, reportToMarkdown, type MapFeature, type MatchReport } from './lib/match.ts';
 import type { HoursPeriod, RawResponses, ResortConfig, ResortStatus, SourceItem, StatusAdapter, StatusEntry, StatusSummary } from './lib/types.ts';
 import { isMain } from './lib/cli.ts';
+import { daytimeStatus, maybeEvening } from './lib/evening.ts';
 import { loadFixtures } from './lib/fixtures.ts';
 import { loadSchedule, localDate, scheduledItems, withSchedule } from './lib/schedule.ts';
 import { applyItemHours, derivedHours, hoursOn, sourceTime } from './lib/hours.ts';
@@ -54,10 +57,11 @@ async function previousReport(id: string, budget: RequestBudget): Promise<MatchR
   return existsSync(local) ? (JSON.parse(readFileSync(local, 'utf8')) as MatchReport) : null;
 }
 
-async function previousStatus(id: string, budget: RequestBudget): Promise<ResortStatus | null> {
-  const deployed = await fromDeployedSite<ResortStatus>(`status/${id}.json`, budget);
+/** The published status of a resort, or the one saved for the evening (`<id>.day`). */
+async function previousStatus(name: string, budget: RequestBudget): Promise<ResortStatus | null> {
+  const deployed = await fromDeployedSite<ResortStatus>(`status/${name}.json`, budget);
   if (deployed) return deployed;
-  const local = join(PUBLIC_DIR, 'status', `${id}.json`);
+  const local = join(PUBLIC_DIR, 'status', `${name}.json`);
   return existsSync(local) ? (JSON.parse(readFileSync(local, 'utf8')) as ResortStatus) : null;
 }
 
@@ -120,9 +124,14 @@ const FROZEN_SOURCE_MS = 48 * HOUR_MS;
 /** Why someone should look at this resort and since when, if they should: its status is old, or its source seems frozen. */
 export function attention(status: ResortStatus, now: number): Pick<StatusSummary, 'attention' | 'attention_since'> {
   if (!status.ok) return { attention: 'no status to show: the website keeps failing', attention_since: status.failing_since ?? status.fetched_at };
-  if (now - Date.parse(status.fetched_at) > OLD_STATUS_MS) {
+  // A status kept for the night is old on purpose, so its age counts from the morning, unless the website was failing before.
+  const { kept, failed_at } = status;
+  const until = kept && (!failed_at || failed_at >= kept.until) ? kept.until : undefined;
+  if (until && now < Date.parse(until)) now = Date.parse(status.fetched_at);
+  const since = until ?? status.fetched_at;
+  if (now - Date.parse(since) > OLD_STATUS_MS) {
     const why = status.failed_at ? 'the website keeps failing, so the map shows an old status' : 'the website answers, but with old data';
-    return { attention: why, attention_since: status.fetched_at };
+    return { attention: why, attention_since: since };
   }
   if (now - Date.parse(status.source_updated_at ?? '') > FROZEN_SOURCE_MS) {
     return { attention: "the website answers, but hasn't updated its data; it may be frozen", attention_since: status.source_updated_at };
@@ -208,14 +217,28 @@ export async function fetchStatus(
     let status: ResortStatus;
     let ok = true;
     let cannotTell: string | undefined;
+    let kept: ResortStatus | undefined;
+    const republish = (prev: ResortStatus, adapter: StatusAdapter): StatusSummary => {
+      writeFileSync(join(statusDir, `${id}.json`), JSON.stringify(prev));
+      return { resort: id, ok: !prev.failed_at, fetched_at: prev.fetched_at, error: prev.error, ...attention(prev, Date.now()), undated: undated(adapter, prev), counts: prev.counts };
+    };
     try {
       const { config, adapter, overrides } = await loadResort(id);
+      const start = new Date(fetchedAt);
+      if (!opts.fixtures && config.status_sources.length && config.evening !== 'live' && maybeEvening(start, config.timezone)) {
+        const [prev, saved] = await Promise.all([id, `${id}.day`].map((name) => previousStatus(name, deployedSite).catch(() => null)));
+        const day = daytimeStatus(prev, saved, start, config.timezone);
+        if (day.save) writeFileSync(join(statusDir, `${id}.day.json`), JSON.stringify(day.save));
+        kept = day.publish;
+        if (kept) log.log(`${id}: closed for the day; keeping its status from ${kept.fetched_at} until ${kept.kept!.until}`);
+        // The weekly matching still needs the website's items; the kept status is published after it.
+        if (kept && !opts.matchReport) return republish(kept, adapter);
+      }
       if (!opts.fixtures && !opts.matchReport && config.min_interval_minutes) {
         const prev = await previousStatus(id, deployedSite);
         if (withinInterval(prev, config.min_interval_minutes, Date.parse(fetchedAt))) {
           log.log(`${id}: last fetched ${prev!.fetched_at}, under ${config.min_interval_minutes} min ago; republishing it`);
-          writeFileSync(join(statusDir, `${id}.json`), JSON.stringify(prev));
-          return { resort: id, ok: true, fetched_at: prev!.fetched_at, ...attention(prev!, Date.now()), undated: undated(adapter, prev!), counts: prev!.counts };
+          return republish(prev!, adapter);
         }
       }
       const raw: Record<string, string> = opts.fixtures && config.status_sources.length ? loadFixtures(id) : {};
@@ -244,18 +267,18 @@ export async function fetchStatus(
       if (updatedAt && updatedAt < fetchedAt) fetchedAt = updatedAt;
       const parsed = adapter.parse(raw, config, (key, why) => failed.set(key, why), localDate(new Date(fetchedAt), config.timezone));
       const prevStatus = failed.size && !opts.fixtures ? await previousStatus(id, deployedSite).catch(() => null) : null;
-      const kept = lastItemsOf(failed.keys(), prevStatus, parsed);
+      const lastItems = lastItemsOf(failed.keys(), prevStatus, parsed);
       for (const [key, why] of failed) {
-        const now = kept.some((i) => i.source_key === key) ? `keeping its last good status from ${prevStatus!.fetched_at}` : 'continuing without it';
+        const now = lastItems.some((i) => i.source_key === key) ? `keeping its last good status from ${prevStatus!.fetched_at}` : 'continuing without it';
         log.warn(`${id}: optional source "${key}" failed, ${now}: ${why}`);
       }
       // The status is as old as its oldest part.
-      if (kept.length && prevStatus!.fetched_at < fetchedAt) fetchedAt = prevStatus!.fetched_at;
-      const failure = kept.length ? { error: [...failed.values()].join('; '), failed_at: new Date().toISOString() } : undefined;
+      if (lastItems.length && prevStatus!.fetched_at < fetchedAt) fetchedAt = prevStatus!.fetched_at;
+      const failure = lastItems.length ? { error: [...failed.values()].join('; '), failed_at: new Date().toISOString() } : undefined;
       ok = !failure;
       const schedule = loadSchedule(id);
       const noSource = !config.status_sources.length && !schedule;
-      const current = [...parsed, ...kept];
+      const current = [...parsed, ...lastItems];
       const items = schedule ? withSchedule(current, scheduledItems(schedule, new Date(fetchedAt))) : current;
       writeFileSync(join(dir, 'normalized.json'), JSON.stringify(items, null, 1));
       const hours = resortHours(config, adapter, raw, items, new Date(fetchedAt), log);
@@ -304,10 +327,15 @@ export async function fetchStatus(
       writeFileSync(join(dir, 'error.txt'), inspect(e));
       ok = false;
       const prev = opts.fixtures ? null : await previousStatus(id, deployedSite).catch(() => null);
-      const kept = carryForward(prev, msg, fetchedAt);
-      if (kept) log.error(`${id}: keeping last good status from ${kept.fetched_at}`);
+      const last = carryForward(prev, msg, fetchedAt);
+      if (last) log.error(`${id}: keeping last good status from ${last.fetched_at}`);
       const failingSince = prev?.failing_since ?? prev?.fetched_at ?? fetchedAt;
-      status = kept ?? { resort: id, ok: false, fetched_at: fetchedAt, failing_since: failingSince, source: [], error: msg, counts: emptyCounts(), items: [], by_osm: {} };
+      status = last ?? { resort: id, ok: false, fetched_at: fetchedAt, failing_since: failingSince, source: [], error: msg, counts: emptyCounts(), items: [], by_osm: {} };
+    }
+    if (kept) {
+      status = kept;
+      fetchedAt = kept.fetched_at;
+      ok = !kept.failed_at;
     }
     writeFileSync(join(statusDir, `${id}.json`), JSON.stringify(status));
     // The summary reports this run's outcome, even when an older good status is republished.
