@@ -2,8 +2,9 @@
 // the page loads as HTML, a request per station. The source key is the station's id there.
 //
 // A .TracksInfos-sector per sector, named in .TracksInfos-sector--name, with a .TracksInfos-list each for `lifts` and
-// `trails`; `activities` and `interconnections` (parks, walks, ski touring, links) are left out. In an .TracksInfos-item:
-// --name with the colour or the kind of lift as a second class, --status, --desc with a note, --time with a lift's hours.
+// `trails`. Of `activities` only the parks, boardercrosses, fun zones and stadiums are runs; the rest (walks, sledding)
+// and `interconnections` are left out. In an .TracksInfos-item: --name with the colour or the kind of lift as a second
+// class, --type for activities, --status, --desc with a note, --time with a lift's hours.
 //
 // States: Ouvert -> open; Fermé -> closed; Prévision (planned; the page's own totals count it as open) -> closed; any
 // other -> unknown. What a note reserves for sledding, racing, training or ski school isn't open to everyone -> closed.
@@ -23,7 +24,8 @@ const STATIONS: Record<string, string> = {
   samoens: 'Samoëns',
   sixt: 'Sixt',
 };
-const LISTS: [string, SourceItem['kind']][] = [['lifts', 'lift'], ['trails', 'run']];
+const LISTS: [string, SourceItem['kind']][] = [['lifts', 'lift'], ['trails', 'run'], ['activities', 'run']];
+const PARK = /^(snowpark|boardercross|zone ludique)$/i;
 const RESERVED = /r[ée]serv.*(luge|comp[ée]tition|entra[iî]nement|ski club|esf)/i;
 const PARTLY = /jusqu.{1,3} ?(la )?balise/i;
 
@@ -46,6 +48,7 @@ const adapter: StatusAdapter = {
         for (const el of $(`.TracksInfos-list.${list} .TracksInfos-item`).toArray()) {
           const source_name = clean($(el).find('.TracksInfos-item--name').text());
           if (!source_name) continue;
+          if (list === 'activities' && !PARK.test(clean($(el).find('.TracksInfos-item--type').text())) && !/^stade /i.test(source_name)) continue;
           const raw_status = clean($(el).find('.TracksInfos-item--status').text());
           const hours = parseTimeRange(clean($(el).find('.TracksInfos-item--time').text()));
           items.push({

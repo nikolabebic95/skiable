@@ -3,7 +3,8 @@
 // followed by .datas__details with a .datas__detail per item: .datas__detail-name "<name> - <type>",
 // .datas__detail-status with the state as a second class, .datas__detail-horaires "09:00 - 16:00".
 //
-// Only runs of type "Ski Alpin" are kept: the lists also have snowparks, ski touring, cross-country, walking and fun zones.
+// Runs of type "Ski Alpin", snowparks, boardercrosses and race stadiums (listed as a snowpark or a fun zone) are kept: the
+// lists also have ski touring, cross-country, walking and other fun zones.
 // The sector "REMONTEES PIETONS" repeats a lift with its hours for walkers.
 //
 // A name used in two sectors (SIGNAL) gets a source_id with its sector, so matching.yaml can tell the two apart.
@@ -21,6 +22,8 @@ const STATUS: Record<string, { status: ItemStatus; basis?: string }> = {
   prevision: { status: 'closed', basis: 'expected to open' },
 };
 
+const RUN_TYPES = ['Ski Alpin', 'Snowpark', 'Boardercross'];
+
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 const adapter: StatusAdapter = {
@@ -37,7 +40,7 @@ const adapter: StatusAdapter = {
         const isLift = clean($(title).text()).endsWith('remontées mécaniques') || clean($(title).text()).endsWith('remontée mécanique');
         for (const el of $(title).next('.datas__details').children('.datas__detail').toArray()) {
           const [, source_name, type] = /^(.*) - (.*)$/.exec(clean($(el).find('.datas__detail-name').text())) ?? [];
-          if (!source_name || (!isLift && type !== 'Ski Alpin')) continue;
+          if (!source_name || (!isLift && !RUN_TYPES.includes(type) && !source_name.startsWith('STADE '))) continue;
           const state = $(el).find('.datas__detail-status');
           const code = (state.attr('class') ?? '').split(/\s+/).find((c) => c && c !== 'datas__detail-status') ?? '';
           const hours = /^(\d\d:\d\d) - (\d\d:\d\d)$/.exec(clean($(el).find('.datas__detail-horaires').text()));
