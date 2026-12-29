@@ -39,6 +39,13 @@ describe('branas adapter', () => {
     expect(fault).toMatchObject({ status: 'closed', basis: 'technical fault' });
   });
 
+  it('shows a lift that opens shortly as closed', () => {
+    const row = '<tr data-openess="5"><td><span class="bold-text">J. Stora Knappen</span></td><td>Knapplift</td><td> Öppnar inom kort </td></tr>';
+    const official = raw.official.replace(/<tr[^>]*>(?:(?!<\/tr>)[\s\S])*J\. Stora Knappen[\s\S]*?<\/tr>/, row);
+    const lift = adapter.parse({ official }, config).find((i) => i.source_name === 'J. Stora Knappen');
+    expect(lift).toMatchObject({ status: 'closed', basis: 'opens shortly', raw_status: 'Öppnar inom kort' });
+  });
+
   it('does not guess a state it does not know', () => {
     const changed = { official: raw.official.replace('data-openess="1"', 'data-openess="4"') };
     expect(adapter.parse(changed, config).filter((i) => i.status === 'unknown')).toHaveLength(1);
