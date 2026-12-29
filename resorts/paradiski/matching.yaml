@@ -32,26 +32,60 @@ match:
   "run:AIGUILLE ROUGE. (Les Arcs, red)": [way/612010235, way/156087137, way/367872623, way/819371482, way/971761838, way/1081364950, way/367872168, way/1081364951, way/819545406, way/803838367, way/819371481, way/367872174, way/48830853, way/438166569, way/803838368, way/819545404, way/160474244]
   "run:LES LYS": [way/438166582, way/803838365, way/1081364955, way/1081364953, way/367872170, way/1460509244, way/1081364952, way/1460509242, way/971761839]
   "run:CHALETS": [way/220863532, way/583583820, way/1148139756, way/1030803019, way/583583821, way/155877924, way/1080049570, way/819542775]
-  "run:MARAIS": [way/126049346]
+  "run:MARAIS": [way/126049346, way/48830851]
   "run:PLAN": [way/583583809, way/386763140, way/583583815, way/438166588, way/160407236, way/819164860]
   "run:PISTE À STEF": [way/819542774, way/970386245, way/1030803018] # "Piste à Steph"
   "run:COL DE LA CHAL": [way/1029115496, way/156257640, way/236467915, way/438141176, way/156096003]
   "run:ECUREUILS": [way/241935043, way/1080683191, way/1544591445, way/770747422, way/241935042, way/1544590172, way/49802716, way/1544590173, way/49965054]
   "run:1ERS VIRAGES VALLANDRY": [way/53224369] # "Premiers Virages"
+  # Placed by where the resort's map draws them, altitudes and length, as OpenStreetMap has another name or none
+  "run:MAITAZ (Les Arcs, blue)": [way/1148133466, way/1131285530, way/50056818, way/1148133470, way/819158564, way/819158562, way/1149651053, way/1080443418, way/1080443416, way/1151213302] # in the source twice, for overlapping parts
+  "run:Piste des Minis": [way/363932956, way/970432931, way/317821505] # "Les Cabanes"
+  "run:L'ALPAGE": [way/970426796, way/819361576, way/77819463, way/1151213290, way/1151213289, way/1151213285, way/1151213286, way/1151213287, way/1151213288, way/833605860, way/1151213291, way/1148135793, way/1148135794, way/77819466, way/970432925, way/1151213292, way/1151213293, way/1151213297] # "Legend" and "Vers Arc 1800"
+  "run:GOLLET": [way/156813862, way/1198951429, way/819361573, way/819361582, way/819361581, way/1198934092, way/819361574, way/263347886, way/819532429, way/1311711765, way/1311708253, way/819532428, way/970965989, way/243173642, way/819532431, way/819532439, way/1148304584, way/819532442, way/263347883, way/1421785766] # also the other "Vers Arc 1800", which starts at its top altitude
+  "run:PISTE DES ANIMAUX": [way/1084222790, way/1158732257, way/1158732258, way/263009655, way/1084222791, way/819532438] # "Ski tranquille"
+  "run:GRANDS MELEZES": [way/49802720, way/1080443414, way/1080443413, way/430933914, way/367871537, way/1158640166]
+  "run:GRAND RENARD": [way/1080055023, way/42838061, way/1080295474, way/1080055020, way/908521123, way/1131286340, way/1149732618, way/1149732616, way/908521126, way/1267484595]
+  "run:CABRI": [way/49965051, way/53224370]
+  "run:PERDRIX": [way/48067402, way/819155500, way/436944758, way/49965052, way/820205618, way/820205617] # a guess: next to GRIVE and with the same altitudes, but blue on the map
+  "run:PARCHEY": [way/1030803014, way/819142766, way/819142765] # the western side of "Poney"
+  "run:PONEY": [way/50056810, way/1030803014, way/819142766, way/819142765]
+  "run:1ERE GLISSE 1800": [way/1344121889] # next to the lift of the same name
+  "run:1ERE GLISSE 2000": [way/1158480919, way/1158480920] # "Bas KL"
+  "run:1ERS VIRAGES (BAS KL)": [way/1158480919, way/1158480920]
+  "run:1ERE GLISSE VALLANDRY": [way/1150711149, way/1150711148, way/1150711150, way/1150711151]
+  "run:1ERE GLISSE VILLAROGER": [way/769363524] # next to the rope tow, at its altitude
+  "run:LAC DES COMBES": [way/1081323848, way/570474825]
+  "run:BOSSE DE LA FLAMME": [way/508694375] # next to the Flamme Olympique lift
+  "lift:AZURE": [way/1361150095] # "Tétras", the only tow at Villaroger, at the same altitude
+  "run:STADE DE SLALOM TETRAS": [way/822086043]
+  "run:BOARDER 2000 ROUGE": [way/1358091882]
+  "run:BOARDER 2000 BLEU": [way/1150433857]
   # Numbered parts, by altitude and length: the map cuts these runs elsewhere, or numbers them differently
-  "run:ARPETTE 3": [way/1080304355, way/226837862]
+  "run:ARPETTE 3": [way/1080304355, way/226837862, way/367871539, way/367871536, way/225825475]
   "run:BELVEDERE 1": [way/819146855, way/819146854]
-  "run:BELVEDERE 2": [way/819148800]
-  "run:VALLEE DE L'ARC 3": [way/1080055028] # the top of the map's "Vallée de l'Arc 2"
-  "run:VALLEE DE L'ARC 4": [way/819545402, way/819545401] # the map's "Vallée de l'Arc 3"
+  "run:BELVEDERE 2": [way/819148800, way/226837864, way/1080302745, way/1080302748, way/1198951430, way/819150259, way/970965992, way/1547517530, way/1547517529, way/48229730]
+  "run:VALLEE DE L'ARC 3": [way/1080055028, way/438141180] # the top of the map's "Vallée de l'Arc 2"
+  "run:VALLEE DE L'ARC 4": [way/819545402, way/819545401, way/438141189, way/438141180] # the map's "Vallée de l'Arc 3"
   "run:ARANDELIERES 1": [way/160450184, way/1422097987, way/1422097986, way/438141173]
   "run:ARANDELIERES 2": [way/1080299167, way/1080299162, way/1080299166, way/438166572]
-  "run:FORET 1": [way/77821680, way/711280803, way/819144439, way/1148135783, way/430185473]
-  "run:FORET 2": [way/42838058, way/1313949182, way/820205615, way/436944759]
+  "run:FORET 1": [way/77821680, way/711280803, way/819144439, way/1148135783, way/430185473, way/776814139]
+  "run:FORET 2": [way/42838058, way/1313949182, way/820205615, way/436944759, way/1131285531, way/1080295480]
+  # Parts that share a line on the map: it shows as open while one of them is
+  "run:ARPETTE 1": [way/819163072, way/819163073, way/1080302735, way/1080302743, way/1080302734, way/819361579, way/1148322227, way/1148322230, way/819361577, way/368599276]
+  "run:ARPETTE 2": [way/367871546, way/1198951432, way/367871548]
+  "run:BELVEDERE 3": [way/226837864, way/1080302745, way/1080302748, way/1198951430, way/819150259, way/970965992, way/1547517530, way/1547517529, way/48229730]
+  "run:BELVEDERE 4": [way/226837864, way/1080302745, way/1080302748, way/1198951430, way/819150259, way/970965992, way/1547517530, way/1547517529, way/48229730, way/931397068]
+  "run:VALLEE DE L'ARC 2": [way/1080055030, way/558838696, way/971777835, way/970166533, way/558838698, way/438141180]
+  "run:RECHES 1": [way/1312016993, way/218243516, way/48229724]
+  "run:RECHES 2": [way/970386249, way/971113609, way/971113608, way/971113613, way/1152667580, way/48229724]
+  "run:TRAVERSEE 1": [way/77833336, way/819361575, way/819532440, way/1311601659, way/243173640, way/262750872] # a guess: from the Vagère lift to Arc 1600 on the resort's map; "Route des Espagnols" and "Tommelet"
+  "run:TRAVERSEE 2": [way/1423221394, way/970426794, way/819148799, way/77825102, way/819161394, way/367871533]
+  "run:TRAVERSEE 3": [way/970974409, way/971113617, way/971113610, way/156260477, way/1424529645, way/1424529646, way/821735361, way/1152667582, way/821735360, way/227971861] # "Accès Transarc"
   # La Plagne
   "lift:ARPETTE. (La Plagne)": [way/818116187]
   "lift:ETERLOU. (La Plagne)": [way/146351715] # "TK Éterlou", at Champagny
-  "lift:GLACIERS 1 - Vers Live3000": [way/1187199368]
+  "lift:GLACIERS 1 - Vers Live3000": [way/1187199368, way/1246919965]
   "lift:VANOISE EXPRESS MONTCHAVIN": [way/48061002, way/818116169] # two cabins, a line each
   "lift:COCHES.": [way/48058430]
   "lift:PLAGNE 1800": [way/23030189]
@@ -78,7 +112,7 @@ match:
   "run:BARRIERES": [way/1227863870, way/32204936]
   "run:COCHES": [way/1227846190, way/48058333]
   "run:CROZATS": [way/42838054, way/1227863864, way/1126200588]
-  "run:LES MURS": [way/1126200590, way/50837087]
+  "run:LES MURS": [way/1126200590, way/50837087, relation/16773042]
   "run:PELEES": [way/1050256835, way/48044862, way/48064235]
   "run:HALLES": [way/399259145]
   "run:EMILE ALLAIS": [way/818116177, way/260730377, way/227762208]
@@ -104,52 +138,41 @@ match:
   "run:RAVINE": [way/386763141]
   "run:FRETE": [way/218242150, way/32204942]
   "run:ROCHU": [way/222285834]
+  "lift:ROCHE DE MIO 1": [way/1445270081, way/1445270082] # with the piece through the middle station
+  "lift:ANGE": [way/931397072, way/769755493] # two carpets side by side, one item
+  "run:MIRA": [way/1352353988, way/1352353989, way/1352353983, way/1352353984, way/1352703240, way/1352703241, way/52755190, relation/18451353] # one line on the map covers both parts
+  "run:MIRA BAS": [way/1352353988, way/1352353989, way/1352353983, way/1352353984, way/1352703240, way/1352703241, way/52755190, relation/18451353]
+  "run:LEVASSET HAUT": [way/227295524, way/226839520] # one line on the map covers both parts
+  "run:LEVASSET BAS": [way/227295524, way/226839520]
+  "run:EDMOND BLANCHOZ": [way/784766552, way/1057120202, way/822323453, way/1057120201, way/822323457, way/822323459] # one line on the map covers both parts
+  "run:EDMOND BLANCHOZ BAS": [way/784766552, way/1057120202, way/822323453, way/1057120201, way/822323457]
+  "run:FORNELET": [way/363926732, way/377280404]
+  "run:FORNELET BAS": [way/363926732, way/377280404, way/402770893]
+  "run:TETRAS": [way/733981342, way/1128274195] # "Rossa Bas"
+  "run:ADRETS": [way/363926743, way/822323857, way/822323858, way/822323456, way/1240818124]
+  "run:MOUFLON": [way/157005785, way/1227846188] # "La Jaccotaz"
+  "run:SAPINS": [way/260730378] # "Cornegidouille"
+  "run:CHEVRETTE": [way/1352157891, relation/18575297]
+  "run:LES CROES": [way/224256816] # the western of the two lines called Chevrette
+  "run:BIJOLIN": [way/48056016, way/437134255] # down to the foot of the Bijolin lift
+  "run:PLAN BOIS (La Plagne)": [way/1227846187, way/48056016, way/437134255] # from the top of the Plan Bois lift to the Bijolin lift, with BIJOLIN
+  "run:BELLE PLAGNE DÉBUTANT": [way/380399505]
+  "run:STADE DE LA BUFFETTE": [way/1227846201, way/44645881]
+  "run:STADE JEAN-LUC CRETIER": [way/52755215, way/677132965]
+  "run:STADE DE BELLE PLAGNE": [way/224261275]
+  "run:STADE DE CHAMPAGNY": [way/850577188, way/223966507, way/850577189]
+  "run:STADE DE MONTALBERT": [way/402770892, way/805795428]
+  "run:STADE LESCHAUX": [way/224526985]
+  "run:STADE DROMADAIRE": [way/784766551] # "SuperSlalom", along the Dromadaire lift
+  "run:FUN SLOPE": [way/23950193, way/668766672, way/668766671]
+  "run:BUFFALO KIDS": [way/51044554, relation/18572058]
 ignore:
-  "run:ARPETTE 1": "one line on the map covers both parts, and they can differ"
-  "run:ARPETTE 2": "one line on the map covers both parts, and they can differ"
-  "run:BELVEDERE 3": "one line on the map covers this and two other parts, and they can differ"
-  "run:BELVEDERE 4": "one line on the map covers this and two other parts, and they can differ"
-  "run:VALLEE DE L'ARC 2": "its line on the map also covers a part of VALLEE DE L'ARC 3, and they can differ"
-  "run:TRAVERSEE 1": "the map's Traversée lines don't fit the altitudes, and it's not clear which is which"
-  "run:TRAVERSEE 2": "the map's Traversée lines don't fit the altitudes, and it's not clear which is which"
-  "run:TRAVERSEE 3": "the map's Traversée lines don't fit the altitudes, and it's not clear which is which"
-  "run:RECHES 1": "the source doesn't say where one part ends, and they can differ"
-  "run:RECHES 2": "the source doesn't say where one part ends, and they can differ"
-  "run:LEVASSET HAUT": "one line on the map covers both parts, and they can differ"
-  "run:LEVASSET BAS": "one line on the map covers both parts, and they can differ"
-  "run:MIRA": "one line on the map covers both parts, and they can differ"
-  "run:MIRA BAS": "one line on the map covers both parts, and they can differ"
-  "run:EDMOND BLANCHOZ": "one line on the map covers both parts, and they can differ"
-  "run:EDMOND BLANCHOZ BAS": "one line on the map covers both parts, and they can differ"
-  "run:FORNELET": "the source doesn't say where the lower part starts, and they can differ"
-  "run:FORNELET BAS": "the source doesn't say where the lower part starts, and they can differ"
-  "run:MAITAZ (Les Arcs, blue)": "in the source twice, for overlapping parts of one run, and they can differ"
-  "run:LES COQS": "the map's only Coqs in Les Arcs is 1.6 km away and another colour"
-  "run:TETRAS": "the line in its place is called Rossa Bas on the map"
-  "run:Piste des Minis": "the line in its place is called Les Cabanes on the map"
-  "run:PLAN BOIS (La Plagne)": "no line on the map has this name"
-  "run:PISTE DES ANIMAUX": "no line on the map has this name"
-  "run:1ERE GLISSE 1800": "no line on the map has this name"
-  "run:1ERS VIRAGES 1800": "no line on the map has this name"
-  "run:1ERE GLISSE 2000": "no line on the map has this name"
-  "run:1ERE GLISSE VALLANDRY": "no line on the map has this name"
-  "run:1ERE GLISSE VILLAROGER": "no line on the map has this name"
-  "run:L'ALPAGE": "no line on the map has this name"
-  "run:BOSSE DE LA FLAMME": "no line on the map has this name"
-  "run:LAC DES COMBES": "no line on the map has this name"
-  "run:PARCHEY": "no line on the map has this name"
-  "run:CABRI": "no line on the map has this name"
-  "run:PERDRIX": "no line on the map has this name"
-  "run:ROC": "no line on the map has this name"
-  "run:BIJOLIN": "no line on the map has this name"
-  "run:MOUFLON": "no line on the map has this name"
-  "run:RETOUR LAC NOIR": "no line on the map has this name"
-  "run:SAPINS": "no line on the map has this name"
-  "run:BELLE PLAGNE DÉBUTANT": "no line on the map has this name"
-  "run:INDIENS": "no line on the map has this name"
-  "run:LES CROES": "no line on the map has this name"
-  "run:JARSEY": "no line on the map has this name"
-  "lift:AZURE": "no line on the map has this name"
-  "lift:INDIENS": "no line on the map has this name"
+  "run:LES COQS": "the map draws it as part of Grands Mélèzes, a run four times as long"
+  "run:1ERS VIRAGES 1800": "the beginner slope next to its rope tow isn't on the map"
+  "run:ROC": "not on the map: nothing runs straight from the top of the Rossa lift to Levasset"
+  "run:RETOUR LAC NOIR": "a 150 m way back to the lift that isn't a line of its own on the map"
+  "run:INDIENS": "the map has only a sledding hill there"
+  "run:JARSEY": "the map has only a walk there"
+  "lift:INDIENS": "the map has no 100 m carpet there"
   "lift:GLACIERS 1 - Retour Roche de Mio": "the way back on the same lift, which goes by the way up"
   "lift:VANOISE EXPRESS PEISEY": "the other end of the same cable car, which goes by VANOISE EXPRESS MONTCHAVIN"
