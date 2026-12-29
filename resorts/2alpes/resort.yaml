@@ -13,5 +13,6 @@ status_sources:
   - key: official
     name: Les 2 Alpes – État des pistes en live (aten-altitude.com)
     url: https://live.aten-altitude.com/2alpes/index.php?lang=fr
+    crawl_delay_seconds: 90 # not from robots.txt: the host seems to time out on quick repeats, and two resorts use it
     page_url: https://www.les2alpes.com/hiver/live/etat-des-pistes-en-live/
 matching_last_verified: 2026-12-29

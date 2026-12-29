@@ -16,4 +16,5 @@ status_sources:
   - key: aten
     name: Alpe d'Huez – Opening list (aten-altitude.com)
     url: https://live.aten-altitude.com/alpehuez/
+    crawl_delay_seconds: 90 # not from robots.txt: the host seems to time out on quick repeats, and two resorts use it
 matching_last_verified: 2026-12-29
