@@ -7,8 +7,11 @@ import { clean, withStates } from '../_shared/japanese-pages.ts';
 
 const STATES: Record<string, ItemStatus> = { Open: 'open', Close: 'closed' };
 const state = (text: string) => ({ status: STATES[clean(text)] ?? ('unknown' as const), raw_status: clean(text) });
-/** "씽큐 1 (구 제타)" -> "씽큐 1", without the name it had before the sponsors */
-const name = (text: string) => clean(clean(text).replace(/\(구 .*\)$/, ''));
+/** The names in English, as on the resort's lift map. */
+const ENGLISH: Record<string, string> = { 그램: 'gram', 익시오: 'ixi O', 씽큐: 'ThinQ', 홈봇: 'HOM-BOT' };
+/** "씽큐 1 (구 제타)" -> "ThinQ 1", without the name it had before the sponsors */
+const name = (text: string) =>
+  clean(clean(text).replace(/\(구 .*\)$/, '')).replace(/^\S+/, (word) => ENGLISH[word] ?? word);
 
 const adapter: StatusAdapter = {
   parse(raw) {

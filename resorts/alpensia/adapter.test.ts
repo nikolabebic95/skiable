@@ -10,10 +10,10 @@ const names = (status: string, from = parse()) => from.filter((i) => i.status ==
 
 describe('alpensia adapter', () => {
   it('shows a slope as open from its first to its last day', () => {
-    expect(names('open')).toEqual(['알파', '브라보']);
-    expect(names('closed')).toEqual(['찰리', '델타', '에코', '폭스트롯']);
+    expect(names('open')).toEqual(['Alpha', 'Bravo']);
+    expect(names('closed')).toEqual(['Charlie', 'Delta', 'Eco', 'Foxtrot']);
     expect(parse()[0]).toMatchObject({ kind: 'run', basis: 'by season dates, 2026-12-12 to 2027-03-07' });
-    expect([names('open', parse('2026-12-23')), names('open', parse('2027-03-07')), names('open', parse('2027-03-08'))]).toEqual([['알파'], ['알파', '브라보'], []]);
+    expect([names('open', parse('2026-12-23')), names('open', parse('2027-03-07')), names('open', parse('2027-03-08'))]).toEqual([['Alpha'], ['Alpha', 'Bravo'], []]);
   });
 
   it("gives the slopes' daytime hours", () => {
@@ -21,7 +21,7 @@ describe('alpensia adapter', () => {
   });
 
   it("doesn't guess when a slope has no dates, and refuses a page without the list", () => {
-    expect(names('unknown', parse(undefined, raw.official.replace('"2026-12-12"', '"-"')))).toEqual(['알파']);
+    expect(names('unknown', parse(undefined, raw.official.replace('"2026-12-12"', '"-"')))).toEqual(['Alpha']);
     expect(() => parse(undefined, '<html></html>')).toThrow('no list of slopes');
   });
 });

@@ -1,18 +1,18 @@
 # Matched by position and length on the slope map on konjiamresort.co.kr (OpenSkiData 2026-12-24). OpenStreetMap has the
 # lifts without names and the slopes with other ones, named after fish.
 match:
-  "lift:그램": [way/486063094]
-  "lift:익시오": [way/945151678]
-  "lift:씽큐": [way/945151681]
-  "lift:홈봇": [way/945151680] # the northern and longer of the two side by side
+  "lift:gram": [way/486063094]
+  "lift:ixi O": [way/945151678]
+  "lift:ThinQ": [way/945151681]
+  "lift:HOM-BOT": [way/945151680] # the northern and longer of the two side by side
   "lift:CNP": [way/945151682]
-  "run:씽큐 1": [way/826463999]
-  "run:홈봇 1/2": [way/469518155] # only 2; 1 is in one line with 3
+  "run:ThinQ 1": [way/826463999]
+  "run:HOM-BOT 1/2": [way/469518155] # only 2; 1 is in one line with 3
   "run:CNP 1": [way/469518152]
-  "run:CNP 2": [way/469518153] # the upper part; the lower one is in one line with Hom-Bot 4
+  "run:CNP 2": [way/469518153] # the upper part; the lower one is in one line with HOM-BOT 4
 ignore:
-  "run:그램": not in OpenStreetMap
-  "run:익시오": the map has one line for this and ThinQ 2, and they can differ # way/469518154, way/826463998
-  "run:씽큐 2": the map has one line for this and Ixi O, and they can differ # way/469518154, way/826463998
-  "run:홈봇 3": the map has one line for this and Hom-Bot 1, and they can differ # way/826464001, way/469518151
-  "run:홈봇 4": the map has one line for this and the lower part of CNP 2, and they can differ # way/826464000
+  "run:gram": not in OpenStreetMap
+  "run:ixi O": the map has one line for this and ThinQ 2, and they can differ # way/469518154, way/826463998
+  "run:ThinQ 2": the map has one line for this and ixi O, and they can differ # way/469518154, way/826463998
+  "run:HOM-BOT 3": the map has one line for this and HOM-BOT 1, and they can differ # way/826464001, way/469518151
+  "run:HOM-BOT 4": the map has one line for this and the lower part of CNP 2, and they can differ # way/826464000

@@ -1,8 +1,8 @@
-# OpenStreetMap has the same names in English (OpenSkiData 2026-12-24).
+# OpenStreetMap has the same names (OpenSkiData 2026-12-24).
 match:
-  "run:알파": [way/478695574] # Alpha
-  "run:브라보": [way/478695573] # Bravo
-  "run:찰리": [way/478695575] # Charlie
-  "run:델타": [way/478695576] # Delta
-  "run:에코": [way/478695577] # Eco
-  "run:폭스트롯": [way/478695578] # Foxtrot
+  "run:Alpha": [way/478695574]
+  "run:Bravo": [way/478695573]
+  "run:Charlie": [way/478695575]
+  "run:Delta": [way/478695576]
+  "run:Eco": [way/478695577]
+  "run:Foxtrot": [way/478695578]
