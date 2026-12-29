@@ -15,19 +15,19 @@ match:
   "run:Lower Cozy": [way/342092649]
   "run:Mid Hemingway": [way/342092657]
   "run:Lower Hemingway": [way/342092657]
+  "run:Lookout Lane": [way/1348056388, way/1306063026] # unnamed; the trail map's easy run from the top to Lookout
+  "run:Upper Warm Springs": [way/59003176] # Warm Springs Face, drawn from the top down to Mid Warm Springs
 
 ignore:
-  "run:Lookout Lane": "not in OpenStreetMap by name; can't tell if it's the unnamed run from the top of Lookout"
-  "run:Upper Warm Springs": "can't tell it from Warm Springs Face, which the map draws down to Mid Warm Springs"
   "run:42nd Street": "not in OpenStreetMap"
   "run:Kinderspielplatz": "not in OpenStreetMap, only its carpet"
   "run:Tim's": "not in OpenStreetMap"
   "run:Bear Den": "not in OpenStreetMap"
   "run:Pioneer Bowl": "not in OpenStreetMap"
   "run:Ridge S. Slopes": "not in OpenStreetMap"
-  "run:Sheep Camp": "not in OpenStreetMap"
+  "run:Sheep Camp": "not in OpenStreetMap; the unnamed line near it is a shortcut on Olympic Lane"
   "run:Wolverton": "not in OpenStreetMap"
-  "run:29 Turns": "not in OpenStreetMap"
+  "run:29 Turns": "not in OpenStreetMap; the unnamed lines near it are traverses"
   "run:Broadway Family Cross Course": "a terrain park, not in OpenStreetMap"
   "run:College Hike Park": "a terrain park, not in OpenStreetMap"
   "run:Saddle Up Park": "a terrain park, not in OpenStreetMap"
