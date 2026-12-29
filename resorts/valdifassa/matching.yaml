@@ -1,16 +1,79 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- valdifassa <text>).
 # The source's lift numbers are the official Dolomiti Superski ones, which OSM carries as ref: each lift below is
-# checked number = ref.
-# Verified against OpenSkiData 2026-12-09.
+# checked number = ref unless noted. fassa.com gives slopes no number, so the numbers below come from the official
+# Dolomiti Superski data (Open Data Hub) and, for Carezza, the 2026/27 ski map; where OSM numbers differ, it's noted.
+# Slopes that share a name carry their length: "Frommer (700 m)".
+# Verified against OpenSkiData 2026-12-29.
 match:
   "lift:Buffaure di sotto": [way/29428779] # no. 202, OSM "Buffaure"
   "lift:Pian Pecei - Pra Martin": [way/30792355] # no. 223, OSM "Pian Peccei - Pramartin"
   "lift:Tires": [way/998112601] # no. 400, OSM "Tiers am Rosengarten - Frommeralm"
-  "run:Gherdecia": [way/52085632] # Ladin spelling; OSM "Gardeccia"
+  "lift:Vigo - Ciampedie": [way/30791793] # no. 211, OSM "Vigo - Catinaccio"
+  "lift:Pozza - Aloch": [way/27255606] # no. 205, not also Pozza - Buffaure
+  "lift:Alba - Col dei Rossi": [way/366561435] # no. 130, not also Pecol - Col dei Rossi
+  "lift:Pradel - Salei": [way/28461142] # no. 155, OSM "Pradel - Rodella"
+  "lift:Salei - Rodella": [way/28461145] # no. 151, OSM "Salei"
+  "lift:Baby Buffaure": [way/1030955551] # no. 204; unnamed in OSM, the longer carpet beside the Baby Buffaure slope
+  "lift:Nova Levante – Malga Frommer": [way/395092218] # no. 401
+  "lift:Nani": [way/394926966] # no. 405; OSM "Nani Lift", its ref 401 is a slip
 
-# Not placed:
-#   Carezza lists several different pistes under one name (two "King Laurin", two "Masarè - Rosengarten", ...);
-#   when their statuses differ they can't be told apart, so they stay grey until the statuses agree again.
-#   Lifts 204 Baby Buffaure, 401 Nova Levante – Malga Frommer, 405 Nani: OSM refs don't line up (OSM has two 401s).
-#   Variants, connections, kids' and fun slopes with no clear OSM counterpart.
+  # Belvedere, Col Rodella
+  "run:Gherdecia": [way/52085632] # Ladin spelling; OSM "Gardeccia"
+  "run:Sass Becè": [way/42690313, way/262804547, way/135176800] # 1
+  "run:Belvedere 2": [way/32547984] # OSM 41
+  "run:3-Tre": [way/32211809, way/1337140555, way/1337140559] # 11
+  "run:3-Tre - Mortic": [way/86960120, way/262804078] # 11bis
+  "run:Family Park Canazei": [way/1337115697, way/199413990] # OSM's snow park at the same place and heights, unnamed
+  "run:Avisio Fraina": [way/475335393] # unnamed in OSM, beside the Avisio lift
+  # The slopes under the Sasso Levante lift lie just outside OpenStreetMap's Val di Fassa area.
+  "run:Martinelli": [way/30005092, way/30005097, way/1337140556, way/51980340, way/151422773, way/263014398, way/332290593]
+
+  # Buffaure, Ciampac
+  "run:Aloch": [way/328528000, way/1156102426] # 7, OSM "Aloch SL" and "Aloch GS"
+  "run:Aloch Variante Checene": [way/839380272] # 8, OSM "Aloch Checene"
+  "run:Roseal": [way/84653317, way/84653330] # 14, OSM 14a and 14c
+  "run:Sella Brunech": [way/84653335] # 11
+  "run:Variante Sella Brunech": [way/261902466] # OSM "14b Variante Roseal"; same length, heights and black
+
+  # Catinaccio
+  "run:Alberto Tomba": [way/30792445] # 2
+  "run:Thoeni": [way/208093057, way/904659816] # 1
+  "run:Collegamento Ciampedie - Thoeni": [way/839380273] # 9; the easy way from Ciampedie across to Thoeni
+
+  # Carezza
+  "run:Nova Levante": [way/30804947, way/770721873, way/394984147, way/394926962] # 24, OSM "Laurin I"
+  "run:Nani Land": [way/395092219]
+  "run:Re Laurino - Variante Tires (1050 m)": [way/211777132] # 20, black upper part
+  "run:Re Laurino - Variante Tires (1600 m)": [way/768686425, way/768686426] # 20, below it
+  "run:King Laurin (740 m)": [way/768687057, way/211777134] # 21, black upper part, with its unnamed first metres
+  "run:King Laurin (650 m)": [way/211777135, way/768720617, way/211777131] # 21, below it
+  "run:Frommer (700 m)": [way/30804946, way/329615097, way/768720619, way/768822560] # 22
+  "run:Frommer (500 m)": [way/329615098] # 23, the blue link; OSM "Variante Monte Coronelle"
+  "run:Variante Frommer": [way/211777137, way/768720618] # 23, red; OSM "Monte Coronelle"
+  "run:Tschein (1220 m)": [way/768717600] # 30, red upper part
+  "run:Tschein (4000 m)": [way/773875906, way/772546585, way/768717599] # 30, blue
+  "run:Variante Tschein (800 m)": [way/768717598, way/329614763] # 30A
+  "run:Franzin": [way/211356489, way/211197993, way/211197994] # 40
+  "run:Variante Franzin": [way/211197993] # 40A; OSM has it as the start of 40, one line for both
+  "run:Golf": [way/211194522, way/211194519] # 43, and OSM's 43B: the ski map has only 43 at the two Golf lifts
+  "run:Variante Golf": [way/211193214] # 43A
+  "run:Masarè - Rosengarten (515 m)": [way/211196051] # 44, black
+  "run:Masarè - Rosengarten (600 m)": [way/772939174, way/211193217] # 44, red from the middle station; OSM 42 and 44a
+  "run:Variante Paolina": [way/211196050] # 44A, OSM 42a
+  "run:Paolina (490 m)": [way/211196049] # 45, black upper part
+  "run:Paolina (1500 m)": [way/211193213, way/211193215, way/772546586] # 45, below it
+  "run:Pra di Tori (850 m)": [way/210784403] # 54, black
+  "run:Pra di Tori (700 m)": [way/210789858] # 54, blue
+  "run:Connection Slope Malga Latmor": [way/772942746] # 55A
+
+ignore:
+  "run:Variante Gare": "5b, a short race slope beside Col dei Rossi; not in OpenStreetMap"
+  "run:Sasso Levante": "not in OpenStreetMap; both slopes there are Martinelli, and this one starts north of the lift"
+  "run:Passo Sella": "not in OpenStreetMap; it starts beside Grohmann, where the map has only Grohmann itself"
+  "run:Col de Lin": "not in OpenStreetMap; only its lift is"
+  "run:Campo scuola Col da Fae'": "not in OpenStreetMap; only the Col de Lin lift is"
+  "run:Nani Fun Slope": "24B, not in OpenStreetMap"
+  "run:Messnerjoch Ski Path": "22A, not in OpenStreetMap"
+  "run:Variante Tschein (1500 m)": "30B, not in OpenStreetMap"
+  "run:Carezza Snowpark": "not in OpenStreetMap"
