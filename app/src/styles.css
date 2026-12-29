@@ -172,6 +172,35 @@ button {
   bottom: calc(var(--safe-bottom) + 44px);
   z-index: 3;
 }
+/* Between the menu button and the round buttons, in reach of either thumb. */
+#resort-view-btn {
+  position: fixed;
+  left: calc(var(--safe-left) + 78px);
+  bottom: calc(var(--safe-bottom) + 44px);
+  max-width: calc(100vw - var(--safe-left) - var(--safe-right) - 172px);
+  min-height: 56px;
+  gap: 8px;
+  padding: 4px 10px 4px 14px;
+  text-align: left;
+  z-index: 3;
+}
+#resort-view-btn[hidden] {
+  display: none;
+}
+#resort-view-btn svg {
+  flex: none;
+}
+#resort-view-btn .summary {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+#resort-view-btn .summary strong {
+  font-size: 18px;
+}
 #refresh-btn.spinning svg {
   animation: spin 0.9s linear infinite;
 }
@@ -267,7 +296,8 @@ button {
   align-items: center;
   gap: 8px;
   position: sticky;
-  top: 0;
+  /* Covers the card's top padding, where scrolled content would show. */
+  top: -4px;
   background: #fff;
   padding-top: 10px;
 }
@@ -329,6 +359,116 @@ button {
 }
 .items {
   padding-left: 20px;
+}
+/* ---------- resort view ---------- */
+.resort-view {
+  max-width: 560px;
+}
+.resort-view .age {
+  margin: 4px 0 10px;
+  font-weight: 700;
+}
+.resort-view .age.ok {
+  color: var(--ok);
+}
+.resort-view .age.warn {
+  color: var(--warn);
+}
+.resort-view .age.bad {
+  color: var(--bad);
+}
+.metrics {
+  width: 100%;
+  border-collapse: collapse;
+}
+.metrics th,
+.metrics td {
+  padding: 7px 0 7px 6px;
+  text-align: right;
+  vertical-align: middle;
+  line-height: 1.2;
+}
+.metrics .headings > * {
+  padding-bottom: 0;
+}
+.metrics tbody + tbody .headings > * {
+  padding-top: 22px;
+}
+.metrics .status-chip {
+  padding: 3px 9px;
+  font-size: 15px;
+}
+.metrics .status-chip.unknown {
+  background: #666;
+}
+.metrics th[scope='row'] {
+  padding-left: 0;
+  text-align: left;
+  font-weight: 600;
+}
+.metrics th.coloured {
+  position: relative;
+  padding-left: 21px;
+}
+.metrics th i {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+.metrics td strong {
+  font-size: 18px;
+  white-space: nowrap;
+}
+.metrics td .small {
+  display: block;
+  white-space: nowrap;
+}
+.metrics tbody tr:not(.total, .headings) + tr {
+  border-top: 1px solid #e3e3e3;
+}
+.metrics .total th {
+  font-size: 19px;
+  font-weight: 800;
+}
+.metrics .bar-cell {
+  padding: 2px 0 8px;
+}
+@media (max-width: 359px) {
+  #resort-view-btn {
+    gap: 2px;
+    padding: 4px 6px 4px 10px;
+  }
+  #resort-view-btn .summary strong,
+  .metrics td strong {
+    font-size: 16px;
+  }
+  .metrics td,
+  .metrics th[scope='col'] {
+    padding-left: 4px;
+  }
+  .metrics .status-chip {
+    padding: 3px 6px;
+    font-size: 13px;
+  }
+}
+.split-bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.split-bar .open {
+  background: var(--ok);
+}
+.split-bar .closed {
+  background: var(--bad);
+}
+.split-bar .unknown {
+  background: #999;
 }
 /* ---------- run elevation profile ---------- */
 .profile {

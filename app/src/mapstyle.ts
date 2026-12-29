@@ -84,14 +84,8 @@ export const dashedRun: ExpressionSpecification = [
 /** Expert runs are double black diamonds in North America; elsewhere they're marked like any other black run. */
 export const doubleBlackRun: ExpressionSpecification = ['all', NORTH_AMERICAN, ['==', ['get', 'difficulty'], 'expert']];
 /** Downhill-ish runs only: no nordic trails, hiking or sled routes on the ski map. */
-const skiRun: ExpressionSpecification = [
-  'any',
-  ['in', 'downhill', ['get', 'uses']],
-  ['in', 'skitour', ['get', 'uses']],
-  ['in', 'snow_park', ['get', 'uses']],
-  ['in', 'playground', ['get', 'uses']],
-  ['in', 'connection', ['get', 'uses']],
-];
+export const SKI_USES = ['downhill', 'skitour', 'snow_park', 'playground', 'connection'];
+const skiRun = ['any', ...SKI_USES.map((use) => ['in', use, ['get', 'uses']])] as unknown as ExpressionSpecification;
 
 /** Run icons are named by one of these prefixes + their colour, and drawn on demand (see runIcon). */
 const RUN_ARROW_PREFIX = 'run-arrow:';
