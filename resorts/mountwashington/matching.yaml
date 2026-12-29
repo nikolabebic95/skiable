@@ -27,11 +27,13 @@ match:
   "run:Rainbow Lower": [way/66362520, way/1464886521]
   "run:Fantastic Upper": [way/66362554]
   "run:Fantastic Lower": [way/66362554]
-  # The report has one, blue. Upper West Bull is black in OpenStreetMap, so it has no status.
-  "run:West Bull": [way/1357135027, way/1595163231, way/1595163232]
+  # The report has one; the map also has an upper half, which leads only into it.
+  "run:West Bull": [way/1357135025, way/1357135027, way/1595163231, way/1595163232]
   "run:Washington Terrain Park": [way/768400830, way/1319795160, way/1595163246, way/1319795159] # the park by Whiskey Jack
-ignore:
-  "run:Tyee Upper": "not in OpenStreetMap by name, which only has the lower half"
-  "run:Upper Park View": "OpenStreetMap has two lines named Parkview and nothing says which is the upper one"
-  "run:Boom Front": "not in OpenStreetMap"
-  "run:Easy Acres Terrain Park": "OpenStreetMap has two parks there, one unnamed and one named Marmot, and nothing says which it is"
+  "run:Easy Acres Terrain Park": [way/66344904] # Marmot, the park there; the run of that name is another line
+  "run:Eagle": [way/1319795170, way/66344987] # with Upper Eagle
+  "run:Parkview": [way/1567183966, way/66344916]
+  "run:Upper Park View": [way/66344916] # the higher of the two, from the Boomerang side
+  # Guesses: lines without a name, in the right place and with the right difficulty.
+  "run:Tyee Upper": [way/1466664366] # from the top of the Eagle lift, through Tyee Trees
+  "run:Boom Front": [way/66344981] # beside Boom Glades

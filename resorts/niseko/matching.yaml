@@ -95,6 +95,5 @@ match:
   "run:1801": [way/213573390, way/1157358634] # ステアウェイ トゥ ヘブン
   "run:1803": [way/213573387, way/1109178097] # レジェンドオブシンヤ
   "run:2771": [way/1371934753, way/213556380] # 連絡コース
-ignore:
-  "run:3194": not on OpenStreetMap under this name, and several short unnamed links could be it # 連絡路(NV~ヒラフ)
-  "run:1802": not on OpenStreetMap # ストンピンググラウンド
+  "run:3194": [way/331232930, way/331232931] # 連絡路(NV~ヒラフ); a guess, the link by the top of the Niseko Gondola
+  "run:1802": [way/213573393, way/1157358635] # ストンピンググラウンド, the terrain park of Hanazono
