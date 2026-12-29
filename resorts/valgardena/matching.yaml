@@ -1,8 +1,10 @@
-# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places too widely:
+# it splits OSM's "A - B" names, so a run called "A" would also get every connection from or to A.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- valgardena <text>).
 # The source's lift numbers are the official Dolomiti Superski ones, which OSM carries as ref: each lift below is
 # checked number = ref. Names differ between the English source and OSM's Italian/German/Ladin names.
-# Verified against OpenSkiData 2026-12-09.
+# Runs are checked against the official Dolomiti Superski slope data (start point, length, heights, colour, number).
+# Lengths below are OSM vs official. Verified against OpenSkiData 2026-12-29.
 match:
   "lift:Ortisei-Furnes": [way/26480774] # no. 2, OSM "Ortisei - Furnes, St. Ulrich - Furnes"
   "lift:Resciesa": [way/84032997, way/84032989, way/386837388, way/84033001, way/84032991, way/84032975, way/386837390, way/361573963, way/84032999, way/84032994, way/84032972, way/84032968, way/361573970, way/84032970, way/84032983, way/25514987, way/361573967, way/84032996, way/386837391, way/386837389, way/84032985, way/84032978, way/84032976, way/84032987, way/84032992, way/84032973] # no. 4, OSM "Funicolare Rasciesa", mapped in 26 segments
@@ -12,6 +14,130 @@ match:
   "lift:Village lift Kastelruth": [way/1254612706] # no. 82, OSM "Dorflift Kastelruth"
   "run:Mount Fermeda - Seceda topstation": [way/1483654069] # OSM "Monte Fermeda"
   "run:Plan Da Tieja": [way/444742003] # OSM "Plan de Tieja" (not "Col Raiser - Plan de Tieja")
+  # Lifts whose name also found another lift, or none
+  "lift:Plan de Gralba": [way/32558472] # no. 47, OSM "Senoner"; 539 m vs 531 m
+  "lift:Siusi - Alpe di Siusi": [way/24895171] # no. 83; 4082 m vs 4012 m
+  "lift:Ortisei - Alpe di Siusi": [way/35091509]
+  "lift:Panorama (no. 43)": [way/32196966]
+  "lift:Panorama (no. 62)": [way/26480927]
+  "lift:Sochers": [way/41964733] # no. 19
+  "lift:Ciampinoi": [way/41990867] # no. 29
+  "lift:Sochers/Ciampinoi": [way/29980480]
+  # Selva - Dantercepies
+  "run:Costabella": [way/799067930, way/690233348]
+  "run:Connection Slope Costabella": [way/41990865] # OSM "Costabella Variante", the Italian list name too; starts 7 m away
+  "run:Bear Slope": [way/145024397] # OSM "Pista dell'Orso"; 804 m vs 900 m
+  "run:Dantercepies (Medium)": [way/32196965]
+  "run:Dantercepies (Easy)": [way/32558799] # blue, 696 m vs 700 m, starts 9 m away
+  "run:Dantercepies - Selva": [way/30421855, way/48966880, way/30421857]
+  "run:Dantercepies - Risaccia": [way/86870892]
+  "run:connection slope - risaccia dantercepies": [way/86870892] # likely the same slope listed twice: same name, colour and start height (1675 m)
+  "run:Dantercepies-connection": [way/95423750, way/1229470252] # a guess, listed twice; the two OSM "Dantercepies Variante" links are the only ones between the Dantercepies slopes
+  "run:Cir": [way/32196964]
+  "run:Cir-Ria": [way/1484632637]
+  "run:Risaccia": [way/86870887]
+  "run:Val Setus": [way/32548148, way/24310613] # listed twice, both red: starts 4 m and 6 m from these two
+  "run:Frara - Val Setus": [way/24310615]
+  "run:Val Setus - Cir": [way/32548148] # a guess: the only line between the Val Setus and Cir top stations; 362 m vs 300 m, but red here and blue on the list
+  "run:Frea": [way/1125405609, way/1129643443, way/688722807]
+  "run:Panorama": [way/32196968, way/688722806]
+  "run:Campo Freina": [way/46775212, way/1485820116]
+  # Selva - Plan de Gralba
+  "run:Fungeia - Campo Freina": [way/689324360, way/209187035] # starts 14 m from OSM "Fungeia", which runs into the second
+  "run:Sef (Medium)": [way/690227910]
+  "run:Sef (Easy)": [way/42439059, way/690193672, way/690193673] # the blue Sef lines; the last is OSM "Sef - Gran Paradiso", not listed by itself
+  "run:Paprika": [way/48752533, way/1231665959]
+  "run:Paprika - Comici1": [way/1231665956]
+  "run:Gran Paradiso": [way/678450750, way/691031972]
+  "run:Gran Paradiso - Piz Seteur": [way/1479530988, way/49067235, way/658691911] # the first has no name in OSM: it runs between the two top stations and starts about 60 m from the official point
+  "run:Piz Seteur - Gran Paradiso": [way/550253466] # OSM "Piz Secteur - Gran Paradiso"
+  "run:Connecting slope Gran Paradiso - Sotsasslong": [way/476048943]
+  "run:Piz Seteur - Città dei Sassi": [way/1014922697]
+  "run:Piz Seteur - Comici": [way/44283171]
+  "run:Sole/Piz Seteur": [way/49067234, way/44283169]
+  "run:Sotsaslong": [way/208719722, way/678450748, way/1131140826, way/208719721]
+  "run:Connection Gran Paradiso - Città dei Sassi": [way/852016326] # joins the two, 37 m from the official start
+  "run:Comici - Tramans": [way/1213013918]
+  "run:Tramans": [way/30007267, way/1213884862]
+  "run:Piz Sella 5 (Hard)": [way/688721689] # the only black one
+  "run:Piz Sella 5 (Medium)": [way/30002730, way/30002733, way/331580158, way/1489167619, way/1149728471]
+  "run:Plan de Gralba": [way/30002736, way/1131113014, way/49067236, way/30002738, way/690227915, way/331580163]
+  # Selva - Passo Sella; some of these lie just outside OpenStreetMap's Val Gardena area
+  "run:Città dei Sassi": [way/136634377, way/691535373, way/476055686, way/476055687]
+  "run:Martinelli": [way/30005092, way/30005097, way/1337140556, way/51980340, way/151422773, way/263014398, way/332290593] # as in Val di Fassa
+  "run:Daniela": [way/1222219834] # a guess: the only unnamed red slope of about this length at Passo Sella (453 m vs 400 m)
+  # S. Cristina - Ciampinoi - Selva
+  "run:Ciampinoi 5": [way/30001896]
+  "run:Ciampinoi 5 - variant": [way/690523951] # no name in OSM; leaves Ciampinoi 6, where the official start is, and joins Ciampinoi 5 at 2048 m vs 2050 m
+  "run:Connection Ciampinoi - Costabella": [way/32558580]
+  "run:Connection Freina - Costabella": [way/691055228, way/1149687829, way/680381894] # a guess: the links from the end of Campo Freina towards the Costabella lift
+  "run:Saslong": [way/30002144, way/1240699922, way/690578984]
+  "run:Connection Saslong - Slope B": [way/690712458] # OSM "Collegamento Saslong B"
+  "run:Sochers": [way/86929522]
+  "run:Connection Saslong - Sochers": [way/153416517] # a guess: no name in OSM; joins the top of the Saslong lift to the Sochers - Ciampinoi lift
+  # S. Cristina - Monte Pana
+  "run:Bravo": [way/30007527, way/29996085]
+  "run:Connection Alpha - Bravo": [way/30122272, way/315940719]
+  # Ortisei, Resciesa, Seceda, Col Raiser
+  "run:Catores": [way/52330700]
+  "run:Catores - Fermeda": [way/208580622]
+  "run:Colraiser": [way/1483641409]
+  "run:Colraiser - Fermeda": [way/688738729, way/1483653801, way/30213203]
+  "run:La Longia": [way/1483654492, way/29897969, way/688739193, way/1124968992]
+  "run:La Longia - Furnes": [way/30136518]
+  # Ortisei - Palmer - Furdenan
+  "run:Furdenan - Palmer": [way/245617426]
+  "run:Palmer": [way/1483658249]
+  "run:Palmer - Furdenan": [way/245617425]
+  "run:Connection Furdenan - cable car Ortisei": [way/684475121] # same Italian name; 422 m vs 450 m
+  "run:Direttissima": [way/987880369, way/1125816033] # OSM "Pilat Direttissima", black
+  "run:Connection Ronc-Furdenan": [way/1225013106] # same Italian name; 404 m vs 380 m
+  # Alpe di Siusi: placed by slope number, which OSM has as ref
+  "run:Laurin Valley - Spitzbühl": [way/814916728]
+  "run:Laurin Mountain - Spitzbühl": [way/152010397]
+  "run:Euro - Spitzbühl": [way/152014852, way/795230338, way/1132432475] # 75
+  "run:Laurin - Panorama": [way/255159938]
+  "run:Laurin - Paradiso": [way/52331801]
+  "run:Panorama 1": [way/1493964378] # 13
+  "run:Panorama 2": [way/52331797] # 14
+  "run:Panorama - Laurin": [way/52331800]
+  "run:Panorama - Paradiso": [way/150856545]
+  "run:Paradiso": [way/152010399]
+  "run:Paradiso - Bamby": [way/1131213247]
+  "run:Cable car Ortisei - Mezdí": [way/689001374] # 36
+  "run:Mezdì": [way/814912658] # 39
+  "run:Mezdí": [way/1312391169] # 40
+  "run:Mezdì - Seilbahn St.Ulrich": [way/245617418] # 41
+  "run:Mezdí - Sanon 1": [way/52331807, way/1257998132] # 43
+  "run:Leo Demetz - Mezdí": [way/814912656, way/1483661798, way/1483661796] # 44
+  "run:Leo Demetz - Sanon": [way/1483661797, way/1483661796] # 45
+  "run:Sanon - Leo Demetz": [way/52331808] # 46
+  "run:Leo Demetz": [way/52331810] # 47
+  "run:Al Sole": [way/1132441962] # 48
+  "run:Al Sole - Mezdí": [way/1132441961]
+  "run:Mezdí - Leo Demetz": [way/1491357903]
+  "run:Sanon 1": [way/814912659] # 50, blue; OSM has the names of 50 and 51 the other way round
+  "run:Sanon 2": [way/52331809] # 51, red
+  "run:Monte Piz": [way/52331802]
+  "run:Steger": [way/150856547]
+  "run:Steger - Panorama": [way/52331798]
+  "run:Bamby": [way/814916730]
+  "run:Bamby - Steger Dellai": [way/52331799]
+  "run:Bamby - Euro": [way/152010416]
+  "run:Euro 1": [way/52331804] # 69
+  "run:Euro 2": [way/150856559, way/1473384973] # 70
+  "run:Eurotel 1": [way/482283890] # 73
+  "run:Ski school - Eurotel 1 - Panorama": [way/814916727] # 74
+  "run:Verbindung Seiser Alm - Panorama": [way/814916727] # likely slope 74 again: from the Siusi gondola to the Panorama lift, blue, 489 m vs 500 m
+  "run:Verbindung Florian - Floralpina": [way/152010414] # likely: blue slope 32, from the Florian slopes to the Floralpina ones
+  "run:Village lift Kastelruth": [way/1254613202] # OSM "Dorfabfahrt", beside the lift; 466 m vs 500 m
 
-# Not placed: lift 47 Plan de Gralba (no lift of that name or ref in OSM), and connection pistes, beginner slopes
-# and run names with no clear OSM counterpart (Bear Slope, Daniela, Euro 1/2, Panorama 1/2, Speedtrap Goldknopf, ...).
+ignore:
+  "run:Val": "not in OpenStreetMap; the ski path beside the Val lift, where the map has only the black Vallelunga"
+  "run:Passo Sella": "not in OpenStreetMap; it starts beside Grohmann, where the map has only Grohmann itself"
+  "run:Sasso Levante": "not in OpenStreetMap; the slopes there are Martinelli, and this one starts north of the lift"
+  "run:Piz Seteur-Plan de Gralba": "not in OpenStreetMap; no red link of about 250 m between the two, and the official list gives no position"
+  "run:Connection Ortisei": "not in OpenStreetMap; the official start is at the end of La Longia - Furnes, and the map has no blue slope there"
+  "run:Speedtrap Goldknopf": "not in OpenStreetMap; a speed-measuring track between Paradiso and Punta d'Oro 1"
+  "run:Bamby - Laurin": "not in OpenStreetMap; no red link between the two, and the official list gives no position"
+  "run:Panorama - Eurotel": "not in OpenStreetMap; no red link between the two, and the official list gives no position"
