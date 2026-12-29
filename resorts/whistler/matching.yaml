@@ -6,11 +6,12 @@
 # ways (told apart by name, elevation and difficulty). Where OSM has one line for all of it, the stretches share that
 # line: the app shows it open if any of them is open, and lists the stretches in the run's sheet.
 #
-# Left unmatched on purpose, because OSM has nothing that is clearly the same thing: the terrain parks, Cruiser
-# Grub/Bypass/Rolls/Snoozer, Stoker Rolls, Slingshot Connector, Zig Zag Foon Alley, Sea to Sky Railway, Green Acres
-# Right, Bean Bowl, Pony Trail Bypass/Cat Track, Dave Murray Downhill Weasel/Fallaway (short stretches inside the Upper
-# and Lower ones), T-Bar Bowl, Glissando, Secret Bassin, the entrances to Blackcomb Glacier and Grey Zone, and the
-# Admin, CLC Mini, Bronze, Silver and Gold carpets.
+# "GIS" below is the resort's own public layer of run centrelines, with the resort's names, used to see which OSM line a
+# name belongs to: https://services3.arcgis.com/XthfLqjm6BwtGUpE/arcgis/rest/services/Ski_Runs_GDB/FeatureServer/1
+# (lifts: .../Lift_Cables/FeatureServer/0).
+#
+# Left unmatched on purpose: the Bronze, Silver and Gold carpets at Olympic Station and the Silver Carpet run. OSM has two
+# carpets there under other names, the GIS has three under yet other names, and nothing says which is which.
 match:
   # Stretches that OSM splits
   "run:Crabapple Mid": [way/48269895]
@@ -28,8 +29,7 @@ match:
   "run:McKonkey's - Upper": [way/258340161]
   "run:Glacier Road Upper": [way/33199484] # black on both; the rest is blue on both
   "run:Glacier Road Mid": [way/1309517056]
-  "run:Glacier Road Lower": [way/1309517056]
-  "run:Cruiser Upper": [way/359277942, way/89773871, way/1169100341]
+  "run:Glacier Road Lower": [way/1309517056, way/1310685815, way/1169399412] # the last is "Cruiser Connector" in OSM, on the GIS line
   "run:Emerald Forest Upper Entrance": [way/48269901] # starts at 1664 m
   "run:Emerald Forest Lower Entrance": [way/48269904] # starts at 1635 m
 
@@ -39,7 +39,7 @@ match:
   "run:Greenline Lower": [way/33205314]
   "run:Honeycomb Upper": [way/89527921, way/1168308426, way/1169324290, way/1313843113]
   "run:Honeycomb Lower": [way/89527921]
-  "run:Zig Zag Upper": [way/89527913, way/89527919, way/1284678667]
+  "run:Zig Zag Upper": [way/89527913, way/1284678667]
   "run:Zig Zag Lower": [way/89527913, way/1284678667]
   "run:Jersey Cream Upper": [way/33198969, way/39994997, way/1168288223, way/1311085660]
   "run:Jersey Cream Lower": [way/33198969, way/39994997, way/1168288223, way/1311085660]
@@ -60,9 +60,9 @@ match:
   "run:Ego Bowl Lower": [way/29166969]
   "run:Ptarmigan": [way/48269893, way/1321635038, way/1321635039]
   "run:Ptarmigan Upper": [way/48269893]
-  "run:Fisheye Upper": [way/48083083]
+  "run:Fisheye Upper": [way/48083083, way/1175040270] # OSM "Red Roll", on the GIS line
   "run:Fisheye Lower": [way/48083083]
-  "run:Franz's Upper": [way/47941294]
+  "run:Franz's Upper": [way/47941294, way/1171890550] # the second is misspelt "Farnz's" in OSM
   "run:Franz's Mid": [way/47941294]
   "run:Franz's Lower": [way/47941294]
   "run:GS - Upper": [way/33209961] # OSM "GS Run"
@@ -72,7 +72,7 @@ match:
   "run:Highway 86 Lower": [way/1315989204]
   "run:Burnt Stew Trail Upper": [way/88149162, way/382203223]
   "run:Burnt Stew Trail Lower": [way/88149162]
-  "run:Jeff's Ode to Joy Upper": [way/88149175]
+  "run:Jeff's Ode to Joy Upper": [way/88149175, way/1315887725] # OSM "Piccolo Loop", on the GIS line
   "run:Jeff's Ode to Joy Lower": [way/88149175, way/88149181, way/1173700830, way/1173700831]
 
   # Two runs with the same name
@@ -90,11 +90,88 @@ match:
   "run:Tree Fort": [way/1173053290] # "Whistler Tree Fort"
   "run:Kadenwood Trail": [way/1026135203, way/48270134] # "Upper" and "Lower Kadenwood Trail"
   "run:Camel Humps": [way/257662678, way/257662675, way/48109147] # "Camel Hump West/Center/East"
-  "run:Harmony Horseshoes": [way/258340156, way/258340160, way/258340138, way/258340159, way/258340148, way/258340141, way/258340155] # "Horseshoe 1", 3-8
+  "run:Harmony Horseshoes": [way/258340156, way/258340160, way/258340138, way/258340159, way/258340148, way/258340141, way/258340155, way/1173968000] # "Horseshoe 1", 3-8, and the "Horseshoe Bowl" they are in
   "run:Flute Bowl": [way/1173817567, way/1323298991] # "Main Flute Bowl"
   "run:Piccolo Face": [way/1173683953] # "Piccolo North Face"
   "lift:Fitzsimmons 8 Express": [way/47941929]
   "lift:Harmony 6 Express": [way/32775428]
   "lift:Super Carpet - Whistler - Olympic Zone": [way/258646026] # "Adult Supercarpet"
+
+  # Stretches and entrances placed with the GIS
+  "run:Cruiser Upper": [way/359277942]
+  "run:Cruiser Bypass": [way/359277942, way/1168308427] # leaves Cruiser along OSM's "Honey Bee"
+  "run:Cruiser Snoozer": [way/359277942]
+  "run:Cruiser Rolls": [way/359277942, way/1169100341, way/89773871]
+  "run:Cruiser Grub": [way/33213625, way/1314350920, way/1314350921] # the top of OSM's "Cruiser - Lower"
+  "run:Cruiser Lower": [way/33213625, way/48427914]
+  "run:Stoker": [way/45900726]
+  "run:Stoker Rolls": [way/45900726] # a stretch of Stoker
+  "run:Slingshot": [way/39993429]
+  "run:Slingshot Connector": [way/1321605774]
+  "run:Zig Zag Foon Alley": [way/89527919]
+  "run:Sea to Sky Railway": [way/1314261358] # "Railroad Adventure Run"
+  "run:Bark Sandwich": [way/357372208, way/1314921770]
+  "run:Bean Bowl": [way/549056436, way/1175509008] # "Bean Chute", "Bean Patch"
+  "run:Pony Trail Bypass": [way/1316165759]
+  "run:Pony Trail Cat Track": [way/1316165759, way/1171890556]
+  "run:Dave Murray Downhill Upper": [way/1175040271]
+  "run:Dave Murray Downhill Weasel": [way/1175040271] # a stretch of Upper
+  "run:Dave Murray Downhill Fallaway": [way/48083138]
+  "run:Dave Murray Downhill Lower": [way/48083138, way/907544482] # with "Fallaway Bypass", part of the same GIS line
+  "run:Glissando": [way/88149190] # OSM calls it "Glissando Glades"; the glades are the ways east of it
+  "run:Glissando Glades": [way/88149170, way/88149199, way/1173784968]
+  "run:Glacier Bowl": [way/1171295805, way/1283258163, way/48109143, way/1173968003, way/1283258162, way/1172204650, way/1283258164]
+  "run:T-Bar Bowl": [way/48109143] # OSM "Glacier Bowl"; the GIS has that name further west
+  "run:Flute Road": [way/1173784969, way/1173784971] # "Flute Summit Access Path"; OSM's "Old Flute Road" is elsewhere
+  "run:Entrance to Blackcomb Glacier": [way/33199482] # "Blackcomb Glacier Traverse"
+  "run:Entrance to Grey Zone": [way/1167250475] # "Chimney Ladder Taverse", ends at the top of Grey Zone
+  "run:Secret Bassin": [way/1165666980] # GIS "Secret Basin"
+  "run:Secret Bowl": [way/1165666980, way/357369174] # the GIS line runs down OSM's "Secret Chute"
+
+  # Terrain parks
+  "run:Highest Level": [way/39993423] # "Blackcomb Terrain Park Expert Zone"
+  "run:Grey Line": [way/39993423] # a second line through the same zone
+  "run:Choker Park": [way/39993422] # "Blackcomb Terrain Park Intermediate Zone"
+  "run:Mini Pipe": [way/1168800864, way/1168800865] # "Blackcomb Upper Halfpipe", the only pipe in the GIS too
+  "run:Chipmunk Park": [way/48269891, way/1175782806] # "Chipmunk", and the "Whistler Train Park" area both parks are in
+  "run:Bobcat Park": [way/1175782807, way/1175782806] # also "Chipmunk" in OSM, but it is on the GIS line of Bobcat Park
+  "run:Ego Park": [way/1171004996, way/1171004995] # "Whistler Beginner Terrain Park", beside Ego Bowl
+
+  # Learning areas
+  "run:Adult Learning | Super Carpet": [way/1250600112] # listed twice by the resort
+  "run:Blackcomb Base Whistler Kids Only": [way/1250670057] # "Blackcomb Kids Centre"
+  "run:CLC Whistler Kids Only": [way/1251510655] # the GIS calls Scampland's carpet "CLC Carpet"
+  "lift:Whistler T-Bar": [way/48083101] # "T-Bar 2"; two parallel T-bars in the GIS, one in OSM
+  "lift:Base 2 - Blackcomb - Ski and Ride School Only": [way/258644899] # "Base2 Carpet"
+  "lift:Admin Carpet - Blackcomb": [way/258644618] # "Blackcomb Kids Carpet"
+  "lift:CLC Mini Carpet - Whistler - CLC - Whistler Kids Only": [way/258645935] # "It Happens Carpet"
+
+  # Runs whose bowl, glade area or extra lines have a slightly different name in OSM
+  "run:Wally World": [way/1169324284, way/1311506224, way/1311506223]
+  "run:Olympic Lower": [way/48269887, way/1174890337, way/1174890338]
+  "run:Olympic Upper": [way/870601791, way/33211817]
+  "run:Crabapple Lower": [way/1308937301, way/1175320138]
+  "run:Cougar Chutes": [way/1168862802, way/1168862803, way/357369175]
+  "run:Lakeside Bowl": [way/1166123092, way/1166123094, way/1166123093, way/1167569205]
+  "run:Diamond Bowl": [way/1168161542, way/1167734533, way/1167960400, way/1167734546]
+  "run:Garnet Bowl": [way/1167852432, way/1167734532, way/1167734545, way/907542959]
+  "run:Sapphire Bowl": [way/1167657607, way/1167657610, way/1167657611, way/1167657612]
+  "run:North Flute Bowl": [way/1173817568, way/1173817561, way/1173817562]
+  "run:Little Whistler": [way/1172204649, way/1172204648, way/1314901289]
+  "run:Xhiggy's Meadow": [way/357371191, way/1314901292]
+  "run:Zudrell's": [way/1170354184, way/1314954226]
+  "run:School Yard": [way/33211814, way/1314954230]
+  "run:Enchanted Forest Adventure Trail": [way/1171599256, way/1314954229]
+  "run:Arthur's Choice": [way/89846012, way/1314954223]
+  # The resort lists one Everglades, at 7th Heaven; way/1173097991 is another one on Whistler peak
+  "run:Everglades": [way/1167569201, way/89634500, way/89634501, way/89634499, way/39993400, way/1314921766]
+  "run:Gnarly Knots": [way/89527917, way/1315333668]
+  "run:Little Cub": [way/39993376, way/1314921767]
+  "run:Log Jam": [way/1134436908, way/1285370165, way/1314954224]
+  "run:Outer Limits": [way/89846015, way/1314954222]
+  "run:Renegade": [way/89773875, way/1314921768]
+  "run:Rider's Revenge": [way/89773848, way/1314954225]
+  "run:So Sweet": [way/89773854, way/89773861, way/1314921769]
 ignore:
-  "run:Flute Road": black at the resort; the only similar name in OpenStreetMap, "Old Flute Road", is an easy run
+  "run:Green Acres Right": not in OpenStreetMap; the resort's own map has it as a separate run east of Green Acres
+  "lift:Bubly Tube Park": the tube park is not in OpenStreetMap
