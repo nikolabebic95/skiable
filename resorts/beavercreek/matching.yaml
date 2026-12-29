@@ -1,4 +1,5 @@
-# Checked against each run's area and difficulty in the feed and its line on the map.
+# Checked against each run's area and difficulty in the feed and its line on the map, and against the resort's daily
+# grooming map (grooming.lumiplan.pro/beaver-creek-grooming-map.pdf), which labels the runs with the feed's names.
 # Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
 match:
   "run:Anderson's Alley": [way/779439395] # Anderson Skiway there
@@ -45,21 +46,25 @@ match:
   "lift:Centennial Express: Chair 6": [way/37378014]
   "lift:Lower BC Mtn Express": [way/101010734]
   "lift:Upper BC Mtn Express": [way/101010732]
+  # Placed with the resort's grooming map
+  "run:Beginner Area Ch. #2": [way/884524711] # unnamed
+  "run:Centennial - Flats": [way/328691355] # the end of the line Willy's Face and Finish Face are on
+  "run:Golden Eagle Connector": [way/1560057115, way/17043362] # OSM "West Fall Road"
+  "run:Latigo Flats": [way/328697413] # OSM "Latigo-Upper"; the two are listed apart, but there is one line
+  "run:Upper Latigo": [way/328697413]
+  "run:McCoy Skiway": [way/445630450, way/779439396]
+  "run:Ridge Rider": [way/779439392, way/1324577892, way/1324577899]
+  "run:Roughlock (Bachelor Gulch)": [way/1326341773, way/1324900850, way/1307789392, way/1326341774, way/779439388, way/1326069864, way/1326069863, way/1326341777, way/1326341776, way/1307789393, way/1324900851]
+  "run:Roughlock (Resort Skiways)": [way/1326341773, way/1324900850, way/1307789392, way/1326341774, way/779439388, way/1326069864, way/1326069863, way/1326341777, way/1326341776, way/1307789393, way/1324900851] # listed twice, drawn once
+  "run:Stone Creek Chutes": [way/1125557056, way/1125557057, way/1125557058, way/1559823260] # OSM "Upper Stone Creek" and "Lower Stone Creek"
 
 ignore:
-  # Listed next to a run of nearly the same name, which has its own line
-  "run:Centennial - Flats": "not drawn separately; the other parts of Centennial are other runs in the feed"
-  "run:Golden Eagle Connector": "not in OpenStreetMap; the parts of Golden Eagle are other runs in the feed"
-  "run:Latigo Flats": "not drawn separately; Upper and Lower Latigo are other runs in the feed"
-  "run:Roughlock (Resort Skiways)": "OpenStreetMap's Roughlock is blue like the Bachelor Gulch one in the feed; this one is green"
-  "run:Stone Creek Chutes": "may be OpenStreetMap's Upper and Lower Stone Creek"
-  # Nothing on the map with that name
-  "run:Beginner Area Ch. #2": "not in OpenStreetMap"
+  # Nothing on the map with that name, and no unnamed line that could be them
   "run:Big Bark/Little Bark": "not in OpenStreetMap"
   "run:Camp Robber RD": "not in OpenStreetMap"
-  "run:Gallagher Glade": "not in OpenStreetMap"
-  "run:Lumber Yard": "not in OpenStreetMap"
-  "run:Park 101": "not in OpenStreetMap"
+  "run:Gallagher Glade": "not in OpenStreetMap; the resort's map names the place, where OpenStreetMap has no line"
+  "run:Lumber Yard": "not in OpenStreetMap; the resort's map names the place, where OpenStreetMap has no line"
+  "run:Park 101": "not in OpenStreetMap; the resort's map names the place, where OpenStreetMap has no line"
   "run:Ripperoo's Retreat": "not in OpenStreetMap"
-  "run:Toyota Race Center": "not in OpenStreetMap"
-  "run:Zoom Room": "not in OpenStreetMap"
+  "run:Toyota Race Center": "not in OpenStreetMap; the resort's map names the place, where OpenStreetMap has no line"
+  "run:Zoom Room": "not in OpenStreetMap; the resort's map names the place, where OpenStreetMap has no line"
