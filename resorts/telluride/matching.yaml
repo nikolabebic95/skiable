@@ -1,6 +1,4 @@
-# Checked against each trail's lift in the report and its line and height on the map (OpenSkiData 2026-12-24).
-# The report splits many runs into parts with their own states. Where the map has one line for several parts, they are
-# ignored: an open upper part would show the closed lower one as open too.
+# Checked against each trail's lift in the report, its line and height on the map (OpenSkiData 2026-12-24), and the resort's 2024/25 trail map.
 match:
   "lift:Free Gondola – Town to MV": [way/17145067, way/1525904143] # Gondola Line 1 and 2, not the Intercept Gondola
   "lift:Childrens Magic Carpet": [way/258653396] # Gondola Magic Carpet, the only one in the report's "Village" area
@@ -10,7 +8,6 @@ match:
   # These two share short stretches with each other and with Misty Maiden
   "run:Village Bypass": [way/530921442]
   "run:Pick ‘n Gad": [way/530921444]
-  "run:Cake Walk – Upper": [way/97635745]
   "run:Cake Walk – Lower": [way/530147889]
   "run:See Forever – Upper": [way/530919255]
   "run:See Forever (Lift 14 to Lift 6)": [way/530976710]
@@ -22,43 +19,49 @@ match:
   "run:Mine Shaft (below Bail Out)": [way/530890367] # the map's line starts at Bailout
   "run:Plunge": [way/530467532, way/530467551] # The Plunge
   "run:Rockslide": [way/530919252] # not the Lynx Loop that shares a stretch
+  # Parts of one line share it, and it shows open if any part is open. The short pieces go to the part at their height.
+  "run:Misty Maiden – Upper": [way/530921443, way/530921448]
+  "run:Misty Maiden – Middle": [way/530921443]
+  "run:Misty Maiden – Lower": [way/530921443, way/530921458]
+  "run:Boomerang – Upper": [way/1357900192, way/530921451]
+  "run:Boomerang – Middle": [way/1357900192, way/530921451, way/530921463]
+  "run:Hoot Brown Terrain Park – Upper": [way/530921459]
+  "run:Hoot Brown Terrain Park – Lower": [way/530921459, way/530921461, way/530921460]
+  "run:Cimarron – Upper": [way/1055162337]
+  "run:Cimarron – Middle": [way/1055162337]
+  "run:Telluride Trail – Upper (above Easy Out)": [way/1055162334]
+  "run:Telluride Trail – Lower (below Easy Out)": [way/1055162334]
+  "run:Lookout – Upper": [way/530467537]
+  "run:Lookout – Lower": [way/530467537]
+  "run:Bushwacker – Upper": [way/530467528]
+  "run:Bushwacker – Lower": [way/530467528, way/530467533, way/530890359]
+  "run:Double Cabin (Upper)": [way/529858078]
+  "run:Double Cabin (Lower)": [way/529858078]
+  "run:Galloping Goose – Upper": [way/530890380]
+  "run:Galloping Goose – Lower": [way/530890380]
+  "run:Lower Galloping Goose (Upper)": [way/1491357317, way/1491357318, way/1055162330]
+  "run:Lower Galloping Goose (Middle)": [way/1491357317, way/1491357318, way/1055162330]
+  "run:Lower Galloping Goose (Lower)": [way/1491357317, way/1491357318, way/1055162330, way/1240043835, way/1240043837, way/1240043834, way/1240043836] # with Galloping Goose Ski Run, its way down to Meadows
+  # Placed with the resort's own trail map
+  "run:Ophir Loop": [way/97718352, way/530459919, way/530459920, way/97632284, way/530459922]
+  "run:Lower Ophir Loop": [way/97718352, way/530459919] # the part below Stormin' Norman
+  "run:Dew Drop": [way/97718353, way/530459912, way/530459921]
+  "run:Dew Drop – Drain": [way/97718353] # the bottom of Dew Drop
+  "run:Stormin’ Norman": [way/97632282] # Lower Happy Thought on the map; from the top of lift 5 to the bottom of lift 6
+  "run:Cake Walk – Upper": [way/97635745, way/530147891, way/530147892]
+  # Likely, not certain
+  "run:Zipper": [way/1123255244] # Zipper Rock
+  "lift:Adult Magic Carpet": [way/258653397] # Meadows Magic Carpet; there were two carpets when it was mapped, and the other is the children's one
 
 ignore:
-  "lift:Adult Magic Carpet": "can't tell if it's the map's Meadows Magic Carpet"
-  "lift:North Meadows Carpet": "can't tell if it's the map's Meadows Magic Carpet"
+  "lift:North Meadows Carpet": "not in OpenStreetMap; a newer carpet of about 140 m, the map's one is 36 m"
   "run:Children’s Magic Carpet": "the carpet lift, listed again as a trail"
   "run:Adult Magic Carpet": "the carpet lift, listed again as a trail"
   "run:North Meadows Carpet": "the carpet lift, listed again as a trail"
-  "run:Misty Maiden – Upper": "one line on the map for all parts"
-  "run:Misty Maiden – Middle": "one line on the map for all parts"
-  "run:Misty Maiden – Lower": "one line on the map for all parts"
-  "run:Boomerang – Upper": "one line on the map with Boomerang – Middle"
-  "run:Boomerang – Middle": "one line on the map with Boomerang – Upper"
-  "run:Hoot Brown Terrain Park – Upper": "one line on the map for both parts"
-  "run:Hoot Brown Terrain Park – Lower": "one line on the map for both parts"
-  "run:Cimarron – Upper": "one line on the map for all parts"
-  "run:Cimarron – Middle": "one line on the map for all parts"
-  "run:Telluride Trail – Lower (below Easy Out)": "one line on the map for both parts"
-  "run:Telluride Trail – Upper (above Easy Out)": "one line on the map for both parts"
-  "run:Lookout – Upper": "one line on the map for both parts"
-  "run:Lookout – Lower": "one line on the map for both parts"
-  "run:Bushwacker – Upper": "one line on the map for both parts"
-  "run:Bushwacker – Lower": "one line on the map for both parts"
-  "run:Double Cabin (Upper)": "one line on the map for both parts"
-  "run:Double Cabin (Lower)": "one line on the map for both parts"
-  "run:Galloping Goose – Upper": "one line on the map for both parts"
-  "run:Galloping Goose – Lower": "one line on the map for both parts; the map's Lower Galloping Goose is another run"
-  "run:Lower Galloping Goose (Upper)": "one line on the map for all parts"
-  "run:Lower Galloping Goose (Middle)": "one line on the map for all parts"
-  "run:Lower Galloping Goose (Lower)": "one line on the map for all parts"
-  "run:Lower Ophir Loop": "can't tell which part of the map's Ophir Loop it is"
   "run:Mine Shaft": "the map only has the part below Bail Out"
-  "run:Zipper": "can't tell if it's the map's Zipper Rock"
   "run:Hoot Brown Hike Park": "not in OpenStreetMap"
   "run:NASTAR": "not in OpenStreetMap"
   "run:Silver Tip Trees": "not in OpenStreetMap"
-  "run:Stormin’ Norman": "not in OpenStreetMap"
-  "run:Dew Drop – Drain": "not in OpenStreetMap"
   "run:Silver Glade": "not in OpenStreetMap"
   "run:Giant Steps": "not in OpenStreetMap"
   "run:Chongo’s": "not in OpenStreetMap"
