@@ -28,7 +28,7 @@ const STATUS: Record<string, ItemStatus> = {
 /** Parts of a run or lift that OpenStreetMap doesn't separate; all are unknown when they disagree. */
 const NOT_SEPARATE = [
   /^6 (- )?LA NOUVA\b/, /^7 SAN BERNARDO /, /^18 PONTEILLES /, /^20 PROMENADE /, /^23 TOURIASSE /, /^26 LIAISON /,
-  /^BELLECOMBE 1\b/,
+  /^BELLECOMBE 1\b/, /^(PAPILLON|PERDRIX)$/,
 ];
 
 interface Entry {
