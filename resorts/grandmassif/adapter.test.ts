@@ -12,7 +12,7 @@ const count = (kind: string, status?: string) => items.filter((i) => i.kind === 
 describe('grandmassif adapter', () => {
   it('reads the lifts and runs of all five stations', () => {
     expect([count('lift', 'open'), count('lift')]).toEqual([10, 64]);
-    expect([count('run', 'open'), count('run')]).toEqual([1, 151]);
+    expect([count('run', 'open'), count('run')]).toEqual([1, 163]);
     expect(new Set(items.map((i) => i.sector))).toEqual(new Set(['Flaine', 'Les Carroz', 'Morillon', 'Samoëns', 'Sixt']));
     expect(count('lift', 'unknown') + count('run', 'unknown')).toBe(0);
   });
@@ -34,6 +34,13 @@ describe('grandmassif adapter', () => {
     const later = adapter.parse({ ...raw, carroz: open(raw.carroz, 'combe haut'), morillon: open(raw.morillon, 'sairon') }, cfg);
     expect(find('combe haut', later)).toMatchObject({ status: 'open', basis: 'partly open' });
     expect(find('sairon', later)).toMatchObject({ status: 'open', basis: 'partly open' });
+  });
+
+  it('reads the parks and stadiums among the activities, not the walks or ski touring', () => {
+    expect(find('topaze')).toMatchObject({ kind: 'run', status: 'closed' });
+    expect(find('stade de slalom')).toMatchObject({ status: 'closed', basis: 'not open to everyone' });
+    expect(find('sarbotte')).toBeUndefined();
+    expect(items.filter((i) => i.kind === 'run' && i.source_name === 'plein soleil')).toHaveLength(1);
   });
 
   it('adds the station to names that two stations share', () => {
