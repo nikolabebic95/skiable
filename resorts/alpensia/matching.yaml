@@ -1,0 +1,8 @@
+# OpenStreetMap has the same names (OpenSkiData 2026-12-24).
+match:
+  "run:Alpha": [way/478695574]
+  "run:Bravo": [way/478695573]
+  "run:Charlie": [way/478695575]
+  "run:Delta": [way/478695576]
+  "run:Eco": [way/478695577]
+  "run:Foxtrot": [way/478695578]
