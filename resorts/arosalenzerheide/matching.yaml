@@ -1,8 +1,9 @@
 # Hand matching for items the automatic matcher can't place, or would misplace.
 # Keys: "<run|lift>:<piste number, or the name when it has none>". Values: OpenStreetMap ids (npm run find -- arosalenzerheide <text>).
-# Verified against OpenSkiData / OSM names, numbers, difficulties and positions, 2026-12-28.
+# Verified against OpenSkiData / OSM names, numbers, difficulties and positions, the resort's piste map and its interactive
+# map, which has a line for each run and lift, 2026-12-29.
 match:
-  # Numbered 1a on the map, but it's the Skibob Piste and ungroomed like 1b, not the red 1a.
+  # Numbered 1a in OpenStreetMap, but it's the Skibob Piste and ungroomed like 1b, not the red 1a.
   "run:1b": [way/32796515]
   "run:3": [way/32796739]              # 3a runs beside it
 
@@ -19,15 +20,62 @@ match:
   "run:82": [way/32045122, way/469987238]
 
   "run:15": [way/31112366, way/1377476488] # without the Rivella Speedcheck, a timed run beside it that the page doesn't list
+  "run:1": [way/31112770, way/32796209, way/1486915744, way/1085857310, way/1486915743]
+  "run:2": [way/32796475, way/1486915743]
+  "run:6": [way/31111509, way/1486915745]
+  "run:8a": [way/32795202, way/401267168]
+  "run:13": [way/754884606, way/1208626481, way/1208626476, way/1484078771, way/1486075023, way/1486915747]
+  "run:68b": [way/23366872, way/47309035, way/469987286]
+  "run:45a": [way/1487223527, way/32043848]
+  "run:20": [way/252177216, way/574377912, way/471235644, way/471235653, way/471235652, way/471235660]
+  "run:20a": [way/252177215, way/32043882, way/666514517, way/388035145]
+  "run:20b": [way/32029147, way/50732966, way/471235651, way/32043908, way/471235650, way/1484390763]
+  "run:25": [way/32043886, way/32029164, way/471235650, way/32045324, way/666514518, way/573061425]
+  "run:27": [way/444699679, way/471235657, way/574178912, way/666514516]
+  "run:40a": [way/23437006, way/469987313, way/469987316, way/575570090]
+  "run:44": [way/469987320, way/32041188, way/32041189, way/469987318]
+  "run:46 Skischul-Piste": [way/30420920, way/32043849]
+  "run:48": [way/569735873, way/443152143, way/569735875]
+  "run:50": [way/469987369, way/30420923, way/469987381, way/469987380, way/666514520]
+  "run:70": [way/23366862, way/666514515]
+  "run:70c": [way/469987256, way/469987267, way/32043877, way/469987255, way/388035155]
+  "run:72": [way/23436604, way/666514514]
+  "run:75": [way/23366872, way/41979517, way/469987279, way/47271141, way/469987282, way/469987280, way/666514528, way/47271135, way/388035142, way/469987281]
+  "run:76": [way/47271152, way/47271151, way/469987286, way/469987283, way/47309036, way/47271149]
+  "run:78a": [way/469987253, way/32045111, way/469987254, way/666514522]
+  "run:83": [way/32045124, way/32045126, way/469987245, way/1546579155, way/50732968, way/469987247, way/1546579154]
+  # One line on the map for each of these pairs: 1 and the 1a below it, 10a and 10b, and 45 and the Globipiste.
+  "run:1a": [way/31112770]
+  "run:10a": [way/32819535]
+  "run:45": [way/1487223527, way/30420919]
+  "run:10b": [way/32819535]
+  "run:Globipiste": [way/30420919]
+  # On the map all of these are 9. 9d is its upper left branch, 9e the last part down to the Plattenhorn lift.
+  "run:9": [way/31111515, way/401267164]
+  "run:9d": [way/32819569]
+  "run:9e": [way/31111516]
+  # Snow parks and children's areas, by where the piste map draws them. The Funslope runs along the Safari park, between
+  # 70a and 73.
+  "run:Snowpark Tschuggen": [way/923957091]
+  "run:Alp Park (Alp Stätz)": [way/469987261]
+  "run:Snowpark Safari": [way/23436606]
+  "run:Kinderland Parpan": [way/49301927]
+  "lift:Kinderland Parpan": [way/49301926]
+  "lift:Kinderland Auarara": [way/335303493, way/471235641]
+  "lift:Kinderland Churwalden": [way/1197168476]
+  "lift:Beerenland (Kulmwiese / Inner Arosa)": [way/754884607]
 
 ignore:
-  "run:1a": the lower Hintere Piste isn't on the map; the map's 1a is the Skibob Piste (1b)
-  "run:9d": not on the map
-  "run:9e": not on the map
-  "run:10b": not on the map
-  "run:49a": not on the map
-  "run:Zufahrt GOB Hörnli Express": not on the map
-  "run:Permanete Rennstrecke": the race course in Arosa isn't on the map
-  "run:Globipiste": on the map it's only a second name for part of 45 Madlainas, which has its own state
+  "run:49a": not on the piste map; OpenStreetMap has several runs called Fadail, numbered 49 and 40b
+  "run:Zufahrt GOB Hörnli Express": the way to the gondola; the resort's map has no line for it and neither has OpenStreetMap
+  "run:Permanete Rennstrecke": the race course in Arosa, on 7 on the piste map; not in OpenStreetMap
   "run:Aufstiegsroute Skitourenpiste": a ski touring ascent, not a run
   "run:Nachtskifahren": night skiing, not a run
+  "run:Wood Ranch": a snow park, not in OpenStreetMap
+  "run:Bärensnowpark": a snow park, not in OpenStreetMap
+  "run:Snowpark Fadail Garden": a snow park, not in OpenStreetMap
+  "run:Snowpark Täli Top": a snow park, not in OpenStreetMap
+  "run:Snowpark Heidbüel": a snow park, not in OpenStreetMap
+  "lift:Honigland Prätschli": no lift there in OpenStreetMap
+  "lift:Kinderland Lantsch/Lenz": no lift there in OpenStreetMap besides Lantsch Lenz, which is listed by itself
+  "lift:Kinderland Fastatsch": no lift there in OpenStreetMap besides Fastatsch, which is listed by itself

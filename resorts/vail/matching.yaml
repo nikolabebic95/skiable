@@ -1,4 +1,5 @@
-# Checked against each run's area and difficulty in the feed and its line on the map.
+# Checked against each run's area and difficulty in the feed and its line on the map, and against the resort's daily
+# grooming map (grooming.lumiplan.pro/vail-mountain-grooming-map.pdf), which numbers the groomed runs by the feed's names.
 # Where OpenStreetMap has a way per stretch, the stretches are pinned from the top down by position and colour.
 # Where it has one line for several stretches, they share it, and it shows open if any of them is.
 match:
@@ -15,7 +16,6 @@ match:
   "run:Bwana - Middle": [way/95398938]
   "run:Bwana - Lower": [way/95398938]
   "run:Bwana - Expert Face": [way/190601952] # the only black stretch
-  "run:Grand Junction CW": [way/1562631244, way/1595791343]
   "run:Grand Review": [way/1345259399] # not its lower part, which the feed lists too
   "run:Ledges - Upper": [way/190613827]
   "run:Ledges - Lower": [way/190613830]
@@ -44,40 +44,56 @@ match:
   "run:Vail Village Catwalk - Lower": [way/190609325, way/17041385, way/191684511]
   "lift:Golden Peak T-Bar": [way/772494514]
   "lift:Lionshead Magic Carpet #34": [way/258694653] # unnamed; the only carpet at the Lionshead base
+  # Placed with the resort's grooming map
+  "run:10% Road": [way/1562606151] # part of Eagle's Nest Ridge
+  "run:Eagle's Nest Ridge": [way/190609329, way/1562606152, way/1562606151]
+  "run:Ha Ha - West": [way/776382415] # one line for both in OpenStreetMap
+  "run:Minnie Ha Ha": [way/776382415]
+  "run:Lost Boy": [way/1562606154, way/95403830]
+  "run:Lost Boy Catwalk": [way/95403830] # part of Lost Boy
+  "run:Poppy Fields East": [way/191575328, way/1561881384]
+  "run:Poppy Fields West": [way/191575327, way/1561881384] # the two end as one
+  "run:Resolution": [way/1543256494, way/1543256493, way/191587653]
+  "run:Resolution Road": [way/1543256494] # part of Resolution
+  "run:Swingsville": [way/1587073438, way/186006004]
+  "run:Swingsville Ridge": [way/1587073438] # part of Swingsville
+  "run:The Divide": [way/97567847]
+  "run:The Divide Ridge": [way/97567847] # one line for both in OpenStreetMap
+  "run:Timberline Catwalk": [way/190568973]
+  "run:Timberline Face - East": [way/190568973] # one line for both in OpenStreetMap
+  "run:Tin Pants": [way/190568980, way/190568982]
+  "run:Tin Pants Connector": [way/190568980] # part of Tin Pants
+  "run:Sun Up Catwalk": [way/1561881376, way/1561881371, way/191567788]
+  "run:Yonder Road": [way/1561881376] # part of the Sun Up Catwalk, past the foot of lift 9
+  "run:Grand Junction CW": [way/1562631244, way/1595791343, way/1562631242, way/1562631243] # the last two are its start, by the top of Riva Bahn
+  # Guesses: likely, but nothing confirms them
+  "run:12 to 1 Connector": [way/1562631268] # unnamed; at the foot of Gondola One
+  "run:Lodgepole Gulch": [way/1564018110]
+  "run:Lodgepole Gulch Cutoff": [way/1564018110]
+  "run:Northwoods": [way/191553133]
+  "run:Northwoods - Yeti's Face": [way/191553133]
+  "run:Poker Flats": [way/1562606148] # the blue end of Lost Boy, beside Dealer's Choice
+  "run:Two Elk Ridge": [way/1561881378, way/1561881361] # unnamed; along the ridge
 
 ignore:
   # Listed next to a run of nearly the same name, which has its own line
-  "run:Resolution Road": "not in OpenStreetMap; Resolution is another run in the feed"
-  "run:The Divide Ridge": "not in OpenStreetMap; The Divide is another run in the feed"
-  "run:Lost Boy Catwalk": "not in OpenStreetMap; Lost Boy is another run in the feed"
-  "run:Lodgepole Gulch Cutoff": "not in OpenStreetMap; Lodgepole Gulch is another run in the feed"
-  "run:Northwoods - Yeti's Face": "not drawn separately; Northwoods is another run in the feed"
-  "run:Swingsville Ridge": "not in OpenStreetMap; Swingsville is another run in the feed"
-  "run:Powerline": "not in OpenStreetMap; Powerline Glade is another run in the feed"
-  "run:Tin Pants Connector": "not in OpenStreetMap; Tin Pants is another run in the feed"
-  "run:Highline Runout": "not in OpenStreetMap; Highline is another run in the feed"
-  "run:Yonder Road": "not in OpenStreetMap; Yonder and Yonder Gully are other runs in the feed"
+  "run:Powerline": "not in OpenStreetMap; can be open while Powerline Glade is closed, so it doesn't share that line"
+  "run:Highline Runout": "not in OpenStreetMap; can be open while Highline is closed, so it doesn't share that line"
   "run:Headwall Ridge": "not in OpenStreetMap; Headwall is another run in the feed"
   "run:Ricky's Tube": "not in OpenStreetMap; Ricky's Ridge is another run in the feed"
   "run:Prima - Upper": "not in OpenStreetMap; it has Prima's other three stretches"
-  # Nothing on the map with that name
-  "run:10% Road": "not in OpenStreetMap"
-  "run:Poker Flats": "not in OpenStreetMap"
+  # Nothing on the map with that name, and no line that the resort's grooming map shows to be them
   "run:Faro Glade": "not in OpenStreetMap"
-  "run:12 to 1 Connector": "not in OpenStreetMap"
   "run:Rip's Ride Teaching Area": "not in OpenStreetMap"
   "run:Bwana Junction": "not in OpenStreetMap"
-  "run:Ha Ha - West": "not in OpenStreetMap; Minnie Ha Ha is another run in the feed"
   "run:Owl's Roost 1": "not in OpenStreetMap"
   "run:Owl's Roost 2": "not in OpenStreetMap"
   "run:Spring Catwalk": "not in OpenStreetMap"
   "run:Buckskin Glade": "not in OpenStreetMap"
   "run:G-Force Alley": "not in OpenStreetMap"
   "run:Avanti Terrain Park": "not in OpenStreetMap"
-  "run:Timberline Face - East": "not in OpenStreetMap"
   "run:Timberline Face - South": "not in OpenStreetMap"
   "run:High Noon Ridge": "not in OpenStreetMap"
-  "run:Two Elk Ridge": "not in OpenStreetMap"
   "run:Marmot South Gate": "not in OpenStreetMap"
-  "lift:Gopher Hill #12": "not in OpenStreetMap"
-  "lift:Patty Bahn": "not in OpenStreetMap"
+  "lift:Gopher Hill #12": "marked as abandoned in OpenStreetMap (way/191547029), so it isn't on our map"
+  "lift:Patty Bahn": "not in OpenStreetMap; the one carpet there is Elvis Bahn"

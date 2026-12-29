@@ -8,9 +8,13 @@ const count = (kind: string, sector: string) => items.filter((i) => i.kind === k
 
 describe('foretblanche adapter', () => {
   it('reads the runs and lifts of both stations', () => {
-    expect([count('run', 'Vars'), count('lift', 'Vars')]).toEqual([66, 18]);
+    expect([count('run', 'Vars'), count('lift', 'Vars')]).toEqual([73, 18]);
     expect([count('run', 'Risoul'), count('lift', 'Risoul')]).toEqual([43, 16]);
     expect(items.filter((i) => i.status === 'open').map((i) => i.source_name)).toEqual(['R15 Combals', 'R9 Clos Chardon']);
+  });
+
+  it('reads the Eyssina park, but no other', () => {
+    expect(items.filter((i) => /eyssina|park|boardercross/i.test(i.source_name) && i.kind === 'run').map((i) => i.source_name)).toHaveLength(8);
   });
 
   it('tells runs with the same name in both stations apart', () => {

@@ -10,7 +10,7 @@ const find = (key: string) => items.find((i) => itemKey(i) === key);
 describe('silvrettamontafon adapter', () => {
   it('reads every run and lift with its state', () => {
     const count = (kind: string, status?: string) => items.filter((i) => i.kind === kind && (!status || i.status === status)).length;
-    expect([count('run'), count('run', 'open'), count('lift'), count('lift', 'open')]).toEqual([96, 65, 36, 35]);
+    expect([count('run'), count('run', 'open'), count('lift'), count('lift', 'open')]).toEqual([97, 65, 36, 35]);
     expect(new Set(items.map(itemKey)).size).toBe(items.length);
   });
 
@@ -21,5 +21,10 @@ describe('silvrettamontafon adapter', () => {
   it('keeps two stretches with the same number apart', () => {
     expect(find('run:20a R_17453')?.status).toBe('open');
     expect(find('run:20a R_17572')?.status).toBe('closed');
+  });
+
+  it('reads the cross track, which the feed has as a point of interest', () => {
+    expect(find('run:Race Cross')).toMatchObject({ kind: 'run', status: 'closed' });
+    expect(items.filter((i) => /cross/i.test(i.source_name))).toHaveLength(1);
   });
 });
