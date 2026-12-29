@@ -11,9 +11,6 @@
 #
 # Terrain parks are matched to the run they are built on, going by the resort's park pages and the map. They share its
 # line, so the line is open when the run is, and the sheet says whether the park is.
-#
-# Still open: Snowmass's Mousetrap. The only candidate is the unnamed way/556749713, from the Campground lift to the bottom
-# of Sam's Knob, but that one is black and the resort lists Mousetrap as intermediate.
 match:
   # Names used on more than one mountain
   "run:Buckskin (Snowmass)": [way/1451781852]
@@ -23,7 +20,7 @@ match:
   "run:Blue Grouse": [way/1049113766] # Buttermilk
   "run:Blue Grouse (Upper)": [way/556749570] # Snowmass
   "run:Blue Grouse (Lower)": [way/1566844037] # continues the upper one; tagged as a park
-  "run:Mousetrap (Aspen Highlands)": [way/1460650123] # not Snowmass's, see above
+  "run:Mousetrap (Aspen Highlands)": [way/1460650123]
   "run:No Name": [way/556749601] # Snowmass
   "run:No Name Bowl": [way/1466107548] # Aspen Highlands, OSM "No Name (Highlands)"
 
@@ -37,6 +34,7 @@ match:
   "run:Cabin": [way/1566844038, way/556749560] # the lower part is tagged as a park
   "run:Fanny Hill": [way/556749580]
   "run:Fanny Hill Park": [way/556749580]
+  "run:Mousetrap (Snowmass)": [way/556749713] # unnamed and black, the resort says intermediate; the only line left on Sam's Knob
   "run:Low Down Park": [way/1566844037] # "Lower Blue Grouse trail along Village Express", as are the next two
   "run:Low Down Mini Pipe": [way/1566844037]
   "run:Makaha Park": [way/1566844037]
