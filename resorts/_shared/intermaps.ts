@@ -7,7 +7,7 @@ import { hoursLookup } from '../../scripts/lib/hours.ts';
 //     slopes: [{ id: "R_42149", number: null, status, popup: { title: "6 Plateau", subtitle: "Slopes, Easy" } }],
 //     routes, pois, lookup, lastUpdate }
 // Only `lifts` and `slopes` (pistes and ski routes) are read; `routes` (hiking, toboggan runs, cross-country, ...) and
-// `pois` (huts, webcams, ...) are ignored.
+// `pois` (huts, webcams, ...) are ignored, except the points of interest an adapter asks for (`runPois`).
 //
 // Status mapping (Intermaps codes, case-insensitive):
 //   open                                          -> open
@@ -34,6 +34,8 @@ export interface IntermapsItem {
 export interface IntermapsFeed {
   lifts: IntermapsItem[];
   slopes: IntermapsItem[];
+  /** By category id. */
+  pois?: Record<string, IntermapsItem[]>;
   /** Local time without an offset. */
   lastUpdate?: string;
 }
@@ -59,6 +61,8 @@ export interface IntermapsOptions {
    * feed id added ("41 R_32756"), so none is matched by number and matching.yaml says which is which.
    */
   splitRepeats?: boolean;
+  /** Points of interest to list as runs, by title: for a slope the feed has a status for only as one (a cross track). */
+  runPois?: RegExp;
 }
 
 export const NON_SKI = /toboggan|rodel|sledding|coaster|cross-country|ski trails|loipe|hiking|winterwander|touring|fun park|snow ?park/i;
@@ -141,7 +145,8 @@ function repeatedNumbers(items: SourceItem[]): Set<string> {
 export function parseFeed(feed: IntermapsFeed, resortId: string, options: IntermapsOptions = {}): SourceItem[] {
   const { runNumber = titleNumber, liftNumber, nonSki = NON_SKI, skip, cleanTitle = (t) => t, sector: sectorOf } = options;
   const feedIds = new Map<SourceItem, string>();
-  const items = collectItems(feed, resortId, (it, kind) => {
+  const pois = options.runPois ? Object.values(feed.pois ?? {}).flat().filter((it) => options.runPois!.test(it.popup?.title ?? '')) : [];
+  const items = collectItems({ ...feed, slopes: [...feed.slopes, ...pois] }, resortId, (it, kind) => {
     const title = cleanTitle(collapseSpaces(it.popup?.title ?? '')).trim();
     if (!title || isNonSki(it, nonSki)) return undefined;
     const raw = rawStatus(it);

@@ -14,12 +14,16 @@ import type { HoursPeriod, ItemKind, ItemStatus, SourceItem, StatusAdapter } fro
 // number ("Nebelhorn 6"). A number that is on a mountain twice (as a piste and as a ski route, or blue and red) can't be
 // an id; those runs go by name.
 //
+// "Einrichtungen:" lists snow parks among viewpoints and coasters. The Crystal parks are read as runs, as OpenStreetMap has
+// them; it has none of the other parks.
+//
 // "Stand: …" on the page is the time of the request, not of the last change, so it isn't used.
 //
 // Hours: each card has the mountain's season, first ascent and last descent. Where they differ by lift or station, the
 // earliest and the latest count.
 
-const KINDS: Record<string, ItemKind> = { 'Lifte:': 'lift', 'Pisten:': 'run' };
+const KINDS: Record<string, ItemKind> = { 'Lifte:': 'lift', 'Pisten:': 'run', 'Einrichtungen:': 'run' };
+const PARK = /\bCrystal\b/;
 const STATUS: Record<string, ItemStatus> = { geöffnet: 'open', geschlossen: 'closed', 'in vorbereitung': 'closed' };
 
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
@@ -36,17 +40,19 @@ const adapter: StatusAdapter = {
     const { $, list } = cards(raw.official);
     return list.flatMap(({ card, sector }) => {
       const rows = card.find('.okb-status__panel-group').toArray().flatMap((group) => {
-        const kind = KINDS[clean($(group).find('.okb-status__panel-title').text())];
+        const title = clean($(group).find('.okb-status__panel-title').text());
+        const kind = KINDS[title];
         if (!kind) return [];
-        return $(group).find('.okb-status__panel-row').toArray().map((row) => {
+        const list = $(group).find('.okb-status__panel-row').toArray().map((row) => {
           const label = $(row).find('.okb-status__panel-name');
           const number = clean(label.find('.okb-status__panel-badge').text());
           label.find('.okb-status__panel-badge').remove();
-          return { kind, number, name: clean(label.text()), state: clean($(row).find('.okb-status__tag').text()) };
+          return { title, kind, number, name: clean(label.text()), state: clean($(row).find('.okb-status__tag').text()) };
         });
+        return title === 'Einrichtungen:' ? list.filter((r) => PARK.test(r.name)) : list;
       });
-      for (const kind of Object.values(KINDS)) {
-        if (!rows.some((r) => r.kind === kind)) throw new Error(`oberstdorf-kleinwalsertal: no ${kind}s for "${sector}"; page format changed?`);
+      for (const [kind, title] of [['lift', 'Lifte:'], ['run', 'Pisten:']]) {
+        if (!rows.some((r) => r.title === title)) throw new Error(`oberstdorf-kleinwalsertal: no ${kind}s for "${sector}"; page format changed?`);
       }
       return rows.map(({ kind, number, name, state }): SourceItem => {
         const unique = number && rows.filter((r) => r.number === number).length === 1;
