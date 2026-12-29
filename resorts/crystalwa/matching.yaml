@@ -7,10 +7,20 @@ match:
   "run:Northway": [way/129729321, way/1170413267] # Northway Drainage, which goes on where Upper Northway ends
   "lift:Discovery Conveyor": [way/1491977277] # Magic Carpet, at the bottom of the Discovery lift
 
-ignore:
-  "run:Campbell Basin": "not in OpenStreetMap"
-  "run:Powder Bowl": "not in OpenStreetMap"
-  "run:The Throne": "not in OpenStreetMap, only the hike up to it"
-  "run:Silver King": "not in OpenStreetMap, only the hike up to it"
-  "run:A-Basin": "not in OpenStreetMap, only the traverse to it"
-  "run:Three Way Peak": "not in OpenStreetMap, only an exit chute"
+  # The feed lists whole bowls and peaks where the map has the chutes in them.
+  "run:Campbell Basin": [way/1170356104, way/1170356105, way/1170356106, way/1170356103, way/1169790770, way/1169790771, way/1170356107] # Chairline Left and Right, Screaming Babies, Rabbit Ears, Double Ought's Left and Right, Faith's Slide
+  "run:Powder Bowl": [way/1170380959, way/1170380960, way/1170380961, way/1170380962] # Summit Chute, Upper Field, Divider Chute, Lower Field
+  "run:The Throne": [way/1169790772] # Hamburger, the face below it
+  "run:A-Basin": [way/1357539822, way/1170420249] # Avalanche Basin: Narnia, and Damn Fine Forest below it
+  "run:Silver King": [way/1357539823, way/1170420243, way/1170420244, way/1170420245, way/1170420246] # Brain Damage, Hourglass, Appliance Store, Watch Out for Livestock, SE Right
+  "run:Three Way Peak": [way/1170356099] # Three Way Exit Chute
+  "run:Silver Basin": [way/386367219, way/1170356100, way/1170420247] # and Powder 8s and Boxcar in it
+
+  # Parts the feed doesn't list on their own.
+  "run:Berry Patch": [way/1170385764, way/1170385765] # and Berry Patch Right
+  "run:Grubstake": [way/127128257, way/1462496057] # and Lower Grub
+  "run:Left Angle Trees": [way/1338124731, way/1338124729] # and Left Angle, which goes on into them
+  "run:Upper Northway": [way/1373900054, way/386368931] # and Northway Bowl, which it goes down
+  "run:Upper Arwine's": [way/1170380968, way/1354789361] # and Middle Arwine's, which starts where it ends
+  "run:Lower Magoo": [way/1354789362, way/1370119185] # and Ms. Magoo, which leads into it
+  "run:Lower Otto Bahn": [way/1373900053, way/129727067] # and Otto Bahn, past the same gates
