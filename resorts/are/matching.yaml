@@ -45,8 +45,11 @@ match:
   # 20 Lillåleden: some pieces have only the number in OSM, others only the name
   "run:s-396": [way/98912837, way/327550734, way/1446957490, way/1574940997, way/1446957493]
 
+  # Not numbered on the piste map
+  "run:s-802": [way/1442907029, way/1443001304] # Garden, the lit park at the very bottom, by Å21 Bräckeliften
+  "run:s-501": [way/1293960664, way/97581349, way/1293960661] # VM-leden, with "VM-vägen", the link from the top of Hummelliften
+
 ignore:
   "lift:l-441": The carpet BR1 in Björnen isn't in OpenStreetMap
   "run:s-801": A children's route over parts of 34, 46 and 48, which have their own status
-  "run:s-802": Garden, a floodlit park area, isn't on the piste map or in OpenStreetMap by that name
-  "run:s-1070": The green snow park line has no number on the piste map, and none of the unnamed park lines in OpenStreetMap is clearly it
+  "run:s-1070": A park by run 44 at Rödkullen on the piste map, where OpenStreetMap has no park line

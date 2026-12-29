@@ -10,7 +10,7 @@ match:
   # These runs share a stretch, which OSM tags with both numbers. By number each would also get the whole of the other
   # run, and a closed one would show as open. The shared stretch still shows as open when either is.
   "run:11": [way/42689120, way/1494325810]
-  "run:20": [way/107041751]
+  "run:20": [way/107041751, way/320339196] # with the unnamed link that leaves it
   "run:46": [way/395885488]
   "run:48": [way/42690042]
   "run:49": [way/47296788]
@@ -27,11 +27,17 @@ match:
   # "Tulot B 205", so that is 100b, and the other one (530 m on the page) is 100a.
   "run:Tulot": [way/243640142]
   "run:Tulot B 205": [way/1353356436, way/1595283686]
-  "run:118": [way/243640148] # not way/1390568909, which has this number but is named Tulot
+  "run:118": [way/243640148, way/1390568909] # the second is named Tulot in OSM, but Tulot is black and this is an easy link
   "run:35": [way/107041757] # not the snowpark, which has the same number in OSM
   "run:62": [way/395878127]
   "run:Mini Ursus Snowpark": [way/395885482]
   "run:Snowpark Marilleva": [way/329654544]
+
+  # Pieces without a number in OSM, or with one the page doesn't have.
+  "run:14": [way/50843268, way/50843269, way/1595269871] # Malghet Aut 1-2, with the "15" beside it; the page has 850 m
+  "run:21": [way/107041754, way/907693543, way/320340256] # with a 33 m junction
+  "run:31": [way/320373290, way/907693529, way/907693528] # Campo Primi Passi, the beginners' area at Marilleva 1400
+  "run:FUN": [way/907693542] # Fun Park Marilleva: the park beside the Sghirlat lift
 
 ignore:
   "lift:9ZL": a zip line, not a ski lift
@@ -45,5 +51,4 @@ ignore:
   "run:FPD": a family park, not in OpenStreetMap
   "run:FPF": a family park, not in OpenStreetMap
   "run:FPM": a family park, not in OpenStreetMap
-  "run:FUN": not in OpenStreetMap by this name; way/907693542 "Snowpark Marilleva Val Panciana" may be it, but that isn't certain
-  "run:116": not in OpenStreetMap by this name; the unnamed area relation/3794167 may be it, but that isn't certain
+  "run:116": the only unnamed park areas on the Pinzolo side are relation/3794167, which covers the whole ski area, and a beginners' area
