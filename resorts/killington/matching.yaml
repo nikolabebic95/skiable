@@ -14,50 +14,63 @@ match:
   "run:Cascade": [way/204493071] # its headwall and runout have lines of their own
   "run:Cascade - Headwall": [way/1447279273]
   "run:Conclusion - Upper": [way/1447279274, way/1508746077] # both end where Conclusion - Lower starts
+  "lift:Progression Carpet I": [way/203680472] # Snowplay Carpet I, the first of the two at Ramshead; the trail map has just this one
+  # From Great Eastern to the Northbrook Quad. OSM: Northbrook Crossover; the trail map has it as the end of Snowshed Crossover
+  "run:Snowshed Crossover": [way/1266910117, way/1267730172, way/204704933, way/204704940]
+
+  # Parts with a line of their own, by the difficulty on the status page and by height
+  "run:Needles Eye - Upper": [way/204704934] # black
+  "run:Ovation - Lower": [way/204689788] # double black
+  "run:Pipe Dream - Upper": [way/1509279998, way/1509284158] # 1177 m to 1083 m
+  "run:Pipe Dream - Lower": [way/204614054] # 1083 m to 894 m
+
+  # Parts that share a line; the adapter makes them unknown when they differ
+  "run:Needles Eye - Middle": [way/204704935]
+  "run:Needles Eye - Lower": [way/204704935]
+  "run:Ovation - Headwall": [way/204689777]
+  "run:Ovation - Middle": [way/204689777]
+  "run:Bear Trax - Upper": [way/204614059, way/204851364, way/1508746075]
+  "run:Bear Trax - Lower": [way/204614059, way/204851364, way/1508746075]
+  "run:Bittersweet - Upper": [way/204689783, way/243714627]
+  "run:Bittersweet - Lower": [way/204689783, way/243714627]
+  "run:Chute - Upper": [way/204490180]
+  "run:Chute - Middle": [way/204490180]
+  "run:Chute - Lower": [way/204490180]
+  "run:Cruise Control - Upper": [way/204704932]
+  "run:Cruise Control - Lower": [way/204704932]
+  "run:Downdraft - Headwall": [way/204493081]
+  "run:Downdraft - Upper": [way/204493081]
+  "run:Downdraft - Middle": [way/204493081]
+  "run:Downdraft - Lower": [way/204493081]
+  "run:Great Eastern - Upper": [way/204609684, way/1154844461, way/204693641]
+  "run:Great Eastern - Lower": [way/204609684, way/1154844461, way/204693641]
+  "run:Great Northern - Upper": [relation/14687829, way/1103203851, way/894580001, way/907958048]
+  "run:Great Northern - Middle": [relation/14687829, way/1103203851, way/894580001, way/907958048]
+  "run:High Road - Upper": [way/204689787]
+  "run:High Road - Lower": [way/204689787]
+  "run:Northbrook Trail - Upper": [way/204609680]
+  "run:Northbrook Trail - Lower": [way/204609680]
+  "run:Skye Hawk - Upper": [way/204689772]
+  "run:Skye Hawk - Lower": [way/204689772]
+  "run:Superstar - Headwall": [way/204689786]
+  "run:Superstar - Middle": [way/204689786]
+  "run:Superstar - Lower": [way/204689786]
+  "run:Wildfire - Upper": [way/204851366]
+  "run:Wildfire - Lower": [way/204851366]
+
+  # Terrain parks on a run: its line is open when either is
+  "run:Reason": [way/204493076]
+  "run:park: Reason Park": [way/204493076]
+  "run:Timberline": [way/203956143]
+  "run:park: Timberline Park": [way/203956143]
+  "run:Dream Maker": [way/204851365]
+  "run:park: Dream Maker": [way/204851365]
+  "run:The Stash": [way/1509279995, way/204851362]
+  "run:park: The Stash": [way/1509279995, way/204851362]
+  "run:Mouse Run - Upper": [way/1508746076, way/1351094131]
+  "run:park: Mouse Run Park": [way/1508746076, way/1351094131]
 
 ignore:
-  "lift:Progression Carpet I": "the map has two carpets at Ramshead, both with other names"
-  "run:Bear Trax - Upper": "the map has one line for all its parts, and they can differ"
-  "run:Bear Trax - Lower": "the map has one line for all its parts, and they can differ"
-  "run:Downdraft - Headwall": "the map has one line for all its parts, and they can differ"
-  "run:Downdraft - Upper": "the map has one line for all its parts, and they can differ"
-  "run:Downdraft - Middle": "the map has one line for all its parts, and they can differ"
-  "run:Downdraft - Lower": "the map has one line for all its parts, and they can differ"
-  "run:Wildfire - Upper": "the map has one line for all its parts, and they can differ"
-  "run:Wildfire - Lower": "the map has one line for all its parts, and they can differ"
-  "run:Bittersweet - Upper": "the map has one line for all its parts, and they can differ"
-  "run:Bittersweet - Lower": "the map has one line for all its parts, and they can differ"
-  "run:Cruise Control - Upper": "the map has one line for all its parts, and they can differ"
-  "run:Cruise Control - Lower": "the map has one line for all its parts, and they can differ"
-  "run:Great Eastern - Upper": "the map has one line for all its parts, and they can differ"
-  "run:Great Eastern - Lower": "the map has one line for all its parts, and they can differ"
-  "run:High Road - Upper": "the map has one line for all its parts, and they can differ"
-  "run:High Road - Lower": "the map has one line for all its parts, and they can differ"
-  "run:Northbrook Trail - Upper": "the map has one line for all its parts, and they can differ"
-  "run:Northbrook Trail - Lower": "the map has one line for all its parts, and they can differ"
-  "run:Skye Hawk - Upper": "the map has one line for all its parts, and they can differ"
-  "run:Skye Hawk - Lower": "the map has one line for all its parts, and they can differ"
-  "run:Superstar - Headwall": "the map has one line for all its parts, and they can differ"
-  "run:Superstar - Middle": "the map has one line for all its parts, and they can differ"
-  "run:Superstar - Lower": "the map has one line for all its parts, and they can differ"
-  "run:Chute - Upper": "the map has one line for all its parts, and they can differ"
-  "run:Chute - Middle": "the map has one line for all its parts, and they can differ"
-  "run:Chute - Lower": "the map has one line for all its parts, and they can differ"
-  "run:Great Northern - Upper": "the map has one line for both, and they can differ"
-  "run:Great Northern - Middle": "the map has one line for both, and they can differ"
-  "run:Needles Eye - Upper": "the map's lines don't say which part they are, and the parts can differ"
-  "run:Needles Eye - Middle": "the map's lines don't say which part they are, and the parts can differ"
-  "run:Needles Eye - Lower": "the map's lines don't say which part they are, and the parts can differ"
-  "run:Ovation - Headwall": "the map's lines don't say which part they are, and the parts can differ"
-  "run:Ovation - Middle": "the map's lines don't say which part they are, and the parts can differ"
-  "run:Ovation - Lower": "the map's lines don't say which part they are, and the parts can differ"
-  "run:Pipe Dream - Upper": "the map's lines don't say which part they are, and the parts can differ"
-  "run:Pipe Dream - Lower": "the map's lines don't say which part they are, and the parts can differ"
-  "run:park: Reason Park": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
-  "run:park: Easy Street Park": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
-  "run:park: Timberline Park": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
-  "run:park: Dream Maker": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
-  "run:park: The Stash": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
-  "run:park: Mouse Run Park": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
-  "run:Grizzly": "not in OpenStreetMap by name"
-  "run:Ledgewood Yurt Trail": "not in OpenStreetMap by name"
+  "run:park: Easy Street Park": "only on the lower half of Easy Street, which has one line on the map"
+  "run:Grizzly": "not in OpenStreetMap; on the trail map it runs between the lower ends of Skyeburst and Dream Maker"
+  "run:Ledgewood Yurt Trail": "not in OpenStreetMap; on the trail map it goes from High Road to the yurt at the top of Northbrook Trail"

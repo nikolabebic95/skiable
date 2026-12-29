@@ -38,6 +38,8 @@ describe('sanbernardo adapter', () => {
     expect([find('7 SAN BERNARDO ALTA')?.status, find('7 SAN BERNARDO BASSA')?.status]).toEqual(['open', 'open']);
     const changed = withState('7 SAN BERNARDO BASSA', 'closed');
     expect([find('7 SAN BERNARDO ALTA', changed)?.status, find('7 SAN BERNARDO BASSA', changed)?.status]).toEqual(['unknown', 'unknown']);
+    const papillon = withState('PAPILLON', 'closed');
+    expect([find('PAPILLON', papillon)?.status, find('PERDRIX', papillon)?.status]).toEqual(['unknown', 'unknown']);
     expect([find('25 BELVEDERE ALTA')?.status, find('25 BELVEDERE BASSA')?.status]).toEqual(['open', 'closed']);
   });
 
