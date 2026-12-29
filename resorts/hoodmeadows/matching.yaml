@@ -1,5 +1,5 @@
-# Checked against OpenSkiData (names, difficulties, where each line starts and ends) and the lift each item is listed under,
-# 2026-12-28.
+# Checked against OpenSkiData (names, difficulties, where each line starts and ends), the lift each item is listed under and the
+# resort's 2026/27 trail map, 2026-12-29.
 match:
   # The map also has areas named after some of the bowls; "1½" and "1/2" would otherwise count as part of the next name.
   "run:1 Bowl": [way/151320144]
@@ -15,43 +15,59 @@ match:
   "run:North Canyon": [way/92637481]
   "run:Upper Elevator": [way/159605469] # Elevator; it ends where Lower Elevator starts
   "run:Fireweed (Easy Rider)": [way/51654095]
-  "run:Discovery Ridge (Shooting Star Express)": [way/51654084] # not the short branch at its end, which may be the gated one
+  # Listed twice; it forks at its end, and the trail map shows both ends.
+  "run:Discovery Ridge (Shooting Star Express)": [way/51654084, way/1228346644]
+  "run:Discovery Ridge (Gated Access Terrain)": [way/51654084, way/1228346644]
   "run:Wy'East": [way/53543839]
-  "run:HRM Skiway": [way/53543845] # Skyway, which starts and ends with HRM Face
+  # Skyway, which the trail map calls Skiway; listed twice
+  "run:HRM Skiway": [way/53543845]
+  "run:Skiway": [way/53543845]
   "run:Forest Park": [way/1228346651]
+  # The map's Park Place and Boardwalk run where the trail map has Outrigger and Lower Outrigger, split where Breakaway starts.
+  "run:Outrigger": [way/53543836]
+  "run:Lower Outrigger (Hood River Express)": [way/53543838]
+  "run:Lower Outrigger (Gated Access Terrain)": [way/53543838]
+  "run:Heather Canyon": [way/1148045582, way/1283491529] # and "Heater Canyon", which goes on where it ends
+  "run:A-Zone": [way/1490389333]
+  "run:A-Zone to Heather Canyon": [way/1490389333] # Heather Canyon starts at its end
+  "run:Elk/Endor": [way/152291459, way/1378188212] # Elk Bowl
+  "run:Elk/Yoda": [way/152291459, way/1378188212, way/152291460, way/1378188213] # Elk Bowl and Yoda Bowl
+  "run:Ballroom Carpet": [way/1228346649] # Learning Area, the slope around the carpet
+  # Runs also listed in parts, which the map has one line for. The line shows the most open of them.
+  "run:Upper Stadium": [way/52559599]
+  "run:Stadium Proper": [way/52559599]
+  "run:Lower Stadium": [way/52559599]
+  "run:Kinnikinick": [way/152946191]
+  "run:Upper Kinnikinick": [way/152946191]
+  "run:Lower Kinnikinick": [way/152946191]
+  "run:Ram's Head": [way/114310855]
+  "run:Upper Ram's Head": [way/114310855]
+  "run:Lower Ram's Head": [way/114310855]
+  "run:Texas Trail": [way/91521618]
+  "run:Upper Texas Trails": [way/91521618]
+  "run:Lower Texas Trails": [way/1228346646] # the unnamed line that goes on where Texas Trails ends
+  "run:Ridge Run": [way/51654102]
+  "run:Upper Ridge Run": [way/51654102]
+  "run:Tamarack": [way/53543850]
+  "run:Lower Tamarack": [way/53543850]
+  "run:Eric's Corner": [way/51654089]
+  "run:Upper Eric's": [way/51654089]
+  "run:Lower Eric's": [way/51654089]
+  "run:Arena": [way/96491610]
+  "run:Arena East": [way/96491610]
+  "run:The Face": [way/100704920] # Blue Face
+  "run:Upper Face": [way/100704920]
+  "run:Lower Blue Face": [way/100704920]
 
 ignore:
-  "run:Upper Kinnikinick": "the map has one line for both halves, and they can differ"
-  "run:Lower Kinnikinick": "the map has one line for both halves, and they can differ"
-  "run:Upper Ram's Head": "the map has one line for both halves, and they can differ"
-  "run:Lower Ram's Head": "the map has one line for both halves, and they can differ"
-  "run:Upper Stadium": "the map has one line for all its parts, and they can differ"
-  "run:Stadium Proper": "the map has one line for all its parts, and they can differ"
-  "run:Lower Stadium": "the map has one line for all its parts, and they can differ"
-  "run:Upper Texas Trails": "part of Texas Trail, which has a state of its own"
-  "run:Lower Texas Trails": "part of Texas Trail, which has a state of its own"
-  "run:Upper Ridge Run": "part of Ridge Run, which has a state of its own"
-  "run:Lower Tamarack": "part of Tamarack, which has a state of its own"
-  "run:Upper Eric's": "part of Eric's Corner, which has a state of its own"
-  "run:Lower Eric's": "part of Eric's Corner, which has a state of its own"
-  "run:Arena East": "part of Arena, which has a state of its own"
-  "run:Private Reserve Runout": "not in OpenStreetMap; Private Reserve is the area above it"
-  "run:Discovery Ridge (Gated Access Terrain)": "it's unclear which part of the map's Discovery Ridge is the gated one"
-  "run:A-Zone to Heather Canyon": "the map's A-Zone also leads to Clark Canyon"
-  "run:Elk/Endor": "it's unclear which part of the map's Elk Bowl this is"
-  "run:Elk/Yoda": "it's unclear which parts of the map's Elk Bowl and Yoda Bowl this is"
-  "run:The Face": "it's unclear which part of the map's Blue Face this is"
-  "run:Upper Face": "it's unclear which part of the map's Blue Face this is"
-  "run:Lower Blue Face": "it's unclear which part of the map's Blue Face this is"
-  "run:Blue Face Runout": "it's unclear which part of the map's Blue Face this is"
+  "run:Private Reserve Runout": "not in OpenStreetMap; the trail map has it below Elk Bowl, down to Heather Runout"
+  "run:Blue Face Runout": "it's unclear where it leaves the map's Blue Face and Lower Face, which have states of their own"
   "run:Fireweed (Gated Access Terrain)": "a terrain park, not the run; not in OpenStreetMap"
   "run:The Zoo": "a terrain park; not in OpenStreetMap"
   "run:Banked Slalom": "a terrain park; not in OpenStreetMap"
   "run:Ballroom Learning Features": "a terrain park; not in OpenStreetMap"
   "run:Buttercup Learning Features": "a terrain park; not in OpenStreetMap"
-  "run:Ballroom Carpet": "not in OpenStreetMap, only the carpet"
   "run:Buttercup": "not in OpenStreetMap, only the lift"
-  "run:Skiway": "not in OpenStreetMap; HRM Skiway and Cascade Skiway are items of their own"
   "run:Bermuda Triangle": "not in OpenStreetMap"
   "run:Jelly Foot": "not in OpenStreetMap"
   "run:T-Bar Hill": "not in OpenStreetMap"
@@ -65,18 +81,17 @@ ignore:
   "run:Red Road": "not in OpenStreetMap"
   "run:Off the Wall": "not in OpenStreetMap"
   "run:Base Area": "not in OpenStreetMap"
-  "run:Elk Cliffs": "not in OpenStreetMap"
+  "run:Elk Cliffs": "on the trail map, but not in OpenStreetMap"
   "run:Face Connector": "not in OpenStreetMap"
   "run:Floor of the Halfpipe": "not in OpenStreetMap"
-  "run:Hinterlands": "not in OpenStreetMap"
+  "run:Hinterlands": "on the trail map, but not in OpenStreetMap"
   "run:Last Chance Road": "not in OpenStreetMap"
   "run:Little Carpets": "not in OpenStreetMap"
-  "run:Lower Outrigger (Gated Access Terrain)": "not in OpenStreetMap"
   "run:Lucky Tucker": "not in OpenStreetMap"
   "run:Nameless Ridge": "not in OpenStreetMap"
   "run:No Name": "not in OpenStreetMap"
-  "run:Picnic Rock": "not in OpenStreetMap"
-  "run:Rescue Hill": "not in OpenStreetMap"
+  "run:Picnic Rock": "on the trail map, but not in OpenStreetMap"
+  "run:Rescue Hill": "on the trail map, but not in OpenStreetMap"
   "run:SCUD": "not in OpenStreetMap"
   "run:Skier's Right HRM Face Entrance": "not in OpenStreetMap"
   "run:Skier's Right of the Pipe": "not in OpenStreetMap"
@@ -86,8 +101,6 @@ ignore:
   "run:Tucker's Ravine": "not in OpenStreetMap"
   "run:The Foothills": "not in OpenStreetMap"
   "run:Liftline HRM Face Entrance": "not in OpenStreetMap"
-  "run:Lower Outrigger (Hood River Express)": "not in OpenStreetMap"
-  "run:Outrigger": "not in OpenStreetMap"
   "run:Blue Road": "not in OpenStreetMap"
   "run:Burial Hill": "not in OpenStreetMap"
   "run:Eddy's Cutoff": "not in OpenStreetMap"
@@ -95,12 +108,12 @@ ignore:
   "run:La Pew": "not in OpenStreetMap"
   "run:Panhandle": "not in OpenStreetMap"
   "run:Reservoir Cutoff": "not in OpenStreetMap"
-  "run:Endor": "not in OpenStreetMap"
+  "run:Endor": "on the trail map, but not in OpenStreetMap"
   "run:Bucket Creek Runout": "not in OpenStreetMap"
   "run:Summer Road": "not in OpenStreetMap"
   "run:Woodchuck": "not in OpenStreetMap"
   "run:Ice Box": "not in OpenStreetMap"
   "run:Yellow Road": "not in OpenStreetMap"
-  "run:I Hear Cars": "not in OpenStreetMap"
-  "run:Jigsaw": "not in OpenStreetMap"
-  "run:Lucky Lady": "not in OpenStreetMap"
+  "run:I Hear Cars": "on the trail map off Vista Ridge, but not in OpenStreetMap"
+  "run:Jigsaw": "on the trail map off Vista Ridge, but not in OpenStreetMap"
+  "run:Lucky Lady": "on the trail map off Vista Ridge, but not in OpenStreetMap"

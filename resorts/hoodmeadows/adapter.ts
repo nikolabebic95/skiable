@@ -5,7 +5,8 @@
 //   OUT_OF_PERIOD  what a trail says until someone sets it. Trails groomed last night under a running lift still say it.
 //   any state last set before this season
 //
-// Left out: cross-country trails, and the gates into Heather Canyon, whose bowls have states of their own.
+// Left out: cross-country trails, and the gates into Heather Canyon ("Moon Bowl Gate"), whose bowls have states of their own and
+// can be closed behind an open gate. A-Zone counts as a gate too, but is listed among the bowls.
 import type { RawResponses, ResortConfig, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 import { parseTimeRange } from '../../scripts/lib/hours.ts';
 import { lumiplayState } from '../_shared/lumiplay.ts';
@@ -28,11 +29,13 @@ interface Sector {
 
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 
+const isRun = (poi: Poi) => poi.trailType === 'DOWNHILL_SKIING' || (poi.trailType === 'GATE' && !/\bgate$/i.test(clean(poi.name)));
+
 function read(raw: RawResponses, config: ResortConfig, key: 'lifts' | 'runs'): { poi: Poi; sector: string }[] {
   if (!raw[key]) throw new Error(`${config.id}: missing "${key}" response`);
   const sectors = (JSON.parse(raw[key]) as { data?: Sector[] }).data ?? [];
   const list = sectors.flatMap((s) => ((key === 'lifts' ? s.lifts : s.trails) ?? []).map((poi) => ({ poi, sector: clean(s.name) })));
-  const wanted = key === 'lifts' ? list : list.filter(({ poi }) => poi.trailType === 'DOWNHILL_SKIING');
+  const wanted = key === 'lifts' ? list : list.filter(({ poi }) => isRun(poi));
   if (!wanted.length) throw new Error(`${config.id}: no ${key} in the "${key}" response`);
   return wanted;
 }
