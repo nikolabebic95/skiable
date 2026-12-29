@@ -42,6 +42,8 @@ match:
   "run:290": [way/399077933, way/1460163211, way/1558609497, way/135168775, way/1384152336, way/1383876640, way/1424810934]
   "run:254": [way/442270909, way/1383301336, way/32570987, way/1268459886, way/1383514971, way/1383301337, way/442270937, way/442270940, way/474015518]
   "run:257": [way/1383569132, way/474015523, way/135166000, way/474015518]
+  # Without a number or name in OpenStreetMap, but where the site's map draws 150, and about its 621 m together.
+  "run:150": [way/46732249, way/29980390, way/148855676]
   # Two runs with the same number: matched by difficulty, and 226 also by which of them is a ski route.
   "run:103 R_41181": [way/29712319, way/29712517, way/1385099880, way/92734995]
   "run:103 R_41182": [way/1385389978, way/92113113]
@@ -50,6 +52,8 @@ match:
   # Snow parks are only matched by hand. "Funslope Galzig": St. Anton's fun slope is on Galzig, by the Osthangbahn.
   "run:Piste Fun Slope": [way/568535092]
   "lift:Babylift Zürs": [way/338661671]
+  # The carpet that starts beside the Babylift's valley station and climbs 9 m, as listed (1724 to 1733 m).
+  "lift:Superbabylift": [way/122886698]
   # Maienseelift II has an item of its own.
   "lift:Maienseelift I + II": [way/67902052]
   "lift:Übungslift Flühen": [way/338654664]
@@ -59,10 +63,8 @@ match:
   "lift:Ski-Schaukel-Falken (Körbersee)": [way/29105310]
   "lift:Ski-Schaukel-Falken (Spielboden)": [way/29105309]
 ignore:
-  "run:150": piste 150 (easy, 621 m) isn't in OpenStreetMap; by name it would get 144 and 145
   "run:274 R_41870": OpenStreetMap has one run 274, the Rennstrecke; by name this one would get 267, 271, 272 and 273
-  "run:307 R_136904": ski route 307 isn't in OpenStreetMap (no run with ref 307 or name Sichelmahd)
-  "run:307 R_136844": ski route 307 isn't in OpenStreetMap; its name on the site is just "Skiroute", which would match every ski route
-  "run:Piste Rauzlift": not in OpenStreetMap, which has the lift only
+  "run:307 R_136904": ski route 307 Sichelmahd, which the site's map draws beside 259 Sunnamahd, isn't in OpenStreetMap
+  "run:307 R_136844": the site lists it as just "Skiroute" and doesn't draw it on its map; by name it would match every ski route
+  "run:Piste Rauzlift": not in OpenStreetMap, where the only runs beside the Rauzlift are 100 and 102
   "run:Paulis Abenteuerland": a children's area without open or closed on the site; it isn't clear which of the "Paulis" areas in OpenStreetMap it is
-  "lift:Superbabylift": a conveyor in Zürs; OpenStreetMap has several there without a name
