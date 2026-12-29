@@ -1,4 +1,5 @@
-# Checked against each item's area and lift in the report, and the heights of the lines on the map (OpenSkiData 2026-12-24).
+# Checked against each item's area and lift in the report, the heights of the lines in OpenSkiData, and the resort's trail map
+# (skimap.org/skimaps/view/45665), 2026-12-29.
 match:
   "lift:Pine Marten": [way/40016034]
   "lift:Lava Tube": [way/910655533]
@@ -10,7 +11,7 @@ match:
   "run:Sun Dog": [way/775110293]
   "run:West Bowls & Glades": [way/1305483533] # "West Bowls" on the map
   "run:Backside Bowls & Glades": [way/1305489132] # "Back Bowls" on the map
-  "run:Seaside": [way/219484673] # the terrain park, not the run of the same name above it
+  "run:Seaside": [way/219484673]
   "run:DSQ": [way/278750507] # shares a stretch with Sunshine
   "run:Sunshine": [way/775110283]
   # The report splits these runs in parts, and so does the map: the higher line is the upper part
@@ -22,9 +23,9 @@ match:
   "run:Ed's Garden (lower)": [way/163681302, way/163681303]
   "run:Leeway (upper)": [way/219484671]
   "run:Leeway (lower)": [way/219484676]
-  "run:Carnival (upper)": [way/1306297462] # way/1559265632 lies between the parts and could be either
-  "run:Carnival (lower)": [way/775110275]
-  "run:I-5 (upper)": [way/163681304, way/1306297460]
+  "run:Carnival (upper)": [way/1306297462]
+  "run:Carnival (lower)": [way/775110275, way/1559265632] # the green part; the trail map turns it green where Chicken Foot joins
+  "run:I-5 (upper)": [way/163681304]
   "run:I-5 (lower)": [way/163681310]
   "run:Atkeson's Zoom (upper)": [way/209483172]
   "run:Atkeson's Zoom (lower)": [way/163902418]
@@ -41,34 +42,35 @@ match:
   "run:Sunrise Getback (upper)": [way/775110302]
   "run:Sunrise Getback (middle)": [way/1559265633]
   "run:Sunrise Getback (lower)": [way/163681305] # "Sunrise Getaback" on the map
+  "run:Chicken Foot": [way/1306297460] # "I-5" in OpenStreetMap: the link from the top of Sunrise to Carnival
+  "lift:Chipmunk Carpet": [way/209711988] # "Otter Mountain Carpet", the one at West Village
+  "run:Cloudchaser Access": [way/775110288] # the short link between the top of Cloudchaser and Wanoga Way
+  "run:Red Shuttle": [way/209711995, way/163902401, way/219484672] # with its branches to Thunderbird and Leeway
+  "run:Osprey Way (middle)": [way/163902417] # the upper line, which runs down through the stretch shared with Brookie's Run
+  "run:Cannon Beach": [way/219484675, way/1307649527] # with the stretch above it, which OpenStreetMap calls "Seaside"
+  "run:Short Sands": [way/775110276]
+  "run:Pacific City": [way/775110278]
+  "run:Peace Park": [way/1559265630]
+  "run:Halfpipe": [way/134866493]
+  "run:Progression Park": [way/775110282] # "Milkey Way", where the trail map has the park, east of Little Pine
+  "run:Rainbow Adventure Zone": [way/1307649525]
+  "run:Cliffhanger (upper)": [way/160695439] # one line for all its parts
+  "run:Cliffhanger (middle)": [way/160695439]
+  "run:Cliffhanger (lower)": [way/160695439]
+  "run:Iceberg (upper)": [way/209712003] # one line for all its parts
+  "run:Iceberg (lower)": [way/209712003]
+  "run:Flying Dutchman (upper)": [way/163681301] # one line for all its parts
+  "run:Flying Dutchman (lower)": [way/163681301]
+  "run:Jet Stream (upper)": [way/775110290] # one line for all its parts
+  "run:Jet Stream (lower)": [way/775110290]
+  "run:Wanoga Way (upper)": [way/775110287] # one line for all its parts
+  "run:Wanoga Way (lower)": [way/775110287]
+  "run:Kangaroo (upper)": [way/209483179] # one line for all its parts
+  "run:Kangaroo (lower)": [way/209483179]
 
 ignore:
-  "lift:Chipmunk Carpet": "not in OpenStreetMap by name; can't tell if it's Otter Mountain Carpet"
-  "run:Osprey Way (middle)": "can't tell it from the stretch shared with Brookie's Run"
-  "run:Cliffhanger (upper)": "the map has one line for all its parts, and they can differ"
-  "run:Cliffhanger (middle)": "the map has one line for all its parts, and they can differ"
-  "run:Cliffhanger (lower)": "the map has one line for all its parts, and they can differ"
-  "run:Iceberg (upper)": "the map has one line for all its parts, and they can differ"
-  "run:Iceberg (lower)": "the map has one line for all its parts, and they can differ"
-  "run:Flying Dutchman (upper)": "the map has one line for all its parts, and they can differ"
-  "run:Flying Dutchman (lower)": "the map has one line for all its parts, and they can differ"
-  "run:Jet Stream (upper)": "the map has one line for all its parts, and they can differ"
-  "run:Jet Stream (lower)": "the map has one line for all its parts, and they can differ"
-  "run:Wanoga Way (upper)": "the map has one line for all its parts, and they can differ"
-  "run:Wanoga Way (lower)": "the map has one line for all its parts, and they can differ"
-  "run:Kangaroo (upper)": "the map has one line for all its parts, and they can differ"
-  "run:Kangaroo (lower)": "the map has one line for all its parts, and they can differ"
-  "run:Avalanche West": "not in OpenStreetMap by name"
-  "run:Bev's East": "not in OpenStreetMap by name"
-  "run:Cloudchaser Access": "not in OpenStreetMap by name"
-  "run:East Healy": "not in OpenStreetMap by name"
-  "run:Chicken Foot": "not in OpenStreetMap by name"
-  "run:Volcano Adventure Zone": "not in OpenStreetMap by name"
-  "run:Rainbow Adventure Zone": "not in OpenStreetMap by name"
-  "run:Start Park": "a terrain park, not in OpenStreetMap by name"
-  "run:Short Sands": "a terrain park, not in OpenStreetMap by name"
-  "run:Cannon Beach": "a terrain park, not in OpenStreetMap by name"
-  "run:Pacific City": "a terrain park, not in OpenStreetMap by name"
-  "run:Peace Park": "a terrain park, not in OpenStreetMap by name"
-  "run:Halfpipe": "a terrain park, not in OpenStreetMap by name"
-  "run:Progression Park": "a terrain park, not in OpenStreetMap by name"
+  "run:Avalanche West": "neither on the trail map nor in OpenStreetMap"
+  "run:Bev's East": "an open slope on the trail map, not in OpenStreetMap"
+  "run:East Healy": "an open slope on the trail map, not in OpenStreetMap"
+  "run:Volcano Adventure Zone": "on the trail map along the Alpenglow lift, not in OpenStreetMap"
+  "run:Start Park": "on the trail map by Sunrise Lodge, not in OpenStreetMap"

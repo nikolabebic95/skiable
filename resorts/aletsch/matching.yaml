@@ -2,9 +2,10 @@
 # Keys: "<run|lift>:<number>", or the full name where the page uses a number twice. Values: OpenStreetMap ids
 # (npm run find -- aletsch <text>).
 # OpenStreetMap has many of these runs without a number, or with one from before the last renumbering. Runs were placed by
-# number, colour and length, and lettered parts by comparing with the operator's own piste map. Where that left a doubt the
-# run is ignored below and stays without a status.
-# Verified against OpenSkiData / OSM 2026-12-25.
+# number, colour and length, and lettered parts by comparing with the operator's own piste map
+# (skimap.org/skimaps/view/49490). Where OpenStreetMap draws several listed runs as one line, they all have that line, and
+# it shows open while one of them is.
+# Verified against OpenSkiData / OSM 2026-12-29.
 match:
   "lift:A1": [way/1518765250] # OSM has it as A2
   "lift:A2": [way/8112443]
@@ -54,8 +55,8 @@ match:
   "run:8a": [way/102219836, way/1149900111]
   "run:8b": [way/473997344]
   "run:9": [way/102219838]
-  # way/102454587 is the lower part of 10 and the upper part of 14 in one, so it has no status.
-  "run:10": [way/102219840]
+  # way/102454587 is the lower part of 10 and the upper part of 14 in one.
+  "run:10": [way/102219840, way/102454587]
   "run:11": [way/27834730, way/38781039, way/757043310, way/38781041]
   "run:12a": [way/30777479, way/1029990360]
   "run:12b": [way/30695085, way/102454594, way/467634278, way/102454588, way/272181405]
@@ -63,7 +64,7 @@ match:
   "run:12d": [way/1253731762]
   "run:12e": [way/332036893]
   "run:13": [way/467634279, way/102454591, way/1149900110, way/1035936224, way/1035936223]
-  "run:14": [way/1361099005]
+  "run:14": [way/1361099005, way/102454587, way/1361099006, way/473997347]
   "run:15": [way/102454612]
   "run:16": [way/473997349]
   "run:17": [way/30774836]
@@ -75,26 +76,26 @@ match:
   "run:24a": [way/473997346]
 
   # Bettmeralp
-  "run:41": [way/102454603, way/1029990359]
+  "run:41": [way/102454603, way/1029990359, way/1148038872]
   "run:41b": [way/53180707]
-  "run:42": [way/102454578]
+  "run:42": [way/102454578, way/102454586]
   "run:42a": [way/102454582]
   "run:42b": [way/1147444735]
   "run:43b": [way/102454601]
   "run:44": [way/1508003043]
-  "run:45a": [way/30767344]
+  "run:45a": [way/30767344, way/332051551]
   "run:45b": [way/467634271] # number and colour agree; the operator's map counts its last stretch as 51
   "run:46": [way/30774812, way/30766997]
   "run:47": [way/53180705]
   "run:47a": [way/1253731766]
   "run:48": [way/1462723816]
   "run:48a": [way/1462723817]
-  "run:49": [way/30767561]
+  "run:49": [way/30767561, way/102454605]
   "run:50 Fährich (Rote Piste, 1,25 km)": [way/467634290]
-  "run:50 Fährich (Blaue Piste, 0,90 km)": [way/53180704]
+  "run:50 Fährich (Blaue Piste, 0,90 km)": [way/53180704, way/467634287]
   "run:51": [way/30774829]
-  "run:52": [way/673729446]
-  "run:53": [way/88205777]
+  "run:52": [way/673729446, way/332047403]
+  "run:53": [way/88205777, way/467634292]
   "run:54": [way/332047391, way/38777967]
   "run:55 Hohbalm (Rote Piste, 1,80 km)": [way/30774824]
   "run:56": [way/332051549]
@@ -112,13 +113,13 @@ match:
   "run:71": [way/30774761, way/30840882]
   "run:71b": [way/30841559]
   "run:72": [way/31264740]
-  "run:73": [way/31264682]
-  "run:74": [way/1035931510, way/467634276, way/30783700]
-  "run:74a": [way/29330583]
+  "run:73": [way/31264682, way/30774851]
+  "run:74": [way/1035931510, way/467634276, way/30783700, way/1150137555]
+  "run:74a": [way/29330583, way/908204593]
   "run:74b": [way/1376722455]
   "run:75": [way/30774771, way/30768015, way/30768014]
   "run:76": [way/467634272]
-  "run:76a": [way/467634273]
+  "run:76a": [way/467634273, way/1508000647, way/1508000649]
   "run:77": [way/467634275]
   "run:78": [way/31892553, way/1150137554]
   "run:79": [way/908204590, way/514044179, way/908204591]
@@ -135,36 +136,36 @@ match:
   "run:91": [way/31264750, way/467634301, way/467634298]
   "run:92": [way/1448176907, way/1462729498, way/1448176909, way/1462729499, way/31264755]
   "run:93": [way/1462729500]
+  "run:4c": [way/1362563563]
+  "run:11a": [way/38781041] # 11's line
+  "run:12": [way/102454607, way/972648544]
+  "run:Verbindung Moosfluh": [way/467634264]
+  "run:18 a": [way/1029990358]
+  "run:21 Biel-Aletsch 2 (Rote Piste, 1,25 km)": [way/332047391] # a guess: the upper part of 54's line
+  "run:21 Biel-Aletsch 2 (Rote Piste, 0,09 km)": [way/332460770] # a guess: the only short red link there
+  "run:22 Aletsch-Blauseehang (Rote Piste, 0,80 km)": [way/102454613] # the other 22's line
+  "run:41a": [way/53180707] # 41b's line
+  "run:41c": [way/467634268, way/467634269]
+  "run:41d": [way/467634267]
+  "run:42c": [way/467634280] # a guess: a nearly flat link by the Läger lifts
+  "run:43": [way/102454601] # one line with 43a and 43b
+  "run:43a": [way/102454601]
+  "run:43c": [way/332051553]
+  "run:46a": [way/30774812] # the upper branch, shared with 46
+  "run:52a": [way/673729446] # 52's line
+  "run:55 Hohbalm-Panorama (Rote Piste, 1,00 km)": [way/30774824] # the other 55's line
+  "run:60a": [way/673729444] # 60's line
+  "run:84a": [way/1362568137] # a guess, by length
+  "run:Speedstrecke Fiescheralp": [way/1149900106]
+  "lift:Y": [way/763320163]
+  "run:81": [way/859184580, way/859184581]
 
 ignore:
-  "lift:Y": the Blätz lift at Fieschertal is outside the OpenSkiData ski area
-  "run:81": at Fieschertal, outside the OpenSkiData ski area
-  "run:4b": OpenStreetMap has one short piece here and it isn't clear whether it is 4b or 4c
-  "run:4c": OpenStreetMap has one short piece here and it isn't clear whether it is 4b or 4c
-  "run:11a": part of a longer line in OpenStreetMap that belongs to another run
-  "run:41a": part of a longer line in OpenStreetMap that belongs to another run
-  "run:46a": part of a longer line in OpenStreetMap that belongs to another run
-  "run:47b": part of a longer line in OpenStreetMap that belongs to another run
-  "run:12": the only 12 in OpenStreetMap is a 0.1 km piece that can't be placed on the operator's map with certainty
-  "run:18 a": no run in OpenStreetMap is certainly this one
-  "run:41c": no run in OpenStreetMap is certainly this one
-  "run:41d": no run in OpenStreetMap is certainly this one
-  "run:42c": no run in OpenStreetMap is certainly this one
-  "run:43": no run in OpenStreetMap is certainly this one
-  "run:43a": no run in OpenStreetMap is certainly this one
-  "run:43c": no run in OpenStreetMap is certainly this one
-  "run:52a": no run in OpenStreetMap is certainly this one
-  "run:55 Hohbalm-Panorama (Rote Piste, 1,00 km)": no run in OpenStreetMap is certainly this one
-  "run:55a": no run in OpenStreetMap is certainly this one
-  "run:55b": no run in OpenStreetMap is certainly this one
-  "run:60a": no run in OpenStreetMap is certainly this one
-  "run:84a": no run in OpenStreetMap is certainly this one
-  "run:Verbindung Moosfluh": no run in OpenStreetMap is certainly this one
-  "run:Verbindung Salzgäb": no run in OpenStreetMap is certainly this one
-  "run:21 Biel-Aletsch 2 (Rote Piste, 1,25 km)": no run in OpenStreetMap is certainly this one
-  "run:21 Biel-Aletsch 2 (Rote Piste, 0,09 km)": no run in OpenStreetMap is certainly this one
-  "run:22 Aletsch-Blauseehang (Rote Piste, 0,80 km)": the other run numbered 22 in OpenStreetMap doesn't fit it with certainty
-  "run:57b Verbindung Tunnelpiste (Rote Piste)": OpenStreetMap marks its 57b as the old one
-  "run:Speedstrecke Fiescheralp": a speed track; no run in OpenStreetMap has this name
-  "run:Gletschi-Tour": listed without a number or length, and no run in OpenStreetMap has this name
-  "run:Gletscher-Panorama-Tour": listed without a number or length, and no run in OpenStreetMap has this name
+  "run:4b": OpenStreetMap has no line of its own for it
+  "run:47b": OpenStreetMap draws it only as the end of 59's line, which would show open with it
+  "run:55a": OpenStreetMap doesn't have this loop
+  "run:55b": OpenStreetMap doesn't have this link from 55 to 47
+  "run:Verbindung Salzgäb": not named on the operator's map, and no line in OpenStreetMap fits it
+  "run:57b Verbindung Tunnelpiste (Rote Piste)": the operator's map has only one 57b, matched above; OpenStreetMap marks its other one as old
+  "run:Gletschi-Tour": a tour over several runs
+  "run:Gletscher-Panorama-Tour": a tour over several runs
