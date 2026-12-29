@@ -8,7 +8,9 @@ import { parseDatedHours } from '../../scripts/lib/hours.ts';
 // Each page has an "Open ..." tab and an "All ..." tab (section#allLift / section#allSlopes); only the "All" tab
 // is read. Its first table lists the lifts or slopes, row cells:
 //   type icon (lifts) or difficulty dot (slopes) | No. | name | length | span.status.status-open|closed | webcam
-// The second table ("Infrastructures": fun parks, race/speed tracks, cross-country trails, toboggan runs) is ignored.
+// The second table ("Infrastructure": fun parks, race/speed tracks, cross-country trails, toboggan runs) has only a name and
+// a status. On the lifts page it lists The Snake and the speed track, which are on the map as runs, so those two are
+// read as runs; the rest is ignored.
 // The lift list also has "Weissensee Bergbahn", a separate ski area ~25 km away, which is skipped.
 //
 // Ids: the "No." cell is the official lift or piste number and matches the OSM ref for almost every item.
@@ -26,6 +28,7 @@ import { parseDatedHours } from '../../scripts/lib/hours.ts';
 const NUMBER = /^\d{1,3}[a-z]?$/i;
 const BRACKET_NUMBER = /\((\d{1,3}[a-z]?)\)\s*$/i;
 const SKIP = /weissensee|toboggan|rodel|loipe|cross.country|hiking|winterwander|fun ?park|snowpark/i;
+const MAPPED_INFRASTRUCTURE = new Set(['The Snake', 'Speed Photo Strecke']);
 
 function clean(s: string): string {
   return s.replace(/\s+/g, ' ').trim();
@@ -67,6 +70,19 @@ function parseTab(html: string, sectionId: string, kind: ItemKind): SourceItem[]
   });
 }
 
+function parseInfrastructure(html: string): SourceItem[] {
+  const $ = cheerio.load(html);
+  const items: SourceItem[] = [];
+  $('section#allLift table.table-facilities').slice(1).find('tbody tr').each((_, tr) => {
+    const name = clean($(tr).children('td').first().text());
+    const statusSpan = $(tr).find('span.status').first();
+    if (!MAPPED_INFRASTRUCTURE.has(name) || !statusSpan.length) return;
+    const { status, raw } = mapStatus((statusSpan.attr('class') ?? '').split(/\s+/));
+    items.push({ kind: 'run', source_name: name, status, raw_status: raw });
+  });
+  return items;
+}
+
 /**
  * The "OPERATING HOURS" text block on the lifts page: resort-wide dated lines, per-lift paragraphs headed
  * "<strong>Millennium-Express:</strong>", and single days ("Lift operations on 24 Dec 2026: ..."), which come last
@@ -99,7 +115,7 @@ const adapter: StatusAdapter = {
     if (lifts.length === 0 || runs.length === 0) {
       throw new Error(`nassfeld: parsed ${lifts.length} lifts and ${runs.length} runs; expected both > 0`);
     }
-    return [...runs, ...lifts];
+    return [...runs, ...parseInfrastructure(raw.lifts), ...lifts];
   },
   hours(raw) {
     return raw.lifts ? operatingHours(raw.lifts) : [];

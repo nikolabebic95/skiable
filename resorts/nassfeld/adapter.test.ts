@@ -10,10 +10,12 @@ const runs = items.filter((i) => i.kind === 'run');
 const lifts = items.filter((i) => i.kind === 'lift');
 
 describe('nassfeld adapter', () => {
-  it('reads the "All" lift and slope tables, and nothing else', () => {
+  it('reads the "All" lift and slope tables, plus the two infrastructure rows that are runs on the map', () => {
     expect(lifts).toHaveLength(28);
-    expect(runs).toHaveLength(41);
-    expect(items.find((i) => /Weissensee|Loipe|Rodel|Snowpark|The Snake|Skimovie/.test(i.source_name))).toBeUndefined();
+    expect(runs).toHaveLength(43);
+    expect(items.find((i) => /Weissensee|Loipe|Rodel|Snowpark|Skimovie|The Wave/.test(i.source_name))).toBeUndefined();
+    expect(runs.find((r) => r.source_name === 'The Snake')).toMatchObject({ status: 'closed' });
+    expect(runs.find((r) => r.source_name === 'Speed Photo Strecke')).toMatchObject({ status: 'closed' });
   });
 
   it('maps status classes and keeps lift and piste numbers as ids', () => {

@@ -1,26 +1,63 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- livigno <text>).
-# Lifts match by their official number, which OSM has as ref. Runs (Skipass Livigno's slope table) match by name;
-# the overrides below are name variants, each checked to lie at its serving lift. Where the table splits a slope
-# OSM maps as one (destra/sinistra, I/II), both share the way; they are served by the same lift, so the status agrees.
-# Verified against OpenSkiData / OSM 2026-12-10.
+# Lifts match by their official number, which OSM has as ref. Runs (Skipass Livigno's slope table) match by name; the
+# overrides are name variants and slopes placed by their serving lift and colour in the table and the length, drop and
+# description on the operators' websites. Where the table splits a slope OSM maps as one (destra/sinistra, I/II), all parts
+# share the way.
+# "guess" marks the ones no source names on a map.
+# Verified against OpenSkiData / OSM 2026-12-29.
 match:
   "lift:2": [way/761337677] # Planon Skilift (2): the number is only in the name, the way has no ref
+
+  # Mottolino
   "run:Degli amanti": [way/49774222, way/761337681, way/761337665, way/761337667, way/761337680] # incl. "[5] Degli Amant"
-  "run:Mottolino I": [way/49774199] # [3] Mottolino
-  "run:Mottolino II": [way/49774199]
+  "run:Mottolino I": [way/49774199, way/1596585102] # [3] Mottolino
+  "run:Mottolino II": [way/49774199, way/1596585102]
+  "run:Pemonte I": [way/49774700] # guess: [2] Pemonte 2, the only Pemonte on the map and on Mottolino's own list
+  "run:Intermonti": [way/761337661, way/49774167] # guess: [24] Paradisin, the only black run from lift 4 that the table lacks
   "run:Passo Eira I": [way/53129035] # [7] Passo d'Eira
   "run:Passo Eira II": [way/53129035]
   "run:Trepalle I": [way/761530515] # Trepalle
+
+  # Carosello 3000 and Sitas
+  "run:Palipert": [way/465927137]
+  "run:Palipert Sud": [way/465927137] # one line at the lift
+  "run:Palipert Nord": [way/465927138] # guess: leaves Palipert's top northwards, to the bottom of Amerikan
+  "run:Amerikan": [way/465927141, way/465927139, way/465927140] # Nord, Sud and the way from its top to Palipert
+  "run:Amerikan Nord": [way/465927141]
+  "run:Amerikan Sud": [way/465927139]
   "run:Blesaccia II": [way/49766646, way/49766781] # Blesaccia
+  "run:Polvere": [way/49766505]
+  "run:Polvere destra": [way/49766505]
+  "run:Polvere sinistra": [way/49766505]
   "run:Lac Salin destra": [way/49764848] # Lac Salin
   "run:Lac Salin sinistra": [way/49764848]
   "run:Federia destra": [way/49764841] # Federia
   "run:Federia sinistra": [way/49764841]
   "run:Gessi": [way/761566151, way/49764849] # Gessi Alti, Gessi Bassi
   "run:K.L.": [way/49764847] # KL
+  "run:Femminile": [way/761566138, way/917760042] # incl. "femminile alta"
+  "run:Valle": [way/49766658, way/1040787480] # guess: Stambecco, from Fontane Vetta's top steeply down towards Blesaccia
+  "run:Rin": [way/61643349]
+  "run:Fontana nord": [way/58413908, way/61643349] # Rin is also called Fontane; from lift 28 it's reached by Diagonale Rin
+  "run:Fontana sud": [way/61643349]
   "run:Doss": [way/49766841] # Doss 1
   "run:Ski School Area": [way/472364196, way/1207280314] # Ski School Area 1, 2
-  "run:Zeta": [way/49766980] # Li Zeta
+  "run:Zeta": [way/49766980, way/1596006682, way/1596006683, way/761566118, way/771310807] # Li Zeta
   "run:Larice - FIS": [way/49766964] # Larici
+  "run:Costaccia": [way/49766880, way/204017642] # OSM calls all of it Cuna Bella, which is only the start from Bellavista
+  "run:Cunabella": [way/49766880]
+  "run:Valandrea I": [way/204017638] # unnamed; lift 29b from top to bottom
+  "run:Botarel I": [way/761566111] # unnamed; ends at lift 29a's bottom
   "run:Cassana": [way/761566113, way/464143283] # Cassana 1, 2
+ignore:
+  "run:Capriolo": an old name; Mottolino's own slope list doesn't have it, and neither does the map
+  "run:Libellula": an old name; Mottolino's own slope list doesn't have it, and neither does the map
+  "run:Verdolin": isn't on the map (840 m at the Trepalle chairlift); there is only a snowpark on that slope
+  "run:Bob": no map shows where it is; the run beside its lift that has no status is called Pian della Volpe
+  "run:Delle Streghe": no map or description shows where it is, and no black run at its lift is unaccounted for
+  "run:Half Pipe": no map or description shows where it is
+  "run:Mirko": no map or description shows where it is, and no black run at its lift is unaccounted for
+  "run:Puffi": no map or description shows which of the unnamed runs below Tagliede it is
+  "run:Scoiattoli": no map or description shows which of the unnamed runs below Tagliede it is
+  "run:Valentina": no map or description shows where it is

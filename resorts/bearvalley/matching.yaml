@@ -1,3 +1,15 @@
-# Checked against OpenSkiData 2026-12-28.
+# Checked against the resort's 2025-26 trail map (https://www.bearvalley.com/trail-map) and OpenSkiData 2026-12-29.
 match:
   "run:Cub Park": [way/1565059117]
+  "run:Lift Line Mokelumne": [way/911391850] # Lift Line, under the Mokelumne Express
+  # On the trail map these three follow each other from The Corner to the Grizzly lift; the map has them as one line
+  "run:Goat's Trail": [way/1156122845]
+  "run:Lower Snow Valley": [way/1156122845]
+  "run:Grizzly Road": [way/1156122845]
+  # The map has only an upper part and this one below it
+  "run:Mokelumne": [way/371280059]
+  "run:Lower Mokelumne": [way/371280059]
+
+ignore:
+  "run:Lift Line Koala": "not in OpenStreetMap; it runs under the Koala lift"
+  "run:Mikey's Meadow": "not in OpenStreetMap; it's the beginners' area around the Lil' Cub carpet"

@@ -5,3 +5,6 @@
 match:
   "lift:Jafferau Baby": [way/322144835] # Baby, the only one of that name on Jafferau
   "lift:Baby 2 Scuola": [way/322145657] # Baby 2
+
+ignore:
+  "lift:Baby 4 scivolandia": "not in OpenStreetMap: the 50 m carpet next to Baby 1, 2 and 3 at Campo Smith isn't mapped"
