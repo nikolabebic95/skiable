@@ -26,18 +26,18 @@ match:
   "run:Panorama Course 2": [way/627345185]
   "run:Panorama Course 3 Main": [way/627345186] # along the lift
   "run:Panorama Course 3 Ridge": [way/627345184]
-  "run:Panorama Quad Main Course": [way/627345190]
-  "run:Panorama Family Forest Course": [way/153366311, way/226654612]
+  "run:Panorama Quad Main Course": [way/627345190, way/1133890722]
+  "run:Panorama Family Forest Course": [way/153366311, way/226654612, way/1133890724]
   "run:Obetou Champion Course": [way/504561409]
-  "run:Obetou Bypass": [way/1133890747]
-  "run:Osawa Giant Course": [way/504561414]
-  "run:Touma Slope 1": [way/627345182]
-  "run:Touma Slope 2": [way/627345181, way/627345180]
+  "run:Obetou Bypass": [way/1133890747, way/1133890743, way/1133890741]
+  "run:Osawa Giant Course": [way/504561414, way/1133890750] # 1,200 m, both together
+  "run:Touma Slope 1": [way/627345182, way/1126670718]
+  "run:Touma Slope 2": [way/627345181, way/627345180, way/1126670715]
   "run:Touma Slope 4 Main Course": [way/627345172]
   "run:Touma Slope 4 Centre Course": [way/1133890719]
-  "run:Touma Slope 4 Bypass": [way/1133890713]
-  "run:Touma Slope 5": [way/627345175]
-ignore:
-  "run:Nagamine Course 1": "OpenStreetMap has two runs here for the three courses, and the course map doesn't number them"
-  "run:Nagamine Course 2": "OpenStreetMap has two runs here for the three courses, and the course map doesn't number them"
-  "run:Nagamine Course 3": "OpenStreetMap has two runs here for the three courses, and the course map doesn't number them"
+  "run:Touma Slope 4 Bypass": [way/1133890713, way/1133890718, way/1133890720] # the way to the Touma No. 3 lift
+  "run:Touma Slope 5": [way/627345175, way/627345177] # with its bypass
+  # The map has two lines for the three courses, and nothing numbers them.
+  "run:Nagamine Course 1": [way/627345187, way/1133890728]
+  "run:Nagamine Course 2": [way/627345187, way/1133890728]
+  "run:Nagamine Course 3": [way/627345187, way/1133890728]

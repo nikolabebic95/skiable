@@ -29,23 +29,25 @@ match:
   "lift:Merrill Hill Triple #19": [way/870598057]
   "lift:Barker 6 #1": [way/1146791995]
 
+  "run:Sunday Punch": [way/199378056, way/199378073] # with Lower Sunday Punch, which the report doesn't list by itself
+  # One line for both halves.
+  "run:Upper Chutzpah": [way/199371374]
+  "run:Lower Chutzpah": [way/199371374]
+  "run:Upper Hard Ball": [way/199371367]
+  "run:Lower Hard Ball": [way/199371367]
+  "run:Upper Airglow": [way/199385442]
+  "run:Lower Airglow": [way/199385442]
+  "run:Upper Vortex": [way/199384592]
+  "run:Lower Vortex": [way/199384592]
+  "run:Upper Caramba": [way/199385452]
+  "run:Lower Caramba": [way/199385452]
+  "run:Upper Risky Business": [way/199384578]
+  "run:Lower Risky Business": [way/199384578]
+  "run:Upper Wizard's Gulch": [way/199385453]
+  "run:Lower Wizard's Gulch": [way/199385453]
 ignore:
-  "run:Upper Chutzpah": "the map has one line for both halves, and they can differ"
-  "run:Lower Chutzpah": "the map has one line for both halves, and they can differ"
-  "run:Upper Hard Ball": "the map has one line for both halves, and they can differ"
-  "run:Lower Hard Ball": "the map has one line for both halves, and they can differ"
-  "run:Upper Airglow": "the map has one line for both halves, and they can differ"
-  "run:Lower Airglow": "the map has one line for both halves, and they can differ"
-  "run:Upper Vortex": "the map has one line for both halves, and they can differ"
-  "run:Lower Vortex": "the map has one line for both halves, and they can differ"
-  "run:Upper Caramba": "the map has one line for both halves, and they can differ"
-  "run:Lower Caramba": "the map has one line for both halves, and they can differ"
-  "run:Upper Risky Business": "the map has one line for both halves, and they can differ"
-  "run:Lower Risky Business": "the map has one line for both halves, and they can differ"
-  "run:Upper Wizard's Gulch": "the map has one line for both halves, and they can differ"
-  "run:Lower Wizard's Gulch": "the map has one line for both halves, and they can differ"
-  "run:Cutoff": "not in OpenStreetMap"
-  "run:Starstruck": "not in OpenStreetMap"
-  "run:Starwood": "not in OpenStreetMap"
-  "run:Hollywood": "not in OpenStreetMap"
-  "run:Ski Back": "not in OpenStreetMap"
+  "run:Cutoff": "a short link between Bear Paw and Cascades; not in OpenStreetMap"
+  "run:Starstruck": "glades; not in OpenStreetMap"
+  "run:Starwood": "glades; not in OpenStreetMap"
+  "run:Hollywood": "glades; not in OpenStreetMap"
+  "run:Ski Back": "only a cross-country line at Merrill Hill in OpenStreetMap"

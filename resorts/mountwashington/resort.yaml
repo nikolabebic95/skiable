@@ -18,7 +18,7 @@ status_sources:
     crawl_delay_seconds: 10 # robots.txt
 # The website keeps the day's status after closing (watched December 2026).
 evening: live
-matching_last_verified: 2026-12-25
+matching_last_verified: 2026-12-29
 
 # Operating hours of the alpine lifts, hand-maintained (the report has none). From December 26 they include night skiing
 # (from 15:30). The page says "Hours after Jan 4 will be posted soon"; add them then.
