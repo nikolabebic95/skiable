@@ -7,11 +7,13 @@
 # - An unnamed one only when it follows a single feed run of its difficulty (half of it within 25 m, 90% within 45 m).
 # - An area only when one feed run of its difficulty clearly dominates inside it.
 # - Lifts are linked by both end stations, checked against the name.
-# OSM runs that fit more than one feed run stay without status. Checked 2026-12-28.
+# - Where OSM has one run for what the feed lists in pieces (such as Mauduit 1 to 3), the pieces share it.
+# - Where OSM and the feed disagree on the name but the line is the same, the line decides, and the comment says so.
+# OSM runs that fit several unrelated feed runs, or that aren't in the feed, stay without status. Checked 2026-12-29.
 match:
-  "run:track-1119": [way/1032625967] # Ours
+  "run:track-1119": [way/1032625967, way/104703259, way/104703252, way/1463415343, way/729236076] # Ours; incl. Boulevard Boismint in OSM
   "run:track-1116": [way/102021506, way/44422520, way/47137537] # Ours
-  "run:track-785": [way/1046414095, way/30270663, way/31097379, way/329742751, way/48415770, way/93614082, way/93614085] # Blanchot
+  "run:track-785": [way/1046414095, way/30270663, way/31097379, way/329742751, way/48415770, way/93614082, way/93614085, way/1594058343] # Blanchot; way/1594058343 is Pic Bleu in OSM
   "run:track-973": [way/1027491142, way/1029357796, way/1032031882, way/1080274256, way/1364015883, way/1387105955, way/24877625, way/48415764, way/615607863, way/615607871, way/94199323] # Gros Tougne
   "run:track-1294": [way/1073918511, way/1352937664, way/1352943304, way/28243012, way/28243013, way/28243020, way/661035421] # Val Tho
   "run:track-1139": [way/1437088432, way/1441836167, way/267582584, way/762552672, way/976730681] # Petit Moriond
@@ -24,7 +26,7 @@ match:
   "run:track-1040": [way/1044470312, way/1051003187, way/1425944941, way/1425944943, way/1434381318, way/1434416648] # Lauzes
   "run:track-1057": [way/1027447803, way/104568909, way/104709887, way/1462063603, way/199526174, way/24815736] # Longet
   "run:track-807": [way/1028700392, way/1031997574, way/1044470315, way/1044470316, way/1339335968, way/1435300388, way/1435300389, way/200982656, way/200982659, way/267289227, way/267289228, way/385564783, way/44421154, way/45181328, way/46721338, way/98820125, way/98820126, way/98939354] # Boyes
-  "run:track-770": [way/1049848434, way/1049848435, way/107475279, way/1239963623, way/24804031] # Biollay
+  "run:track-770": [way/1049848434, way/1049848435, way/1239963623, way/24804031] # Biollay
   "run:track-1313": [way/1225428355, way/1352524883, way/1585804302, way/1594385126, way/776322912] # Vizelle-Creux
   "run:track-849": [way/1435272763, way/29420280] # Choucas
   "run:track-763": [way/107706609, way/107706610, way/107706616, way/107706619, way/1462063608, way/1462063611, way/198634996, way/198634997, way/198634999, way/398259275, way/398259276, way/398259277, way/48413565, way/48413566, way/83508192] # Bettex
@@ -38,12 +40,12 @@ match:
   "run:track-746": [way/1028752056, way/1028752057, way/1042702970, way/270399862, way/93355090] # Boulevard de la Loy
   "run:track-884": [way/1225861664, way/1226908930, way/1302887893, way/1344844482, way/1344844483, way/1387750589, way/24877767, way/47828891, way/670605000, way/92449426] # Crêtes
   "run:track-1192": [way/201295566] # Biollay - M
-  "run:track-1359": [way/102212546, way/103032408, way/1340339690, way/1340339691, way/1594065892, way/265322340, way/265322341, way/31097380, way/48036900] # Bourbon
+  "run:track-1359": [way/102212546, way/103032408, way/1340339690, way/1340339691, way/1594065892, way/265322340, way/265322341, way/31097380, way/48036900, way/48036897] # Bourbon
   "run:track-1027": [way/1058067703, way/1209704395, way/24281399, way/24803974] # Lac Bleu
   "run:track-1030": [way/1594905664, way/561378566] # Lac de la Chambre
   "run:track-749": [way/1013509788, way/1052527018, way/1434817269] # Bd Rosaël
   "run:track-1195": [way/1029357794, way/29420279] # Pramint
-  "run:track-1191": [way/103026177, way/106930893, way/1170369931] # Pralong
+  "run:track-1191": [way/103026177, way/106930893, way/1170369931, way/107477698] # Pralong
   "run:track-1076": [way/103026192, way/1437678612, way/1437678613] # Marquetty
   "run:track-745": [way/1028403475, way/98946672] # Boulevard de la Lance
   "run:track-883": [way/103030214, way/108944478, way/776322910] # Vizelle - Combe
@@ -52,7 +54,7 @@ match:
   "run:track-918": [way/103005176] # Espace junior
   "run:track-902": [way/1047398995, way/1047406072, way/1225414816, way/24896393] # Dou des Lanches
   "run:track-938": [way/102212539, way/103076321, way/103076325, way/103076329, way/103076331, way/31097381, way/844924043, way/93614091] # Fôret
-  "run:track-1063": [way/102067080, way/103020887, way/103164607, way/107368134, way/655035724] # Loze Est
+  "run:track-1063": [way/102067080, way/103020887, way/103164607, way/107368134, way/655035724, way/220924377] # Loze Est
   "run:track-851": [way/1013509789, way/1031030332, way/1434818728] # Cime
   "run:track-846": [way/1050965058, way/1050965059, way/142814383, way/143860747, way/144270677, way/201295568] # Chocard
   "run:track-1200": [way/1063052431, way/1063052432, way/1063052433, way/107110265, way/107110269, way/46723640] # Pyramides
@@ -74,13 +76,13 @@ match:
   "run:track-795": [way/105224927] # Bosses
   "run:track-989": [way/267289233] # Jardin Bruyères
   "run:track-801": [way/47828902] # Boulevard Loze
-  "run:track-1286": [way/1222741169] # Tovets
+  "run:track-1286": [way/1222741169, way/47828906, way/141822395] # Tovets; way/141822395 is Roys in OSM
   "run:track-756": [way/108262041, way/141812193, way/141825218, way/141845214] # Bellecôte
   "run:track-1124": [way/1463898594, way/24877499, way/45022742] # Variante
   "run:track-1269": [way/102013106, way/46711813] # Stade Yannick richard
   "run:track-1042": [way/1028403472, way/104713812, way/104714408, way/1544604486] # Léo Lacroix
   "run:track-1295": [way/1027447805, way/200749478, way/232642671, way/232642672, way/232642675] # Vallons
-  "run:track-1293": [way/102028435, way/102028439, way/102028442, way/1226542974, way/48036898] # Truite
+  "run:track-1293": [way/102028435, way/102028439, way/102028442, way/1226542974, way/48036898, way/1597686904] # Truite
   "run:track-900": [way/1340337711, way/182603115, way/182890681, way/265322342, way/265322344, way/265322345, way/47266787] # Doron
   "run:track-853": [way/100078281, way/1222284611, way/256848047, way/45037206, way/45037207] # Col de L'audzin
   "run:track-1081": [way/145130866, way/580239683] # Masse
@@ -89,7 +91,7 @@ match:
   "run:track-885": [way/1027477120, way/682295510] # Crêtes
   "run:track-800": [way/1044470307, way/37570096] # Bouchet
   "run:track-1137": [way/1438137827] # Petit Lac
-  "run:track-1211": [way/103026176, way/1058266095, way/1058266096, way/1494318128, way/1494318129, way/93614089] # Renard
+  "run:track-1211": [way/103026176, way/1058266095, way/1494318128, way/1494318129, way/93614089, way/1597922999] # Renard
   "run:track-736": [way/1463975515, way/46723629] # Bartavelle
   "run:track-871": [way/103020890, way/1209704397] # Coqs
   "run:track-872": [way/1209448392, way/1225224687, way/1226147144, way/354076848, way/397808190, way/397808191, way/398814579, way/73408793] # Coqs
@@ -101,8 +103,8 @@ match:
   "run:track-903": [way/1058058738, way/107875491, way/1225414818] # Dou du Midi
   "run:track-960": [way/1080274254, way/23454946, way/48413544] # Grand Lac
   "run:track-791": [way/1470060200, way/1470060201] # Speedy Run - Bump'N'Jump
-  "run:track-1356": [way/200626717] # Mauduit 3
-  "run:track-1149": [way/1044507240, way/1046414096, way/47828892] # Piste Des Inuits
+  "run:track-1356": [way/200626717, way/107324466] # Mauduit 3
+  "run:track-1149": [way/1044507240, way/47828892] # Piste Des Inuits
   "run:track-1077": [way/1062266194, way/47634326] # Marquis
   "run:track-1035": [way/103163759, way/1047398996, way/1047398998, way/1047398999] # Lanches
   "run:track-1239": [way/1434857721, way/29422054] # Rossignol
@@ -118,15 +120,15 @@ match:
   "run:track-1215": [way/100071336] # Retour Sud
   "run:track-866": [way/103030216, way/103030217, way/1223280306, way/142388478, way/1435607469, way/262869486, way/44422354, way/92165418] # Combe Saulire
   "run:track-897": [way/100063940, way/1028403469] # David Douillet bas
-  "run:track-820": [way/1136505282, way/1190167563, way/1352503902, way/46712431, way/48036895, way/48449053, way/92889851] # Cairn
+  "run:track-820": [way/1136505282, way/1190167563, way/1352503902, way/46712431, way/48036895, way/48449053, way/92889851, way/661532374, way/1057111922, way/47197721] # Cairn; OSM calls some of these Plein Sud
   "run:track-1143": [way/1222284609, way/198955327, way/29419036, way/31091692, way/31091693, way/31091965, way/45021204] # Peyron
   "run:track-713": [way/141812198, way/141845220, way/1595926181] # Bellecôte-Pralong
   "run:track-1135": [way/108006189] # Traversée
   "run:track-1223": [way/107110278, way/1494322135, way/1494322136, way/29422433, way/326458270] # Roc Merlet
   "run:track-1217": [way/37570104] # Rhodos
   "run:track-1095": [way/1225414815, way/30602384] # Moretta Blanche
-  "run:track-1164": [way/103060525, way/103063657, way/103183559, way/1047435446, way/1047435460, way/1047441884, way/1225414813, way/1585804287, way/30602386, way/45423649] # Plan Fontaine
-  "run:track-766": [way/102212537, way/107368129, way/107368130, way/107875488, way/1344838456, way/143740347, way/269999548, way/30270659, way/48415771, way/73412668] # Biche
+  "run:track-1164": [way/103060525, way/103063657, way/103183559, way/1047435446, way/1047435460, way/1047441884, way/1225414813, way/1585804287, way/30602386, way/45423649, way/103063658] # Plan Fontaine; way/103063658 is Troïka in OSM
+  "run:track-766": [way/102212537, way/107368129, way/107368130, way/1344838456, way/143740347, way/30270659, way/48415771] # Biche
   "run:track-743": [way/22868336, way/45181334] # Bd Goitschel
   "run:track-760": [way/1062266190, way/1062266193, way/269999510] # Belvédère
   "run:track-895": [way/104720148, way/142384100, way/473347172] # Dalles
@@ -135,8 +137,8 @@ match:
   "run:track-1318": [way/384843563, way/98820124] # VT Park
   "run:track-784": [way/103079162, way/105224935, way/1225861663, way/24896388] # Blaireau
   "run:track-943": [way/1027477128, way/762971674] # Friendly natural park
-  "run:track-888": [way/1550497833] # Cristaux
-  "run:track-1314": [way/1073918508, way/47197720] # Voie de la boucle
+  "run:track-888": [way/1550497833, way/22868647] # Cristaux; way/22868647 is a guess: same name and difficulty, but 270 m away
+  "run:track-1314": [way/1073918508, way/47197720, way/1190167562, way/661035423, way/661035424, way/661532377, way/661532383, way/661532372, way/661532380, way/98949472] # Voie de la boucle; OSM calls some of these Plein Sud
   "run:track-1108": [way/267582590] # Natural canyon
   "run:track-860": [way/142814387, way/321429139, way/99075767] # Combe de Thorens
   "run:track-1279": [way/1032023561, way/22868641, way/24815742, way/93072074] # Tête Ronde
@@ -156,7 +158,7 @@ match:
   "run:track-720": [way/1209363742, way/1437104873, way/269999541] # Altipôle
   "run:track-1012": [way/1044484841, way/107110284, way/107110295, way/1437102531, way/24281326] # Jean Pachod
   "run:track-780": [way/102039014, way/1584626784, way/1595969766, way/269999547, way/47197723] # Biollay-Verdons
-  "run:track-905": [way/267289224] # Easy Way Lac de la Chambre
+  "run:track-905": [way/267289224, way/92165416] # Easy Way Lac de la Chambre; way/92165416 is Bouvreuil in OSM
   "run:track-1284": [way/108818652, way/1349553276, way/1454781090] # Tourbière
   "run:track-1243": [way/1062302753, way/107590780, way/267582607, way/30647092] # Signal
   "run:track-907": [way/105208870, way/1344844477] # Easy Way Martre
@@ -165,7 +167,7 @@ match:
   "run:track-941": [way/104708856, way/48413545, way/580239685] # Fred Covili
   "run:track-1073": [way/1435644102, way/47440357] # Marmotte
   "run:track-843": [way/1027447810, way/1027477125, way/1027477126, way/1027477127, way/1027697131, way/1027697132, way/1027697133, way/1027697134, way/104711191, way/108020389, way/1377262761, way/1433777564, way/1433777565, way/1433780552, way/232642664, way/232677600, way/92727722] # Chemin des Vallons
-  "run:track-789": [way/1436131947, way/45038850, way/47829378] # Blanchot
+  "run:track-789": [way/1436131947, way/45038850, way/47829378, way/1579709207] # Blanchot; way/1579709207 is Les Ours in OSM
   "run:track-754": [way/200987584, way/29422436] # Bel Air
   "run:track-1105": [way/1225414812, way/1225414814, way/655035736] # Murette
   "run:track-855": [way/1047398994, way/1058067701, way/1058067702, way/143740346, way/254838886, way/48041898] # Col de la Loze
@@ -182,13 +184,13 @@ match:
   "run:track-832": [way/1073852411, way/1434817271, way/45022746, way/98820127, way/99075717, way/99075742] # Chamois
   "run:track-1161": [way/685013569] # Plan du Vah
   "run:track-921": [way/99075733, way/99075755] # Eterlou
-  "run:track-1071": [way/1435841830, way/1550500667, way/1550500669, way/22868637] # Marielle Goitschel
+  "run:track-1071": [way/1435841830, way/1550500667, way/1550500669, way/22868637, way/1550500671] # Marielle Goitschel
   "run:track-1188": [way/1062302749, way/1062304758, way/1062304760, way/267582588, way/267582597, way/267582598, way/267582604, way/267582608, way/269999535] # Praline
   "run:track-752": [way/1027477123, way/108020385] # Boulevard de la Tête
   "run:track-915": [way/1042034982, way/44422346] # Escargot
   "run:track-737": [way/1028412392, way/1028412393, way/31091708] # Boulevard de la Becca
   "run:track-782": [way/1028752055, way/1042702969, way/1272091776, way/1272091777, way/24877622] # Biolley
-  "run:track-1056": [way/103024904, way/103024905, way/105208877, way/1242137397, way/1463994306, way/73405328, way/776322913, way/776322915, way/776322917, way/776322918] # Little Himalaya
+  "run:track-1056": [way/103024904, way/103024905, way/105208877, way/1242137397, way/1463994306, way/73405328, way/776322913, way/776322915, way/776322917, way/776322918, way/1597677735] # Little Himalaya
   "run:track-1125": [way/1027628931, way/1074459838, way/1470057839, way/30270655, way/45181332, way/48415177, way/734896958, way/734896959, way/734900136] # Pâturages
   "run:track-1282": [way/107201705, way/321429140, way/321429141] # Tétras
   "run:track-1141": [way/45182423, way/45182703, way/83523618] # Petits Creux
@@ -230,7 +232,7 @@ match:
   "run:track-747": [way/1028700391, way/31092329, way/98820654, way/98820656, way/98820658, way/98820659] # Bd Masse
   "run:track-896": [way/1027477124, way/31092328] # Dame Blanche
   "run:track-1242": [way/1544602300, way/44162921, way/776322927] # Sanglier
-  "run:track-1087": [way/1028711137, way/104717498, way/24815738, way/44421159, way/45181333, way/45181335, way/48415173] # Mont de la Chambre
+  "run:track-1087": [way/1028711137, way/104717498, way/24815738, way/44421159, way/45181333, way/45181335, way/48415173, way/44421157, way/1028403476] # Mont de la Chambre; incl. Boulevard de la Lance in OSM
   "run:track-803": [way/1027447804, way/1027477119, way/1027477121, way/104574422, way/1104790549] # Bouquetin
   "run:track-1232": [way/1027447808, way/1027447809, way/30270654] # Rocher Noir
   "run:track-928": [way/102039017] # Family Park
@@ -268,10 +270,10 @@ match:
   "run:track-819": [way/105224930, way/1225861661] # Buse
   "run:track-889": [way/1434381319, way/1434416650, way/473347175, way/473347177] # Croissant
   "run:track-728": [way/107192851] # Ardoises
-  "run:track-831": [way/269999532] # Chamois 1
+  "run:track-831": [way/269999532, way/269999511] # Chamois 1
   "run:track-1262": [way/1058284489, way/1058284490] # Stade Croisette
   "run:track-961": [way/107619742, way/776322924] # Grande Rosiere
-  "run:track-1291": [way/1434379055, way/267121924, way/267121930, way/46733309] # Traversée des 2 Lacs
+  "run:track-1291": [way/1434379055, way/267121924, way/267121930, way/46733309, way/37570106] # Traversée des 2 Lacs; way/37570106 is Linotte in OSM
   "run:track-1311": [way/107192846, way/1463898590] # Vires
   "run:track-1172": [way/27587011, way/45023418] # Plateau
   "run:track-929": [way/105214517, way/105214518, way/1225861671, way/1433713939] # Faon
@@ -290,7 +292,7 @@ match:
   "run:track-790": [way/1425944948, way/1435842554, way/1435842555, way/1435842556, way/1435842557] # Bleuets
   "run:track-859": [way/1044470309, way/22868720] # Combe de Rosaël
   "run:track-926": [way/1044484837, way/31091694] # Falaise
-  "run:track-1302": [way/329041289] # Village des Enfants
+  "run:track-1302": [way/329041289, way/329041287] # Village des Enfants
   "run:track-1083": [way/1050971840, way/108818653, way/1222284608, way/402255603, way/685013100, way/775383029, way/775383030, way/94226454, way/99075724, way/99075761] # Mauriennaise
   "run:track-1171": [way/102067071, way/1058064808, way/107875481, way/1341166620, way/1443426701, way/329041292, way/329041293] # Plantrey
   "run:track-899": [way/102067068, way/1058064806] # Déviation 1550
@@ -299,15 +301,15 @@ match:
   "run:track-1102": [way/103026175, way/563463010] # Mur
   "run:track-701": [way/668525784, way/668525785] # Accès Balcons
   "run:track-1181": [way/24281317, way/45181326, way/46719331, way/46719332, way/47130377, way/99075773] # Pluviomètre
-  "run:track-892": [way/1028700396, way/1352510309, way/31091703, way/330285948] # Cumin haut
+  "run:track-892": [way/1028700396, way/1352510309, way/31091703, way/330285948, way/141936766, way/398259280, way/100063937, way/47129676, way/1028700390] # Cumin haut
   "run:track-865": [way/145130018, way/23455210] # Combe du Vallon
   "run:track-876": [way/1051000702, way/45021203] # Coraïa
   "run:track-1267": [way/1047441882, way/1047441883] # Stade slalom Tania
-  "run:track-1130": [way/1028412395, way/1028412396, way/200749476, way/768676749, way/94199311] # Pelozet
+  "run:track-1130": [way/1028412396, way/94199311] # Pelozet
   "run:track-710": [way/1027611391, way/1027611392, way/31091705] # Allée
   "run:track-1310": [way/1027477129, way/1074298499, way/1414326798, way/1464116209, way/232747759, way/232747760, way/232747761, way/398259274, way/45181330] # Violette
   "run:track-1113": [way/107619739, way/1225428356] # Niverolle variante
-  "run:track-911": [way/1225861666, way/1550495942, way/48415763] # Ecureuil
+  "run:track-911": [way/1225861666, way/48415763] # Ecureuil
   "run:track-962": [way/29458905] # Grandes Bosses
   "run:track-1185": [way/1226506213, way/31097375] # Pouillard
   "run:track-1210": [way/31097378, way/48415573, way/92455755] # Renard
@@ -318,19 +320,19 @@ match:
   "run:track-979": [way/1062268345, way/107590782, way/1465191252] # Indiens
   "run:track-937": [way/1028700393, way/46721339] # Fontanettes
   "run:track-1214": [way/102212543, way/103074268, way/107875506, way/48415576] # Renardeau
-  "run:track-1260": [way/1013771585, way/105224932, way/269999543] # Stade bas
+  "run:track-1260": [way/1013771585, way/105224932, way/269999543, way/105224941] # Stade bas
   "run:track-753": [way/44421153] # Becca
-  "run:track-798": [way/103067668, way/103071029, way/1047435444, way/1047435451, way/1047435458, way/867513500] # Bouc Blanc
+  "run:track-798": [way/103067668, way/103071029, way/1047435444, way/1047435451, way/1047435458, way/867513500, way/103068264] # Bouc Blanc
   "run:track-1084": [way/27588505, way/45022744] # Médaille
   "run:track-886": [way/102039008, way/1352524881, way/24281332, way/46723635, way/48415774] # Creux
   "run:track-850": [way/101179510, way/200982661] # Christine
-  "run:track-1153": [way/1240400962, way/329041291] # Piste Des Animaux
+  "run:track-1153": [way/329041291] # Piste Des Animaux
   "run:track-946": [way/1028403478, way/92165417] # Gaston
   "run:track-913": [way/1027447807, way/232642665, way/232642666, way/232642667, way/232642668, way/232642669, way/232642670, way/29419490, way/330150063] # Les Enverses
   "run:track-881": [way/1027697128, way/1027697129, way/31091707] # Côte Brulée
   "run:track-1327": [way/1049848438] # ZEN Pralong débutants
   "run:track-724": [way/102067081, way/102067084, way/610070231, way/786970806] # Amoureux
-  "run:track-830": [way/1435625599] # Chamois 2
+  "run:track-830": [way/1435625599, way/269999511] # Chamois 2
   "run:track-858": [way/762976894] # Combe de Peclet
   "run:track-857": [way/1134999379, way/1436499595, way/661214845] # Combe de Caron
   "run:track-793": [way/104703255, way/1463975514] # Boismint
@@ -339,7 +341,7 @@ match:
   "run:track-1193": [way/1437156519, way/1437156521, way/1542853263] # Pralong-Suisses
   "run:track-1315": [way/100071337, way/142388496] # Voie Lactée
   "run:track-1140": [way/1062302742, way/1062302750, way/1062302751, way/29458904] # Petite Bosse
-  "run:track-1011": [way/1462897037] # Forêt Dou
+  "run:track-1011": [way/1597931361, way/1597931359] # Forêt Dou
   "run:track-1001": [way/1338902888, way/98946671] # Jardin Plans
   "run:track-966": [way/107590774, way/1494322141, way/46735445, way/653450410] # Gravelles
   "run:track-744": [way/1028403467, way/1028403468, way/108047545, way/94216838] # Boulevard Guri
@@ -351,8 +353,27 @@ match:
   "run:track-982": [way/103020901] # Jantzen
   "run:track-920": [way/105224954, way/1344844472] # Eterlou
   "run:track-1168": [way/1028412394, way/1028412397] # Planes
-  "run:track-1034": [way/1352503899, way/1352503900, way/384843564, way/45023415, way/45038476, way/99075754, way/99075771] # Lagopède
-  "run:track-908": [way/1044484838] # Easy Way Signal
+  "run:track-1034": [way/1352503899, way/1352503900, way/384843564, way/45023415, way/45038476, way/99075754, way/99075771, way/23455206] # Lagopède; way/23455206 is Altiport in OSM
+  "run:track-908": [way/1597922990, way/1597922989, way/1597922992, way/1597922993, way/1597922994] # Easy Way Signal
+  "run:track-712": [way/141812195, way/388714332] # Pralong (green): a guess, the green ways nearest to its line
+  "run:track-714": [way/1494318125, way/977053217, way/141812190, way/108262043] # Alpage
+  "run:track-891": [way/141936766, way/398259280, way/100063937, way/47129676, way/1028700390] # Cumin bas
+  "run:track-912": [way/1550495944] # Funny Run - Bump'N'Jump
+  "run:track-914": [way/1595762640] # Zen Praz
+  "run:track-968": [way/995404006, way/330285950, way/473347180, way/107201707] # Grenouillère (green): a guess, the unnamed green pieces along its line
+  "run:track-1050": [way/563720081] # Riondaz: Liberty Ride Riondaz on the official list too, 100 m from where the feed draws it
+  "run:track-1082": [way/107324466] # Mauduit 1
+  "run:track-1086": [way/1362304565, way/1362304566, way/1362304568, way/1362304569, way/1362304570, way/1302455144, way/763128649, way/1362304573] # Mission Black Forest
+  "run:track-1155": [way/1464116208, way/47371318] # Pixel Area zone 1
+  "run:track-1156": [way/47371318] # Pixel Area zone 2
+  "run:track-1160": [way/107088236] # Plan du Lac: red in OSM, but the only run of that name
+  "run:track-1190": [way/1597922987] # Pralinette
+  "run:track-1253": [way/103007733] # Slalom ski Park: Stade Epicea in OSM, the same line
+  "run:track-1256": [relation/1461512] # Stade de slalom
+  "run:track-1265": [way/93614081] # Stade Moriond: Sainte-Agathe in OSM, exactly the same line
+  "run:track-1289": [way/710522484, way/104717502, way/1352940292, way/1426277956, way/1190167557, way/1425939136] # Traversée Montaulever VT: Val Thorens' side of the same traverse
+  "run:track-1355": [way/107324466] # Mauduit 2
+  "run:track-1386": [way/232642668, way/1027447807] # Enverses: a stretch of Les Enverses
   "lift:lift-301": [way/37718800] # Tougnète 2
   "lift:lift-302": [way/29421159] # Arpasson
   "lift:lift-303": [way/24896385] # Caves
@@ -509,53 +530,35 @@ match:
   "lift:lift-474": [way/1228750044] # RHODOS
 ignore:
   "run:track-923": "Experience spatiale: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-967": "Grenouillere: no OSM run with this name, difficulty and position"
-  "run:track-968": "Grenouillère: no OSM run with this name, difficulty and position"
-  "run:track-838": "Chardonneret rouge: no OSM run with this name, difficulty and position"
+  "run:track-967": "Grenouillere: the feed draws it on Truite, which has its own state"
+  "run:track-838": "Chardonneret rouge: OSM has no run where the feed draws it"
   "run:track-1328": "Loupiots: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-912": "Funny Run - Bump'N'Jump: race, practice, fun or beginner area, not an OSM run of its own"
   "run:track-1324": "Zen G2 Tania: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1335": "Boardercross (Orelle): race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1156": "Pixel Area zone 2: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1050": "Riondaz: OSM only has the freeride run Liberty Ride La Riondaz, 100 m away"
+  "run:track-1335": "Boardercross (Orelle): always open in the feed, without hours, even after closing time"
   "run:track-1115": "Inuit - Run Oursons: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1008": "Jardins Biolley: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1256": "Stade de slalom: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1086": "Mission Black Forest: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-944": "Funslope: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1355": "Mauduit 2: OSM has one way for Mauduit 1, 2 and 3, which can be open separately"
-  "run:track-1230": "F: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1120": "Ourson: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-891": "Cumin bas: OSM's Boulevard Cumin also covers Cumin haut, which can be open separately"
-  "run:track-1131": "Pelvoux: no OSM run with this name, difficulty and position"
-  "run:track-1044": "Les Bosses: no OSM run with this name, difficulty and position"
-  "run:track-1257": "Stade: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1082": "Mauduit 1: OSM has one way for Mauduit 1, 2 and 3, which can be open separately"
+  "run:track-1008": "Jardins Biolley: a beginner area without a run in OSM, and always open in the feed"
+  "run:track-944": "Funslope: always open in the feed, without hours, even after closing time"
+  "run:track-1230": "F: a short part of an unnamed run by Gentianes"
+  "run:track-1120": "Ourson: on Ours, which has its own state"
+  "run:track-1131": "Pelvoux: always open in the feed, without hours, even after closing time, while the official list has it as planned"
+  "run:track-1044": "Les Bosses: OSM has no run where the feed draws it"
+  "run:track-1257": "Stade: never has hours in the feed, and Stade de slalom is in the same place with a state of its own"
   "run:track-972": "Grive entrainement: race, practice, fun or beginner area, not an OSM run of its own"
   "run:track-1003": "Jardin Preyerand: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1265": "Stade Moriond: OSM has another run, Sainte-Agathe, in its place"
-  "run:track-1386": "Enverses: no OSM run with this name, difficulty and position"
   "run:track-1152": "Piste de l'espace: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1236": "Roches Grises Noire: OSM only has the red Roches Grises and a freeride area here"
-  "run:track-991": "Jardin d'enfants Club Soleil: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-703": "Accès creux: no OSM run with this name, difficulty and position"
-  "run:track-772": "Biollay: no OSM run with this name, difficulty and position"
-  "run:track-914": "Zen Praz: race, practice, fun or beginner area, not an OSM run of its own"
+  "run:track-1236": "Roches Grises Noire: OSM's run there is Freeride Lab, which has a state of its own on the official list but isn't in the feed"
+  "run:track-991": "Jardin d'enfants Club Soleil: a beginner area without a run in OSM, and always open in the feed"
+  "run:track-703": "Accès creux: the first 100 m of Creux, and always open in the feed"
+  "run:track-772": "Biollay (green): on the blue Biollay, which has its own state"
   "run:track-1000": "Jardin Menuires: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-712": "Pralong: position uncertain: the OSM run Pralong is 240 m from where the feed draws it"
-  "run:track-869": "Combe Saulire: no OSM run with this name, difficulty and position"
-  "run:track-1381": "Tovets: OSM's Tovets run is mostly elsewhere on the slope"
-  "run:track-1096": "Moriond: no OSM run with this name, difficulty and position"
-  "run:track-1289": "Traversée Montaulever VT: no OSM run with this name, difficulty and position"
+  "run:track-869": "Combe Saulire: a short blue stretch on the red Combe de la Saulire, which has its own state"
+  "run:track-1381": "Tovets (blue): drawn between OSM's Plantrey and Tovets, on neither"
+  "run:track-1096": "Moriond: on Petit Moriond, which has its own state"
   "run:track-1005": "Jardin Reberty: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1190": "Pralinette: OSM has Pralinette as blue and elsewhere on the slope"
-  "run:track-1155": "Pixel Area zone 1: race, practice, fun or beginner area, not an OSM run of its own"
   "run:track-916": "Espace débutants: race, practice, fun or beginner area, not an OSM run of its own"
   "run:track-1326": "Zen Practice Golf: race, practice, fun or beginner area, not an OSM run of its own"
-  "run:track-1160": "Plan du Lac: OSM has Plan du Lac as red and partly elsewhere"
-  "run:track-714": "Alpage: no OSM run with this name, difficulty and position"
-  "run:track-1353": "Sapins: no OSM run with this name, difficulty and position"
-  "run:track-1268": "Stade Village: race, practice, fun or beginner area, not an OSM run of its own"
+  "run:track-1353": "Sapins: OSM has no run where the feed draws it"
+  "run:track-1268": "Stade Village: OSM has no run where the feed draws it"
   "run:track-1263": "Stade Chloé Trespeuch: race, practice, fun or beginner area, not an OSM run of its own"
   "lift:lift-314": "Loupiot: not in OSM"
   "lift:lift-366": "Némo: not in OSM"
