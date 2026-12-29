@@ -13,7 +13,7 @@ export interface MapFeature {
 }
 
 /** Status sources list downhill pistes, ski routes and lifts; nordic loops share piste numbers. */
-function isCandidate(f: MapFeature): boolean {
+export function isCandidate(f: MapFeature): boolean {
   return f.kind === 'lift' || !f.uses?.length || f.uses.some((u) => u === 'downhill' || u === 'skitour');
 }
 
@@ -40,6 +40,8 @@ export interface MatchReport {
   features_without_status: { kind: ItemKind; osm: string; name?: string; ref?: string }[];
   /** Items matched in the previous report that are now unmatched. */
   regressions?: { key: string; was: string[] }[];
+  /** Optional sources that failed, and why: what they would have reported is missing, not badly matched. */
+  failed_sources?: string[];
   /** Matching per item key (auto + override), as published in matching.auto.json. */
   matches: Record<string, { osm: string[]; method: StatusEntry['match'] }>;
   /** Human-readable view of the matches: source item -> map feature labels. */

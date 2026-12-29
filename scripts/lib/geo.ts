@@ -28,6 +28,12 @@ export function expandBBox(b: BBox, deg: number): BBox {
   return [b[0] - deg, b[1] - deg, b[2] + deg, b[3] + deg];
 }
 
+/** The lines of a geometry; none for an area. */
+export function lines(g: { type: string; coordinates: unknown }): [number, number][][] {
+  if (g.type === 'LineString') return [g.coordinates as [number, number][]];
+  return g.type === 'MultiLineString' ? (g.coordinates as [number, number][][]) : [];
+}
+
 /** Haversine distance in metres. */
 export function distanceM(a: [number, number], b: [number, number]): number {
   const R = 6371000;

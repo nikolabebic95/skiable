@@ -53,6 +53,13 @@ jobs:
         env:
           SKIABLE_PREVIOUS_URL: ${{ steps.pages.outputs.base_url }}
 
+      # Reads only what the steps above wrote. Before the cache is saved, so that status deploys keep the page.
+      - name: Write the matching overview
+        continue-on-error: true
+        run: npm run match-overview
+        env:
+          SKIABLE_PREVIOUS_URL: ${{ steps.pages.outputs.base_url }}
+
       - name: Summary
         if: always()
         run: |
@@ -65,7 +72,9 @@ jobs:
               jq -r '"| \(.resort) | \(.counts.runs_in_resort) | \(.counts.lifts_in_resort) | \(.changes.removed | length) | \(.changes.added | length) | \(.changes.renamed | length) |"' "$f"
             done
             echo
-            for f in app/public/data/*/match-report.md; do cat "$f"; echo; done
+            echo "## Matching"
+            echo
+            echo "After the deploy, see the [overview of all resorts](${{ steps.pages.outputs.base_url }}/data/match-overview.html). The full reports are in this run's artifact."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload extracts and match reports
@@ -74,7 +83,8 @@ jobs:
         with:
           name: weekly-extract-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            app/public/data/resorts.json
+            app/public/data/*.json
+            app/public/data/match-overview.html
             app/public/data/*/*.geojson
             app/public/data/*/*.json
             app/public/data/*/match-report.md

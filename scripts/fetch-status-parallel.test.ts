@@ -306,6 +306,17 @@ describe('fetching many resorts', () => {
     expect(lines[at + 1]).toBe('busy: keeping last good status from 2025-01-15T08:00:00Z');
   });
 
+  it('tells the match report which optional source failed, except for the hours page', async () => {
+    network((url) => new Response('Some run', { status: url.host === 'down.test' ? 404 : 200 }));
+    const ids = resorts({ part: ['https://a.test/', 'https://down.test/'], hours: ['https://b.test/', 'https://down.test/'], fine: ['https://c.test/', 'https://d.test/'] });
+    for (const id of ids) fake.sources[id]![1]!.optional = true;
+    fake.sources.hours![1]!.key = 'hours';
+    const summary = await fetchStatus(ids, { matchReport: true });
+    expect(summary.every((s) => s.ok)).toBe(true);
+    const failed = ids.map((id) => JSON.parse(readFileSync(join(fake.root, 'public', 'data', id, 'match-report.json'), 'utf8')).failed_sources);
+    expect(failed).toEqual([[expect.stringContaining('404')], undefined, undefined]);
+  });
+
   it('remembers since when a resort without a good status has been failing', async () => {
     network(() => new Response('gone', { status: 404 }));
     const ids = resorts({ a: ['https://a.test/'] });

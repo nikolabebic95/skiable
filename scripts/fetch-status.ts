@@ -287,6 +287,9 @@ export async function fetchStatus(
 
       const prev = await previousReport(id, deployedSite);
       const { entries, report } = matchItems(id, items, loadMapFeatures(id), overrides, prev);
+      // The hours page has no runs or lifts, so without it nothing is missing from the matching.
+      const failedSources = [...failed].filter(([key]) => key !== 'hours').map(([key, why]) => `${config.status_sources.find((s) => s.key === key)?.name ?? key}: ${why}`);
+      if (failedSources.length) report.failed_sources = failedSources;
       writeFileSync(join(dir, 'match-report.json'), JSON.stringify(report, null, 1));
       writeFileSync(join(dir, 'match-report.md'), reportToMarkdown(report));
       if (opts.matchReport) {
