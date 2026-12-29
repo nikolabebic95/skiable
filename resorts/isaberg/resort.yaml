@@ -1,0 +1,18 @@
+id: isaberg
+name: Isaberg
+country: SE
+timezone: Europe/Stockholm
+website: https://www.isaberg.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [13.601, 57.427, 13.627, 57.442]
+center: [13.614, 57.4345]
+zoom: 14
+# OpenStreetMap has no ski area here, so OpenSkiData's comes from Skimap.org.
+ski_areas:
+  - skimap.org/2011
+# The tables of runs and lifts. See adapter.ts.
+status_sources:
+  - key: backar
+    name: Isaberg slopes and lifts (isaberg.com)
+    url: https://www.isaberg.com/sv/aktiviteter/skidakning/backar-liftar/
+matching_last_verified: 2026-12-28

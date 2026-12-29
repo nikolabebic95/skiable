@@ -1,0 +1,6 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the resort's own map.
+match:
+  "lift:Larven": [way/1117990963] # lift D on the resort's map; OpenStreetMap calls D "Gråben"
+
+ignore:
+  "run:Lymmelbacken": "not in OpenStreetMap; number 1, between Larven and Hjulben"

@@ -1,0 +1,24 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the resort's own map.
+match:
+  "lift:Drottningin": [way/1348056510]
+  "lift:Kóngurinn": [way/259105006]
+  "lift:Lilli klifurmús": [way/259105174]
+  "lift:Patti broddgöltur": [way/259107652]
+  "lift:Töfrateppi": [way/1348056506]
+  "lift:Amma mús": [way/259105175]
+  "lift:Hérastubbur": [way/259105176]
+  "lift:Bangsadrengur": [way/1034551351]
+  "lift:Mikki refur": [way/259104986]
+  "lift:Kormákur afi": [way/1034551336]
+  "lift:Jón Oddur": [way/259109246]
+  "lift:Jón Bjarni": [way/259104852]
+  "lift:Gosinn": [way/1348057643]
+  "run:Kóngsgil": [way/337459209] # Gilið on our map, next to the Kóngurinn lift
+
+ignore:
+  "run:Norðurleið": "unclear which of the northern runs it is"
+  "run:Norðurleið frá Drottningu": "unclear which of the northern runs it is"
+  "run:Norðurleið frá Kóngi": "unclear which of the northern runs it is"
+  "lift:Hringekja": "a carousel for children"
+  "lift:Dew dýnan": "an airbag"
+  "lift:Púkinn Park": "a park"

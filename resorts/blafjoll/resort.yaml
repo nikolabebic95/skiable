@@ -1,0 +1,25 @@
+id: blafjoll
+name: Bláfjöll
+country: IS
+timezone: Atlantic/Reykjavik
+website: https://skidasvaedi.is
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [-21.656, 63.970, -21.620, 63.987]
+center: [-21.638, 63.979]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - skimap.org/2119
+status_sources:
+  - key: official
+    name: Bláfjöll lifts and runs
+    url: https://skidasvaedi.is/blafjoll/brekkur/
+matching_last_verified: 2026-12-28
+# Only the days around New Year, from a post on the resort's site; the adapter reads the usual hours from the page.
+hours:
+  source:
+    name: Bláfjöll
+    url: https://skidasvaedi.is/blafjoll/brekkur/
+  periods:
+    - { from: 2026-12-28, to: 2026-12-30, opens: "14:00", closes: "21:00" }
+    - { from: 2027-01-01, to: 2027-01-01, opens: "12:00", closes: "16:00" }

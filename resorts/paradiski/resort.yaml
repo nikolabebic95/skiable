@@ -1,0 +1,19 @@
+id: paradiski
+name: Paradiski
+country: FR
+timezone: Europe/Paris
+website: https://www.paradiski.com/
+bbox: [6.62, 45.445, 6.885, 45.624]
+center: [6.752, 45.535]
+zoom: 12
+ski_areas:
+  - way/1227560922
+# The interactive map la-plagne.com links, for Les Arcs, La Plagne and Peisey-Vallandry: https://lumiplay.link/interactive-map/Paradiski/fr
+status_sources:
+  - key: lumiplay
+    name: Paradiski – Interactive map (lumiplay.link)
+    url: https://public.lumiplay.link/interactive-map/v1/map/49e0e3f9-d0a6-40c1-858e-6afeca4e7b75/dynamicPoiData?lang=fr
+  - key: lumiplay_names
+    name: Paradiski – Interactive map, names (lumiplay.link)
+    url: https://public.lumiplay.link/interactive-map/v1/map/49e0e3f9-d0a6-40c1-858e-6afeca4e7b75/staticPoiData?lang=fr
+matching_last_verified: 2026-12-29

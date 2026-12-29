@@ -1,0 +1,32 @@
+id: grandmassif
+name: Le Grand Massif
+country: FR
+timezone: Europe/Paris
+website: https://www.grand-massif.com/
+bbox: [6.63, 45.97, 6.785, 46.09]
+center: [6.708, 46.03]
+zoom: 12
+ski_areas:
+  - relation/5994258
+status_sources:
+  - key: flaine
+    name: Le Grand Massif – Openings, Flaine (grand-massif.com)
+    url: https://www.grand-massif.com/cms/wp-admin/admin-ajax.php?action=altimax-infos-live-tracks-infos&lang=fr&wp_lang=fr&station=flaine&display=slider
+    page_url: https://www.grand-massif.com/infos-ouverture-pistes/
+  - key: carroz
+    name: Le Grand Massif – Openings, Les Carroz (grand-massif.com)
+    url: https://www.grand-massif.com/cms/wp-admin/admin-ajax.php?action=altimax-infos-live-tracks-infos&lang=fr&wp_lang=fr&station=les-carroz&display=slider
+    page_url: https://www.grand-massif.com/infos-ouverture-pistes/
+  - key: morillon
+    name: Le Grand Massif – Openings, Morillon (grand-massif.com)
+    url: https://www.grand-massif.com/cms/wp-admin/admin-ajax.php?action=altimax-infos-live-tracks-infos&lang=fr&wp_lang=fr&station=morillon&display=slider
+    page_url: https://www.grand-massif.com/infos-ouverture-pistes/
+  - key: samoens
+    name: Le Grand Massif – Openings, Samoëns (grand-massif.com)
+    url: https://www.grand-massif.com/cms/wp-admin/admin-ajax.php?action=altimax-infos-live-tracks-infos&lang=fr&wp_lang=fr&station=samoens&display=slider
+    page_url: https://www.grand-massif.com/infos-ouverture-pistes/
+  - key: sixt
+    name: Le Grand Massif – Openings, Sixt (grand-massif.com)
+    url: https://www.grand-massif.com/cms/wp-admin/admin-ajax.php?action=altimax-infos-live-tracks-infos&lang=fr&wp_lang=fr&station=sixt&display=slider
+    page_url: https://www.grand-massif.com/infos-ouverture-pistes/
+matching_last_verified: 2026-12-29
