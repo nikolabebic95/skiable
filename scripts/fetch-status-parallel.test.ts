@@ -2,9 +2,9 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ResortStatus, StatusSourceConfig } from './lib/types.ts';
+import type { HoursConfig, ResortStatus, StatusSourceConfig } from './lib/types.ts';
 
-const fake = vi.hoisted(() => ({ root: '', sources: {} as Record<string, Partial<StatusSourceConfig>[]>, interval: undefined as number | undefined, evening: 'live' as 'live' | undefined }));
+const fake = vi.hoisted(() => ({ root: '', sources: {} as Record<string, Partial<StatusSourceConfig>[]>, interval: undefined as number | undefined, evening: 'live' as 'live' | undefined, hours: undefined as HoursConfig | undefined }));
 
 vi.mock('./lib/resorts.ts', async (original) => ({
   ...(await original<typeof import('./lib/resorts.ts')>()),
@@ -15,7 +15,7 @@ vi.mock('./lib/resorts.ts', async (original) => ({
     return join(fake.root, 'runs');
   },
   loadResort: async (id: string) => ({
-    config: { id, timezone: 'Europe/Vienna', status_sources: fake.sources[id], min_interval_minutes: fake.interval, evening: fake.evening },
+    config: { id, timezone: 'Europe/Vienna', status_sources: fake.sources[id], min_interval_minutes: fake.interval, evening: fake.evening, hours: fake.hours },
     adapter: {
       parse: (raw: Record<string, string>, _config: unknown, failed: (key: string, why: string) => void) => {
         if (raw.north || raw.south) {
@@ -79,6 +79,7 @@ beforeEach(() => {
   fake.root = mkdtempSync(join(tmpdir(), 'skiable-'));
   fake.sources = {};
   fake.interval = undefined;
+  fake.hours = undefined;
   fake.evening = 'live';
   lines = [];
   vi.stubEnv('SKIABLE_PREVIOUS_URL', '');
@@ -186,6 +187,15 @@ describe('a resort that shows everything closed in the evening', () => {
     await runAt('2025-01-16T08:17');
     expect(shown()).toEqual({ north: 'closed', south: 'closed' });
     expect(published('a').kept).toBeUndefined();
+  });
+
+  it('waits for the opening time the resort publishes', async () => {
+    fake.hours = { source: { name: 'Hours', url: 'https://hours.test/' }, periods: [{ opens: '09:30', closes: '17:00' }] };
+    await untilEvening();
+    await runAt('2025-01-16T09:17');
+    expect(shown()).toEqual({ north: 'open', south: 'closed' });
+    await runAt('2025-01-16T09:47');
+    expect(shown()).toEqual({ north: 'closed', south: 'closed' });
   });
 
   it('reports a website that fails in the morning, once it has failed for a few hours', async () => {

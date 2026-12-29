@@ -42,6 +42,16 @@ describe('daytimeStatus', () => {
     expect(daytimeStatus(mixed, day, at('17:17'), VIENNA).publish?.fetched_at).toBe(day.fetched_at);
   });
 
+  it('goes back to live when the resort opens, or at 08:00 if it gives no usable time', () => {
+    const until = (...opens: string[]) => {
+      const hours = opens.map((o) => ({ opens: o, closes: '16:00' }));
+      return daytimeStatus(status(at('14:47'), { hours }), null, at('18:00'), VIENNA).publish?.kept?.until;
+    };
+    expect(until('09:15', '08:45')).toBe(at('08:45', 16).toISOString());
+    expect(until()).toBe(at('08:00', 16).toISOString());
+    expect(until('00:00')).toBe(at('08:00', 16).toISOString());
+  });
+
   it("counts evening and morning in the resort's own time", () => {
     // 22:47 UTC is 14:47 in Vancouver and already the next morning in Tokyo.
     const now = new Date('2025-01-16T01:17:00Z');
