@@ -8,11 +8,22 @@ match:
   "run:Village Way - Mountain Road": [way/1587015966, way/1587015967, way/107391923, way/1581319883, way/442937148]
   "run:Village Way - Tunnel to Parkway": [way/1587015966, way/1587015967, way/107391923, way/1581319883, way/442937148]
   "run:Village Way - Parkway Bypass": [way/1587015966, way/1587015967, way/107391923, way/1581319883, way/442937148]
-  # Green above blue, as in the feed
-  "run:March Hare Upper": [way/107391968]
+  # Green above blue, as in the feed. The two unnamed links lead to it from the Explorer Express (a guess)
+  "run:March Hare Upper": [way/107391968, way/1587015962, way/1587015968, way/1587015969]
   "run:March Hare": [way/442937146]
   "run:Wild Spur Trail Upper": [way/377599487]
   "run:Wild Spur Trail Lower": [way/377599489]
+  # Several stretches of one line
+  "run:Turnpike": [way/1162291126]
+  "run:Turnpike - Parkway Bypass": [way/1162291126, way/1579976802] # with "To Village Way", which leaves Turnpike (a guess)
+  "run:Roundhouse Upper": [way/216509675]
+  "run:Roundhouse Face": [way/216509675]
+  # The resort's trail map writes A to G, G-Face and Go-Joe under "Alphabet Chutes"
+  "run:Alphabet Chutes": [way/1344591941, way/1455906523, way/1455906524, way/1455906525, way/1455906526, way/1046554057, way/1046554061, way/1046554058, way/1455906527, way/1455906528]
+  "run:Sorensen Park": [way/1160225954] # the learning area at the Spirit carpet; Spirit Chute on the map
+  "run:Bobcat": [way/778411772, way/377599449] # Moose Wallow, an old name; Bobcat is only reached over it (a guess)
+  "run:Wildwood Glade": [way/1316201128, way/1316201134, way/216511174] # the unnamed run goes through the glade
+  "run:Arrowhead Loop Lower": [way/107391897, way/107391952] # with "To Lower Arrowhead Loop"
   # Named a little differently on the map
   "run:Parkway": [way/377599453] # Upper Parkway; Lower Parkway is another run in the feed
   "run:Corridor Mary Jane to Winter Park": [way/778411770]
@@ -24,25 +35,20 @@ match:
   "run:Ashcat": [way/377599444]
   "run:Rail Yard®, including Halfpipe": [way/377599445, way/1046955357]
   "run:Re-railer": [way/1046955356]
+  "run:Lower Railyard": [way/1046955356] # beside Re-railer on the same slope, drawn as one line (a guess)
   # Lifts
   "lift:Gondola": [way/31145982]
   "lift:Cabriolet": [way/72608831]
 
 ignore:
-  # Part of another item
-  "run:Turnpike - Parkway Bypass": "not drawn separately; Turnpike is another run in the feed"
-  "run:Roundhouse Upper": "not drawn separately; Roundhouse is another run in the feed"
-  "run:Roundhouse Face": "not drawn separately; Roundhouse is another run in the feed"
-  "run:Lower Railyard": "not drawn separately; Rail Yard is another run in the feed"
   "lift:Wild Spur Express Mid-Way Station": "a station of Wild Spur Express, which the feed lists too"
-  # Nothing on the map with that name
-  "run:Sorensen Park": "not in OpenStreetMap"
-  "run:Bouncer": "not in OpenStreetMap"
-  "run:Gangway": "not in OpenStreetMap"
-  "run:Starter Park": "not in OpenStreetMap"
-  "run:Freeriders": "not in OpenStreetMap"
-  "run:Iron Horse Trail": "not in OpenStreetMap"
-  "run:Pony Express Trail": "not in OpenStreetMap"
-  "run:Jelly Roll": "not in OpenStreetMap"
-  "run:Jelly Roll Glades": "not in OpenStreetMap"
-  "lift:Cirque Sled": "not in OpenStreetMap"
+  "lift:Cirque Sled": "a snowcat along Vasquez Cirque Access, not a lift; the access can also be walked"
+  # Placed on the resort's trail map, but there is no line there in OpenStreetMap
+  "run:Bouncer": "not in OpenStreetMap; a small park at the bottom of Larry Sale"
+  "run:Gangway": "not in OpenStreetMap; a park under the Prospector Express"
+  "run:Starter Park": "not in OpenStreetMap; a small park at the bottom of Allan Phipps"
+  "run:Freeriders": "not in OpenStreetMap; under the Challenger lift, beside Little Ten"
+  "run:Iron Horse Trail": "not in OpenStreetMap; under the Iron Horse lift, beside Golden Spike"
+  "run:Pony Express Trail": "not in OpenStreetMap; under the Pony Express lift"
+  "run:Jelly Roll": "not in OpenStreetMap; past Shadow Chute"
+  "run:Jelly Roll Glades": "not in OpenStreetMap; below Jelly Roll"

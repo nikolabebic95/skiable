@@ -35,16 +35,18 @@ match:
   # The beginners' runs down from the top of the lift of the same name.
   "run:Espace apprentissage Coolidges": [way/219409069, way/219409079]
   "run:Espace apprentissage Vikings": [way/219409076, way/219409061]
-ignore:
-  "run:Accès Lutins": Not on the map under this name
-  "run:Lutins": Not on the map as a run; only its lift is
-  "run:Orée des pistes": Not on the map under this name; the run beside its lift is a beginners' area without a name of its own
-  "run:Gentianes": Not on the map as a run; only its lift is
-  "run:Accès 1800": Not on the map under this name
-  "run:Accès 2 Alpes": Not on the map under this name
-  "run:Accès Bosquets": The map has one Bosquet run, which could be this or the learning area
-  "run:Espace apprentissage Bosquets": The map has one Bosquet run, which could be this or the access to it
-  "run:Accès Sagnes": Not on the map under this name
-  "run:Espace apprentissage Crêtes": Not on the map under this name
-  "run:Espace apprentissage 2600": Not on the map under this name
-  "run:Espace apprentissage 3200": Not on the map under this name
+  # Not named on the map, placed with the resort's own piste map
+  "run:Accès 1800": [way/219409064, way/415433739] # ends at the Village chairlift in 1800
+  "run:Orée des pistes": [way/1421765187] # the beginners' area beside its lift
+  "run:Accès 2 Alpes": [way/1056902539, way/1422286635, way/1422286956, way/1422286634, way/263828147, way/1427102780] # Clot des Fonds, the green line along the bottom of the slopes
+  "run:Gentianes": [way/1348539890] # from the top of its lift
+  "run:Espace apprentissage Crêtes": [way/1381076264, way/1381076263, way/1421996697, way/1421996696, way/1421709610, way/1381076262, way/1050013669, way/48429031, way/644444953, way/1421709611, way/1421709600] # around the Séa and Voûte lifts
+  "run:Espace apprentissage 2600": [way/48429939, way/644381167] # beside the Express carpet
+  "run:Espace apprentissage 3200": [way/48447081, way/1421765185, way/1424986568, way/1424986569, way/1424986570, way/1424986571, way/1410918443]
+  "run:Accès Toura": [way/1421709500, way/48429935, way/1421709499, way/1421709498, way/1421709490, way/1421709489, way/1421709488, way/1421709487, way/660937160, way/1050013659] # with its last metres to the 2600 station
+  # Likely, not certain
+  "run:Espace apprentissage Bosquets": [way/219409077, way/219409071, way/1421995380] # Bosquet, down to the bottom of the carpet
+  "run:Accès Bosquets": [way/1422286285] # the short piece at the top of the carpet
+  "run:Lutins": [way/660937149, way/660937148] # the easy runs from the top of its lift
+  "run:Accès Lutins": [way/643786936, way/1424114713, way/1424114714, way/1424114715] # the easy run along to the bottom of its lift
+  "run:Accès Sagnes": [way/644364371] # the easy run from the 2600 station's side down to Combes, just above where it meets Sagnes

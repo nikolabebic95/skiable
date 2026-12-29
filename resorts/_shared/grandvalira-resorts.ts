@@ -2,7 +2,8 @@
 //
 // The page is server-rendered. It has one details.board-details per sector, with a .board-pane for each kind of thing:
 // "Facilities" are the lifts and "Slopes" the runs. The other kinds (snowparks, children's tracks, snowshoe and
-// ski-mountaineering routes, activities) aren't read. Each .badge has the name in .badge__label, and the kind or colour
+// ski-mountaineering routes, activities) aren't read, except the ones a resort names in `alsoRuns`; those have only the
+// state in their aria-label. Each .badge has the name in .badge__label, and the kind or colour
 // and the state in the aria-label of its .badge__icon: "Chairlift - Opened", "Slope Red - Partially opened".
 //
 // States, by the page's own legend and totals:
@@ -33,8 +34,14 @@ function load(raw: RawResponses, resortId: string) {
   return cheerio.load(raw.official);
 }
 
+interface GrandvaliraResortsOptions {
+  /** Snowparks and fun runs to read as runs, by their name on the page. */
+  alsoRuns?: string[];
+}
+
 /** The adapter for a resort whose `official` source is its snow report, in English. */
-export function grandvaliraResortsAdapter() {
+export function grandvaliraResortsAdapter({ alsoRuns = [] }: GrandvaliraResortsOptions = {}) {
+  const extraRuns = new Set(alsoRuns);
   return {
     parse(raw, config) {
       const $ = load(raw, config.id);
@@ -42,15 +49,17 @@ export function grandvaliraResortsAdapter() {
       $('details.board-details').each((_, el) => {
         const sector = clean($(el).children('summary').find('.badge__label').first().text());
         $(el).find('.board-pane').each((_, pane) => {
-          const kind = LISTS[clean($(pane).find('.progress-bar label').first().text())];
-          if (!kind) return;
+          const list = LISTS[clean($(pane).find('.progress-bar label').first().text())];
           $(pane).find('.badge').each((_, badge) => {
+            const name = clean($(badge).find('.badge__label').first().text());
+            const kind = list ?? (extraRuns.has(name) ? 'run' : undefined);
+            if (!kind) return;
             const label = clean($(badge).find('.badge__icon').first().attr('aria-label'));
-            const [, type, state] = /^(.*) - (.*)$/.exec(label) ?? [];
+            const [, type, state] = list ? (/^(.*) - (.*)$/.exec(label) ?? []) : ['', '', label];
             items.push({
               kind,
-              source_name: clean($(badge).find('.badge__label').first().text()),
-              ...(STATES[state] ?? { status: 'unknown' }),
+              source_name: name,
+              ...(STATES[state ?? ''] ?? { status: 'unknown' }),
               raw_status: label,
               sector,
               type: (type ?? '').replace(/^Slope /, '').toLowerCase(),

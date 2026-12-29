@@ -38,6 +38,15 @@ describe('Grandvalira Resorts adapter', () => {
     ]);
   });
 
+  it('also reads the snowparks and fun runs a resort asks for', () => {
+    const more = pane('Snowparks', [['Snowpark', 'Partially opened'], ['Sunset Park', 'Opened']]) + pane('Children tracks', [['Bosc', 'Closed']]);
+    const withExtras = grandvaliraResortsAdapter({ alsoRuns: ['Snowpark', 'Bosc'] });
+    expect(withExtras.parse(page(BASIC + sector('Arinsal', [], [], more)), config).slice(2).map((i) => [i.kind, i.source_name, i.status])).toEqual([
+      ['run', 'Snowpark', 'open'],
+      ['run', 'Bosc', 'closed'],
+    ]);
+  });
+
   it('tells runs with the same name apart by sector, and within a sector by colour', () => {
     const shared =
       sector('Pal', [['La Tossa', 'Slope Blue - Opened'], ['Coll', 'Slope Blue - Opened'], ['Coll', 'Slope Red - Closed']], [['La Tossa', 'Ski-tow - Opened']]) +

@@ -1,13 +1,23 @@
-# Checked against each item's area and lift in the report, and the heights of the lines on the map (OpenSkiData 2026-12-24).
+# Checked against each item's area and lift in the report, and the heights of the lines on the map (OpenSkiData 2026-12-24),
+# and the 2026-27 trail map: https://www.snowbird.com/the-mountain/maps/winter-trail-map/
 match:
   "lift:Chickadee": [way/137691201]
+  "lift:Baby Thunder Conveyor": [way/976539206] # "Thunder Tube", the only conveyor the trail map has at Baby Thunder
   "lift:Mid-Gad": [way/137670515]
   "run:W. 2nd Short": [way/557342080]
   "run:W. 2nd S. On-Ramp": [way/261414397, way/557342081]
   "run:W. 2nd Long": [way/978281028]
   "run:Mini Miners' Camp": [way/557342079, way/557342078]
   "run:Get Serious Chutes": [way/1037247312, way/914396271, way/1037247311]
-  "run:Fields Cutoff": [way/265142738]
+  "run:Roger's Run": [way/994105786, way/994105791] # "Lautrenoe" in OpenStreetMap; the trail map has Roger's Run on that course
+  "run:Lower Tiger Tail": [way/266494885] # "Pearly Gates" in OpenStreetMap; from Middle Tiger Tail to Easy Street on the trail map
+  "run:Mozzarella Bowl": [way/1336352540] # a guess: the only line, unnamed, between Gad 2 Return and Lower Bassackwards
+  "run:Figure 8 Bowl": [way/557341959, way/557342082] # with its way out, Figure 8 Gully, which the list doesn't have
+  "run:Upper Big Emma": [way/10126153, way/994105787, way/994105788, way/994105789, way/328647083] # with "Big Emma", its link to Bass Highway
+  "run:Cirque Traverse": [way/261414380, way/978281032, way/976137517, way/1039145194] # with the way to it from the summit, "Cirque Trail"
+  "run:49er Gully": [way/557341971, way/557341970] # the second is its unnamed traverse to White Diamonds
+  "run:Lupine Loop": [way/557341999, way/557341981, way/557341983, way/776844963] # with its unnamed short cuts and the way from the tunnel
+  "run:Fields Cutoff": [way/265142738, way/1039145188] # the second is its unnamed branch to the Little Cloud lift
   "run:Condo Bypass": [way/557341975] # "Condo & Bypass Rd. Parking Access" on the map
   "run:Tower 3": [way/1037396998] # "Tower" on the map, an expert run right by the tram
   "run:Upper White Diamonds": [way/261414396] # the map calls both parts "White Diamonds"
@@ -17,17 +27,13 @@ match:
   "run:Gadzooks": [way/557342072]
   "run:Middle Cirque": [way/564160429]
   "run:Chip's Bypass": [way/1037396994, way/1037396996, way/557342097]
-  "run:Bookends Bowl": [way/1566310675]
+  "run:Bookends Bowl": [way/1566310675, way/776844958] # with "Bookends Bowl Return Road"
   "run:Bookends Traverse": [way/978281031, way/1566310674]
 
 ignore:
-  "lift:Chickadee Conveyor": "not in OpenStreetMap by name"
-  "lift:Baby Thunder Conveyor": "can't tell if it's Thunder Tube or Conveyor #3 on the map"
-  "run:Westward Ho (from Alta)": "the map's Westward Ho is in Alta, whose own status can differ"
-  "run:Old Hollywood": "not in OpenStreetMap by name"
-  "run:Gad Gully": "not in OpenStreetMap by name"
-  "run:Mozzarella Bowl": "not in OpenStreetMap by name"
-  "run:Lower Tiger Tail": "not in OpenStreetMap by name"
-  "run:Old Same Place": "not in OpenStreetMap by name"
-  "run:Roger's Run": "not in OpenStreetMap by name"
-  "run:Chickadee Chutes": "not in OpenStreetMap by name"
+  "lift:Chickadee Conveyor": not in OpenStreetMap
+  "run:Westward Ho (from Alta)": the map's Westward Ho is in Alta, which reports it itself
+  "run:Old Hollywood": only its end is on the map, as the lower half of Harper's Ferry's line, which has its own state
+  "run:Gad Gully": not in OpenStreetMap; it goes on from Organ Grinder to the Gad 2 lift
+  "run:Old Same Place": not in OpenStreetMap; it's between Route 4 Gully and Lower Mach Schnell
+  "run:Chickadee Chutes": not in OpenStreetMap, which only has Chickadee beside the lift

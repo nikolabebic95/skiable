@@ -1,6 +1,6 @@
 # Hand matching for items the automatic matcher can't place.
 # Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- grandvalira <text>).
-# Checked against sector, colour, kind of lift and place in OpenSkiData, 2026-12-28.
+# Checked against sector, colour, kind of lift, place, the piste map and the resort's interactive map, 2026-12-29.
 match:
   "lift:Funicamp": [way/52172905, way/1521957145] # two sections
   "lift:Canillo": [way/6563683] # the gondola
@@ -14,38 +14,70 @@ match:
   "lift:TK Pic Negre": [way/749555979]
   "run:Miquel Baró": [way/48969499] # "Miquel"
   "run:Obac de la Solana": [way/760899858] # "Obac Solana"
-  "run:Port": [way/758397020, way/779303231] # "Pista Port"
-  "run:Escola (El Pas de la Casa)": [way/758768525, way/758768531, way/758768528, way/758768523, way/758799371]
+  "run:Port": [way/758397020, way/779303231, way/143428590] # "Pista Port"
+  "run:Escola (El Pas de la Casa)": [way/758768525, way/758768531, way/758768528, way/758768523, way/758799371, way/758768524, way/758768530, way/758768532]
   "run:Jardí de neu (El Pas de la Casa)": [way/758867186]
-  "run:Tamarro (El Tarter)": [way/52163705, way/777540256]
+  "run:Tamarro (El Tarter)": [way/52163705, way/777540256, way/762609595]
   "run:Tamarro (Grau Roig)": [way/143428586]
-  "run:FIS": [way/143736260] # the black one; the red "Fis" beside it isn't in the report
+  "run:FIS": [way/143736260, way/758397024, way/758404125] # the red "Fis" joins it halfway; the resort's own FIS runs on down it
   # Some of Ós's ways are also in runs named "Gall de Bosc, Os", so they would get Gall de Bosc's state.
   "run:Ós": [way/52171936, way/48928226, way/777540251, way/760570889, way/760570890]
-  "run:Pi de Migdia": [way/52171946, way/1291516915, way/777540255, way/1266823268, way/760570888] # partly "Pi di Migdia"
+  "run:Pi de Migdia": [way/52171946, way/1291516915, way/777540255, way/1266823268, way/760570888, way/1266823270, way/1266823267] # partly "Pi di Migdia" or "Pardal"
+  # Beginner slopes, by the carpets and tows beside them.
+  "lift:TLC Espiolets": [way/627107062]
+  "lift:TLC Riberal I": [way/758577832] # the lower of the two
+  "lift:Tapís Jardí Espiolets": [way/261576607, way/758157002] # a rope tow in OpenStreetMap, a carpet by the resort
+  "run:Escola (Canillo)": [way/760611695] # guess: the beginner area left over
+  "run:Jardí Forn": [way/760611694]
+  "run:Forn I": [way/758157008, way/760539401]
+  "run:Forn II": [way/758157008, way/760539401] # shares it with Forn I
+  "run:Riba I": [way/760473308] # one slope for all three
+  "run:Riba II": [way/760473308]
+  "run:Jardí Riba": [way/760473308]
+  "run:Escola I": [way/751277292]
+  "run:Jardí Espiolets": [way/751011804]
+  "run:Bassots": [way/752980588]
+  "run:Espiolets": [way/48979063] # guess: the easy run by TLC Espiolets
+  "run:Escola Soldeu": [way/398297650] # guess: the only short run at the Soldeu base
+  "run:Cortals I": [way/321830680, way/760478301]
+  "run:Cortals II": [way/321830680, way/760478302]
+  "run:Jardí de neu (Grau Roig)": [way/759551032, way/759551031] # by the carpet
+  "run:Pessons": [way/759551030, way/759551033, way/759097654, way/759097655] # by the Pessons tows
+  # Unnamed pieces along the run, by the resort's interactive map.
+  "run:Estadi Creand": [way/48928235, way/760134125] # "Eslalom" and the access to it
+  "run:Pinet": [way/52172907] # guess: "Fagina"; the piste map draws Pinet there
+  "run:Riberal": [way/143428584, way/759011151]
+  "run:Pista llarga": [way/143428578, way/749607404]
+  "run:Bosquet": [way/760779885, way/759097656]
+  "run:Esquirol": [way/385226002, way/52163745, way/759925148, way/758157005]
+  "run:Daina": [way/52163738, way/760023867]
+  "run:Obaga": [way/751277295, way/751277296, way/52163695, way/1059267193, way/760779889, way/271426250, way/759011166]
+  "run:Solana": [way/52163731, way/1465930030]
+  "run:Neret": [way/143323577, way/760539406, way/760131190]
+  "run:Les deveses": [way/759917164, way/271448759, way/760779888]
+  "run:Fugida I": [way/758400313, way/759011157]
+  "run:Jordi Anglès": [way/271448754, way/760727078]
+  "run:Enllaç": [way/759011160, way/759917168]
+  "run:Rossinyol": [way/52163700, way/760531661, way/271426251]
+  "run:Gall de Bosc": [way/759038523, way/48979062, way/760899749, way/759038522, way/143299086, way/760899750, way/152802162]
+  "run:Esparver": [way/52172911, way/760462328]
+  "run:Fletxa": [way/143736261, way/758768526, way/759543541]
+  "run:Àliga": [way/52172909, way/760570887]
+  "run:Avet": [way/48928233, way/760134123]
+  "run:Tubs": [way/749599552, way/271448761, way/758577829]
+  # Snowparks and fun runs.
+  "run:Yôkai": [way/759018817]
+  "run:Forest Pas": [way/749599550]
+  "run:Bosc Magic": [way/760531660] # "Mon(t) Magic"
+  "run:Kids Forest Grau": [way/758302039]
+  "run:Kids Forest Cross": [way/758577826] # "Forest Cross"
+  "run:Boardercross Tubs": [way/759011153]
+  "run:Snowpark El Tarter": [way/759038520, way/759019918, way/759925138, way/759019919, way/759019917, way/753695729]
+  "run:Snowpark Xavi": [way/759891152, way/759551590]
+  "run:TurboSnow Explorers": [way/1266823271, way/1266823272] # guess: "Circuit Infantil Bababoom Circus", at the same place
 ignore:
-  "lift:Tapís Estany": "Not in OpenStreetMap by name"
-  "lift:TK Eslàlom": "Not in OpenStreetMap by name"
-  "lift:TLC Espiolets": "Not in OpenStreetMap by name; it has two rope tows without a name there"
-  "lift:TLC Riberal I": "OpenStreetMap has one TLC Riberal, without saying which of the two it is"
-  "lift:TLC Riberal II": "See TLC Riberal I"
-  "run:Cortals I": "Not in OpenStreetMap by name"
-  "run:Cortals II": "Not in OpenStreetMap by name"
-  "run:Escola (Canillo)": "Not in OpenStreetMap by name"
-  "run:Forn I": "Not in OpenStreetMap by name"
-  "run:Forn II": "Not in OpenStreetMap by name"
-  "run:Jardí Forn": "Not in OpenStreetMap by name"
-  "run:Jardí Riba": "Not in OpenStreetMap by name"
-  "run:Riba I": "Not in OpenStreetMap by name"
-  "run:Riba II": "Not in OpenStreetMap by name"
-  "run:Bassots": "Not in OpenStreetMap by name"
-  "run:Escola I": "Not in OpenStreetMap by name"
-  "run:Escola Soldeu": "Not in OpenStreetMap by name"
-  "run:Espiolets": "Not in OpenStreetMap by name"
-  "run:Estany": "Not in OpenStreetMap by name"
-  "run:Jardí Espiolets": "Not in OpenStreetMap by name"
-  "run:Pinet": "Not in OpenStreetMap by name"
-  "run:Estadi Creand": "Not in OpenStreetMap by name"
-  "run:La Cova": "Not in OpenStreetMap by name"
-  "run:Jardí de neu (Grau Roig)": "OpenStreetMap calls all the beginner runs there Jardi Grau Roig, without telling this one from Pessons"
-  "run:Pessons": "See Jardí de neu (Grau Roig)"
+  "lift:Tapís Estany": "Not in OpenStreetMap: a 40 m carpet above the bottom of TK Escola"
+  "lift:TK Eslàlom": "Not in OpenStreetMap; it runs beside the Eslalom run, and TK Bosc is another lift"
+  "lift:TLC Riberal II": "Not in OpenStreetMap; it carries on above TLC Riberal I"
+  "run:Estany": "Not in OpenStreetMap: the beginner slope at Tapís Estany"
+  "run:La Cova": "Not in OpenStreetMap; it lies between Torrallardona and Gall de Bosc"

@@ -14,6 +14,13 @@ const STATES: Record<string, { status: ItemStatus; basis?: string }> = {
   expected: { status: 'unknown', basis: 'expected, but not reported open yet' },
 };
 
+/** Parts of a trail that share a line in OpenStreetMap; all are unknown when they disagree. */
+const NOT_SEPARATE = [
+  /^Bear Trax - /, /^Bittersweet - /, /^Chute - /, /^Cruise Control - /, /^Downdraft - /, /^Great Eastern - /,
+  /^Great Northern - (Upper|Middle)$/, /^High Road - /, /^Needles Eye - (Middle|Lower)$/, /^Northbrook Trail - /,
+  /^Ovation - (Headwall|Middle)$/, /^Skye Hawk - /, /^Superstar - /, /^Wildfire - /,
+];
+
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 const adapter: StatusAdapter = {
@@ -47,6 +54,10 @@ const adapter: StatusAdapter = {
       else if (!lifts.get(name)?.sector) lifts.set(name, item);
     });
     if (!lifts.size || !items.length) throw new Error(`killington: ${lifts.size} lifts and ${items.length} trails on the page`);
+    for (const part of NOT_SEPARATE) {
+      const parts = items.filter((i) => part.test(i.source_name));
+      if (new Set(parts.map((i) => i.status)).size > 1) for (const i of parts) i.status = 'unknown';
+    }
     return [...items, ...lifts.values()];
   },
 };
