@@ -1,0 +1,17 @@
+id: 2alpes
+name: Les 2 Alpes
+country: FR
+timezone: Europe/Paris
+website: https://www.les2alpes.com
+bbox: [6.096, 44.976, 6.247, 45.043]
+center: [6.171, 45.009]
+zoom: 12
+ski_areas:
+  - way/45146739
+# The list les2alpes.com shows on its "État des pistes en live" page.
+status_sources:
+  - key: official
+    name: Les 2 Alpes – État des pistes en live (aten-altitude.com)
+    url: https://live.aten-altitude.com/2alpes/index.php?lang=fr
+    page_url: https://www.les2alpes.com/hiver/live/etat-des-pistes-en-live/
+matching_last_verified: 2026-12-29
