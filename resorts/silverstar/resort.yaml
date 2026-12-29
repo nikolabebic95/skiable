@@ -16,4 +16,4 @@ status_sources:
   - key: official
     name: SilverStar lift and trail report (skisilverstar.com)
     url: https://api.skisilverstar.com/api/v1/dor/lift-trail-report
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-29
