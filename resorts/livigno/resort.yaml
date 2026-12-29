@@ -13,8 +13,8 @@ ski_areas:
 # The tourism board's "Infolive Impianti" page, kept up to date by the Livigno ski pass office: server-rendered
 # (HubSpot) list of every lift of the three operators (Mottolino, Carosello 3000, Sitas) with its official number,
 # today's hours and status. The Italian page is used: the English one (/en/lifts) lists only a few lifts.
-# No source publishes Livigno's slope status (mottolino.com refuses non-browser clients), so runs take their status
-# from the lifts that serve them, per Skipass Livigno's official lift-slope table.
+# No source we can read publishes slope status (mottolino.com has it for its own slopes, but answers our requests with 403),
+# so runs take their status from the lifts that serve them, per Skipass Livigno's official lift-slope table.
 status_sources:
   - key: lifts
     name: Livigno – Infolive impianti (livigno.eu)
@@ -25,4 +25,4 @@ status_sources:
     optional: true # without it the lifts still publish; runs then go unknown
 # The website keeps the day's status after closing (watched December 2026).
 evening: live
-matching_last_verified: 2026-12-10
+matching_last_verified: 2026-12-29
