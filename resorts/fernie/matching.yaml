@@ -1,13 +1,48 @@
-# The runs are the areas of the terrain status. Only runs the resort names there have a status: "Elk chair runs" says that
-# some of that chair's runs are open, not which.
+# The runs are the areas of the terrain status, so most have several lines. Which runs belong to an area is from the
+# legend of the resort's trail map, which lists and numbers the runs of each bowl, and from its guide to Polar Peak
+# (https://skifernie.com/polar-peak/). A line shared by two areas shows open while either is.
+# Runs in none of these areas have no status: the resort doesn't publish one.
 match:
   "run:THE BEAR / BEAR RIDGE": [way/35034839, way/371431334] # Bear, Bear Ridge
   "run:BOOMERANG / LINDA'S": [way/371431337, way/371431358, way/371431359] # Boomerang, Linda's Run (two parts)
-  "run:THE SADDLES": [way/1513226010, way/1513226009] # Saddle, High Saddle
+  "run:THE SADDLES": [way/1513226008, way/1513226009, way/1513226010, way/1513226011] # Corner Pocket, High Saddle, Saddle, Lone Fir: 93 to 96
   "run:LIZARD BOWL TRAVERSE": [way/371431360] # Lizard Traverse
-  "run:TOWER 6 ROAD / LOWER EASTER": [way/371431369] # Tower 6 Trail
+  "run:EASTER BOWL": [way/1513226013, way/1513226014] # Easter Bowl 49, Easter East 49A
+  # Tower 6 Trail. Lower Easter is a guess: Window Chutes (49B, 49C), below Easter East.
+  "run:TOWER 6 ROAD / LOWER EASTER": [way/371431369, way/1513226015, way/1513226016]
   # Summer Road ends where the lower part starts. Whether the upper one is included isn't clear, so it has no status.
   "run:DIAMOND BACK (from Summer RD.)": [way/371433548]
+  "run:SURPRISE TREES": [way/893953091] # Surprize, 98, a run through the trees
+
+  # The runs of Siberia Bowl that aren't listed themselves: Falling Star (from the bowl down), Mars, Fallout and the
+  # unnamed way in from the Timber chair. Shooting Star isn't in OpenStreetMap.
+  "run:SIBERIA BOWL": [way/371431589, way/1356288221, way/371431591, way/35035187]
+  # A guess at where the upper bowl ends: the runs that end above Gilmar and Trespass Trail and start on the White Pass
+  # side: Currie Powder, Down Right, Currie Glades, 123s, Gotta Go, Alpha Centauri.
+  "run:UPPER CURRIE BOWL": [way/878021504, way/878021505, way/1513890375, way/893953092, way/1513890372, way/1513226006]
+  # A guess: the unnamed, nearly level line from Currie Powder to Concussion and the Saddles, the only traverse there.
+  "run:REVERSE TRAVERSE": [way/1356288227]
+  # A guess: everything below Cedar High Traverse, as the bowl's other areas are that traverse and the two ridges.
+  # Cedar Centre (two parts), Cruiser, Cedar Glades, Trillium, Blueberry, Alpine Way, North Road, K.C. Chutes,
+  # Snake Main, Snake Glades, Tuck Out, Emily's, Spruce Lee. The runs off the ridges have no status.
+  "run:LOWER CEDAR BOWL":
+    [way/1512765011, way/1512765015, way/371431342, way/1512765014, way/1512765012, way/1512765013, way/1512765009, way/1512765010, way/1512765016, way/1512765017, way/1512765018, way/1512765019, way/371431370, way/371431349, way/1512769116]
+
+  # The runs below each chair. Incline and Downhill start where the ways from both chairs meet.
+  # Deer, Meadow (with an unnamed variant), Silver Fox, Deer Trail from this chair, Bambi
+  "run:DEER CHAIR RUNS":
+    [way/371433547, way/371433551, way/371433546, way/371431366, way/648385868, way/371431344, way/371431332, way/371431354, way/371431347]
+  # Elk, Deer Trail from this chair, Power Trip, Holo Hike, Holiday, Dipsy, Giggly Gully, Lizard, Incline Trail
+  "run:ELK CHAIR RUNS":
+    [way/35034838, way/371431348, way/371431345, way/648385869, way/371431365, way/31455081, way/371431352, way/371431351, way/371431346, way/371431350, way/371431361, way/371431362, way/371431353, way/371431354, way/371431347]
+  "run:MOOSE RUNS": [way/371431348] # the bottom of Elk, along the Mighty Moose
+
+  # Little Dipper, Big Dipper Upper, Goldi Locks, Spirit Bear, Baby, Mama, Papa and Grampa Bear (113 to 120), Barely
+  # Legal, Polar Lift Line, and the unnamed lines along their tops and bottoms
+  "run:POLAR CHUTES":
+    [way/1356288235, way/1356288234, way/1356288233, way/1356288232, way/1356288231, way/1356288230, way/1356288229, way/1356288225, way/1356288226, way/1356288222, way/1356288224, way/1356288228]
+  # Polar Coaster, Polar Circus, the Clown Chutes (Crusty, Bozo, Side Show Bob's), and Shale Slope, which is on that side
+  "run:WEST SIDE": [way/1356288236, way/1356288237, way/1356288238, way/1356288239, way/1356288240, way/1356288223]
 
   "lift:DEER TRIPLE CHAIR": [way/31363883] # Deer Chair
   "lift:ELK QUAD CHAIR": [way/35034836] # Elk Quad
@@ -16,15 +51,5 @@ match:
   "lift:MIGHTY MOOSE PLATTER": [way/35035513] # Mighty Moose
 
 ignore:
-  "run:LOWER CEDAR BOWL": "an area, not a run"
-  "run:UPPER CURRIE BOWL": "an area, not a run"
-  "run:SIBERIA BOWL": "an area, not a run"
-  "run:MOOSE RUNS": "an area, not a run"
-  "run:DEER CHAIR RUNS": "an area, not a run"
-  "run:ELK CHAIR RUNS": "an area, not a run"
-  "run:POLAR CHUTES": "an area, not a run"
-  "run:WEST SIDE": "an area, not a run"
-  "run:CURRIE HEADWALL": "an area, not a run"
-  "run:REVERSE TRAVERSE": "not in OpenStreetMap"
+  "run:CURRIE HEADWALL": "none of its runs (Hot Spot, Nice Dish, Wimp Chutes, Wilson's Roll, Fly Line, Up Right) are in OpenStreetMap"
   "run:BIG BANG": "not in OpenStreetMap"
-  "run:SURPRISE TREES": "not in OpenStreetMap, which has a run Surprize nearby but not its trees"
