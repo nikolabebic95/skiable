@@ -13,23 +13,29 @@ match:
   "run:SG 5": [way/1213733505]
   # One item in the feed, eight chutes on the map
   "run:Tree Chutes 1-8": [way/1221229118, way/1221229117, way/1221229116, way/1221229115, way/1221229114, way/1221229113, way/1221229112, way/1221229111]
+  # The slope below the East Wall Traverse, Lower East Wall on the trail map
+  "run:Below the Traverse": [way/685994613]
+  # The 2023 trail map calls the whole line Wrangler; newer ones call the top The Landing Strip
+  "run:Wrangler": [way/1561872699, way/403354419]
+  # OpenStreetMap's Cooper is Columbine on the trail map, which has no Cooper; the feed has both
+  "run:Cooper": [way/129284071]
+  "run:Upper Columbine": [way/129284071]
+  "run:Middle Columbine": [way/129284071]
+  # Parts of Gentling, which is one line and a short tail
+  "run:Gentling": [way/129284070, way/1046885327]
+  "run:Gentling -Upper": [way/129284070]
+  "run:Gentlings-Fingers": [way/129284070]
+  "run:Gentlings-Gully": [way/129284070]
+  "run:Gentlings -Meadow": [way/129284070]
   # Lifts
   "lift:Pika Place Carpet": [way/1125353383]
 
 ignore:
-  # Part of another item
-  "run:Gentlings-Fingers": "not drawn separately; Gentling is another run in the feed"
-  "run:Gentlings-Gully": "not drawn separately; Gentling is another run in the feed"
-  "run:Gentlings -Meadow": "not drawn separately; Gentling is another run in the feed"
-  "run:Gentling -Upper": "not drawn separately; Gentling is another run in the feed"
   # Not ski runs on the map
   "run:Steep Gullies Hike Back Trail": "only a hiking route in OpenStreetMap"
   "run:Willy's Wide": "only a hiking route in OpenStreetMap"
   # Nothing on the map with that name
-  "run:West Wall Road": "not in OpenStreetMap"
-  "run:Pika Place": "not in OpenStreetMap"
-  "run:Black Forest": "not in OpenStreetMap"
-  "run:Davo": "not in OpenStreetMap"
-  "run:Middle Columbine": "not in OpenStreetMap"
-  "run:Upper Columbine": "not in OpenStreetMap"
-  "run:Below the Traverse": "not in OpenStreetMap"
+  "run:West Wall Road": "neither in OpenStreetMap nor on the trail map"
+  "run:Pika Place": "the beginner area by the lodge; OpenStreetMap has only its carpet"
+  "run:Black Forest": "on the trail map below Montezuma's Revenge, not in OpenStreetMap"
+  "run:Davo": "on the trail map below Montezuma's Revenge, not in OpenStreetMap"
