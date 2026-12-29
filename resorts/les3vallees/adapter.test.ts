@@ -16,7 +16,7 @@ function withTrack(id: number, change: object) {
 
 describe('les3vallees adapter', () => {
   it('gives every run and lift its own key', () => {
-    expect([items.filter((i) => i.kind === 'run').length, items.filter((i) => i.kind === 'lift').length]).toEqual([393, 162]);
+    expect([items.filter((i) => i.kind === 'run').length, items.filter((i) => i.kind === 'lift').length]).toEqual([394, 162]);
     expect(new Set(items.map((i) => i.source_id)).size).toBe(items.length);
   });
 

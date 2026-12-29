@@ -55,6 +55,9 @@ match:
   "lift:Télésiège EYCHAUDA": [way/22797790]
   "lift:Télésiège LAUZIERES": [way/236559696]
   "lift:Télésiège YRET": [way/19652498]
+  # The map has Chanteloube 1 and 2. The run "École Chanteloube" starts at the top of 2, so that one is most likely the ECOLE.
+  "lift:Téléski CHANTELOUBE": [way/236859856]
+  "lift:Téléski ECOLE": [way/236859860]
   "lift:Téléski ETOILE": [way/19652501] # "Clot de l'Étoile"
   "lift:Téléski PRE CHABERT": [way/22381792]
   "run:TROIS CROIX": [way/664369236, way/1099822261] # "3 Croix"
@@ -66,14 +69,16 @@ match:
   # Pairs that share a short piece on the map, which would give each the other's status. Each has only its own ways.
   "run:PELVOUX": [way/253975080, way/1097719941, way/1097719938]
   "run:CONDAMINE": [way/1097719940, way/660235694]
-  "run:AIGUILLETTE": [way/30755591]
+  "run:AIGUILLETTE": [way/30755591, relation/14620367] # and the slope "Auguillette"
   "run:EDUITS": [way/660441342, way/30755615, way/660441343, relation/14620368]
   "run:CABANE": [way/259101544, way/1238522572, way/1464874321, way/1100594022]
   "run:LAC": [way/1100594018, way/1464874324, relation/20051785]
   "run:CASSE DU BOEUF": [way/568771402, relation/14647155]
-  "run:MARTEAU": [way/660172944, way/660172943, way/1238535870, way/1238535871]
+  "run:MARTEAU": [way/660172944, way/660172943, way/1238535870, way/1238535871, relation/14647154] # and the slope "Martau"
   "run:CLOT GAUTHIER": [relation/14649922, way/34079959, way/253972504]
   "run:SELLETTES": [relation/20051784, way/34077999, way/34079958]
-ignore:
-  "lift:Téléski CHANTELOUBE": the map has a Chanteloube 1 and a Chanteloube 2, and the resort only one, next to a Téléski ECOLE
-  "lift:Téléski ECOLE": may be one of the map's two Chanteloube lifts, but nothing says which
+  # The map spells the rest of these differently
+  "run:REMPARTS": [way/33131081, way/1097738818] # "Rempars"
+  "run:GRANDE GARGOUILLE": [way/34077162, way/1097719950] # "Grandes Gargouilles"
+  "run:CLOT GAILLARD": [relation/14697723, way/34075018] # "Clos Gaillard"
+  "run:LA VERTE": [way/660189418, way/1103886438, way/660189421] # "Verte"
