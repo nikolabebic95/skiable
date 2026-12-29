@@ -29,50 +29,57 @@ match:
   "lift:Stagecoach 2": [way/771933502]
   "lift:Thunder Wolf 4": [way/5760329]
 
+  # The map has one line for both halves, so it shows open if either half is
+  "run:Calamity Jane (Upper)": [way/260318290]
+  "run:Calamity Jane (Lower)": [way/260318290]
+  "run:Powder River": [way/261320240, way/1058973489, way/261320241]
+  "run:Powder River (Upper)": [way/261320240, way/1058973489, way/261320241]
+  # The map has a separate line for the upper or lower part
+  "run:Morningstar": [way/261246280, way/1463031410] # and Upper Morningstar
+  "run:Pine Marten": [way/672803310, way/672803311, way/1366273910, way/1463230597] # and Lower Pine Marten
+  # Named differently on the map, or not at all. Checked against the resort's 2026-27 trail map.
+  "run:Don't Tell Mama": [way/1366303378] # DTM
+  "run:Bear Back Line": [way/1463031419, way/775766987] # Bear Back, beside the Bear Back poma
+  "run:Claim Jumper": [way/1370691417] # named in OpenStreetMap on 2026-12-29
+  "run:Shedhorn Lift Line": [way/1463179691, way/1463179690] # under the lift, above and below Lupine
+  "run:Homer Poma Line": [way/1215814289] # along the lift, like the next two
+  "run:Tweener Poma Line": [way/1215814288]
+  "run:Pull Up Tow Line": [way/1461961709, way/1215814287]
+  "run:Oxbow": [way/1462099832] # a guess: from Rips down to Great Falls Gully, as on the trail map
+  # Learning areas: the unnamed beginner runs beside their carpets
+  "run:Mountain Village Learning Area": [way/1461982315, way/1461424430, way/1463031414, way/1463031415, way/1463031416]
+  "run:Mid-Station Learning Area": [way/1463031423, way/1463031424]
+  "run:Spanish Peaks Learning Area": [way/1215814282, way/1461366072, way/1461366077]
+  # Carpets: the trail map numbers them, and skiresort.com has the name and length for each number
+  "lift:Small Fry Carpet": [way/1211485930, way/1211485931] # S1; the map has two short ones in a row
+  "lift:Middle Basin Carpet": [way/257003835] # S3, 120 m
+  "lift:Skiwee Carpet": [way/776654785] # S5, towards Buckaroo
+  "lift:Pea Shooter Carpet": [way/776654786] # S6, 50 m, beside Cupajo
+  "lift:Spanish Peaks Carpet": [way/1461366071] # S7
+  "lift:Spanish Peaks Carpet 2": [way/1215814281] # S8
+
+# Mr. Ed and PK Ridge were drawn in OpenStreetMap on 2026-12-29, so they match by name after the next extract.
 ignore:
-  "run:Powder River": "the map has one line for both halves, and they can differ"
-  "run:Powder River (Upper)": "the map has one line for both halves, and they can differ"
-  "run:Calamity Jane (Upper)": "the map has one line for both halves, and they can differ"
-  "run:Calamity Jane (Lower)": "the map has one line for both halves, and they can differ"
-  "lift:Spanish Peaks Carpet": "the map has two carpets there, S7 and S8, and which one is which is unknown"
-  "lift:Spanish Peaks Carpet 2": "the map has two carpets there, S7 and S8, and which one is which is unknown"
-  "lift:Pea Shooter Carpet": "not in OpenStreetMap by name"
-  "lift:Skiwee Carpet": "not in OpenStreetMap by name"
-  "lift:First Light Carpet": "not in OpenStreetMap by name"
-  "lift:Sun Dog Carpet": "not in OpenStreetMap by name"
-  "lift:Middle Basin Carpet": "not in OpenStreetMap by name"
-  "lift:Small Fry Carpet": "not in OpenStreetMap by name"
-  "run:Challenger Lift Line": "not in OpenStreetMap"
-  "run:Half Moon": "not in OpenStreetMap"
-  "run:Lady Yaya": "not in OpenStreetMap"
-  "run:Cache Trees": "not in OpenStreetMap"
-  "run:Little Gullies": "not in OpenStreetMap"
-  "run:Zucchini Patch": "not in OpenStreetMap"
-  "run:Kastle Rock (A-Z Chutes)": "not in OpenStreetMap"
-  "run:Madison Base Learning Area": "not in OpenStreetMap"
-  "run:Mid-Station Learning Area": "not in OpenStreetMap"
-  "run:Mr. Ed": "not in OpenStreetMap"
-  "run:Secret Meadow": "not in OpenStreetMap"
-  "run:Final Final": "not in OpenStreetMap"
-  "run:Dead Goat": "not in OpenStreetMap"
-  "run:Don't Tell Mama": "not in OpenStreetMap"
-  "run:Launcher Road": "not in OpenStreetMap"
-  "run:Oxbow": "not in OpenStreetMap"
-  "run:Double Direct": "not in OpenStreetMap"
-  "run:Orbit": "not in OpenStreetMap"
-  "run:Summit Direct": "not in OpenStreetMap"
-  "run:Tears": "not in OpenStreetMap"
-  "run:Trident": "not in OpenStreetMap"
-  "run:Bear Back Line": "not in OpenStreetMap"
-  "run:Ramcharger Lift Line (The Bumps)": "not in OpenStreetMap"
-  "run:Shedhorn Lift Line": "not in OpenStreetMap"
-  "run:Homer Poma Line": "not in OpenStreetMap"
-  "run:Pull Up Tow Line": "not in OpenStreetMap"
-  "run:Spanish Peaks Learning Area": "not in OpenStreetMap"
-  "run:Tweener Poma Line": "not in OpenStreetMap"
-  "run:Ore Cart": "not in OpenStreetMap"
-  "run:Mountain Village Learning Area": "not in OpenStreetMap"
-  "run:Cutbank": "not in OpenStreetMap"
-  "run:PK Ridge": "not in OpenStreetMap"
-  "run:Claim Jumper": "not in OpenStreetMap"
-  "lift:Portable Park Tow": "not in OpenStreetMap"
+  "lift:First Light Carpet": "at the gondola's mid-station (S2 or S4 on the trail map), where OpenStreetMap has no carpet"
+  "lift:Sun Dog Carpet": "at the gondola's mid-station (S2 or S4 on the trail map), where OpenStreetMap has no carpet"
+  "lift:Portable Park Tow": "on neither the resort's trail map nor OpenStreetMap; by its name, a tow that gets moved"
+  "run:Challenger Lift Line": "OpenStreetMap has no line under the lift; the nearest is 17 Green, a run of its own on the trail map"
+  "run:Ramcharger Lift Line (The Bumps)": "OpenStreetMap has no line under the lift"
+  "run:Madison Base Learning Area": "OpenStreetMap has no line for it; the only unnamed one near the carpets is where the trail map has Cowpoke Park"
+  "run:Launcher Road": "on the resort's trail map, but OpenStreetMap has only Rips and Great Falls Gully there"
+  "run:Ore Cart": "an area of trees on the trail map, without a line in OpenStreetMap"
+  "run:Secret Meadow": "an area of trees on the trail map, without a line in OpenStreetMap"
+  "run:Kastle Rock (A-Z Chutes)": "one of the A-Z Chutes, which OpenStreetMap has as one area"
+  "run:Half Moon": "on the resort's trail map, but OpenStreetMap has no line for it"
+  "run:Lady Yaya": "on the resort's trail map, but OpenStreetMap has no line for it"
+  "run:Cache Trees": "on the resort's trail map, but OpenStreetMap has no line for it"
+  "run:Little Gullies": "on the resort's trail map, but OpenStreetMap has no line for it"
+  "run:Zucchini Patch": "on the resort's trail map, but OpenStreetMap has no line for it"
+  "run:Final Final": "on the resort's trail map, but OpenStreetMap has no line for it"
+  "run:Dead Goat": "on neither the resort's trail map nor OpenStreetMap"
+  "run:Double Direct": "on the resort's trail map, but OpenStreetMap has no line for it"
+  "run:Orbit": "on the resort's trail map, but OpenStreetMap has no line for it"
+  "run:Summit Direct": "on the resort's trail map, but OpenStreetMap has no line for it"
+  "run:Tears": "on the resort's trail map, but OpenStreetMap has no line for it"
+  "run:Trident": "on the resort's trail map, but OpenStreetMap has no line for it"
+  "run:Cutbank": "on the resort's trail map, but OpenStreetMap has no line for it"
