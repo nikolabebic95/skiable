@@ -12,10 +12,15 @@ const find = (name: string) => items.find((i) => i.source_name === name);
 describe('hoodmeadows adapter', () => {
   it('reads the lifts and the downhill runs', () => {
     expect([count('lift', 'open'), count('lift', 'closed')]).toEqual([8, 3]);
-    expect([count('run', 'open'), count('run', 'closed'), count('run', 'unknown')]).toEqual([48, 9, 130]);
+    expect([count('run', 'open'), count('run', 'closed'), count('run', 'unknown')]).toEqual([48, 10, 130]);
     expect(find('Hood River Express')).toEqual({ kind: 'lift', source_name: 'Hood River Express', status: 'open', raw_status: 'OPEN', hours: { opens: '08:30', closes: '16:00' } });
     expect(find('Daisy')).toMatchObject({ status: 'closed', basis: 'planned to open' });
     expect(find('T-Bar Hill')).toMatchObject({ status: 'open', basis: 'groomed' });
+  });
+
+  it('leaves out the gates, but not A-Zone', () => {
+    expect(find('A-Zone')).toMatchObject({ kind: 'run', status: 'closed' });
+    expect(items.filter((i) => i.source_name.endsWith('Gate'))).toEqual([]);
   });
 
   it('leaves a run nobody has set this season unknown', () => {
