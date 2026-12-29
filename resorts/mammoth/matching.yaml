@@ -13,6 +13,18 @@ match:
   "run:Viva (Lower)": [way/1036886381]
   "run:Ricochet (Upper)": [way/87217741]
   "run:Ricochet (Lower)": [way/87217745]
+  # Parts that share a line on the map: it shows as open while one of them is
+  "run:St. Anton": [way/87096644]
+  "run:St. Anton (Upper)": [way/87096644]
+  "run:St. Anton (Lower)": [way/87096644]
+  "run:Road Runner (Upper)": [way/98535561]
+  "run:Road Runner (Middle)": [way/98535561]
+  # The map has the lower part of its own, the feed doesn't: a guess that Shaft covers both
+  "run:Shaft": [way/1456163720, way/1456163721]
+  # Named differently on the map; placed by the resort's 2026 trail map
+  "run:The Hemlocks": [way/103098411] # Hemlock Bowl
+  "run:Rusty's": [way/87096645] # Powder Bowl, from Silver Tip down to Ralphie's
+  "run:Relief": [way/769175923, way/769175924, way/799071149] # unnamed, from the tops of Chairs 25 and 22 to Chair 10; a guess
   # Named a little differently on the map
   "run:St. Moritz": [way/87096639]
   "run:Comin' Thru": [way/87174837]
@@ -28,6 +40,10 @@ match:
   "run:Paranoid Chutes": [way/1456163725, way/1509693159, way/1509693306, way/1509693369] # P1 to P4
   # Terrain parks, which are not matched by name
   "run:Main Pipe": [way/87096650]
+  "run:Jibs & More": [way/87208035] # the park's features; the trail is another item in the feed
+  "run:The Hemlocks (Terrain Features)": [way/103098411]
+  "run:Carousel": [way/87208090] # X-Course on the map, between Jibs & More and Big Bird
+  "run:Wonderland Playground": [way/87208078] # Gretel on the map, north of Chair 7; a guess
   # Lifts, which the feed names with their numbers
   "lift:Broadway Express 1": [way/10898499]
   "lift:Stump Alley Express 2": [way/10898450]
@@ -45,40 +61,28 @@ match:
   "lift:Panorama Upper": [way/10897351]
 
 ignore:
-  # Part of another item
-  "run:St. Anton (Upper)": "not drawn separately; St. Anton is another run in the feed"
-  "run:St. Anton (Lower)": "not drawn separately; St. Anton is another run in the feed"
-  "run:Road Runner (Middle)": "not drawn separately; Road Runner is another run in the feed"
-  "run:Jibs & More": "the park's features; Jibs & More (Trail) is another run in the feed"
-  # Unsure
-  "run:The Hemlocks": "the map only has Hemlock Bowl; unclear whether it is the same"
   # Children's adventure zones
   "run:Twilight Zone": "an adventure zone, not in OpenStreetMap"
   "run:Woolly's Woods": "an adventure zone, not in OpenStreetMap"
   "run:Huck's Drop": "an adventure zone, not in OpenStreetMap"
   "run:Goldie's Flight": "an adventure zone, not in OpenStreetMap"
   # Nothing on the map with that name
-  "run:Disco Playground": "not in OpenStreetMap"
-  "run:Europa Cup": "not in OpenStreetMap"
-  "run:Exhibition": "not in OpenStreetMap"
-  "run:Jill's Pipe": "not in OpenStreetMap"
+  "run:Disco Playground": "not in OpenStreetMap; the park next to Discovery Express 11"
+  "run:Europa Cup": "not in OpenStreetMap; next to World Cup, below Face Lift Express 3"
+  "run:Exhibition": "not in OpenStreetMap; at the bottom of Face Lift Express 3, below East Bowl's line"
+  "run:Jill's Pipe": "not in OpenStreetMap; the small halfpipe next to Main Pipe"
   "run:Outpost Glades": "not in OpenStreetMap"
   "run:Reds Lake Run": "not in OpenStreetMap"
   "run:Ricardo Bluffs": "not in OpenStreetMap"
   "run:Rigley's Bowl": "not in OpenStreetMap"
-  "run:Rusty's": "not in OpenStreetMap"
-  "run:The Hemlocks (Terrain Features)": "not in OpenStreetMap"
-  "run:Walter's": "not in OpenStreetMap"
-  "run:Canyon Connector": "not in OpenStreetMap"
-  "run:Carousel": "not in OpenStreetMap"
-  "run:Milk Run": "not in OpenStreetMap"
-  "run:Relief": "not in OpenStreetMap"
-  "run:School Yard": "not in OpenStreetMap"
-  "run:Sliver": "not in OpenStreetMap"
-  "run:Snake Run": "not in OpenStreetMap"
-  "run:Triangle": "not in OpenStreetMap"
-  "run:Way Home": "not in OpenStreetMap"
-  "run:Wonderland Playground": "not in OpenStreetMap"
+  "run:Walter's": "not in OpenStreetMap; above Coyote, where the map only has China Bowl and Waterfall"
+  "run:Canyon Connector": "not in OpenStreetMap; crosses Back for More to the top of Repeat 22"
+  "run:Milk Run": "not in OpenStreetMap; from the top of Eagle Express 15 towards Swell"
+  "run:School Yard": "not drawn separately; the slope at the bottom of Schoolyard Express 17"
+  "run:Sliver": "not in OpenStreetMap; between Sanctuary and Triangle"
+  "run:Snake Run": "not in OpenStreetMap; the park under Chair 20"
+  "run:Triangle": "not in OpenStreetMap; between Sanctuary and Dry Creek"
+  "run:Way Home": "not in OpenStreetMap; from the bottom of Chair 4 to Canyon Lodge"
   "run:Dragon's Pass": "not in OpenStreetMap"
   "run:Eagle Playground": "not in OpenStreetMap"
   "run:Main Traverse": "not in OpenStreetMap"

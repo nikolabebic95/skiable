@@ -108,19 +108,32 @@ match:
   "lift:TK SAVONETTE": [way/46821295, way/1106804076]
   "lift:TAPIS PIM PAM": [way/393892537, way/1109611836]
   "lift:TAPIS POUM": [way/393798603]
+
+  # Checked on the resort's piste map 2026-27.
+  # Listed in two parts. The longest line covers both: it shows as open while one of them is.
+  "run:DIEBOLD Haut": [way/1057189565, way/94376882, way/330486925, way/30721487]
+  "run:DIEBOLD Bas": [way/30721487, way/30721495, way/212028506, way/212028503, way/1589638828, way/1589638829, way/1589638827, way/1589638826]
+  "run:ORANGE haut": [way/94376929]
+  "run:ORANGE bas": [way/94376929]
+  # OK is "Coupe du Monde" in OpenStreetMap, except for one short piece.
+  "run:OK haut": [way/30721485, way/47374125]
+  "run:OK bas": [way/30721485, way/56681528, way/1057188954, way/212028496, way/30721493]
+  "run:STADE OLYMPIQUE": [way/342118175] # the map prints the name on the lower part of the Face
+  "run:BALMES": [way/94388674, way/23139638] # from the top of Tichot to Carline, unnamed in OpenStreetMap
+  "run:BERGERIE": [way/23139702] # "Accès Merles", from the top of Chardonnet to the bottom of Replat
+  "run:BUIS": [way/262850178] # along the carpets of Tignes 1800, unnamed in OpenStreetMap
+  "run:DEPOT": [way/23139706] # a guess: "Retour Lavachet", the only green run left in this sector
+  "run:LAC OUILLETTE": [way/450069773] # a guess: the unnamed green run from Solaise down to the lake
+  "run:ZONE TRANQUILLE DE MADELEINE": [way/89754330] # a guess: the area round the Madeleine run
+
+  # Race areas and parks.
+  "run:STADE LEGETTAZ": [way/249185143, way/56681510]
+  "run:STADE G.BONNEVIE": [way/90421606, way/90421620] # a guess: "Grand Stade", the slalom stadium next to this snowpark
+  "run:SNOWPARK": [way/56681499, way/90410016]
+  "run:SNOW PARK": [way/90421617]
+  "run:BOARDER CROSS": [way/263350060]
+  "run:BOARDER X DES EXPERTS": [way/211929053]
 ignore:
-  "run:DIEBOLD Bas": Listed in two parts; the map has one Diebold and doesn't show where they meet
-  "run:DIEBOLD Haut": Listed in two parts; the map has one Diebold and doesn't show where they meet
-  "run:OK bas": Listed in two parts; the map only has one short piece named OK
-  "run:OK haut": Listed in two parts; the map only has one short piece named OK
-  "run:ORANGE bas": Listed in two parts; the map has Orange as one piece
-  "run:ORANGE haut": Listed in two parts; the map has Orange as one piece
-  "run:STADE OLYMPIQUE": Not on the map under this name; it may be part of the Face de Bellevarde
-  "run:DEPOT": Not on the map
-  "run:CHARTREUX": Not on the map under this name
-  "run:BALMES": Not on the map; only former lifts and couloirs are named after Balme
-  "run:BUIS": Not on the map
-  "run:BERGERIE": Not on the map
-  "run:LAC OUILLETTE": Not on the map under this name
-  "run:ZONE TRANQUILLE DE MADELEINE": Not on the map
-  "lift:TAPIS BALME 1 & 2": Not on the map
+  "run:CHARTREUX": The piste map has it from the end of Henri behind Val Claret towards the lake; OpenStreetMap has no line there
+  "run:BOARDER X DES JUNIORS": Not in OpenStreetMap
+  "lift:TAPIS BALME 1 & 2": The carpets at the top of Tichot aren't in OpenStreetMap
