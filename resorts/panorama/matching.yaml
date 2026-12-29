@@ -49,14 +49,16 @@ match:
   "run:Draino": [way/455423308, way/1578847008]
   "run:Millennium Black": [way/48572340, way/777349945]
   "run:Powder Trail Green": [way/48836241] # a guess: the easy bit after the blue Powder Trail
+  # A guess: the trail map draws Skyway and Grice Paddy side by side here; Skyway starts at the top of the Champagne
+  # Express, like this line. Grice Paddy is the one next to Roller Coaster, which the line crosses.
+  "run:Skyway": [way/48572339]
 
 ignore:
   "lift:Monster X Snowcat": "a snowcat, not a lift on the map"
   # On the trail map, but OpenStreetMap has no line there
   "run:Liftline": "not in OpenStreetMap; under the Champagne Express, between World Cup Way and Skyline"
   "run:Pod's": "not in OpenStreetMap; between Downhill and Tacky"
-  "run:Skyway": "can't tell if it or Grice Paddy is the line without a name above Roller Coaster (way/48572339)"
-  "run:Grice Paddy": "see Skyway"
+  "run:Grice Paddy": "probably not in OpenStreetMap; see Skyway"
   # Not on the trail map either
   "run:Sidebocks": "not in OpenStreetMap or on the trail map"
   "run:Powder Trail Park": "not in OpenStreetMap; it isn't Powder Trail"
