@@ -1,0 +1,88 @@
+# Hand matching for items the automatic matcher can't place, or would misplace.
+# Keys: "<run|lift>:<name in the list>". Values: OpenStreetMap ids (npm run find -- foretblanche <text>).
+# The list gives most runs' colour, length and altitudes, which decide where names repeat. Verified against OpenSkiData / OSM 2026-12-29.
+match:
+  # Names used in both stations, or twice in one. The adapter adds the station to exact repeats.
+  "run:LIEVRE (Vars)": [way/30099901]
+  "run:Lievre (Risoul)": [way/606156201]
+  "run:EDELWEISS (Vars)": [way/1118383976]
+  "run:CHEMIN DES ECUREUILS": [way/22935313]
+  "run:LES ECUREUILS": [way/30099903, way/30099867]
+  "run:Ecureuil": [way/22953962]
+
+  # Two runs share a piece on the map (way/1167740207), which would give each the other's status.
+  "run:Marmottes (Risoul)": [way/1167740206, way/30116482]
+  "run:Chardons": [way/30168286, way/22954070, way/30168289]
+
+  # Only the lower part: the list's run starts at 2360 m, where the map's upper part (way/30116479) ends.
+  "run:Pinatiaux": [way/22954068]
+
+  # Named differently, or without the article.
+  "run:CLAPIER": [way/22935307, way/1167740215, way/1167740216, way/30099879, way/30099880]
+  "run:ADROIT": [way/48922505]
+  "run:ECRINS": [way/1583380894, way/30099882]
+  "run:CROCUS": [way/1483951840]
+  "run:ACCES VARS": [way/30136463, way/662864069, way/662864070]
+  "run:CABRIS": [way/30099892]
+  "run:CEMBROS": [way/22935297]
+  "run:HEUREUX": [way/1483951857, way/22955381]
+  "run:L'ETERLOU": [way/30099905]
+  "run:PLANS": [way/30099868, way/30099898, way/30099897]
+  "run:SAGNES": [way/1483951858]
+  "run:CRETES": [way/30136469]
+  "run:OLYMPIQUE INF": [way/22953950]
+  "run:OLYMPIQUE SUP": [way/30099891]
+  "run:SIBIERES": [way/1209041304, way/30099884]
+  "run:TETRAS": [way/22935309]
+  "run:STADE DE VITESSE": [way/30281625] # "KL", the speed skiing track
+  "run:Florins": [way/30099873]
+  "run:Florins Superieur": [way/30168291]
+  "run:Route des Florins": [way/30116477, way/1167740209]
+  "run:Plane": [way/30136480]
+  "run:Aigles": [way/30168296]
+  "run:Coqs": [way/30168285]
+  "run:Lac": [way/30136476]
+  "run:Epervier": [way/606262395]
+  "run:Sources": [way/588333172]
+
+  # The list puts the lift type, or Risoul's lift number, in front of the name.
+  "lift:TMX CHABRIERES": [way/21482324]
+  "lift:TSD BOIS NOIR": [way/844661364]
+  "lift:TSD ESCONDUS": [way/21103735]
+  "lift:TSD MAYT": [way/21103728]
+  "lift:TSD PEYROL": [way/21103726]
+  "lift:TSD SAINTE MARIE": [way/21103725]
+  "lift:TSD SIBIERES": [way/30099870]
+  "lift:TS FONTBONNE": [way/47699869]
+  "lift:TS PEYNIER (accès Peynier)": [way/671141935]
+  "lift:TS PLANS (accès les Claux)": [way/21103740]
+  "lift:TK CREVOUX 1": [way/21103732]
+  "lift:TK CREVOUX 2": [way/1098665255]
+  "lift:TK ECRINS": [way/48922502]
+  "lift:TK EYSSINA": [way/30099869]
+  "lift:TK JARDIN G2": [way/320313887]
+  "lift:TAPIS CLAUX": [way/1021425079]
+  "lift:TAPIS ECRINS": [way/48922503]
+  "lift:R1 Télépulsé": [way/208084659]
+  "lift:R5 Plate": [way/21103717]
+  "lift:R12 Mélézet": [way/21103724, way/320316002]
+ignore:
+  "run:COL SANS NOM (Vars)": One line on the map (way/30099875) for a run both stations list, with different lengths and possibly different states
+  "run:Col Sans Nom (Risoul)": One line on the map (way/30099875) for a run both stations list, with different lengths and possibly different states
+  "run:Edelweiss (Risoul)": Not on the map under this name; the Edelweiss there is the blue run in Vars
+  "run:MARMOTTES (Vars)": Not on the map under this name; the Marmottes there is the run in Risoul
+  "run:BABY ECRINS": Not on the map as a run; only its magic carpet is
+  "run:CLAUX": Not on the map as a run; only its magic carpet is
+  "run:ACCES RISOUL": Not on the map under this name
+  "run:CRETES DE PATEGOUS": Not on the map under this name
+  "run:BERARDIE": Not on the map under this name
+  "run:BLANCHONS": Not on the map under this name
+  "run:PATEGOUS (stade)": Not on the map under this name
+  "run:ROCHETTE (stade)": Not on the map under this name
+  "run:STADE SLALOM UBAC": Not on the map under this name
+  "run:Espace Initiation": Not on the map under this name
+  "run:Hysope": Not on the map under this name
+  "run:Piou-Piou": Not on the map as a run; only its magic carpet is
+  "run:Route à Carlos": Not on the map under this name
+  "run:La Grande Bleue": Not on the map under this name; Valbelle starts at the same altitude, but nothing confirms it is this run
+  "lift:R18 Accueil Bas": Not on the map under this name
