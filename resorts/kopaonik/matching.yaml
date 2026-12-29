@@ -1,14 +1,22 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- kopaonik <text>).
 # The source has no lift numbers; OSM lifts carry the official numbers as ref.
-# Verified against OpenSkiData 2026-12-18.
+# Verified against OpenSkiData and the official map 2026-12-29.
 match:
   "lift:Gobelja": [way/44225644] # lift 13, OSM "Gobelja greben" ("Gobelja relej" is listed separately)
   "lift:Krčmar BMW": [way/44225634] # lift 21, OSM "Krčmar"
   "lift:Marine vode": [way/47867550] # lift 9 (both 9 and 9a are named "Marine vode" in OSM)
   "lift:Marine vode A": [way/727150342] # lift 9a
   "lift:Brzeće-Mali karaman": [way/828223514] # gondola 15 on the official map, OSM "Bela reka" (it replaced the Bela reka 1 and 2 chairs)
+  "lift:Ski vrtić": [way/753198333] # a guess: the only carpet inside OSM's area "Ski vrtić"; the other one is 50 m away
   "run:Snow park": [way/753197140]
+
+  # Runs mapped as a line and as an area without a number: each area goes with the run that fills it.
+  "run:4": [way/44225684, way/1122810585] # line, area
+  "run:4a": [way/50893722, way/1122810586] # line, area
+  "run:4b": [way/808543059, way/44225657, way/1003621284, way/915223219, way/1122810583] # lines, areas
+  "run:4c": [way/958974764, way/44225656, way/958974765, way/1122810584] # lines, area
+  "run:15": [way/45802493, way/564407633] # line, area "Bela reka 1"
 
   # Ski roads ("Ski putevi"). OSM tags many connectors ("Vezna staza ...") with the ref of the run they
   # feed, so without these pins the ref matcher gives them that run's status. Several roads share a way.
@@ -41,6 +49,6 @@ match:
   "run:Bela reka 2 – Gvozdac": [way/727150344] # VS Bela reka - Gvozdac
   "run:Mali karaman-Gvozdac": [way/727157700] # OSM 19c, top of lift 8 to the start of Ledenica
 
-# Left without a match:
-# - lift "Ski vrtić" (kids' area conveyor): the resort has several such areas, and the list doesn't say which one it means.
-# - ski roads "Putnik – Sunčana dolina" and "Vučak 2-Gvozdac": not in OpenStreetMap.
+ignore:
+  "run:Putnik – Sunčana dolina": not in OpenStreetMap (nothing is mapped between hotel Putnik and run 1c)
+  "run:Vučak 2-Gvozdac": not in OpenStreetMap (the official map has a dotted link from lift 24 to run 19a, nothing is mapped there)
