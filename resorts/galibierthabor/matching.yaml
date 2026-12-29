@@ -42,17 +42,24 @@ match:
   "run:JOUBARBE": [way/48520846] # "Jourbarbe"
   "run:VERNEYS": [way/229061924]
   "run:VICLOUSE": [way/229061937]
-  "run:SETAZ BLEUE": [way/49054146, way/497407649]
+  "run:SETAZ BLEUE": [way/49054146] # 1827 m on the map, 1793 m in the source
   "run:BOUQUETIN": [way/244589218, way/1041205861, way/497408164]
   "run:CHEVREUIL": [way/49054142]
   "run:SNOW BOLIDE": [way/904590534]
   "run:AIRELLES": [way/904581567]
+
+  "run:VALKID": [way/1466470258, way/1466470259, way/1466470260, way/1466470261, way/1466470262] # "Val KID", Valmeinier
+  # The map doesn't say where the upper part ends, so it shows open while either is.
+  "run:NEUVACHE HAUT": [way/911393155, way/1010214715, way/1010214717, way/911393157, way/1108130305, way/911393158, way/228981084, way/49041611, way/704197812, way/911383245, way/722930388, way/911383235, way/448461483, way/1108130306, way/49041613, way/228981083, way/1427101570, way/1427101569]
+  "run:NEUVACHE BAS": [way/911393155, way/1010214715, way/1010214717, way/911393157, way/1108130305, way/911393158, way/228981084, way/49041611, way/704197812, way/911383245, way/722930388, way/911383235, way/448461483, way/1108130306, way/49041613, way/228981083, way/1427101570, way/1427101569]
+  # Other names on the map, found by colour, altitudes and length.
+  "run:ANCOLIE": [way/385181434] # "Gélinotte"
+  "run:CASSES": [way/1006118212] # unnamed, along the Casses lift
+  "run:COMBE THIMEL": [way/497407649] # "Sétaz Bleue", but 2016-1929 m, as this run in the source
+  "run:STADE THIMEL": [way/229061928] # "Stade Sétaz", beside the Thimel lift
+  "run:SNOW ROCKET": [way/385181431] # the unnamed snow park that ends at the bottom of the Crête lift
+  "run:MOULIN": [way/229061930, way/122223447, way/1005298521, way/229061931, way/122223448, way/1113170041, way/898445878, way/897682844, way/122223446] # with "Moulin Benjamin"
+  "run:BELETTE": [way/48520875, way/1466716765, way/718486845, way/1058984654, way/718486846, way/1009585477] # with "Belette bis"
+
 ignore:
-  "run:NEUVACHE HAUT": "one line on the map covers both parts, and they can differ"
-  "run:NEUVACHE BAS": "one line on the map covers both parts, and they can differ"
-  "run:ANCOLIE": "the line in its place is called Gélinotte on the map"
-  "run:CASSES": "no line on the map has this name"
-  "run:COMBE THIMEL": "no line on the map has this name"
-  "run:STADE THIMEL": "no line on the map has this name"
-  "run:SNOW ROCKET": "no line on the map has this name"
-  "lift:TAPIS DEBUTANT THIMEL": "no line on the map has this name"
+  "lift:TAPIS DEBUTANT THIMEL": "not on the map; only the Bambins run beside it is"

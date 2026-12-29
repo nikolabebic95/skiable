@@ -2,7 +2,7 @@
 # Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- davosklosters <text>).
 # Every run is matched by hand: numbers repeat between the four mountains, and OpenStreetMap has most runs of Rinerhorn and
 # Madrisa by number only. Each was placed by its number together with the mountain it is on.
-# Verified against OpenSkiData / OSM 2026-12-25.
+# Verified against OpenSkiData / OSM 2026-12-29, and the resort's piste map.
 match:
   # Parsenn
   "lift:Davos – Höhenweg I 1st section funicular railroad": [way/854901848, way/255948392, way/37011370, way/26178712, way/255948393, way/397690975, way/397690976, way/397690971, way/117012116, way/117012117, way/255948395, way/37011371]
@@ -29,7 +29,7 @@ match:
   "run:18 Furka - Kreuzweg": [way/51686942, way/51686940, way/556112636, way/397690970]
   "run:19 Furka - Right": [way/20011886]
   "run:20 Furka - Left": [way/670532282, way/32446254]
-  "run:21 Kreuzweg - Klosters | Valley descent": [way/20011915, way/51874419]
+  "run:21 Kreuzweg - Klosters | Valley descent": [way/20011915, way/51874419, way/30283384, way/30283387] # the last two go on from there to Klosters
   "run:22 Obersäss - Schifer": [way/20011910]
   "run:22a Connecting slope 22/21 Klosters": [way/664905286]
   "run:23 Casanna Alp - Schifer": [way/51423868]
@@ -39,14 +39,14 @@ match:
   # OSM names it Furkastrasse; it has the number and joins 40 Gruobenalp.
   "run:41 Gruobenalp - Right": [way/664905309, way/556112640, way/664905304, way/664905308, way/664905301, way/664905302]
   "run:42 Parsennhütte - Gruobenalp": [way/29258637]
-  "run:43 Mäder right": [way/29258921] # not way/51360465, which has the number too but is called Schwarzseealp
+  "run:43 Mäder right": [way/29258921, way/51360465] # the second goes straight on to 45a; OSM calls it Schwarzseealp, with number 43
   "run:44 Mäder Direct": [way/32446259]
-  # The last stretch down to the lift, way/670532290 [45], belongs to both. The page has no plain 45, so the other piece
-  # with that number (way/670532286, at the top) has no status.
-  "run:45a Schwarzseealp": [way/32446257, way/670532290]
+  # The last stretch down to the lift, way/670532290 [45], belongs to both. way/670532286 [45], at
+  # the top, ends where 45a starts.
+  "run:45a Schwarzseealp": [way/670532286, way/32446257, way/670532290]
   "run:45b Hirtenhütte - Schwarzseealp": [way/30718136, way/52447184, way/664905310, way/670532290]
   "run:47 Hochroute - Casanna Alp": [way/32446258]
-  "run:49 Schwarzseealp - Klosters | Valley descent": [way/51686944, way/51686946, way/51686947, way/914485608, way/914485607]
+  "run:49 Schwarzseealp - Klosters | Valley descent": [way/51686944, way/51686946, way/51686947, way/914485608, way/914485607, way/914485609]
 
   # Jakobshorn
   "lift:Davos - Ischalp I 1st section gondola": [way/29262311]
@@ -56,15 +56,15 @@ match:
   "lift:Gessloch – Bolgen": [way/31065235]
   "run:1 Bräma (black/red)": [way/29263252, way/30093055]
   "run:2 Bräma (red)": [way/1498176784, way/1013440501]
-  "run:3 Waldabfahrt | Descent": [way/29263258, way/1300692587, way/1300692588, way/117012121, way/122572084]
+  "run:3 Waldabfahrt | Descent": [way/29263258, way/1300692587, way/1300692588, way/117012121, way/122572084, way/1348694982]
   "run:4 Traverse": [way/1498176783, way/1013440502, way/52006147, way/104184826, way/120726767, way/1083803993, way/1083803994, way/120726727, way/633724399, way/29263244]
   "run:5 Jakobshorn Nord": [way/40383531, way/97419649]
   "run:6 Usser Isch": [way/1498176786, way/103676623, way/1498176785, way/29262642, way/154483809]
   "run:7 Usser Isch": [way/51510755]
-  "run:8 Jakobshorn Standard": [way/1348694967, way/51526684, way/51780515, way/29262639, way/29262638, way/120726705]
-  # Not way/29262318 "Jakobshorn", from the summit to the start of 8: OSM has it as 9 as well, but it's a different place.
+  # way/29262318 "Jakobshorn" leads from the summit to where 8 starts. OSM numbers it 9, but 9 is far from there (a guess).
+  "run:8 Jakobshorn Standard": [way/29262318, way/1348694967, way/51526684, way/29262646, way/51780515, way/29262639, way/29262638, way/120726705]
   "run:9 Clavadeler slope": [way/30093057, way/1348694966, way/29262316, way/318481557]
-  "run:10 Gämpen - Davos | valley descent": [way/1348694979, way/30093058, way/1348694962, way/285599930, way/608112933, way/1348694960, way/1348694958, way/1348694957, way/1348694959, way/1348694956, way/1348694955, way/240083372, way/1348694954, way/1348694953, way/1348694963]
+  "run:10 Gämpen - Davos | valley descent": [way/1348694979, way/30093058, way/1348694962, way/285599930, way/608112933, way/1348694960, way/1348694958, way/1348694957, way/1348694959, way/1348694956, way/1348694955, way/240083372, way/1348694954, way/1348694953, way/1348694963, way/1348694964, way/31065229] # the last two are its ends at Carjöl and Bolgen
   "run:11 Jatz slope": [way/29262637]
   "run:42 Davos Vertical | Descent": [way/1202616660]
 
@@ -74,16 +74,19 @@ match:
   "lift:Juonli": [way/51564631, way/51564632]
   "lift:Nülli": [way/51564634, way/51564635]
   "lift:Trainer": [way/51779909]
-  "run:2 Rieder | Valley descent": [way/51566863, way/959783257, way/120726707, way/1556495837, way/120726800]
+  "run:2 Rieder | Valley descent": [way/51566874, way/51566863, way/959783257, way/120726707, way/1556495837, way/120726800]
   "run:3 Trainer | Kids park": [way/1584224459]
+  # OSM numbers it 9, but on the piste map 9 ends at the bottom of the Nülli lift and 4 goes from Jatzmeder past there to
+  # the valley. (4b is an ungroomed route.)
+  "run:4 Spina | Valley descent": [way/51566860, way/51566867, way/1556495836, way/51566868]
   "run:5 Juonli": [way/51566876, way/51566877, way/51566859]
   "run:6 Wang": [way/51566865]
   "run:7 Bodma": [way/51566875]
   # 8 and 9 cross and share a short stretch.
   "run:8 Standard": [way/51564636, way/51566880, way/51779911, way/51779908, way/1584216927]
-  "run:9 Nülli": [way/51564637, way/51566861, way/1556495836, way/51566868]
-  "run:10 Brand - Rinerhorn | Valley descent": [way/51566864, way/51566869, way/51566870]
-  "run:11 Rügg - Valley station Hubel": [way/51566879, way/51566882, way/51779910]
+  "run:9 Nülli": [way/51564637, way/51566861]
+  "run:10 Brand - Rinerhorn | Valley descent": [way/51566864, way/51566869, way/51566870, way/154483814, way/154483810] # the last two are short second branches
+  "run:11 Rügg - Valley station Hubel": [way/51566878, way/51566879, way/51566882, way/51779910] # the first is 11a in OSM, from the Juonli lift
   "run:13 Hubel": [way/51566883]
   "run:18 Race course - Standard": [way/1584224460]
 
@@ -112,4 +115,3 @@ match:
 
 ignore:
   "lift:Madrisa-Land": a children's play area, not a lift
-  "run:4 Spina | Valley descent": not in OpenStreetMap; the only 4 on Rinerhorn is 4b, an ungroomed route

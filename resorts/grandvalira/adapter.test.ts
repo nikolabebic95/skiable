@@ -9,8 +9,8 @@ const items = adapter.parse(raw, config);
 const count = (kind: string, status?: string) => items.filter((i) => i.kind === kind && (!status || i.status === status)).length;
 
 describe('grandvalira adapter', () => {
-  it('agrees with the totals the page itself shows', () => {
-    expect([count('run', 'open'), count('run')]).toEqual([86, 140]);
+  it('agrees with the totals the page itself shows, plus nine snowparks and fun runs', () => {
+    expect([count('run', 'open'), count('run')]).toEqual([91, 149]);
     expect([count('lift', 'open'), count('lift')]).toEqual([65, 73]);
     expect(count('run', 'unknown') + count('lift', 'unknown')).toBe(0);
   });

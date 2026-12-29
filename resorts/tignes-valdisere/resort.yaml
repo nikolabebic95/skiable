@@ -18,4 +18,4 @@ status_sources:
     headers:
       Content-Type: application/x-www-form-urlencoded
     body: action=get_lumiplan_data_pistes&saison=hiver&station=all&type=details&lang=fr_FR
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-29

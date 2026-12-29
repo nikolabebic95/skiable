@@ -5,12 +5,38 @@ match:
   # Runs from the kids' tab, which have no number
   "run:Familienabfahrt Bärenpiste": [way/24403259, way/24403255, way/1466300807] # number 97
   "run:Speedstrecke": [way/264603800] # a speed measuring run, a snow park in OpenStreetMap
+  "run:Bertas Kinderland": [way/1016965064, way/1026665489] # practice area
+  "run:Skiweg Scheid-Lazid": [way/1016922665, way/209272369, way/1486285784, way/1425003577] # not named in OpenStreetMap; placed by the resort's map
+  "run:FIS-Strecke": [way/1030326940] # "Rennstrecke"; a guess: the only race course here, and it ends where the resort's map ends the FIS-Strecke
+  # Unnamed pieces and branches, placed by the resort's own map (maps.serfaus-fiss-ladis.at); the first ids of each are the ones with its number
+  "run:1": [way/50831976, way/560769029, way/135309787] # with "Fidriolabfahrt": not in the list, but the resort draws it as part of 1
+  "run:7": [way/1027758389, way/209259565, way/209259566, way/368984528, way/209259558, way/1490716391, way/209259550, way/209259563, way/209259549, way/228358132, way/1486528111] # with its second branch, down to Bertas Kinderland
+  "run:8": [way/245926507, way/257962106]
+  "run:16": [way/1014122476, way/209217320, way/1026959378] # the start is a guess: 16 and 18 both leave from here
+  "run:20": [way/1026959379, way/209254713, way/33085121, way/1014122477, way/1027694979]
+  "run:21": [way/209253505, way/33085123, way/33085140, way/1026974168, way/52918118, way/209217322]
+  "run:22": [way/50831979, way/209217318, way/813683563]
+  "run:26": [way/33085137, way/209253518]
+  "run:27": [way/264599748, way/52918062]
+  "run:52": [way/1486288660, way/49430429, way/1014039488, way/1071071539]
+  "run:65": [way/52915319, way/209266703, way/209266679, way/1014039483, way/33085158, way/1027694980, way/1014039481, way/1014039478, way/49430424, way/209266695, way/33085159]
+  "run:70": [way/209266699, way/1037341664, way/777908304, way/29462961, way/390047129, way/49430421, way/1486175166]
+  "run:74": [way/33085157, way/1486285787, way/1486285785]
+  "run:80": [way/264599742, way/264599743, way/406217972]
+  "run:81": [way/52908102, way/725105597, way/1486169693, way/1016906058, way/49430415, way/52908101]
+  "run:89": [way/209268356, way/22329097, way/49430418, way/22329124, way/260347717, way/1466790998]
+  "run:92": [way/1026918199, way/1026918198, way/1243994676, way/22329134, way/1580301748, way/1027076525] # with "Skiweg zur Seealm Hög", which the resort draws as part of 92
+  "run:99": [way/1016896168, way/49605406, way/24403177, way/815632909, way/815632908]
+  "run:108": [way/24403169, way/1032018676, way/49605407]
+  "run:115": [way/1014016363, way/1584210377, way/702230173, way/1026937803, way/52901109, way/702230174, way/1014016362]
+  "run:123": [way/37482449, way/1034468533, way/33630099] # way/1016922665 has this number too, but is the Skiweg Scheid-Lazid
+  "run:130": [way/51824751, way/1014016360]
+  "run:131": [way/1026914400, way/52893630, way/1486163418, way/1486163416]
+  "run:132": [way/1014303261, way/1486163417]
 ignore:
-  "run:3": Practice slope, not in OpenStreetMap (the number alone would match a run of the neighbouring resort See)
-  "lift:Kleinlift Laustal": Rope tow; not in OpenStreetMap
-  "run:Skiweg Scheid-Lazid": Not named in OpenStreetMap; no line that clearly fits
-  "run:Verbindungstrecke Plazör": Not named in OpenStreetMap; could be an unnamed piece with number 21 (way/1026974168), but not clear
-  "run:FIS-Strecke": Race course; not in OpenStreetMap
-  "run:Kids-Trainingsstrecke": Training course; not in OpenStreetMap
-  "run:Trailpark Waldbahn": Trail park; not in OpenStreetMap
-  "run:Murmlis Familienpiste": Not in OpenStreetMap
+  "run:3": Practice slope by the top of the Ladisabfahrt; not in OpenStreetMap, which only has its carpet (the number alone would match a run of the neighbouring resort See)
+  "lift:Kleinlift Laustal": Rope tow; not in OpenStreetMap, and not on the resort's map either
+  "run:Verbindungstrecke Plazör": Short link from the 12er Abfahrt to the Plazörabfahrt; not in OpenStreetMap
+  "run:Kids-Trainingsstrecke": Training course between 21 and 23; not in OpenStreetMap
+  "run:Trailpark Waldbahn": Two forest areas on both sides of the Waldbahn; not in OpenStreetMap
+  "run:Murmlis Familienpiste": New in winter 2026/27, from the Gampenabfahrt towards the Komperdellbahn's middle station; not in OpenStreetMap yet

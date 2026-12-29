@@ -1,4 +1,4 @@
-# Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+# Checked against each item's area and difficulty in the feed, its line on the map (OpenSkiData 2026-12-24) and the resort's 2025/26 trail map.
 # Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
 match:
   # Stretches that have their own lines on the map, told apart by height
@@ -24,16 +24,18 @@ match:
   "run:Daly Chutes": [way/1550169563, way/1550169564, way/1550169565, way/1385152838, way/1385152840, way/261449729, way/1385152839, way/261449727]
   # Lifts
   "lift:East Village Gondola": [way/1525900413, way/844333128]
+  # Other names on the map, placed with the resort's own trail map
+  "run:Ottobahn": [way/261612416] # Race Course; from Nabob down beside Little Reb to Silver Lake
+  "run:Deertrail": [way/261450430] # Keetly; from Jordanelle to the bottom of Mountaineer Express
+  "run:McHenry (Mid)": [way/1313893107] # the only McHenry line below the upper one, so it shares it with McHenry (Lower)
+  # Likely, not certain
+  "run:Pirate King": [way/1383473526] # Viola; the only green run at Pioche Point that the feed doesn't list, and the only one there missing on the map
+  "run:Short Line": [way/1313893101] # no name on the map; the short blue piece at the top of Keetley Express, beside Star
 
 ignore:
-  "run:McHenry (Mid)": "between the two lines on the map; unclear which it belongs to"
-  "run:Short Line": "not in OpenStreetMap; Shortline there is a run at Park City"
   "lift:East Village Gondola Mid Station": "a station of East Village Gondola, which the feed lists too"
   # Nothing on the map with that name
-  "run:Ottobahn": "not in OpenStreetMap"
-  "run:Son of Rattler": "not in OpenStreetMap"
-  "run:DT's Trees": "not in OpenStreetMap"
-  "run:Four Ply": "not in OpenStreetMap"
-  "run:Gumby Glade": "not in OpenStreetMap"
-  "run:Pirate King": "not in OpenStreetMap"
-  "run:Deertrail": "not in OpenStreetMap"
+  "run:Son of Rattler": "a glade, not in OpenStreetMap"
+  "run:DT's Trees": "a glade, not in OpenStreetMap"
+  "run:Four Ply": "a glade, not in OpenStreetMap"
+  "run:Gumby Glade": "a glade, not in OpenStreetMap"

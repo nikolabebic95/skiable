@@ -1,7 +1,12 @@
-# Checked against each run's area and difficulty in the feed and its line on the map.
+# Checked against each run's area and difficulty in the feed, its line on the map, and the resort's
+# trail maps (2024-25, and an older one that draws and names more of the runs), 2026-12-29.
 match:
   "run:Glades": [way/1515399851] # North Peak's; Dercum's Peru Glades is another one
-  "run:Go Devil - Lower": [way/185132629]
+  # The second line is the traverse from Schoolmarm, "to lower go devil" on the map (likely)
+  "run:Go Devil - Lower": [way/185132629, way/1538446015]
+  # The second line is its way in from Mozart, "To Diamond Back" on the map
+  "run:Diamondback": [way/129248964, way/1583728784]
+  "run:Discovery": [way/889064123] # the Learning Area, the only run down the Discovery lift
   "run:Grays": [way/1257250268]
   "run:I-70 Cross Course": [way/889064121] # in the A-51 terrain park
   "run:Murphy's Mine": [way/1596481530]
@@ -12,9 +17,8 @@ match:
   "lift:Sun Kid": [way/258685059, way/258685060]
 
 ignore:
-  "run:Discovery": "not in OpenStreetMap by that name; its Learning Area next to the Discovery lift may be it, but nothing confirms that"
-  "run:H&H Mine": "not in OpenStreetMap; Lost Mine is another run in the feed"
-  "run:Tornado Alley": "not in OpenStreetMap; The Alley is another run in the feed"
-  "run:Lower Windows": "not in OpenStreetMap; it only has the hike up to the Windows"
-  "run:Black Forest": "not in OpenStreetMap"
-  "lift:Triangle": "not in OpenStreetMap"
+  "run:H&H Mine": "not in OpenStreetMap; a kids' area in the trees beside Santa Fe on the resort's older trail map"
+  "run:Tornado Alley": "not in OpenStreetMap; a kids' terrain feature along Schoolmarm's family trail, not a run of its own"
+  "run:Lower Windows": "an area without a line of its own: the trail map only writes the name across the lower part of the Windows, whose runs are listed one by one"
+  "run:Black Forest": "an area without a line of its own: the trail map only writes the name on the trees around Timberwolf and Bushwhacker, which are listed one by one"
+  "lift:Triangle": "a carpet that is not in OpenStreetMap; the other carpets there are all matched"

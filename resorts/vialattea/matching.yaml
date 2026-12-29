@@ -1,6 +1,6 @@
 # Hand matching for items the automatic matcher can't place, or would misplace.
 # Keys: "<run|lift>:<name on the page>". Values: OpenStreetMap ids (npm run find -- vialattea <text>).
-# Verified against OpenSkiData / OSM 2026-12-28.
+# Verified against OpenSkiData / OSM 2026-12-29.
 match:
   # The page names a run by number and part ("95 alta"). OSM often has the number, or number and part, as the ref, which
   # the matcher only compares with the source's own ids; without these it would match every run called "alta".
@@ -35,8 +35,8 @@ match:
   "run:35 alta": [way/606078975, way/54611778, way/667702766, way/54611767]
   "run:Gran Pista bas.": [way/1123147325, way/1123147326, way/396378590, way/760113230]
   "run:29 bis": [way/396378584, way/403672935, way/680015318, way/680015330]
-  "run:11 alta": [way/44400613, way/49292928, way/54611716, way/663278476, way/671612530, way/673556368, way/681069223, way/681069225, way/701232613]
-  "run:12 media": [way/331303776, way/404143038, way/759961583, way/759961584, way/759961585, way/759961586]
+  "run:11 alta": [way/44400613, way/49292928, way/54611716, way/673556368, way/681069225, way/701232613]
+  "run:12 media": [way/331303776, way/759961583, way/759961584, way/759961585, way/759961586]
   "run:16 bis rossa": [way/404143040]
   "run:35 bis": [way/667702767, way/770919151]
   "run:Var. Olga": [way/663603226, way/624401289]
@@ -55,11 +55,11 @@ match:
   "run:9 bassa": [way/44402418]
   "run:9 alta": [way/559508628]
   "run:KN olimp. bis": [way/561073273]
-  "run:1 bis": [way/395162687]
+  "run:1 bis": [way/395162687, way/1123874843]
   "run:1 tris": [way/396378580]
   "run:8 alta": [way/54611726]
   "run:Blvd. N. Nube": [way/332196573]
-  "run:3 bis": [way/395164443]
+  "run:3 bis": [way/395164443, way/774715426, way/330892682]
   "run:KN olimp. bassa": [way/44402417]
   "run:8": [way/395161113, way/1123982418, way/1123982419]
   "run:KN olimp. alta": [way/54611724]
@@ -133,95 +133,108 @@ match:
   "lift:TC8* CESANA SKI LODGE": [way/1258651620, way/100875578]
   "lift:TP FRAITEVE": [way/44394879]
   "lift:SG4* SKI LODGE SELLETTE": [way/100875595]
+
+  # Checked on the resort's piste map 2026-27 and with the colours on the page. Most of these have no name in
+  # OpenStreetMap. Parts of a run that share one line show as open while one of them is.
+  # Claviere
+  "run:97 alta": [way/49393406]
+  "run:97 bassa": [way/49393406, way/535060357]
+  "run:90 alta": [way/49369264]
+  "run:90 media": [way/49369264, way/534740520, way/534740261, way/534740519]
+  "run:90 alta var.": [way/669971627] # a guess: the shortcut next to 90 alta
+  "run:91": [way/49369252, way/535060354, way/49393408]
+  "run:91 baby": [way/49393408] # the end of 91, at the bottom of the La Coche lift
+  "run:91 var bicere": [way/49369251] # a guess: the only other line off 91
+  "run:Racc. 100 bis - Gimont": [way/1124591993]
+  "run:Tappeto Claviere": [way/1122462876]
+  "run:Racc. M. Sagnalonga": [way/49369256] # a guess: the unnamed link at Sagnalonga
+  "run:Rientro M. Sagnalonga": [way/841402858, way/841402859] # a guess: the way back at Sagnalonga
+  # Sauze
+  "run:Principianti": [way/332156425, way/1021765318, way/663278473, way/1361450382, way/760456895] # "Beginner"
+  "run:Principianti Clotes alta": [way/1081824755, way/1081824756, way/1081824758, way/1081824757]
+  "run:Principianti Clotes bassa": [way/1081824757, way/1007681556, way/1170647919]
+  "run:Snowpark Zona SPORTINIA-ROCCE NERE": [way/665157238, way/760457810, way/665157236]
+  "run:Var. Mollino": [way/405006153, way/702358159] # a guess: the unnamed variant in the right place
+  "run:Racc. Blvd-SC Rio Nero": [way/761230362, way/761230363]
+  "run:Racc. tappeto - 11 bassa": [way/671612528]
+  "run:11 media": [way/663278476, way/671612530, way/681069223] # from the top of Lago Nero to Sportinia
+  "run:11 var Sportinia": [way/44402410]
+  "run:Racc. Sportinia alto": [way/396378570] # a guess: one of the two blue links at the top of the lift to Sportinia
+  "run:Racc. Sportinia basso": [way/404143039] # a guess: the other one
+  "run:12 media var.": [way/404143038] # the west branch to the middle station
+  "run:13 bis": [way/665235116, way/665235117] # a guess: one of three red lines that join 13
+  "run:13 tris": [way/665235115] # a guess: another one
+  "run:13 variante": [way/665157235] # a guess: the third
+  # Sestriere
+  "run:10 alta": [way/395161108]
+  "run:10 bassa": [way/395161108]
+  "run:67": [way/1133494697]
+  "run:8 bassa": [way/395161112]
+  "run:Bimbo bassa": [way/395161112] # both end on this line
+  "run:31 bassa": [way/54611748]
+  "run:Baby sx bis": [way/774715424]
+  "run:Standard Baby": [way/155527589]
+  "run:Standard §": [way/775046748]
+  "run:3 tris": [way/396378578] # a guess: the blue line next to 3 bis
+  "run:Racc. Valle Nube Argento": [way/1123982393, way/1123982394, way/395161110]
+  "run:Boulevard Golf var.": [way/54611736]
+  "run:Principi DX bis": [way/1123936428]
+  "run:Boulevard Principi": [way/1123936427, way/1123936426] # a guess: the flat lines by the Principi carpet
+  "run:Blvd. Cit Roc": [way/396378567]
+  "run:Boulevard Cit Roc var.": [way/395164446] # a guess: the line next to it
+  "run:Racc. FV Pattemouche": [way/1124246143]
+  "run:63 §": [way/535134303, way/54621609, way/535134306, way/1125381791]
+  "run:62": [way/535134304, way/559508629, way/395161109] # the last two are a guess, its continuation
+  # Sansicario
+  "run:72 alta": [way/559183784, way/100897345]
+  "run:70 media": [way/100875572] # shares the line of 70 bassa
+  "run:70 bassa bis": [way/669976197]
+  "run:Racc. 21-olimpica": [way/770921553]
+  "run:Var. 79 bassa 1": [way/559185080] # a guess: one of the two short lines next to 79 bassa
+  "run:Var. 79 bassa 2": [way/559183788] # a guess: the other one
+  # DX is right and SX left, looking uphill.
+  "lift:SC BABY DX": [way/54611728]
+  "lift:SC BABY SX": [way/54611729]
+  "lift:SC FRAITEVE DX": [way/44394880]
+  "lift:SC FRAITEVE SX": [way/44394881]
+  "lift:TP JOLLY SX": [way/54621607] # "Jolly"; the piste map has carpets side by side here
+  "lift:TP CLUB MED": [way/100875567]
 ignore:
-  "lift:SG4. COLLETTO VERDE": not in OSM; "Col Bœuf" there is another lift, which Montgenèvre reports
-  "run:91 baby": 'not in OSM; its "Baby" is at Sansicario'
-  "run:90 media": not named in OSM
-  "run:Rientro M. Sagnalonga": not named in OSM
-  "run:Racc. M. Sagnalonga": connecting run, not named in OSM
-  "run:91 var bicere": not named in OSM
-  "run:Racc. 100 bis - Gimont": connecting run, not named in OSM
-  "run:Tappeto Claviere": not named in OSM
-  "run:99 Tris Variante": not named in OSM
-  "run:95 bassa bis": not named in OSM
-  "run:97 alta": 'OSM has 97 as one run, without its two halves'
-  "run:97 bassa": 'OSM has 97 as one run, without its two halves'
-  "run:95 var. Gimont": not named in OSM
-  "run:93 bis 1": not named in OSM
-  "run:93 bis 2": not named in OSM
-  "run:93 bis 3": not named in OSM
-  "run:93 bis 4": not named in OSM
-  "run:Racc. Serra Granet - 90": connecting run, not named in OSM
-  "run:Racc. 97-95 bassa": connecting run, not named in OSM
-  "run:Racc. 95 bassa - 97": connecting run, not named in OSM
-  "run:90 alta var.": not named in OSM
-  "run:95 bassa tris": not named in OSM
-  "run:100 nera": not named in OSM
-  "run:Principianti": 'OSM has several runs called "Beginner"; which one this is, is unclear'
-  "run:Principianti Clotes alta": 'OSM has one "Easy Clotes", without its two halves'
-  "run:Principianti Clotes bassa": 'OSM has one "Easy Clotes", without its two halves'
-  "run:Var. Mollino": not named in OSM
-  "run:52 var Baby Rock": not named in OSM
-  "run:Racc. Blvd-SC Rio Nero": connecting run, not named in OSM
-  "run:Racc. Sportinia alto": connecting run, not named in OSM
-  "run:Racc. Sportinia basso": connecting run, not named in OSM
-  "run:12 media var.": not named in OSM
-  "run:11 tris": not named in OSM
-  "run:Var. Capannina": not named in OSM
-  "run:13 variante": not named in OSM
-  "run:13 bis": not named in OSM
-  "run:13 tris": not named in OSM
-  "run:12 media bis": not named in OSM
-  "run:Var. Avventura": not named in OSM
-  "run:Racc. tappeto - 11 bassa": connecting run, not named in OSM
-  "run:11 media": not named in OSM
-  "run:34 vecchia": not named in OSM
-  "run:11 var Sportinia": not named in OSM
-  "run:16 bis nera": not named in OSM
-  "run:Snowpark Zona SPORTINIA-ROCCE NERE": 'a snowpark, not named in OSM'
-  "run:Bimbo bassa": not named in OSM
-  "run:3 tris": not named in OSM
-  "run:3 variante 4": not named in OSM
-  "run:Racc. Valle Nube Argento": connecting run, not named in OSM
-  "run:Racc. 10-la blu": connecting run, not named in OSM
-  "run:Racc 63-la blu": connecting run, not named in OSM
-  "run:Boulevard Principi": not named in OSM
-  "run:Racc. Aquila Nera": connecting run, not named in OSM
-  "run:Boulevard Golf var.": not named in OSM
-  "run:Racc. KN-Aquila Nera": connecting run, not named in OSM
-  "run:Principi DX bis": not named in OSM
-  "run:67": not named in OSM
-  "run:Blvd. Cit Roc": not named in OSM
-  "run:10 bassa": 'OSM has 10 as one run, without its two halves'
-  "run:Var. Edoardo": not named in OSM
-  "run:Alpina": not named in OSM
-  "run:Standard Baby": not named in OSM
-  "run:8 bassa": 'OSM has four stretches numbered 8; which one this is, is unclear'
-  "run:31 bassa": not named in OSM
-  "run:10 alta": 'OSM has 10 as one run, without its two halves'
-  "run:Baby sx bis": not named in OSM
-  "run:Tunnel Granel": not named in OSM
-  "run:Strada del Cervo": not named in OSM
-  "run:Racc. 62-63": connecting run, not named in OSM
-  "run:Principi sx bis": not named in OSM
-  "run:Diagonale del Cervo": not named in OSM
-  "run:Racc. Colonello-Mt. Nube": connecting run, not named in OSM
-  "run:8 bis": not named in OSM
-  "run:Boulevard Cit Roc var.": not named in OSM
-  "run:Racc. Cervo 3": connecting run, not named in OSM
-  "run:Racc. FV Pattemouche": connecting run, not named in OSM
-  "run:2 variante": not named in OSM
-  "run:Var. Colonnello": not named in OSM
-  "run:70 media": not named in OSM
-  "run:70 bassa bis": not named in OSM
-  "run:72 alta": not named in OSM
-  "run:Racc. 21-olimpica": connecting run, not named in OSM
-  "run:Racc. Chalmette": connecting run, not named in OSM
-  "run:Var. 79 bassa 1": not named in OSM
-  "run:Var. 79 bassa 2": not named in OSM
-  "lift:SC BABY DX": 'one of two parallel lifts; OSM calls them Baby 1 and Baby 2'
-  "lift:SC BABY SX": 'one of two parallel lifts; OSM calls them Baby 1 and Baby 2'
-  "lift:SC FRAITEVE SX": 'one of two parallel lifts; OSM calls them Fraiteve 1 and 2'
-  "lift:SC FRAITEVE DX": 'one of two parallel lifts; OSM calls them Fraiteve 1 and 2'
-  "lift:TP JOLLY SX": 'a carpet; OSM only has a platter lift called "Jolly" there'
-  "lift:TP CLUB MED": 'not named in OSM'
+  "lift:SG4. COLLETTO VERDE": 'Not in OpenStreetMap; "Col Bœuf" there is another lift, which Montgenèvre reports'
+  "run:99 Tris Variante": 'OpenStreetMap has no second line next to 99 tris'
+  "run:95 bassa bis": 'OpenStreetMap draws only one line for the end of 95 bassa'
+  "run:95 bassa tris": 'OpenStreetMap draws only one line for the end of 95 bassa'
+  "run:95 var. Gimont": 'OpenStreetMap draws only one line for the end of 95 bassa'
+  "run:93 bis 1": 'OpenStreetMap has 93 bis without its variants'
+  "run:93 bis 2": 'OpenStreetMap has 93 bis without its variants'
+  "run:93 bis 3": 'OpenStreetMap has 93 bis without its variants'
+  "run:93 bis 4": 'OpenStreetMap has 93 bis without its variants'
+  "run:Racc. Serra Granet - 90": 'The link has no line in OpenStreetMap'
+  "run:Racc. 97-95 bassa": 'OpenStreetMap has only the top of 97 tris there, not this link'
+  "run:Racc. 95 bassa - 97": 'OpenStreetMap has only the top of 97 tris there, not this link'
+  "run:100 nera": 'OpenStreetMap has no black line for 100'
+  "run:52 var Baby Rock": 'No line in OpenStreetMap'
+  "run:12 media bis": 'OpenStreetMap draws it as part of 12 media'
+  "run:16 bis nera": 'OpenStreetMap has only the red 16 bis'
+  "run:11 tris": 'No line in OpenStreetMap'
+  "run:Var. Capannina": 'No line in OpenStreetMap'
+  "run:Var. Avventura": 'No line in OpenStreetMap'
+  "run:34 vecchia": 'No line in OpenStreetMap'
+  "run:3 variante 4": 'No line in OpenStreetMap'
+  "run:Racc. 10-la blu": '10 ends on La Blu itself; OpenStreetMap has no separate link'
+  "run:Racc 63-la blu": 'No separate link in OpenStreetMap'
+  "run:Racc. Aquila Nera": 'No line in OpenStreetMap'
+  "run:Racc. KN-Aquila Nera": 'No line in OpenStreetMap'
+  "run:Var. Edoardo": 'On the piste map between 8 alta and Bimbo; OpenStreetMap has no line there'
+  "run:Alpina": 'No line in OpenStreetMap'
+  "run:Tunnel Granel": 'No line in OpenStreetMap'
+  "run:Racc. 62-63": 'OpenStreetMap draws it as the top of 63'
+  "run:Principi sx bis": 'OpenStreetMap has no line on the left of the Principi carpet'
+  "run:Strada del Cervo": 'No line in OpenStreetMap'
+  "run:Diagonale del Cervo": 'No line in OpenStreetMap'
+  "run:Racc. Cervo 3": 'No line in OpenStreetMap'
+  "run:Racc. Colonello-Mt. Nube": 'No line in OpenStreetMap'
+  "run:8 bis": 'No line in OpenStreetMap'
+  "run:2 variante": 'No line in OpenStreetMap'
+  "run:Var. Colonnello": 'No line in OpenStreetMap'
+  "run:Racc. Chalmette": 'No line in OpenStreetMap'

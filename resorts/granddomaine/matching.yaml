@@ -1,6 +1,7 @@
 # Hand matching for items the automatic matcher can't place, or places wrongly.
 # Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- granddomaine <text>).
-# Checked against station, colour and place in OpenSkiData and against the resort's 2026/27 piste map, 2026-12-28.
+# Checked against station, colour and place in OpenSkiData and against the resort's 2026/27 piste map, 2026-12-29.
+# The interactive map (lumiplay.link) puts a marker on each run and lift, which tells apart those without a label.
 match:
   # Saint-François-Longchamp
   "lift:TSD DU FRENE": [way/47497821]
@@ -18,6 +19,10 @@ match:
   "run:Le Mollaret": [way/147069079, way/106767521, way/1223408015, way/147069065, way/1050333392, way/1050333391, way/147069077]
   "run:Rimollard": [way/106767527, way/1219876212, way/1234639248, way/47512145]
   "run:Chemin des Inversaires": [way/141762984, way/414940578, way/1018290523, way/141128553, way/141128552, way/257707024, way/414940577] # "Chemin des 1450m", down to 1450 m on the piste map
+  "run:L'Emeraude": [way/330425375, way/330425374] # its lower half, to Le Soleil, shares a line with Variante Soleil
+  "run:Variante Soleil": [way/330425374, way/147069064] # from Le Soleil to the top of the Slalom lifts and on to Le Marquis
+  "run:Rail Park": [way/261736534] # "SnowPark", at the top of Lune Bleue
+  "run:Waouland": [way/257707118, way/995802047, way/841301653] # "Woualand Cross"
   # Valmorel
   "lift:TSD BIOLLENE": [way/47484646]
   "lift:TSD DU MOREL": [way/202619394]
@@ -38,7 +43,7 @@ match:
   "lift:TAPIS R. BLANCHES": [way/1030236387] # Roches Blanches; Roche Blanche is another carpet
   "lift:LES PELEVES": [way/1017810809]
   "run:ESPACE DEBUTANT BEAUDIN": [way/1464455243]
-  "run:COMBE DE BEAUDIN": [way/1469900275, way/47481852, way/1469900278, way/1221980631, way/1463217586]
+  "run:COMBE DE BEAUDIN": [way/1469900275, way/47481852, way/1469900278, way/1221980631, way/1463217586, way/1464455239, way/1464455240] # with the branch to the top of Planchamp, "Liaison Combe du Morel"
   "run:ARENOUILLAZ": [way/1469900277, way/1464145101]
   "run:LES LANCHETTES": [way/137050375, way/1221952337]
   "run:LE MUCILLON": [way/47510685, way/1223305316]
@@ -46,18 +51,23 @@ match:
   "run:LA FULLY": [way/642924145]
   "run:FREERIDE DE LA PROCUREUSE": [way/107318990]
   "run:FREERIDE DU MOTTET": [way/47496997, way/1465102430]
+  "run:LES TRAVERSES": [way/47513338, way/1223301893, way/47484059, way/1221952344] # from the top of Planchamp, with "Haut des Traverses"
+  "run:PASSAGE CASCADE": [way/1472814473, way/1024930926, way/662888687] # with the unnamed line between its two ends
+  "run:BOARDER DES PIRATES": [way/106767505] # "ValmoCross": 1300 m long, down to Retour Valmorel
+  "run:BOARDER CHARMETTES": [way/245607383, way/245607384]
+  "run:BOIS DE LA CROIX": [way/47486757] # the unnamed run next to the carpet
+  "run:COTE SOLEIL": [way/404260950, way/1024929104, way/1234631095, way/642924144] # its marker is on the link from Rocher
+  "run:LE PLAN DU FAVRE": [way/47486079, way/503601350] # a guess: "Combe de Prariond" has its height at the start and its length, 1585 m and 600 m
 
 # Source items that are not on the map on purpose.
 ignore:
-  "run:Variante Soleil": "not in OpenStreetMap or on the piste map"
-  "run:La Tanière de Boris": "a children's course, not in OpenStreetMap"
-  "run:Le Jardin de Boris": "a children's course, not in OpenStreetMap"
-  "run:Opoualand": "a children's course by Le Soleil, not in OpenStreetMap; Woualand Cross is another one"
-  "run:LA FROIDE": "not in OpenStreetMap or on the piste map"
-  "run:ECHAPPEAUX": "not in OpenStreetMap or on the piste map"
-  "run:ECOLE": "it isn't clear which of the beginners' runs this is"
-  "run:BOIS DE LA CROIX": "it isn't clear which of the unnamed runs by the carpet this is"
-  "run:COTE SOLEIL-SECHAT": "it isn't clear which of the links by Côte Soleil this is"
-  "lift:TK CHARMETTES 1": "not in OpenStreetMap or on the piste map"
-  "lift:TK CHARMETTES 2": "not in OpenStreetMap or on the piste map"
-  "lift:TK DES ECHAPEAUX": "not in OpenStreetMap or on the piste map"
+  "run:La Tanière de Boris": "a children's course between Mollaret and Lune Bleue, not in OpenStreetMap"
+  "run:Le Jardin de Boris": "a children's course between Mollaret and Lune Bleue, not in OpenStreetMap"
+  "run:Opoualand": "a children's course next to Le Soleil, not in OpenStreetMap; Woualand Cross is another one"
+  "run:LA FROIDE": "not on the piste map, and nothing in OpenStreetMap has its name; its length and heights are a copy of La Combe du Morel's"
+  "run:ECHAPPEAUX": "the run by the Échappeaux lift in Doucy, not in OpenStreetMap"
+  "run:ECOLE": "a beginners' run in Doucy with the heights of the Échappeaux lift, not in OpenStreetMap"
+  "run:COTE SOLEIL-SECHAT": "the end of Chemin des Pirates' line in OpenStreetMap, which can only have one state"
+  "lift:TK CHARMETTES 1": "in Doucy, next to Les Charmettes; not in OpenStreetMap"
+  "lift:TK CHARMETTES 2": "in Doucy, next to Les Charmettes; not in OpenStreetMap"
+  "lift:TK DES ECHAPEAUX": "in Doucy, below Les Charmettes; not in OpenStreetMap"

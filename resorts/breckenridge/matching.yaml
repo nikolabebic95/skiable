@@ -2,6 +2,7 @@
 match:
   "run:Eldorado Terrain Park": [way/129586765]
   "run:Freeway Terrain Park": [way/127129007]
+  "run:Freeway": [way/127129007] # the park is on this run, which has no line of its own
   "run:Snowbirds": [way/469497459, way/469497462, way/469497465] # East, Middle and West Snowbird on the map
   # OpenSkiData splits these names into "Chair" and a number or letter
   "lift:6-Chair": [way/23260005]
@@ -9,19 +10,28 @@ match:
   "lift:E-Chair": [way/23260016]
   "lift:Peak 8 SuperConnect": [way/23259946, way/1547803505] # drawn in two sections
 
+  # OpenSkiData gives both of these the name Sawmill. Gold King is the blue one, and OpenStreetMap has its name.
+  "run:Gold King": [way/128941949]
+  "run:Sawmill": [way/1572226810, way/128941962, way/129586771]
+  # One line on the map for two runs in the feed, so it shows open while either is.
+  "run:4 O'Clock": [way/128932723]
+  "run:Middle 4 O'Clock": [way/128932723] # from the end of Upper to the start of Lower
+  "run:Psychopath": [way/469497454]
+  "run:Upper Psychopath": [way/469497454] # Lower has its own line
+  # The bowls, with the lines inside them that the feed doesn't list.
+  "run:Horseshoe Bowl": [way/685758984, way/1577504528, way/1577504529] # with its North and South Exit
+  "run:Imperial Bowl": [way/685760354, way/1597832208, way/1597832209, way/1597831950, way/1597832207]
+  "run:North Bowl Gate": [way/1577504524] # the traverse behind the gate; the feed has no North Bowl run
+
 ignore:
-  # Listed next to a run of nearly the same name, which has its own line
-  "run:Freeway": "not in OpenStreetMap, only the terrain park of that name"
-  "run:Middle 4 O'Clock": "not drawn separately; 4 O'Clock and Upper 4 O'Clock are other runs in the feed"
-  "run:Upper Psychopath": "not drawn separately; Psychopath and Lower Psychopath are other runs in the feed"
   # Nothing on the map with that name
-  "run:American Park": "not in OpenStreetMap"
-  "run:Gold King": "not in OpenStreetMap"
+  "run:American Park": "a terrain park, and none in OpenStreetMap is it"
   "run:Lazy Seven": "not in OpenStreetMap"
   "run:Toyota Banked Slalom": "not in OpenStreetMap"
   "run:Hike to": "a way up on foot, not a run"
   "lift:Camelback Carpet": "not in OpenStreetMap"
-  # The gates into the high terrain are listed as runs. A gate's status isn't the run's, which is listed separately.
+  # The gates into the high terrain are listed as runs. A gate's status isn't the run's, which is listed separately,
+  # except North Bowl's, which is matched above.
   "run:Beyond Bowl Gate": "a gate, not a run"
   "run:Boundary Chutes Gate": "a gate, not a run"
   "run:Deb's/Vert Gate": "a gate, not a run"
@@ -32,7 +42,6 @@ ignore:
   "run:Intuition Gate": "a gate, not a run"
   "run:Lake Chutes Gate": "a gate, not a run"
   "run:Lower Serenity Bowl Gate": "a gate, not a run"
-  "run:North Bowl Gate": "a gate, not a run"
   "run:Ore Bucket Gate 1": "a gate, not a run"
   "run:Ore Bucket Gate 2": "a gate, not a run"
   "run:Six Senses Gate": "a gate, not a run"
