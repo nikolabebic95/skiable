@@ -162,7 +162,7 @@ match:
   "run:R_59542": [way/1081167902, way/787517301] # Biche Haut: unnamed in OSM; matched by position, length and difficulty
   "run:R_59544": [way/787517297, way/31349051] # CERF BAS
   "run:R_59545": [way/787517302, way/1081167903, way/1081167904, way/31738080, way/376375533, way/376374286] # CERF HAUT
-  "run:R_59546": [way/31738083] # Cerf Intermédiaire: not drawn; the unnamed medium run between Cerf Haut and Cerf Bas
+  "run:R_59546": [way/31738083] # Cerf Intermédiaire: a guess; not drawn, the unnamed medium run between Cerf Haut and Cerf Bas
   "run:R_59547": [way/787517303] # Dahu: unnamed in OSM; placed by position, length and difficulty
   "run:R_59548": [relation/5608417, way/31738086, way/376371971, way/31738079, way/376371973, way/1081167899] # Hermine
   "run:R_59549": [way/31349263, way/1081167896] # Huski 1: OSM has Huski 1 and 2 as one run
@@ -181,7 +181,7 @@ match:
   "run:R_67396": [way/383430775, way/330357130] # LES FAVIERES VERTE
   "run:R_67399": [way/904857549, way/1081727826, way/387309742] # CHANTERELLES: also Le Lac, which it is drawn along and the official list lacks
   "run:R_67402": [way/389105295, way/904735505, way/389105294, way/177028016] # LES SAPINS BIS
-  "run:R_67417": [way/383430802, way/383430799, way/818692407] # GRAYDON BLEUE: the only easy Graydon in OSM, though drawn 1.5 km away
+  "run:R_67417": [way/383430802, way/383430799, way/818692407] # GRAYDON BLEUE: a guess; the only easy Graydon in OSM, though drawn 1.5 km away
   "run:R_67418": [way/387079469] # GRAYDON ROUGE
   "run:R_67421": [way/1556269862] # L'AIGLE
   "run:R_67422": [way/386909522, way/386909532, way/386909534, way/386909533, way/288898197, way/386909523, way/386909529, way/386909526, way/527379018, way/904735507, way/386909525] # GRAND-SOUVROZ
