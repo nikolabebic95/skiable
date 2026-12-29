@@ -13,16 +13,16 @@ const lift = (name: string) => items.find((i) => i.kind === 'lift' && i.source_n
 // The page of 2026-12-29, 08:51 in Korea.
 describe('yongpyong adapter', () => {
   it('reads the day states of the slopes and lifts', () => {
-    expect(names('run', 'open')).toEqual(['옐로우', '뉴옐로우', '메가그린', '핑크', '골드파라다이스', '레드파라다이스', '레드골드브릿지', '골드밸리', '뉴레드', '레드']);
+    expect(names('run', 'open')).toEqual(['Yellow', 'New Yellow', 'Mega Green', 'Pink', 'Gold Paradise', 'Red Paradise', '레드골드브릿지', 'Gold Valley', 'New Red', 'Red']);
     expect(names('run', 'closed')).toHaveLength(11);
-    expect(names('lift', 'open')).toEqual(['골드', '브릿지', '레드', '뉴레드', '핑크', '옐로우', '뉴옐로우', '그린', '뉴그린', '블루', '발왕산케이블카']);
-    expect(names('lift', 'closed')).toEqual(['뉴골드', '실버', '레인보우']);
+    expect(names('lift', 'open')).toEqual(['Gold', 'Bridge', 'Red', 'New Red', 'Pink', 'Yellow', 'New Yellow', 'Green', 'New Green', 'Blue', 'Rainbow Gondola']);
+    expect(names('lift', 'closed')).toEqual(['New Gold', 'Silver', 'Rainbow']);
   });
 
   it('has the day hours, with night skiing as a note', () => {
-    expect(lift('골드')?.hours).toEqual({ opens: '08:30', closes: '16:30', note: 'night skiing 18:00–22:00' });
-    expect(lift('뉴레드')?.hours).toEqual({ opens: '08:30', closes: '16:30' });
-    expect(lift('실버')?.hours).toBeUndefined();
+    expect(lift('Gold')?.hours).toEqual({ opens: '08:30', closes: '16:30', note: 'night skiing 18:00–22:00' });
+    expect(lift('New Red')?.hours).toEqual({ opens: '08:30', closes: '16:30' });
+    expect(lift('Silver')?.hours).toBeUndefined();
   });
 
   it("doesn't take another day's page for today's", () => {

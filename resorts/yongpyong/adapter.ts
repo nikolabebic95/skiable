@@ -8,6 +8,35 @@ import type { Hours, ItemKind, ItemStatus, SourceItem, StatusAdapter } from '../
 
 const TABLES = { run: '#slopeStatus', lift: '#liftStatus' } as const;
 
+/** OpenStreetMap's English names; the page is only in Korean. "New Green" is Mega Green there. */
+const NAMES: Record<string, string> = {
+  옐로우: 'Yellow',
+  뉴옐로우: 'New Yellow',
+  메가그린: 'Mega Green',
+  핑크: 'Pink',
+  골드파라다이스: 'Gold Paradise',
+  레인보우파라다이스: 'Rainbow Paradise',
+  레드파라다이스: 'Red Paradise',
+  실버파라다이스: 'Silver Paradise',
+  골드환타스틱: 'Gold Fantastic',
+  블루: 'Blue',
+  골드밸리: 'Gold Valley',
+  레인보우1: 'Rainbow I',
+  레인보우2: 'Rainbow II',
+  레인보우3: 'Rainbow III',
+  레인보우4: 'Rainbow IV',
+  뉴레드: 'New Red',
+  뉴골드: 'New Gold',
+  레드: 'Red',
+  실버: 'Silver',
+  골드: 'Gold',
+  브릿지: 'Bridge',
+  그린: 'Green',
+  뉴그린: 'New Green',
+  레인보우: 'Rainbow',
+  발왕산케이블카: 'Rainbow Gondola',
+};
+
 const clean = (s: string) => s.normalize('NFKC').replace(/\s+/g, ' ').trim();
 
 const hoursOf = (s: string | undefined): Hours | undefined => parseTimeRange(s?.replace('~', '-'));
@@ -29,13 +58,14 @@ function read($: ReturnType<typeof load>, kind: ItemKind): SourceItem[] {
       sector = clean($(tr).find('th').text()) || sector;
       const [name, byDay, byNight] = $(tr).find('td').toArray().map((td) => clean($(td).text()));
       if (!name) return [];
+      // "골드(6인승)": without the number of seats
+      const korean = name.replace(/\(\d+인승\)$/, '');
       const status = stateOf(byDay);
       const note = night && stateOf(byNight) === 'open' ? `night skiing ${night.opens}–${night.closes}` : undefined;
       return [
         {
           kind,
-          // "골드(6인승)": without the number of seats
-          source_name: name.replace(/\(\d+인승\)$/, ''),
+          source_name: NAMES[korean] ?? korean,
           status,
           raw_status: `${byDay} / ${byNight}`,
           sector,

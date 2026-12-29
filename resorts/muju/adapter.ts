@@ -13,6 +13,21 @@ const SESSIONS = [...DAYTIME, '야간', '자정'];
 /** The lifts that the page gives shorter hours for: "※ 스키곤도라, 하모니 이용시간 09:30 ~ 15:30" */
 const SHORTER = ['곤도라', '하모니'];
 
+/** OpenStreetMap's English names, where it has one; the page is only in Korean. */
+const NAMES: Record<string, string> = {
+  스피츠하단: 'Spieß Lowest',
+  곤도라: 'Gondola',
+  코러스: 'Chorus',
+  하모니: 'Harmony',
+  쌍쌍: 'Ssang Ssang',
+  스쿨버스: 'School Bus',
+  보트: 'Boat',
+  요트: 'Yacht',
+  크루저: 'Cruiser',
+  무주익스프레스: 'Muju Express',
+  라이너: 'Liner',
+};
+
 /** Without spaces, because the page writes the same name both ways ("이스턴하단", "이스턴 하단"). */
 const nameOf = (s: string) => s.normalize('NFKC').replace(/\s+/g, '');
 
@@ -32,16 +47,16 @@ function read($: ReturnType<typeof load>, kind: ItemKind, today: string | undefi
     .find('.course_list > ul > li')
     .toArray()
     .map((li): SourceItem => {
-      const source_name = $(li).children('p').toArray().map((p) => nameOf($(p).text())).find((n) => n) ?? '';
+      const korean = $(li).children('p').toArray().map((p) => nameOf($(p).text())).find((n) => n) ?? '';
       const boxes = $(li).find('.color_check > li').toArray().map((b) => $(b).hasClass('on'));
       const planned = SESSIONS.filter((_, i) => boxes[i]);
-      const item = { kind, source_name, raw_status: planned.join(' ') };
-      if (!source_name || boxes.length !== SESSIONS.length) throw new Error(`muju: unexpected entry "${source_name}" with ${boxes.length} sessions`);
+      const item = { kind, source_name: NAMES[korean] ?? korean, raw_status: planned.join(' ') };
+      if (!korean || boxes.length !== SESSIONS.length) throw new Error(`muju: unexpected entry "${korean}" with ${boxes.length} sessions`);
       if (today && date !== today) return { ...item, status: 'unknown', basis: `the page is about ${date}` };
 
       const open = planned.some((s) => DAYTIME.includes(s));
       const hoursIn = (daytime: boolean) => span(times.filter((t, i): t is Hours => !!t && boxes[i] && i < DAYTIME.length === daytime));
-      const day = shorter && SHORTER.includes(source_name) ? shorter : hoursIn(true);
+      const day = shorter && SHORTER.includes(korean) ? shorter : hoursIn(true);
       const evening = hoursIn(false);
       return {
         ...item,

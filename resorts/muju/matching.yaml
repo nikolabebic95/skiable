@@ -1,10 +1,10 @@
-# The names agree with OpenStreetMap; listed by hand because automatic matching drops Korean letters.
+# The Korean names agree with OpenStreetMap's; listed by hand because automatic matching drops Korean letters.
 match:
   "run:이스턴하단": [way/1554524582]
   "run:이스턴상단": [way/293598174]
   "run:서역기행상단": [way/975335045]
   "run:서역기행하단": [way/975335076]
-  "run:스피츠하단": [way/975335056]
+  "run:Spieß Lowest": [way/975335056]
   "run:웨스턴": [way/293598169, way/975335062, way/975335075]
   "run:실크로드상단": [way/293598168]
   "run:실크로드하단": [way/1324578756]
@@ -23,17 +23,17 @@ match:
   "run:폴카": [way/975335053]
   "run:카덴자": [way/975335051] # 카텐챠 in OpenStreetMap
   "run:모차르트": [way/975335049]
-  "lift:곤도라": [way/27909068]
-  "lift:코러스": [way/293598175]
-  "lift:하모니": [way/293598187]
-  "lift:쌍쌍": [way/293598181]
+  "lift:Gondola": [way/27909068]
+  "lift:Chorus": [way/293598175]
+  "lift:Harmony": [way/293598187]
+  "lift:Ssang Ssang": [way/293598181]
   "lift:에코": [way/293598184]
-  "lift:스쿨버스": [way/293598177]
-  "lift:보트": [way/293598179]
-  "lift:요트": [way/293598183]
-  "lift:크루저": [way/293598171]
-  "lift:무주익스프레스": [way/293598170]
-  "lift:라이너": [way/293598186]
+  "lift:School Bus": [way/293598177]
+  "lift:Boat": [way/293598179]
+  "lift:Yacht": [way/293598183]
+  "lift:Cruiser": [way/293598171]
+  "lift:Muju Express": [way/293598170]
+  "lift:Liner": [way/293598186]
 ignore:
   "run:안단테": "not in OpenStreetMap by name"
   "run:스키학교강습장": "ski school area, not in OpenStreetMap"

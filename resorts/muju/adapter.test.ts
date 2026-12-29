@@ -10,18 +10,18 @@ const items = parse(raw.official);
 const names = (kind: string, status: string) => items.filter((i) => i.kind === kind && i.status === status).map((i) => i.source_name);
 
 /** The page with these sessions marked for a lift. */
-const withSessions = (lift: string, marks: string) => {
+const withSessions = (lift: string, marks: string, name = lift) => {
   const boxes = [...marks].map((m) => (m === '1' ? '<li class="on"></li>' : '<li></li>')).join('');
   return parse(raw.official.replace(new RegExp(`(<p>${lift} ?</p>(?:(?!color_check)[\\s\\S])*<ul class="color_check">)(?:<li[^>]*></li>)+`), `$1${boxes}`))
-    .find((i) => i.kind === 'lift' && i.source_name === lift);
+    .find((i) => i.kind === 'lift' && i.source_name === name);
 };
 
 // The page of 2026-12-29, 08:51 in Korea.
 describe('muju adapter', () => {
   it('takes what is planned for the daytime as open', () => {
-    expect(names('run', 'open')).toEqual(['이스턴하단', '스피츠하단', '스키학교강습장', '이스턴상단', '루키힐', '커넥션']);
+    expect(names('run', 'open')).toEqual(['이스턴하단', 'Spieß Lowest', '스키학교강습장', '이스턴상단', '루키힐', '커넥션']);
     expect(names('run', 'closed')).toHaveLength(19);
-    expect(names('lift', 'open')).toEqual(['쌍쌍', '에코', '스쿨버스', '보트', '요트']);
+    expect(names('lift', 'open')).toEqual(['Ssang Ssang', '에코', 'School Bus', 'Boat', 'Yacht']);
     expect(names('lift', 'closed')).toHaveLength(8);
   });
 
@@ -33,7 +33,7 @@ describe('muju adapter', () => {
   });
 
   it('has the shorter hours of the gondola and Harmony', () => {
-    expect(withSessions('곤도라', '01100')?.hours).toEqual({ opens: '09:30', closes: '15:30' });
+    expect(withSessions('곤도라', '01100', 'Gondola')?.hours).toEqual({ opens: '09:30', closes: '15:30' });
   });
 
   it("doesn't take another day's plan for today's", () => {
