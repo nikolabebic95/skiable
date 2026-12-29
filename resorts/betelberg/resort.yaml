@@ -1,0 +1,16 @@
+id: betelberg
+name: Betelberg (Lenk)
+country: CH
+timezone: Europe/Zurich
+website: https://www.betelberg.ch/
+bbox: [7.4, 46.422, 7.443, 46.463]
+center: [7.421, 46.442]
+zoom: 13
+ski_areas:
+  - way/1227291351
+status_sources:
+  - key: infosnow
+    name: Infosnow (Adelboden-Lenk)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=62&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

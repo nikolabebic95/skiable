@@ -1,0 +1,27 @@
+id: ruka
+name: Ruka
+country: FI
+timezone: Europe/Helsinki
+website: https://www.ruka.fi
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [29.125, 66.153, 29.185, 66.182]
+center: [29.155, 66.168]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1236288758
+# The data files behind the slope map on the resort's website. See adapter.ts.
+status_sources:
+  - key: scripti
+    name: Ruka slopes and lifts (panoraama.com)
+    url: https://www.panoraama.com/ruka/huolto/hs_scripti.php
+    crawl_delay_seconds: 8
+  - key: hi
+    name: Ruka lift hours today (panoraama.com)
+    url: https://www.panoraama.com/ruka/huolto/paivan_tarkistettu.php
+    crawl_delay_seconds: 8
+  - key: ri
+    name: Ruka slope hours today (panoraama.com)
+    url: https://www.panoraama.com/ruka/rinnekartta/ri_paivan_tarkistettu.php
+    crawl_delay_seconds: 8
+matching_last_verified: 2026-12-28

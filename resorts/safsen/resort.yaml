@@ -1,0 +1,19 @@
+id: safsen
+name: Säfsen
+country: SE
+timezone: Europe/Stockholm
+website: https://safsen.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [14.411, 60.111, 14.439, 60.128]
+center: [14.425, 60.12]
+zoom: 14
+# OpenStreetMap has no ski area here, so OpenSkiData's comes from Skimap.org.
+ski_areas:
+  - skimap.org/14440
+# The list of runs and lifts; the cross-country tracks come after it. See adapter.ts.
+status_sources:
+  - key: pister
+    name: Säfsen open slopes (safsen.se)
+    url: https://safsen.se/vara-oppna-pister/
+    stop_at: Öppna längdspår
+matching_last_verified: 2026-12-28

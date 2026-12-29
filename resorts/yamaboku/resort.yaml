@@ -1,0 +1,17 @@
+id: yamaboku
+name: Yamaboku Wild Snow Park
+country: JP
+timezone: Asia/Tokyo
+website: https://yamaboku.co.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.449, 36.662, 138.478, 36.682]
+center: [138.464, 36.672]
+zoom: 14
+ski_areas:
+  - way/1202443815
+# What https://yamaboku.co.jp/ loads.
+status_sources:
+  - key: official
+    name: Yamaboku conditions of the day
+    url: https://yamaboku-staff.yamaboku-site.workers.dev/api/conditions
+matching_last_verified: 2026-12-28

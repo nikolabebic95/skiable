@@ -1,0 +1,23 @@
+# Checked by name, difficulty and length against the lines on the map and against the official course map.
+# Washigatake's lifts and most of its courses have no name in OpenStreetMap; White Pia's do.
+match:
+  "lift:第1クワッドリフト": [way/452722847]
+  "lift:第2クワッドリフト": [way/452722848]
+  "lift:第2ペアリフト": [way/452722846]
+  "run:ブナ平コース": [way/452722840]
+  "run:ノースバーンコース下部": [way/452722835] # the easy part below the advanced one
+  "lift:エコーぺア": [way/452719469] # the page has a hiragana ぺ
+  "lift:アルファクワッド": [way/452719472]
+  "lift:ブラボークワッド": [way/452719471]
+  "lift:デルタペア": [way/452719468]
+  "run:ブラックベア": [way/452719464, way/1140721117]
+  "run:ブラックベア下部": [way/1140721118, way/1140721119] # the easy way from ブラックベア to センターウェイ
+ignore:
+  "lift:100mムービングベルト": "not in OpenStreetMap"
+  "lift:50mムービングベルト": "not in OpenStreetMap"
+  "run:パノラマコース上部": "the map has one line for several parts, and they can differ"
+  "run:パノラマコース下部": "the map has one line for several parts, and they can differ"
+  "run:パラレルコース下部": "not in OpenStreetMap"
+  "run:ラビットコース下部": "OpenStreetMap only has the upper part"
+  "run:パノラマウェイ": "the map has one line for several parts, and they can differ"
+  "run:パノラマウェイ下部": "the map has one line for several parts, and they can differ"

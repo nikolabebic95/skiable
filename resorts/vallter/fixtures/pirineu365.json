@@ -1,0 +1,105 @@
+{
+ "data": {
+  "updated": "28/12/2026 08:00",
+  "skislopes": {
+   "items": [
+    {
+     "name": "Pista de l'Esquirol",
+     "open_status": "open"
+    },
+    {
+     "name": "Pla Morens I",
+     "open_status": "open"
+    },
+    {
+     "name": "Pla Morens II",
+     "open_status": "open"
+    },
+    {
+     "name": "Volta Morens",
+     "open_status": "closed"
+    },
+    {
+     "name": "Barquins",
+     "open_status": "closed"
+    },
+    {
+     "name": "Jordi Pujol",
+     "open_status": "closed"
+    },
+    {
+     "name": "La Ronda de Barquins",
+     "open_status": "closed"
+    },
+    {
+     "name": "La Xemeneia",
+     "open_status": "closed"
+    },
+    {
+     "name": "Pala del Clot",
+     "open_status": "closed"
+    },
+    {
+     "name": "Pala dels Bumbs",
+     "open_status": "closed"
+    },
+    {
+     "name": "Pista de l'Estadi",
+     "open_status": "closed"
+    },
+    {
+     "name": "Puig dels Lladres",
+     "open_status": "closed"
+    },
+    {
+     "name": "Tub de Barquins",
+     "open_status": "closed"
+    },
+    {
+     "name": "Variant de l'Estadi-Tartera",
+     "open_status": "closed"
+    }
+   ]
+  },
+  "skilifts": {
+   "items": [
+    {
+     "name": "Cinta Marmota",
+     "open_status": "closed"
+    },
+    {
+     "name": "Cinta L'Isard",
+     "open_status": "open"
+    },
+    {
+     "name": "Cinta Morens",
+     "open_status": "open"
+    },
+    {
+     "name": "Telecadira J.Pujol Planella",
+     "open_status": "closed"
+    },
+    {
+     "name": "Xemeneies",
+     "open_status": "closed"
+    },
+    {
+     "name": "Bac de Barquins II",
+     "open_status": "closed"
+    },
+    {
+     "name": "Bac de Barquins I",
+     "open_status": "closed"
+    },
+    {
+     "name": "Morens II",
+     "open_status": "closed"
+    },
+    {
+     "name": "Morens I",
+     "open_status": "open"
+    }
+   ]
+  }
+ }
+}

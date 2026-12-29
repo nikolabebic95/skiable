@@ -1,0 +1,23 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the resort's own map.
+# The runs have no status: the resort shows the open ones only on a picture.
+match:
+  "lift:L1": [way/49222515]
+  "lift:L2": [way/49220357]
+  "lift:L3": [way/261274105] # the button lift; our map has the names of L3 and L4 the other way round
+  "lift:L4": [way/49220416]
+  "lift:L5": [way/49222517] # Familjeliften on our map
+  "lift:L6": [way/49222518]
+  "lift:L7": [way/49222519]
+  "lift:L8": [way/49222520]
+  "lift:L9": [way/1285525227]
+  "lift:L10": [way/148927268]
+  "lift:L11": [way/774751851]
+  "lift:L12": [way/261272040]
+  "lift:R1": [way/1354927884]
+  "lift:R3": [way/700921480]
+  "lift:S1": [way/148927269]
+  "lift:S2": [way/260319486]
+
+ignore:
+  "lift:R2": "not on our map"
+  "lift:S3": "not on our map"

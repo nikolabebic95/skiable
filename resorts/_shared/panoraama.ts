@@ -8,6 +8,8 @@
 //
 // The files are in huolto/ or rinnekartta/ next to the map; its page lists them as <script src>. Rows also hold bike
 // trails, sledge tracks, car parks and restaurants, differently at each resort, so look through them all and `skip` those.
+//
+// The site answers 429 when all these resorts' files are asked for in one go, so every source has crawl_delay_seconds: 8.
 import { parseTimeRange } from '../../scripts/lib/hours.ts';
 import type { ItemKind, ItemStatus, RawResponses, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 

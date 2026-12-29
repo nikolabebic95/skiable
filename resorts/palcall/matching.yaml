@@ -1,0 +1,8 @@
+# Lifts only. OpenStreetMap has older names and numbers; matched by position with the resort's course map.
+match:
+  "lift:Tsumagoi Gondola": [way/92183472]
+  "lift:No.1 high-speed lift": [way/92183473] # 第1カルテット
+  "lift:No.2 high-speed lift": [way/92183474] # 第4フーガ, the one to the summit
+  "lift:No.3 pair lift": [way/92183476] # 第6デュオ, south of the gondola; 第2デュオ to the north isn't on the course map any more
+ignore:
+  "lift:Snow Escalator": "not on the map"

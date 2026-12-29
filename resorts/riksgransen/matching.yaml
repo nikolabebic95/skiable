@@ -1,0 +1,22 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the official piste map.
+match:
+  # The piste map has these two as one run that splits for a short stretch; OpenStreetMap has one line, without a name.
+  "run:Mössan": [way/1157359277, way/1157359320, way/1157359313]
+  "run:Blåbärsbacken": [way/1157359277, way/1157359320, way/1157359313]
+  # From the top of Övre stolliften, also down to the other end of that lift
+  "run:Gränsleden 1": [way/1157359297, way/97207535, way/1157359318]
+  # With the short links to Solliften, which have no name
+  "run:Fjällräven": [way/97207543, way/1157359327, way/1157359326, way/1157359266]
+  "run:Ripan": [way/34386482, way/1157359267]
+
+ignore:
+  "run:Snobben": "off-piste area; the piste map only has a number for it, and no line in OpenStreetMap has its name"
+  "run:Keps": "off-piste area; the piste map only has a number for it, and no line in OpenStreetMap has its name"
+  "run:Rimfors": "off-piste area; the piste map only has a number for it, and no line in OpenStreetMap has its name"
+  "run:Sommarstigen": "off-piste area; the piste map only has a number for it, and no line in OpenStreetMap has its name"
+  "run:Uffes vägg": "off-piste area; the piste map only has a number for it, and no line in OpenStreetMap has its name"
+  "run:Branten": "off-piste area; the piste map only has a number for it, and no line in OpenStreetMap has its name"
+  "run:Skrattvallen": "off-piste area; the piste map only has a number for it, and no line in OpenStreetMap has its name"
+  "run:Klumpen": "off-piste area; the piste map only has a number for it, and no line in OpenStreetMap has its name"
+  "run:Gränsängarna": "off-piste area; the piste map only has a number for it, and no line in OpenStreetMap has its name"
+  "run:Jokken": "off-piste area; the piste map only has a number for it, and no line in OpenStreetMap has its name"

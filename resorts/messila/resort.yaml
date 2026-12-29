@@ -1,0 +1,18 @@
+id: messila
+name: Messilä
+country: FI
+timezone: Europe/Helsinki
+website: https://messila.fi
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [25.537, 61.009, 25.57, 61.026]
+center: [25.5535, 61.0174]
+zoom: 14
+# OpenStreetMap id of the OpenSkiData ski area; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/263231398
+# The table of slopes, which has no lifts, and the hours per date. See adapter.ts.
+status_sources:
+  - key: rinteet
+    name: Messilä slopes (messila.fi)
+    url: https://messila.fi/laskettelukeskus/rinteiden-aukioloajat/
+matching_last_verified: 2026-12-28

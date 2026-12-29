@@ -1,0 +1,9 @@
+# Checked against the official slope map (OpenSkiData 2026-12-24). The source has no status per lift.
+match:
+  "run:Kettu": [way/46418207] # Kettu I
+  "run:Park": [way/46418238, way/672628985] # Kettu II and the park around it
+
+ignore:
+  "run:Pikkukylä, pulkkamäki ja Pikku Parkki": "The children's area; it isn't clear which line in OpenStreetMap it is"
+  "run:Playground": "Not in OpenStreetMap"
+  "run:Siirtymäreitti": "OpenStreetMap has many short unnamed links, and it isn't clear which are meant"

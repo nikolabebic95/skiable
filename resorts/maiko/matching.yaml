@@ -1,0 +1,43 @@
+# Checked against the resort's course map; most runs have no name in OpenStreetMap.
+match:
+  "lift:Maiko Gondola": [way/459860503]
+  "lift:Okusoechi Quad": [way/459860504]
+  "lift:Okusoechi Pair": [way/459860505]
+  "lift:Nagamine No. 2 Quad": [way/459860498]
+  "lift:Nagamine No. 1 Quad": [way/459860506]
+  "lift:Shuttle Pair": [way/459860502]
+  "lift:Maiko Triple": [way/459860507]
+  "lift:Maiko Center Quad": [way/459860501]
+  "lift:Maiko No. 2 Pair": [way/459860499]
+  "lift:Maiko No. 1 Pair": [way/459860500] # "Maiko No2 Pair" in OpenStreetMap's English name, 第1 in the Japanese one
+  "run:ドルフィンコース": [way/504461347]
+  "run:ブロンズコース": [way/504461349]
+  "run:パラダイスコース": [way/504461355]
+  "run:キンダーコース": [way/504461354]
+  "run:イージーコース": [way/504461353]
+  "run:バンビコース": [way/504461356]
+  "run:ロマンスコース": [way/504461352, way/504461357]
+  "run:GunGun Course": [way/459864991, way/504461362]
+  "run:ZokuZoku Course": [way/459864993]
+  "run:奥添地ランランコース": [way/226651464]
+  "run:GuiGui Course": [way/459864992]
+  "run:ルンルンコース": [way/679253296]
+  "run:SuiSui Course": [way/459864994]
+  "run:ラクラクコース": [way/226645722] # has the name of the road it follows in OpenStreetMap
+  "run:SanSan Course": [way/459864995]
+  "run:GinGin Course": [way/459864997]
+  "run:GanGan Course": [way/459864996]
+  "run:ByunByun Course": [way/459864998]
+  "run:長峰ランランコース": [way/226645698, way/504461359] # the first part has the name of the road it follows in OpenStreetMap
+  "run:オフピステゾーン": [way/504461358]
+ignore:
+  "run:ゴールドコース": "the map has one line (way/504461350) for this and リーゼンコース, and they open separately"
+  "run:リーゼンコース": "the map has one line (way/504461350) for this and ゴールドコース, and they open separately"
+  "run:シルバーコース": "not clear on the map: way/504461348 could be this or part of ゴールドコース"
+  "run:チャンピオンコース": "not on the map"
+  "run:ファミリーコース": "not on the map"
+  "run:森のステージ": "not on the map"
+  "run:メロディーライン": "not on the map"
+  "run:チョイチョイコース": "not on the map"
+  "run:SNOW PARK": "a park, not on the map"
+  "run:HIKE UP PARK": "a park, not on the map"

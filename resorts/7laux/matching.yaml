@@ -1,0 +1,60 @@
+# Hand matching for items the automatic matcher can't place, or would misplace.
+# Keys: "<run|lift>:<name on the page>". Values: OpenStreetMap ids (npm run find -- 7laux <text>).
+# Verified against OpenSkiData / OSM 2026-12-29.
+match:
+  # Listed as an upper (supérieure) and a lower (inférieure) part, where the map has one name on every piece. The parts have
+  # different colours on the page and on the map, or lie at clearly different altitudes.
+  "run:Souchette supérieure": [way/365633851, way/1372624579, way/1086264283, way/48435226, way/855639362]
+  "run:Souchette inférieure": [way/48435354, way/974832560, way/974832561, way/48425798, way/1371061875, way/48425797, way/855639361, way/1371061873, way/365633850, way/294941280]
+  "run:Pouta supérieure": [way/1020975903]
+  "run:Pouta inférieure": [way/365633849, way/343426103]
+  "run:Girolle supérieure": [way/682131072]
+  "run:Girolle inférieure": [way/1354504071, way/1354504069, way/48435959, way/1354504070]
+  "run:Oursière supérieure": [way/475654710]
+  "run:Oursière inférieure": [way/763235981]
+  "run:Oursière": [way/559878028]
+  "run:Plan du Pra supérieure": [way/673893880]
+  "run:Plan du Pra": [way/609795074]
+  "run:Chamois Supérieure": [way/352030414]
+  "run:Chamois inférieure": [way/673895433]
+  "run:Armillaire supérieure": [way/48435653, way/673895430, way/48435655, way/31670140]
+  "run:Armillaire inférieure": [way/48435231]
+  "run:Mataru supérieure": [way/48756215]
+  "run:Mataru inférieure": [way/48436024]
+
+  # The only red piece; the green ones are ignored below.
+  "run:Chanterelle Pleynet rouge": [way/48714782]
+
+  # Named differently, or in several pieces.
+  "run:Jasse": [way/343426102]
+  "run:La Biche": [way/787916640, way/755582881]
+  "run:Crêt Granier": [way/31669740]
+  "run:Vallons du Pra": [way/50948059, way/858843781, way/102867826]
+
+  # The page puts the lift type in front of the name. The two Lac lifts are a surface lift (TK) and a chairlift (TSF).
+  "lift:TK Lac": [way/31670142]
+  "lift:TSF Lac": [way/31670136]
+  "lift:TK Plan": [way/294813814, way/294813815]
+  "lift:TSD Chamois": [way/23020372]
+  "lift:TSD Gypaète": [way/323777068]
+  "lift:TSDC Grand Cerf": [way/4776074]
+  "lift:TSF Eterlou": [way/48435958]
+  "lift:Tapis Pleynet": [way/105895648]
+  "lift:TK Ecureuil": [way/31669324]
+  "lift:TK Loups": [way/48714781]
+  "lift:TSD Aigle": [way/31669319]
+  "lift:TSD Oursière": [way/31670628]
+  "lift:TSF Pincerie": [way/31669317]
+ignore:
+  "run:Clapierre supérieure": The map has one line for both parts, which can have different states
+  "run:Clapierre inférieure": The map has one line for both parts, which can have different states
+  "run:Coulemelle supérieure": The map has one line for both parts, which can have different states
+  "run:Coulemelle inférieure": The map has one line for both parts, which can have different states
+  "run:Chanterelle Prapoutel": The map has one 5.4 km line through all three sectors, which can have different states
+  "run:Chanterelle Pipay": The map has one 5.4 km line through all three sectors, which can have different states
+  "run:Chanterelle Pleynet verte": The map has one 5.4 km line through all three sectors, which can have different states
+  "run:Plan du Pra inférieure": Not on the map; it has only the red upper part and the black run
+  "run:Plan": Not on the map as a run; only its lifts are
+  "run:Blanchons": Not on the map as a run; only its lift is
+  "run:Marcassins": Not on the map as a run; only its lift is
+  "run:Oursons": Not on the map as a run; only its magic carpet is

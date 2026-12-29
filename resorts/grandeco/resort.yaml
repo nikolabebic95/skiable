@@ -1,0 +1,16 @@
+id: grandeco
+name: Grandeco
+country: JP
+timezone: Asia/Tokyo
+website: https://grandecoresort.co.jp/snow/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.119, 37.691, 140.136, 37.726]
+center: [140.127, 37.709]
+zoom: 14
+ski_areas:
+  - way/320005478
+status_sources:
+  - key: official
+    name: Grandeco lift and course status
+    url: https://grandecoresort.co.jp/snow/course/
+matching_last_verified: 2026-12-29

@@ -1,0 +1,23 @@
+id: washigatake
+name: Washigatake & White Pia Takasu
+country: JP
+timezone: Asia/Tokyo
+website: https://ski.washigatake.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [136.916, 35.937, 136.952, 35.959]
+center: [136.934, 35.948]
+zoom: 14
+ski_areas:
+  - way/1221231986 # Washigatake
+  - way/1221232599 # White Pia Takasu
+# Both are optional so that one failing doesn't stop the other; the adapter fails when neither can be read.
+status_sources:
+  - key: washigatake
+    name: Washigatake slope information
+    url: https://ski.washigatake.jp/condition/
+    optional: true
+  - key: whitepia
+    name: White Pia Takasu lifts and courses
+    url: https://whitepia.jp/operation/
+    optional: true
+matching_last_verified: 2026-12-28

@@ -1,0 +1,32 @@
+# By name where OpenStreetMap has one, checked against the shapes on the resort's own map.
+match:
+  "lift:第1ペアリフト": [way/92552271]
+  "lift:第2ペアリフト": [way/503235511]
+  "lift:第6ペアリフト": [way/503235509]
+  "lift:第7ペアリフト": [way/503235508]
+  "lift:第8クワッドリフト": [way/503235507]
+  "lift:第9クワッドリフト": [way/503235505]
+  "lift:スノーエスカレーター": [way/503235498] # no name in OpenStreetMap; the only magic carpet
+  "run:白樺ゲレンデ": [way/503235499]
+  "run:第2連絡コース": [way/503235503]
+  "run:第2東コース": [way/503235496]
+  "run:第2西コース": [way/1467092046]
+  "run:ファミリーゲレンデ": [way/180760629] # no name in OpenStreetMap; the run along the No. 6 lift
+  "run:スラロームコース①": [way/503235492, way/626006119]
+  "run:イーグルコース②": [way/503235488]
+  "run:ダウンヒルコース①": [way/503235481]
+  "run:パラダイスコース": [way/503235486]
+  "run:パノラマコース": [way/180760509]
+  "run:たんぽぽコース": [way/503235493, way/503235494]
+  "run:成平コース": [way/503235482]
+  "run:第9コース": [way/503235483]
+  "run:第10コース③": [way/503235484] # nearly all of this line; 第10コース① is the short part at its top
+ignore:
+  "run:第1連絡コース": "the map has one line (way/503235502) for this and スラロームコース②, and they open separately"
+  "run:スラロームコース②": "the map has one line (way/503235502) for this and 第1連絡コース, and they open separately"
+  "run:イーグルコース①": "the map has one line (way/503235490) for this, 第5西コース and ダウンヒルコース②, and they open separately"
+  "run:第5西コース": "the map has one line (way/503235490) for this, イーグルコース① and ダウンヒルコース②, and they open separately"
+  "run:ダウンヒルコース②": "the map has one line (way/503235490) for this, イーグルコース① and 第5西コース, and they open separately"
+  "run:成平上部コース": "not a line of its own on the map"
+  "run:第10コース①": "the short top part of way/503235484, which has the state of 第10コース③"
+  "run:第10コース②": "not on the map"

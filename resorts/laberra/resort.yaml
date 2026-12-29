@@ -1,0 +1,16 @@
+id: laberra
+name: La Berra
+country: CH
+timezone: Europe/Zurich
+website: https://www.laberra.ch/
+bbox: [7.15, 46.666, 7.185, 46.691]
+center: [7.168, 46.679]
+zoom: 13
+ski_areas:
+  - relation/9363437
+status_sources:
+  - key: infosnow
+    name: Infosnow (La Berra)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=213&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

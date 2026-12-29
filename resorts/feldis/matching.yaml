@@ -1,0 +1,14 @@
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+match:
+  "lift:A": [way/19897290]
+  "lift:B": [way/116748382]
+  "lift:C": [way/1479708400]
+  "lift:D": [way/1484756142]
+  "run:1": [way/1484306793, way/463762349, way/1484306792, way/1448204946] # Retga; the unnamed last stretch to the chairlift is shared by 1, 2 and 3
+  "run:2": [way/463762348, way/1484306792, way/1448204946] # Tom Dooley
+  "run:3": [way/463762350, way/1484306794, way/1484306792, way/1448204946] # Nordpiste Stavel Sut and Nordpiste
+  "run:5": [way/1484306795]
+  "run:6": [way/463762351] # Dorf
+  "run:7": [way/1479708399]
+ignore:
+  "run:4": Drosa is not on the map

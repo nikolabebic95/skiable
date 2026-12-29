@@ -1,0 +1,32 @@
+id: madarao
+name: Madarao & Tangram
+country: JP
+timezone: Asia/Tokyo
+website: https://www.madarao.jp/ski/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.252, 36.838, 138.293, 36.86]
+center: [138.273, 36.849]
+zoom: 14
+ski_areas:
+  - way/997044732 # Madarao
+  - way/997044731 # Tangram
+# The Yukiyama feed that both resorts' own pages show, for area 209 (Madarao) and 253 (Tangram). Optional so that one
+# failing doesn't stop the others; the adapter fails when none can be read.
+status_sources:
+  - key: lifts_209
+    name: Madarao lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=209&facilityType=lift
+    optional: true
+  - key: courses_209
+    name: Madarao courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=209&facilityType=course
+    optional: true
+  - key: lifts_253
+    name: Tangram lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=253&facilityType=lift
+    optional: true
+  - key: courses_253
+    name: Tangram courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=253&facilityType=course
+    optional: true
+matching_last_verified: 2026-12-28

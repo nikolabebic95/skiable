@@ -1,0 +1,11 @@
+# Checked against the piste map of 2025 (https://fnugg.no/content/uploads/sites/8/2025/11/Myrkdalen_pistemap_6.8_web2480px.jpg).
+ignore:
+  "lift:Haretrekket": "one of the two parallel lifts G, Mikkel and Mikkeline in OpenStreetMap; unclear which"
+  "lift:Eventyrtrekket": "one of the two parallel lifts G, Mikkel and Mikkeline in OpenStreetMap; unclear which"
+  "lift:I": "Husagrotrekket: not in OpenStreetMap"
+  "lift:J": "Hagamyrtrekket: not in OpenStreetMap"
+  "run:22": "Storhaugcrossen: not in OpenStreetMap"
+  "run:23": "Hyrtacrossen: not in OpenStreetMap"
+  "run:24": "Mørkvestøl: not in OpenStreetMap"
+  "run:25": "Husagro løypo: not in OpenStreetMap"
+  "run:26": "Hagamyra: not in OpenStreetMap"

@@ -1,0 +1,26 @@
+# Checked by name, position, difficulty and length against the lines on the map (OpenSkiData 2026-12-24).
+# Also compared with the resort's own course map (https://yamaboku.co.jp/course/), which has the letters.
+match:
+  "lift:lift1": [way/456260714] # 第1ペアリフト
+  "lift:lift2": [way/456260713] # 第2ペアリフト
+  "lift:lift3": [way/456260712] # 第3シングルリフト
+  "run:a": [way/503030624] # A ホーゲル
+  "run:b": [way/503030625] # B クリスチャニア
+  "run:c": [way/503030621, way/503030622, way/503030623] # C ヴァルト
+  "run:d": [way/1562519538] # D ヒルシュ
+  "run:e": [way/502985447] # E ボーゲン
+  "run:f": [way/502985445] # F ヒルズレフト
+  "run:g": [way/502985444] # G ヒルズライト
+  "run:h": [way/502985443] # H シュテムクリスチャニア
+  "run:i": [way/503030620] # I ルッキーチロル
+  "run:j": [way/503030619] # J ペピ・インスブルック
+  "run:l": [way/503030618] # L バレー; unnamed on the map, from the third lift's road down to the bottom
+  "run:o": [way/164652881] # O パノラマコース; the road from the third lift, under its road name on the map
+  "run:p": [way/502985442] # P ローズ; unnamed on the map, joins L from the road
+ignore:
+  "run:k": "the map's names here don't agree with the resort's course map, which has K and N where the map has N and M" # K エアー
+  "run:m": "the map's names here don't agree with the resort's course map, which has K and N where the map has N and M" # M バンプス
+  "run:n": "the map's names here don't agree with the resort's course map, which has K and N where the map has N and M" # N フォール
+  "run:q": "not on the map" # Q スクリーン
+  "run:r": "the entrance to a tour course, not a run on the map" # R タコチコース入口
+  "run:s": "not on the map" # S フォーフロスト

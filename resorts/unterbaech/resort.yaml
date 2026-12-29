@@ -1,0 +1,16 @@
+id: unterbaech
+name: Unterbäch-Eischoll
+country: CH
+timezone: Europe/Zurich
+website: https://unterbaech.ch/
+bbox: [7.747, 46.227, 7.807, 46.313]
+center: [7.777, 46.27]
+zoom: 12
+ski_areas:
+  - relation/9142700
+status_sources:
+  - key: infosnow
+    name: Infosnow (Unterbäch-Eischoll)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=223&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

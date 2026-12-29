@@ -1,0 +1,20 @@
+# Checked against the piste map of 2018 (https://fnugg.no/content/uploads/sites/118/2023/01/loypekartsunnmorsalpane2018.jpg). The numbers are those on the map.
+# OpenStreetMap has no run names, so every run is matched by its place.
+match:
+  "lift:Sætrefjellstrekket": [way/262547722]
+  "lift:Barnetrekket": [way/262547724] # Minitrekket on the map, the short lift at the bottom
+  "run:Labakken (1200m)": [way/1116748534] # 1
+  "run:Midtlia (1000m)": [way/1116748531] # 2
+  "run:Turisten (1100m)": [way/1116748532] # 3, Turstien on the map
+  "run:Utforn (700m)": [way/1116748527] # 4
+  "run:Sætreløypa (900m)": [way/1116748535, way/1116748533] # 7, one line with Styrkar'n in OpenStreetMap
+ignore:
+  "run:Styrkar'n (400m)": "OpenStreetMap has it in one line with Sætreløypa"
+  "run:Sollia (750m)": "not in OpenStreetMap"
+  "run:Terrengpark (750m frikjøring)": "not in OpenStreetMap"
+  "run:Barneløypa (250m)": "not in OpenStreetMap"
+  "run:Lynglia (1700m)": "not in OpenStreetMap"
+  "run:Laskaret (4000m)": "not in OpenStreetMap"
+  "run:Offpisten (1200m)": "not in OpenStreetMap"
+  "run:Jibbepark (750m)": "not in OpenStreetMap"
+  "run:Familieløypa (550m)": "not in OpenStreetMap; the map has it on the other side of Familietrekket than the runs there"

@@ -1,0 +1,26 @@
+id: tanndalen
+name: Tänndalen
+country: SE
+timezone: Europe/Stockholm
+website: https://www.tanndalen.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.206, 62.548, 12.258, 62.576]
+center: [12.232, 62.562]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1263733241
+status_sources:
+  - key: official
+    name: Tänndalen lift status
+    url: https://www.tanndalen.com/paa-plats/liftstatus/
+matching_last_verified: 2026-12-28
+hours:
+  source:
+    name: Tänndalen opening hours
+    url: https://www.tanndalen.com/paa-plats/oeppettider/
+  periods:
+    - { from: 2026-12-19, to: 2027-02-07, opens: "09:00", closes: "15:00", note: "Hamra also 19:00-21:00 on some Tuesdays and Fridays, and lift L12 from 07:30 on Thursdays" }
+    - { from: 2027-02-08, to: 2027-04-18, opens: "09:00", closes: "16:00", note: "Hamra also 19:00-21:00 on some Tuesdays and Fridays until March, and lift L12 from 07:30 on Thursdays until 1 April" }
+    - { from: 2027-04-19, to: 2027-04-25, opens: "09:00", closes: "16:00", note: "only Buskvallen and Hamra" }
+    - { from: 2027-04-26, to: 2027-05-02, opens: "09:00", closes: "16:00", note: "only Hamra" }

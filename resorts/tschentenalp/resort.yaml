@@ -1,0 +1,16 @@
+id: tschentenalp
+name: Tschentenalp
+country: CH
+timezone: Europe/Zurich
+website: https://tschentenalp.ch/ski-und-snowboard/
+bbox: [7.536, 46.489, 7.564, 46.511]
+center: [7.55, 46.5]
+zoom: 14
+ski_areas:
+  - way/665125669
+status_sources:
+  - key: infosnow
+    name: Infosnow (Adelboden-Lenk)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=62&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

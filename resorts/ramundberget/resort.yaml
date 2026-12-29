@@ -1,0 +1,27 @@
+id: ramundberget
+name: Ramundberget
+country: SE
+timezone: Europe/Stockholm
+website: https://www.ramundberget.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.355, 62.675, 12.41, 62.715]
+center: [12.383, 62.694]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1210007674
+status_sources:
+  - key: official
+    name: Ramundberget lift status
+    url: https://www.ramundberget.se/en/information/lift-status-winter
+matching_last_verified: 2026-12-28
+# The status page has no hours. Closed from 12 to 15 April.
+hours:
+  source:
+    name: Ramundberget opening hours
+    url: https://www.ramundberget.se/en/information/opening-hours
+  periods:
+    - { from: 2026-12-19, to: 2027-01-04, opens: "09:00", closes: "15:00" }
+    - { from: 2027-01-05, to: 2027-01-31, opens: "09:00", closes: "15:00", note: "Tuesdays and Thursdays until 17:00" }
+    - { from: 2027-02-01, to: 2027-04-11, opens: "09:00", closes: "16:00", note: "Tuesdays and Thursdays until 17:00" }
+    - { from: 2027-04-16, to: 2027-04-18, opens: "09:00", closes: "16:00" }

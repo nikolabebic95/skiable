@@ -1,0 +1,30 @@
+# The runs have no names in OpenStreetMap; matched by shape and position with the resort's course map.
+match:
+  "lift:山頂クワッドリフト": [way/404916446]
+  "lift:中央クワッドリフト": [way/404916442]
+  "lift:第1ペアパラレルリフト": [way/343207193] # no name in OpenStreetMap; the longer of the two from the bottom
+  "lift:第1ペアリフト": [way/404916440]
+  "lift:第2ペアリフト": [way/404916443]
+  "lift:第3ペアリフト": [way/404916444]
+  "lift:第1ロマンスリフト": [way/404916447]
+  "run:01": [way/504451757] # メインバーン
+  "run:02": [way/504451754] # グランドバーン
+  "run:03": [way/504451762] # ワイドバーン
+  "run:05": [way/504451747] # ウエストコース
+  "run:06": [way/504451750] # チャレンジコース
+  "run:07": [way/504451745] # パノラマコース
+  "run:10": [way/504451740] # フロントコース
+  "run:12": [way/504451730] # ジャイアントコース
+  "run:13": [way/504451737] # スカイコース
+  "run:15": [way/504451727] # テクニカルコース
+  "run:17": [way/504451734] # ナチュラルコース
+  "run:18": [way/504451759] # ロマンスコース
+  "run:19": [way/504451732] # ファインスノーバーン
+ignore:
+  "run:04": "スマイルコース: not on the map"
+  "run:08": "ビギナーコース: the map has one line (way/504451742) where this and テラスコース are, and it isn't clear which it is"
+  "run:09": "テラスコース: the map has one line (way/504451742) where this and ビギナーコース are, and it isn't clear which it is"
+  "run:11": "レーサーズコース: not on the map"
+  "run:14": "ダイナミックコース: not on the map"
+  "run:16": "クルーズコース: the map has one line (way/504451725) for this and アーチコース, and they open separately"
+  "run:20": "アーチコース: the map has one line (way/504451725) for this and クルーズコース, and they open separately"

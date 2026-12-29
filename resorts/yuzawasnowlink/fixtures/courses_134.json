@@ -1,0 +1,12 @@
+{
+  "results": [
+    {"id":1431,"name":"ファミリーコース","status":"CLOSED","start_time":"8:20","end_time":"16:50","updateDate":"2026-05-29T10:48:59.000000Z"},
+    {"id":1432,"name":"デビューコース","status":"CLOSED","start_time":"8:20","end_time":"16:50","updateDate":"2026-05-29T10:48:59.000000Z"},
+    {"id":1433,"name":"コマクサ下山コース","status":"CLOSED","start_time":"8:20","end_time":"16:30","updateDate":"2026-05-29T10:48:59.000000Z"},
+    {"id":1434,"name":"コスモスコース","status":"CLOSED","start_time":"8:20","end_time":"16:30","updateDate":"2026-12-27T07:50:46.000000Z"},
+    {"id":1435,"name":"スズランコース","status":"CLOSED","start_time":"8:20","end_time":"16:30","updateDate":"2026-05-29T10:48:59.000000Z"},
+    {"id":1436,"name":"キスゲコース","status":"CLOSED","start_time":"8:20","end_time":"16:30","updateDate":"2026-05-29T10:48:59.000000Z"},
+    {"id":1437,"name":"パノラマコース","status":"CLOSED","start_time":"8:20","end_time":"16:10","updateDate":"2026-12-27T07:50:46.000000Z"},
+    {"id":1438,"name":"青いケシコース","status":"CLOSED","start_time":"8:20","end_time":"16:10","updateDate":"2026-05-29T10:48:59.000000Z"}
+  ]
+}

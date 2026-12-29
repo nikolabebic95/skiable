@@ -1,0 +1,26 @@
+id: hachimantai
+name: Hachimantai
+country: JP
+timezone: Asia/Tokyo
+website: https://www.hachimantai.co.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.927, 39.870, 140.986, 39.905]
+center: [140.956, 39.887]
+zoom: 13
+ski_areas:
+  - way/1201572807 # Panorama
+  - way/960915602 # Shimokura
+status_sources:
+  - key: panorama-lifts
+    name: Hachimantai Panorama lift status
+    url: https://www.hachimantai.co.jp/winter/panorama/lift/
+  - key: panorama-courses
+    name: Hachimantai Panorama course status
+    url: https://www.hachimantai.co.jp/winter/panorama/course/
+  - key: shimokura-lifts
+    name: Hachimantai Shimokura lift status
+    url: https://www.hachimantai.co.jp/winter/shimokura/lift/
+  - key: shimokura-courses
+    name: Hachimantai Shimokura course status
+    url: https://www.hachimantai.co.jp/winter/shimokura/course/
+matching_last_verified: 2026-12-28

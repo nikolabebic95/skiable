@@ -1,0 +1,16 @@
+id: marecottes
+name: Les Marécottes
+country: CH
+timezone: Europe/Zurich
+website: https://www.verticalp-lesmarecottes.ch/
+bbox: [6.976, 46.108, 7.010, 46.129]
+center: [6.993, 46.119]
+zoom: 13
+ski_areas:
+  - way/1225714078
+status_sources:
+  - key: infosnow
+    name: Infosnow (Les Marécottes)
+    url: https://www.infosnow.ch/~apgmontagne/?type=ajax&tab=web-js&lang=fr&xid=80&saison=1
+    page_url: https://www.verticalp-lesmarecottes.ch/
+matching_last_verified: 2026-12-28

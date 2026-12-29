@@ -1,0 +1,43 @@
+# Lifts by name. Most runs have no name in OpenStreetMap; matched by where they are on the resort's course map and by the
+# descriptions on its course page. Short connections between runs are left without a state.
+match:
+  "lift:Riesen No. 2": [way/566123216, way/566123214] # lines A and B
+  "lift:Hotel-front Lift": [way/566123213]
+  "lift:Nagamine No. 2": [way/566123218, way/566123217] # lines A and B
+  "lift:Nagamine Quad": [way/504561413]
+  "lift:Mina No. 1 Triple": [way/504561412]
+  "lift:Panorama Quad": [way/504561408]
+  "lift:Panorama No. 2": [way/504561407]
+  "lift:Panorama No. 3": [way/504561406]
+  "lift:Panorama No. 4": [way/566123225]
+  "lift:Obetou Triple": [way/504561415]
+  "lift:Osawa No. 1 Triple": [way/504561416]
+  "lift:Touma No. 1": [way/566123230]
+  "lift:Touma No. 2": [way/566123222]
+  "lift:Touma No. 3": [way/566123221]
+  "lift:Touma No. 4 Quad": [way/566123220]
+  "lift:Touma No. 5": [way/566123228]
+  "lift:Touma No. 6": [way/566123224]
+  "run:Riesen Family Forest Course": [way/226649702]
+  "run:Hotel-front Slope": [way/1133890732]
+  "run:Mina Course 1": [way/627345189]
+  "run:Mina Course 2": [way/627345188] # "between the Mina triple and the Nagamine quad"
+  "run:Mina Family Forest Course": [way/627345194, way/627345195, way/627345193, way/627345192]
+  "run:Panorama Course 2": [way/627345185]
+  "run:Panorama Course 3 Main": [way/627345186] # along the lift
+  "run:Panorama Course 3 Ridge": [way/627345184]
+  "run:Panorama Quad Main Course": [way/627345190]
+  "run:Panorama Family Forest Course": [way/153366311, way/226654612]
+  "run:Obetou Champion Course": [way/504561409]
+  "run:Obetou Bypass": [way/1133890747]
+  "run:Osawa Giant Course": [way/504561414]
+  "run:Touma Slope 1": [way/627345182]
+  "run:Touma Slope 2": [way/627345181, way/627345180]
+  "run:Touma Slope 4 Main Course": [way/627345172]
+  "run:Touma Slope 4 Centre Course": [way/1133890719]
+  "run:Touma Slope 4 Bypass": [way/1133890713]
+  "run:Touma Slope 5": [way/627345175]
+ignore:
+  "run:Nagamine Course 1": "OpenStreetMap has two runs here for the three courses, and the course map doesn't number them"
+  "run:Nagamine Course 2": "OpenStreetMap has two runs here for the three courses, and the course map doesn't number them"
+  "run:Nagamine Course 3": "OpenStreetMap has two runs here for the three courses, and the course map doesn't number them"

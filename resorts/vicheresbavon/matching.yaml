@@ -1,0 +1,23 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+# Where the map has one line for several of the source's runs, they share it, and it shows open if any of them is.
+match:
+  "lift:11049": [way/52040314] # La Chaux
+  "lift:11050": [way/52040043] # Le Chapelet
+  "lift:11051": [way/52040313] # La Vuardette
+  "lift:11052": [way/52040546] # Babylift
+  "lift:11370": [way/44525303] # La Lorette, at Bourg-Saint-Pierre
+  "run:11070": [way/52041287] # 1 La Combe des Six-Nier
+  "run:11071": [way/52041286] # 2 La Chaux
+  "run:11072": [way/52041157] # 3 Tessune
+  "run:11073": [way/52041285] # 4 Le Stade Raiffeisen
+  "run:11074": [way/52041284] # 5 L'Arête, to the top of La Vuardette; the line on the map goes on down along 11
+  "run:11075": [way/52041159] # 6 Combette
+  "run:11076": [way/52041156] # 7 La Vuardette 1
+  "run:11077_2": [way/982183331, way/52041160, way/982183332, way/52040937, way/1000278098, way/1000278099, way/1000280542, way/1000278100] # 8 Le Botza, from the top of Le Chapelet and down the road to Vichères
+  "run:11078_1": [way/52041019, way/982177821] # 9 La Noire
+  "run:11767": [way/52041333] # 10 Baby
+  "run:16586": [way/52041158, way/52041284] # 11 La Vuardette 2
+  "run:16588": [way/1022896508] # 13 Les Mélèzes, black in the source, red on the map
+  "run:11768": [way/298681846] # La Lorette
+ignore:
+  "run:94": FIS - supérieure is neither drawn on the source's map nor in the official site's lists of any of its areas

@@ -1,0 +1,18 @@
+id: iwappara
+name: Iwappara
+country: JP
+timezone: Asia/Tokyo
+website: https://iwa-ppara.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.832, 36.929, 138.853, 36.959]
+center: [138.842, 36.944]
+zoom: 14
+ski_areas:
+  - way/680045685 # 岩原スキー場, Iwappara
+status_sources:
+  - key: official
+    name: Iwappara lift and course status
+    url: https://iwa-ppara.com/
+    # One page a day, linked from the front page; its address can't be told from the date.
+    follow_link: https://iwa-ppara.com/gelandecond/
+matching_last_verified: 2026-12-29

@@ -1,0 +1,13 @@
+# Checked against each item's name and number in the source, the resort's piste map and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# Piste 1 (from Bire to the Wittenen lift), the Schatthaus lift and the link lift between Bire and Wittenen are on the piste map but not
+# in the source.
+match:
+  "lift:Gondelbahn": [way/2573724]
+  "lift:Skilift Bire": [way/4229315]
+  "lift:Skilift Wittenen": [way/4229314]
+  "lift:Kinder- und Anfängerpark Oeschiland": [way/1422674028]
+  "run:2": [way/4229321, way/532074408, way/784212582] # Bire
+  "run:4": [way/4229320] # Bergstation–Bire
+  "run:5": [way/532072381, way/532072379, way/532072383, way/784212583, way/532072382] # Läger
+ignore:
+  "run:3": one line on the map with the way down to Kandersteg (way/4229323), which isn't open just because Wittenen is

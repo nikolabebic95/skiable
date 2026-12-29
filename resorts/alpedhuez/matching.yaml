@@ -1,0 +1,50 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- alpedhuez <text>).
+# Checked against sector, colour, lift type and place in OpenSkiData, 2026-12-29. In the source, "tc" is a gondola and "tr" a carpet.
+match:
+  "lift:Alpette": [way/23256310] # "TC Alpette"
+  "lift:Bambins": [way/379391655]
+  "lift:Bergers": [way/1015946060]
+  "lift:Escargots": [way/679201454]
+  "lift:Moutons": [way/1015946061]
+  "lift:Pic Blanc 1 et 2": [way/184501664, way/1453146513, way/23256268] # both sections, and the piece through the station between them
+  "lift:Pic Blanc": [way/23256294] # the cable car, "Pic Blanc 3"
+  "lift:Rif Nel": [way/184653571, way/1453146507, way/1453146508] # the gondola, both sections
+  "lift:Rif Nel 1": [way/1115809783] # the carpet, not the first section of the gondola
+  "lift:Rif Nel 2": [way/1115809784] # the carpet
+  "lift:Poutran": [way/23256311, way/1453146518, way/924769372] # the gondola, not the drag lift of the same name
+  "lift:Montfrais": [way/222119323] # the carpet, not the chairlift of the same name
+  "lift:Olmet": [way/23427499] # the carpet, not the drag lift of the same name
+  "lift:Vaujany-Montfrais": [way/23424544, way/23424545] # Vaujany-Villette and Villette-Montfrais
+  "run:Allouettes": [way/1219735264]
+  "run:Clarines": [way/214778289, way/318129602, way/214778287]
+  "run:Dolines": [way/1219500850]
+  "run:Jacques le bûcheron": [way/1255999706, way/32268301] # "Les Bûcherons", also green and in Auris
+  "run:Les Moutons": [way/1219562172]
+  "run:Rif Nel": [way/23257999]
+  "run:Altiport": [way/1219562174, way/184653606] # the green one; the map also has a red one
+  "run:Ancolies": [way/247917456, way/247870804] # "Ancolies" and "Ancolie", one after the other
+  "run:Bergers": [way/247870784, way/247870791, way/23257935] # the blue ones; the map also has a green one
+  "run:Gentianes": [way/49152991, way/49152993]
+  "run:Les Agneaux": [way/49157506, way/1219562169, way/334569805]
+  "run:Travers": [way/23424668]
+  "run:Dôme": [way/676093478, way/1430193657]
+  "run:Olmet": [way/675668579, way/675668584, way/363222612, way/675977114, way/23257290, way/23257277, way/676009618, way/676009619]
+  "run:Canetons": [way/23257280, way/23427502, way/23427501, way/395869947, way/395869948] # without its link with Olmet
+  "run:Poutran": [way/23422996, way/256295596] # without the link it shares with Chardons
+  "run:Chardons": [way/258517319, way/184653559]
+  "run:Rhodos": [way/333651841, way/333651840, way/32270441, way/333651838, way/333651839]
+  "run:Forêt": [way/1219735266, way/255384421]
+  "run:Balme": [way/23257919]
+  "run:Stade Montfrais": [way/1219500854, way/1219500857, way/1219500858] # "Stade", at the Vallonnet and Montfrais lifts
+ignore:
+  "lift:Ascenseur de l'Eau d'Olle Express": "not in OpenStreetMap under this name"
+  "run:Gua": "the map calls both this and Le Gua Sarenne just Le Gua, and they can differ"
+  "run:Le Gua Sarenne": "the map calls both this and Gua just Le Gua, and they can differ"
+  "run:Ascenceur": "not in OpenStreetMap under this name"
+  "run:Epicéas": "not in OpenStreetMap under this name"
+  "run:Premier": "not in OpenStreetMap under this name"
+  "run:Retour skieurs": "not in OpenStreetMap under this name"
+  "run:Chez Marcel": "perhaps Marcel's Farm on the map, but not certain"
+  "run:Stade Débutant Villard": "not in OpenStreetMap under this name"
+  "run:Stade Débutants Alpette": "not in OpenStreetMap under this name"

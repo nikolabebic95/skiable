@@ -1,0 +1,21 @@
+id: kongsberg
+name: Kongsberg
+country: NO
+timezone: Europe/Oslo
+website: https://www.skimore.no/kongsberg
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [9.59, 59.645, 9.65, 59.68]
+center: [9.621, 59.662]
+zoom: 13.5
+# OpenSkiData has this area only from Skimap.org, so this is its id there.
+ski_areas:
+  - skimap.org/1846
+status_sources:
+  - key: official
+    name: Kongsberg status
+    url: https://www.skimore.no/kongsberg/status
+  - key: hours
+    name: Kongsberg opening hours
+    url: https://www.skimore.no/kongsberg/apningstider
+    optional: true
+matching_last_verified: 2026-12-28

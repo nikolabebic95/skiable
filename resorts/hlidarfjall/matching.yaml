@@ -1,0 +1,36 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the resort's own map.
+# The unnamed runs way/31739741, way/32213493 and way/32213494 have no status: unclear which ones they are.
+match:
+  "lift:Auður": [way/259130971] # unnamed on our map
+  "lift:Fjallkona": [way/1193432968]
+  "lift:Fjarki": [way/259131485]
+  "lift:Hjallabraut": [way/259131567]
+  "lift:Hólabraut": [way/259131484]
+  "lift:Strompur": [way/259131797]
+  "lift:Töfrateppi": [way/259130972]
+  "run:Andrés": [way/259132020]
+  "run:Rennslið": [way/31728744, way/31733925]
+  "run:Norðurbakki": [way/31728726]
+  "run:Suðurgil": [way/31728753]
+  "run:Hólabraut": [way/31733892]
+  "run:Hólabraut nyrðri": [way/31733893]
+  "run:Ævintýraleiðin": [way/31728739]
+  "run:Hjallabraut": [way/31733877]
+  "run:Suðurbakki": [way/31728730]
+  "run:Dalurinn": [way/31728747]
+  "run:Smugan": [way/31728723]
+  "run:Brattabrekka": [way/31728729]
+  "run:Hjalteyrin": [way/31728736]
+
+ignore:
+  "lift:Skálabraut": "not on our map"
+  "run:Heimþrá": "not on our map"
+  "run:Kúlusúkk": "not on our map"
+  "run:Norðurbakki efri": "not on our map"
+  "run:Reithóll": "not on our map"
+  "run:Skálabraut": "not on our map"
+  "run:Sléttan": "not on our map"
+  "run:Sparigil": "not on our map"
+  "run:Strompur": "not on our map"
+  "run:Tengslið": "not on our map"
+  "run:Töfrateppi": "not on our map"

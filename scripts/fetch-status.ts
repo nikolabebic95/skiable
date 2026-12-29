@@ -101,7 +101,7 @@ export function resortHours(
   const today = localDate(now, config.timezone);
   let live: HoursPeriod[] = [];
   try {
-    live = adapter.hours?.(raw, config) ?? [];
+    live = adapter.hours?.(raw, config, today) ?? [];
   } catch (e) {
     log.warn(`${config.id}: could not read hours: ${(e as Error).message}`);
   }
@@ -265,7 +265,7 @@ export async function fetchStatus(
       // And no newer than the source itself says it is.
       const updatedAt = adapter.updatedAt?.(raw, config).toISOString();
       if (updatedAt && updatedAt < fetchedAt) fetchedAt = updatedAt;
-      const parsed = adapter.parse(raw, config, (key, why) => failed.set(key, why));
+      const parsed = adapter.parse(raw, config, (key, why) => failed.set(key, why), localDate(new Date(fetchedAt), config.timezone));
       const prevStatus = failed.size && !opts.fixtures ? await previousStatus(id, deployedSite).catch(() => null) : null;
       const lastItems = lastItemsOf(failed.keys(), prevStatus, parsed);
       for (const [key, why] of failed) {
@@ -306,7 +306,7 @@ export async function fetchStatus(
         timezone: config.timezone,
         ...hours,
         source: [
-          ...config.status_sources.map((s) => ({ name: s.name, url: s.url })),
+          ...config.status_sources.map((s) => ({ name: s.name, url: s.page_url ?? s.url })),
           ...(schedule ? [schedule.source] : []),
           ...(hours.hours_basis === 'config' ? [config.hours!.source] : []),
         ],

@@ -1,0 +1,17 @@
+id: yubari
+name: Mount Racey Yubari
+country: JP
+timezone: Asia/Tokyo
+website: https://yubari-resort.co.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [141.967, 43.038, 141.992, 43.055]
+center: [141.979, 43.047]
+zoom: 14
+ski_areas:
+  - way/1083653058 # マウントレースイスキー場
+status_sources:
+  - key: official
+    name: Mount Racey lift status
+    url: https://suntec.yubari-mountracey.com/weather_traffic_test/
+    page_url: https://yubari-resort.co.jp/weather_traffic/ # shows the address above in a frame
+matching_last_verified: 2026-12-29

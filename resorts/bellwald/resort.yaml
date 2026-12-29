@@ -1,0 +1,16 @@
+id: bellwald
+name: Bellwald
+country: CH
+timezone: Europe/Zurich
+website: https://www.bellwald.ch/
+bbox: [8.147, 46.408, 8.179, 46.457]
+center: [8.163, 46.433]
+zoom: 12.5
+ski_areas:
+  - relation/15310717
+status_sources:
+  - key: infosnow
+    name: Infosnow (Bellwald)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=184&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

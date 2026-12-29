@@ -1,0 +1,17 @@
+# Checked against the piste map of 2022 (https://fnugg.no/content/uploads/sites/11/2022/05/oppdatert-hovedkart-1-scaled.jpg).
+# Fnugg gives no numbers, but lists the runs in the order of the map: 1 to 15, 16A, 16B, 17 and so on.
+match:
+  "lift:T-trekk": [way/47275842] # B, Støylstrekket
+  "lift:Hovdenut-trekket": [way/262279178] # H
+  "run:Blåparken": [way/1024298233, way/152104003] # 16A
+  "run:Rødparken": [way/152104008] # 16B
+  "run:Bukken": [way/82568199] # 17
+  "run:Nosløypa": [way/152440073, way/152440089] # 22
+  "run:Lirypa": [way/1024319665] # 26
+  "run:Avstikkeren": [way/1024319667] # 27
+  "run:Hovdenutløypa": [way/1024319672] # 28
+  "run:Skarsløypa": [way/1024319670] # 29
+  "run:Hytteløypa": [way/1024319673] # 31
+ignore:
+  "run:Hakkebakkeskogen": "not in OpenStreetMap"
+  "run:Tusseparken": "not in OpenStreetMap"

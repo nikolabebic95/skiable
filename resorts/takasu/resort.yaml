@@ -1,0 +1,23 @@
+id: takasu
+name: Takasu Snow Park & Dynaland
+country: JP
+timezone: Asia/Tokyo
+website: https://www.takasu.gr.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [136.845, 35.983, 136.881, 36.009]
+center: [136.863, 35.996]
+zoom: 14
+ski_areas:
+  - way/1189278314 # Takasu Snow Park
+  - way/1458947806 # Dynaland
+# Both are optional so that one failing doesn't stop the other; the adapter fails when neither can be read.
+status_sources:
+  - key: takasu
+    name: Takasu Snow Park slope information
+    url: https://www.takasu.gr.jp/condition/
+    optional: true
+  - key: dynaland
+    name: Dynaland slope information
+    url: https://www.dynaland.co.jp/condition/
+    optional: true
+matching_last_verified: 2026-12-28

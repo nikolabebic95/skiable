@@ -71,11 +71,16 @@ export interface StatusSourceConfig {
   crawl_delay_seconds?: number;
   /** Stop downloading at this text, for a large page whose data comes first; the response ends just before it. */
   stop_at?: string;
+  /** The data is on a page that `url` links to, for a site that makes a new page every day: the first link there whose
+   *  address starts with this is fetched next, and only that page is the response. */
+  follow_link?: string;
   /** Supplementary source (e.g. an operating-hours page): when it fails, the adapter doesn't get it, and the
    *  items it supplied last time (SourceItem.source_key) keep that status. */
   optional?: boolean;
   /** For a response shared by several resorts: just this resort's part of it, to save as its fixture. */
   fixture_url?: string;
+  /** The page the app links to as the source, when `url` is data that people can't read. */
+  page_url?: string;
 }
 
 /** Raw responses keyed by StatusSourceConfig.key. */
@@ -89,10 +94,11 @@ export interface StatusAdapter {
   /** The part of the resort `sourceChangedAt` says nothing about, e.g. "the Swiss side". */
   undatedPart?: string;
   /** Pure function: raw responses -> normalized items. Must not do I/O. Calls `failed` for an optional source whose
-   *  response it can't read, instead of throwing, so that it counts as one that didn't answer. */
-  parse(raw: RawResponses, config: ResortConfig, failed?: (sourceKey: string, why: string) => void): SourceItem[];
+   *  response it can't read, instead of throwing, so that it counts as one that didn't answer. A run always gives
+   *  `today`, the date at the resort (YYYY-MM-DD); most adapters don't need it. */
+  parse(raw: RawResponses, config: ResortConfig, failed?: (sourceKey: string, why: string) => void, today?: string): SourceItem[];
   /** Resort-wide operating hours the source publishes (pure, like parse); fetch-status picks today's. */
-  hours?(raw: RawResponses, config: ResortConfig): HoursPeriod[];
+  hours?(raw: RawResponses, config: ResortConfig, today?: string): HoursPeriod[];
   /** When the source says it was last updated (pure, like parse). The status is as old as that, however recently it was
    *  fetched, so a source that is stuck shows its real age in the app. */
   updatedAt?(raw: RawResponses, config: ResortConfig): Date;

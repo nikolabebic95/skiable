@@ -15,4 +15,5 @@ status_sources:
   - key: levi_script
     name: Levi slopes and lifts (panoraama.com)
     url: https://www.panoraama.com/levi/skimaps/levi_script.php
+    crawl_delay_seconds: 8
 matching_last_verified: 2026-12-28

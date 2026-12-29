@@ -1,0 +1,19 @@
+# Checked against Port Ainé's piste map (OpenSkiData 2026-12-24).
+match:
+  # Without a name in OpenStreetMap
+  "run:El Tub de l'Olla": [way/296776821] # 20, the only black run at the Olla lifts
+  "run:Planells de l'Olla": [way/296776838] # 2, between the Pla de l'Olla lift and the snowpark
+  "run:Prat del Clots": [way/422412732, way/422489234, way/296776832]
+  "run:Variant l'Enllaç de l'Olla": [way/422629961]
+  "run:Enllaç Estadi II": [way/422489229] # 150 m; the 445 m line of that name is another stretch, further up
+  "lift:TSD Jet Cim": [way/179954338]
+  "lift:TC Roní": [way/179954339]
+  "lift:TK L'Olla": [way/179954340]
+  "lift:TK Pla de l'Olla": [way/179954347]
+  "lift:TK Clots": [way/179954342]
+  # Side by side, one line in OpenStreetMap
+  "lift:Cinta de la Font I": [way/179954322]
+  "lift:Cinta de la Font II": [way/179954322]
+
+ignore:
+  "run:La Font": "OpenStreetMap has several runs without a name there, and it isn't clear which one this is"

@@ -1,0 +1,16 @@
+id: grimmialp
+name: Grimmialp
+country: CH
+timezone: Europe/Zurich
+website: https://www.grimmialp.ch/
+bbox: [7.474, 46.547, 7.494, 46.573]
+center: [7.484, 46.56]
+zoom: 14
+ski_areas:
+  - relation/9362720
+status_sources:
+  - key: infosnow
+    name: Infosnow (Diemtigtal)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=214&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

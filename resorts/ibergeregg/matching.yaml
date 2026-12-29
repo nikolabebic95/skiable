@@ -1,0 +1,29 @@
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+match:
+  "lift:Luftseilbahn Illgau – Ried": [way/92927348]
+  "lift:Luftseilbahn Illgau – St. Karl (Chäferliweg)": [way/92927760]
+  "lift:Zwäcken – Brünnelistock": [way/42607025, way/1472520522, way/1472520523]
+  "lift:Handgruobi – Grossenboden": [way/42602971]
+  "lift:Grossenboden – Brünnelistock": [way/42608858]
+  "lift:Kulm Ibergeregg": [way/42608881]
+  "lift:Alpstubli Ibergeregg": [way/42608904]
+  "run:1": [way/198423085] # Skisafari Oberiberg-Laucheren
+  "run:3": [way/50879117]
+  "run:4": [way/50879062]
+  "run:5": [way/50879219]
+  "run:10": [way/458962403]
+  "run:Grossenboden - Parkplatz Altberg - Handgruobi": [way/467615984] # blue 11
+  "run:St. Karl - Handgruobi": [way/1549782042] # yellow 11
+  "run:12": [way/458962455, way/198257388]
+  "run:15": [way/458961372]
+  "run:16": [way/458961987]
+  "run:17": [way/328471737]
+  "run:19": [way/458962025]
+  "run:20": [way/919406697]
+  "run:21": [way/328471738, way/328471739, way/328471740]
+  "run:Laucherenstöckli - Illgau (Skisafari)": [way/198421051, way/1228089779, way/1228089777, way/672734862, way/562318195] # starts with the same stretch as the next one
+  "run:Laucherenstöckli - Ibergeregg": [way/773597472, way/773597477, way/773597473, way/773597478, way/558320217, way/562318195]
+ignore:
+  "run:2": Eggbrunnen is not on the map
+  "run:6": the FIS piste is not marked on the map
+  "run:18": not on the map

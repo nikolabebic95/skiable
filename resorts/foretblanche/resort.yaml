@@ -1,0 +1,20 @@
+id: foretblanche
+name: La Forêt Blanche (Vars, Risoul)
+country: FR
+timezone: Europe/Paris
+website: https://www.risoul.com/
+bbox: [6.597, 44.548, 6.709, 44.634]
+center: [6.653, 44.591]
+zoom: 12
+ski_areas:
+  - relation/17247901
+# The interactive map Risoul's lift company links, for both Vars and Risoul:
+# https://lumiplay.link/interactive-map/espace-foret-blanche/fr (Vars' own site has a map that needs a login).
+status_sources:
+  - key: lumiplay
+    name: Espace Forêt Blanche – Interactive map (lumiplay.link)
+    url: https://public.lumiplay.link/interactive-map/v1/map/47ab4d23-36f8-4bff-b618-c30cedfe2d58/dynamicPoiData?lang=fr
+  - key: lumiplay_names
+    name: Espace Forêt Blanche – Interactive map, names (lumiplay.link)
+    url: https://public.lumiplay.link/interactive-map/v1/map/47ab4d23-36f8-4bff-b618-c30cedfe2d58/staticPoiData?lang=fr
+matching_last_verified: 2026-12-29

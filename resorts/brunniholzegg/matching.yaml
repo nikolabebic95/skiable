@@ -1,0 +1,24 @@
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+match:
+  "lift:Rotenfluebahn (Rickenbach – Rotenflue)": [way/286067653, way/1583680393]
+  "lift:Luftseilbahn Brunni – Holzegg": [way/26679287]
+  "lift:Holzegg West": [way/42607039]
+  "lift:Holzegg Ost": [way/329760643]
+  "lift:Alp Rotenfluh": [way/39434880]
+  "lift:Stägleren – Rotenflue": [way/42607036]
+  "run:22": [way/328471741, way/45673298, way/540162974, way/540167437, way/366656857, way/1390235775, way/1390235774, way/328471742]
+  "run:30": [way/332933147, way/1456249418, way/1456249419, way/332933150]
+  "run:31": [way/328471743]
+  "run:32": [way/328471744]
+  "run:34": [way/328471745]
+  "run:35": [way/328471746, way/328471747]
+  "run:38": [way/328471749]
+  "run:40": [way/328471750]
+  "run:41": [way/723894023]
+  "run:42": [way/328471751]
+  "run:43": [way/919409928, way/919409929]
+  "run:44": [way/328471752]
+  "run:45": [way/919417398]
+ignore:
+  "lift:Kinder-Zauberteppich Rotenflue": not on the map
+  "run:37": not on the map, which has a 36 there that the source doesn't

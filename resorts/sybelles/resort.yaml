@@ -1,0 +1,21 @@
+id: sybelles
+name: Les Sybelles
+country: FR
+timezone: Europe/Paris
+website: https://www.sybelles.ski/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [6.10, 45.15, 6.37, 45.32]
+center: [6.237, 45.237]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/6960124
+# The interactive map the official site embeds, for all its stations: https://lumiplay.link/interactive-map/les-sybelles/fr
+status_sources:
+  - key: lumiplay
+    name: Les Sybelles – Interactive map (lumiplay.link)
+    url: https://public.lumiplay.link/interactive-map/v1/map/b82cea9e-8974-4741-b04c-db0aaff12d8d/dynamicPoiData?lang=fr
+  - key: lumiplay_names
+    name: Les Sybelles – Interactive map, names (lumiplay.link)
+    url: https://public.lumiplay.link/interactive-map/v1/map/b82cea9e-8974-4741-b04c-db0aaff12d8d/staticPoiData?lang=fr
+matching_last_verified: 2026-12-29

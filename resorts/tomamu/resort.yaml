@@ -1,0 +1,16 @@
+id: tomamu
+name: Tomamu
+country: JP
+timezone: Asia/Tokyo
+website: https://www.snowtomamu.jp/winter/en/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [142.593, 43.053, 142.640, 43.083]
+center: [142.616, 43.068]
+zoom: 13
+ski_areas:
+  - way/913328023
+status_sources:
+  - key: official
+    name: Tomamu slope and lift status
+    url: https://www.snowtomamu.jp/winter/ski/ski-slope/condition/
+matching_last_verified: 2026-12-28

@@ -1,0 +1,17 @@
+id: konjiam
+name: Konjiam
+country: KR
+timezone: Asia/Seoul
+website: https://www.konjiamresort.co.kr/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [127.277, 37.326, 127.296, 37.342]
+center: [127.286, 37.334]
+zoom: 14
+ski_areas:
+  - way/469518150
+status_sources:
+  # The slopes are updated half an hour before opening, says the page. It has no date.
+  - key: official
+    name: Konjiam slope and lift status
+    url: https://www.konjiamresort.co.kr/ski/slopeOpenClose.dev
+matching_last_verified: 2026-12-29

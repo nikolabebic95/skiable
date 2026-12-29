@@ -1,7 +1,6 @@
 // Alp 2500: two neighbouring resorts, each with its own snow report.
 //
-// La Molina: JSON with every run and lift and its open_status, "open" or "closed". The ski touring, snowshoe and off-piste
-// circuits in it are left out. `updated` is the report's own time.
+// La Molina: its report on pirineu365.cat, read by resorts/_shared/pirineu365.ts.
 //
 // Masella: a page with the forecast for one day (in the evening already the next one, so every item says which). It names
 // only what will be open, next to how many runs and lifts that is. RUNS and LIFTS are everything Masella has: the runs from
@@ -15,6 +14,7 @@
 import { parseTimeRange } from '../../scripts/lib/hours.ts';
 import { normalizeName } from '../../scripts/lib/match.ts';
 import type { ItemKind, ItemStatus, RawResponses, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { pirineu365ChangedAt, pirineu365Items } from '../_shared/pirineu365.ts';
 
 const RUNS = [
   // Pla de Masella and La Pleta
@@ -48,37 +48,17 @@ function response(raw: RawResponses, key: string): string {
   return raw[key];
 }
 
-interface LaMolinaReport {
-  data: { updated: string; skislopes: { items: LaMolinaItem[] }; skilifts: { items: LaMolinaItem[] } };
-}
-interface LaMolinaItem {
-  name: string;
-  open_status: string;
-}
-const laMolinaReport = (raw: RawResponses) => (JSON.parse(response(raw, 'lamolina')) as LaMolinaReport).data;
-
-function laMolina(raw: RawResponses): SourceItem[] {
-  const { skislopes, skilifts } = laMolinaReport(raw);
-  return ([['run', skislopes], ['lift', skilifts]] as const).flatMap(([kind, list]) => {
-    if (!list?.items?.length) throw new Error(`alp2500: no La Molina ${kind}s`);
-    return list.items.map(({ name, open_status }): SourceItem => ({
-      kind,
-      source_id: `lamolina:${plain(name)}`,
-      source_name: name.trim(),
-      status: open_status === 'open' || open_status === 'closed' ? open_status : 'unknown',
-      raw_status: open_status,
-      sector: 'La Molina',
-    }));
-  });
-}
+const laMolina = (raw: RawResponses): SourceItem[] =>
+  pirineu365Items(raw, 'lamolina', 'alp2500').map((i) => ({ ...i, source_id: `lamolina:${plain(i.source_name)}`, sector: 'La Molina' }));
 
 /** For comparing names: "l’aparador" is "L'Aparador", and "La Tosa" is "Tosa". */
 const plain = (name: string) => normalizeName(name).replace(/^(?:la|el|les|els|l) /, '');
 const words = (name: string) => plain(name).split(' ').filter((w) => w.length > 2 && !COMMON_WORDS.has(w));
 const text = (html: string) => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, ' ').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
+/** The page is headed "Previsió pel Dimarts, 29 de Desembre de 2026" the evening before, and only the date on the day itself. */
 function masellaDay(page: string): { iso: string; label: string } {
-  const m = /Previsió pel \S+ (\d{1,2}) (?:de |d')(\S+) de (\d{4})/i.exec(text(page).replace(/’/g, "'"));
+  const m = /(?:dilluns|dimarts|dimecres|dijous|divendres|dissabte|diumenge), (\d{1,2}) (?:de |d')(\S+) de (\d{4})/i.exec(text(page).replace(/’/g, "'"));
   const month = MONTHS.indexOf(m?.[2].toLowerCase() ?? '');
   if (!m || month < 0) throw new Error("alp2500: can't read the day of Masella's report");
   return { iso: `${m[3]}-${String(month + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`, label: `${m[1]} ${MONTHS_EN[month]}` };
@@ -129,8 +109,8 @@ const adapter: StatusAdapter = {
 
   /** The older of La Molina's "28/12/2026 08:00" and the day of Masella's report, so that one going quiet shows. */
   sourceChangedAt(raw) {
-    const m = /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}:\d{2})$/.exec(laMolinaReport(raw).updated ?? '');
-    return m ? [`${m[3]}-${m[2]}-${m[1]}T${m[4]}`, `${masellaDay(response(raw, 'masella')).iso}T00:00`].sort()[0] : undefined;
+    const changed = pirineu365ChangedAt(raw, 'lamolina', 'alp2500');
+    return changed && [changed, `${masellaDay(response(raw, 'masella')).iso}T00:00`].sort()[0];
   },
 };
 

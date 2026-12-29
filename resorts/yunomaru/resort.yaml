@@ -1,0 +1,16 @@
+id: yunomaru
+name: Yunomaru
+country: JP
+timezone: Asia/Tokyo
+website: https://yunomaru.co.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.413, 36.415, 138.434, 36.433]
+center: [138.424, 36.423]
+zoom: 14
+ski_areas:
+  - way/1568986816 # 湯の丸スキー場
+status_sources:
+  - key: official
+    name: Yunomaru lift and course status
+    url: https://yunomaru.co.jp/gerende/
+matching_last_verified: 2026-12-29

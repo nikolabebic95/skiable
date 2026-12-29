@@ -1,0 +1,17 @@
+id: tarnaby
+name: Tärnaby
+country: SE
+timezone: Europe/Stockholm
+website: https://tarnabyalpint.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [15.235, 65.703, 15.315, 65.735]
+center: [15.275, 65.719]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1466210513
+status_sources:
+  - key: official
+    name: Tärnaby Alpint piste report
+    url: https://tarnabyalpint.se/skidakning/pistrapport/
+matching_last_verified: 2026-12-28

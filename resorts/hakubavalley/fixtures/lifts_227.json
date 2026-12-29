@@ -1,0 +1,25 @@
+{
+  "results": [
+    {"id":320,"name":"栂池ロープウェイ","status":"SUSPENDED","start_time":"8:30","end_time":"15:30","updateDate":"2026-11-17T06:53:16.000000Z"},
+    {"id":148,"name":"ゴンドラリフト２区","status":"TODAY_CLOSED","start_time":"7:45","end_time":"16:00","updateDate":"2026-12-28T12:06:59.000000Z"},
+    {"id":1213,"name":"ゴンドラリフト１区","status":"TODAY_CLOSED","start_time":"7:45","end_time":"16:00","updateDate":"2026-12-28T12:06:59.000000Z"},
+    {"id":318,"name":"つが第2ペアリフト","status":"TODAY_CLOSED","start_time":"9:00","end_time":"15:30","updateDate":"2026-12-24T08:45:27.000000Z"},
+    {"id":319,"name":"つが第1ペアリフト","status":"SUSPENDED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-18T05:20:27.000000Z"},
+    {"id":275,"name":"ハンの木高速ペアリフト","status":"TODAY_CLOSED","start_time":"8:15","end_time":"15:40","updateDate":"2026-12-28T12:06:59.000000Z"},
+    {"id":317,"name":"T3","status":"SUSPENDED","start_time":"8:45","end_time":"15:50","updateDate":"2026-04-02T07:11:05.000000Z"},
+    {"id":316,"name":"ハンの木第1クワッドリフト","status":"SUSPENDED","start_time":"8:00","end_time":"16:00","updateDate":"2026-04-02T07:11:05.000000Z"},
+    {"id":315,"name":"白樺クワッドリフト","status":"SUSPENDED","start_time":"8:00","end_time":"14:00","updateDate":"2026-03-28T22:44:12.000000Z"},
+    {"id":333,"name":"丸山第1クワッドリフト","status":"SUSPENDED","start_time":"8:30","end_time":"16:00","updateDate":"2026-03-27T22:07:49.000000Z"},
+    {"id":314,"name":"からまつ高速ペアリフト","status":"SUSPENDED","start_time":"8:00","end_time":"16:00","updateDate":"2026-04-01T00:24:53.000000Z"},
+    {"id":323,"name":"チャンピオンクワッドリフト","status":"SUSPENDED","start_time":"8:30","end_time":"16:20","updateDate":"2026-03-24T01:24:56.000000Z"},
+    {"id":322,"name":"栂池第1ペアリフト","status":"SUSPENDED","start_time":"8:30","end_time":"16:20","updateDate":"2026-03-24T01:24:56.000000Z"},
+    {"id":321,"name":"栂池中央トリプルチェアリフト","status":"SUSPENDED","start_time":"8:30","end_time":"16:20","updateDate":"2026-04-02T07:11:05.000000Z"},
+    {"id":329,"name":"鐘の鳴る丘スカイライナーⅠ","status":"SUSPENDED","start_time":"8:00","end_time":"16:50","updateDate":"2023-03-24T22:21:37.000000Z"},
+    {"id":330,"name":"鐘の鳴る丘スカイライナーⅡ","status":"TODAY_CLOSED","start_time":"8:00","end_time":"16:30","updateDate":"2026-12-28T04:52:19.000000Z"},
+    {"id":331,"name":"鐘の鳴る丘スカイライナーⅢ","status":"TODAY_CLOSED","start_time":"8:00","end_time":"15:30","updateDate":"2026-12-28T12:06:59.000000Z"},
+    {"id":332,"name":"鐘の鳴る丘スカイライナーⅣ","status":"SUSPENDED","start_time":"9:00","end_time":"16:10","updateDate":"2025-02-09T01:45:11.000000Z"},
+    {"id":334,"name":"鐘の鳴る丘ロマンスリフト","status":"TODAY_CLOSED","start_time":"9:00","end_time":"16:20","updateDate":"2026-12-28T12:06:59.000000Z"},
+    {"id":335,"name":"鐘の鳴る丘11ロマンスリフト","status":"SUSPENDED","start_time":"9:00","end_time":"16:10","updateDate":"2023-03-24T22:21:37.000000Z"},
+    {"id":1260,"name":"ハンの木第２ペアリフト","status":"SUSPENDED","start_time":"11:00","end_time":"","updateDate":"2023-03-24T22:21:37.000000Z"}
+  ]
+}

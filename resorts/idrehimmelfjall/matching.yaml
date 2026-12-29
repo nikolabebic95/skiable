@@ -1,0 +1,4 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24.
+match:
+  "lift:K": [way/1590414868]
+  "lift:D": [way/1462685160] # no name on the map; it runs beside 17 Fjälljätten

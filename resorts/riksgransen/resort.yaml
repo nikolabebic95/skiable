@@ -1,0 +1,18 @@
+id: riksgransen
+name: Riksgränsen
+country: SE
+timezone: Europe/Stockholm
+website: https://riksgransen.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [18.08, 68.4, 18.17, 68.431]
+center: [18.1245, 68.4155]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1244144549
+status_sources:
+  - key: laplandresorts
+    name: Riksgränsen
+    page_url: https://riksgransen.se/fjallstatus-snorapport/
+    url: https://riksgransen.se/wp-json/app/v2/sites/3/status
+matching_last_verified: 2026-12-28

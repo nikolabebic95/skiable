@@ -1,0 +1,9 @@
+# Checked against each item's name, number and difficulty in the source, the lines on the map (OpenSkiData as extracted 2026-12-28) and
+# where the source's own map draws them.
+match:
+  "lift:E00": [way/298592018]
+  "lift:E01": [way/33127855]
+  "lift:E05": [way/33127856]
+  # 109 and 110 on the map.
+  "run:111": [way/1514626686, way/1514626689]
+  "run:112": [way/1514626688]

@@ -1,0 +1,14 @@
+{
+  "results": [
+    {"id":17,"name":"ゴンドラリフト","status":"TODAY_CLOSED","start_time":"8:00","end_time":"16:00","updateDate":"2026-12-28T06:53:32.000000Z"},
+    {"id":681,"name":"５線サウス","status":"TODAY_CLOSED","start_time":"9:00","end_time":"15:30","updateDate":"2026-12-28T06:53:32.000000Z"},
+    {"id":405,"name":"３線ノース","status":"TODAY_CLOSED","start_time":"9:00","end_time":"15:30","updateDate":"2026-12-28T06:53:32.000000Z"},
+    {"id":406,"name":"４線イースト","status":"TODAY_CLOSED","start_time":"8:15","end_time":"15:45","updateDate":"2026-12-28T06:53:32.000000Z"},
+    {"id":680,"name":"ビュー2","status":"SUSPENDED","start_time":"9:00","end_time":"15:30","updateDate":"2026-04-13T02:45:55.000000Z"},
+    {"id":685,"name":"沢","status":"SUSPENDED","start_time":"8:15","end_time":"15:50","updateDate":"2026-03-22T06:54:17.000000Z"},
+    {"id":687,"name":"かも　１","status":"SUSPENDED","start_time":"8:00","end_time":"16:20","updateDate":"2026-03-15T06:31:21.000000Z"},
+    {"id":688,"name":"らいペア","status":"SUSPENDED","start_time":"8:00","end_time":"15:00","updateDate":"2026-02-28T06:40:29.000000Z"},
+    {"id":686,"name":"パラダイストリプル","status":"SUSPENDED","start_time":"8:00","end_time":"16:20","updateDate":"2025-03-03T22:54:46.000000Z"},
+    {"id":689,"name":"中央高速","status":"SUSPENDED","start_time":"9:00","end_time":"12:00","updateDate":"2024-03-20T06:39:40.000000Z"}
+  ]
+}

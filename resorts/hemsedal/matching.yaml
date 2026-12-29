@@ -1,0 +1,19 @@
+# Checked by the numbers and letters on SkiStar's own list and slope map, which OpenStreetMap mostly has too
+# (OpenSkiData 2026-12-24). Some of its names are older.
+match:
+  "lift:Valle 1": [way/160841901] # A1, which OpenStreetMap calls Elgen
+  "lift:Valle 2": [way/160841890] # A2, which OpenStreetMap calls Gaupa
+  "lift:Elgen": [way/160841896] # P
+  "lift:Gaupa": [way/1360116323, way/1580068349] # H, drawn in two parts
+  "lift:Fjellnest 1": [way/1418376808] # S, Transportheis 1
+  "lift:Fjellnest 2": [way/1418376809] # T, Transportheis 2
+  "run:Valleløypa 1": [way/160841900] # 2, Begynnerløypa 1
+  "run:Panoramaløypa": [way/23607128] # 4, Panoramaparken
+  "run:SkiStar Snow Park Red": [way/333368585] # 20, Tiurløypa
+  "run:SkiStar Fun Ride": [way/371177851] # 32, Holdeskarløypa
+  "run:SkiStar Snow Park Blue": [way/333368593] # 33, Jump Street
+  "run:Valleløypa 2": [way/404476577] # 34, Begynnerløypa 2
+  "run:Hjemveien": [way/23607126] # 46, Hjemvegen
+
+ignore:
+  "lift:Totteskogheisen": "R is not in OpenStreetMap"

@@ -1,0 +1,33 @@
+# Checked against the resort's piste maps, which have the names.
+match:
+  "lift:Barne heisen": [way/261984131]
+  "lift:Bitihorn-Expressen": [way/261984130]
+  "lift:Carlheisen": [way/261984133]
+  "lift:Ola-Expressen": [way/23626655]
+  "lift:Skjenhaugen/Kjelkeheisen": [way/261984128]
+  "lift:Sørre Knausen": [way/261984129] # the only lift on Knausen
+  "lift:Beitoheisen i Raudalen": [way/255837769]
+  "run:Barnebakken": [way/771692068]
+  "run:Bekkefaret": [way/771692067]
+  "run:Carlheisbakken": [way/771692072]
+  "run:Frognerbakken": [way/771692065]
+  "run:Stikkløypa": [way/1360090740]
+  "run:Knauseløypa Midtre": [way/771692054]
+  "run:Knauseløypa Nordre": [way/771692058]
+  "run:Knauseløypa Søndre": [way/771692055]
+  "run:Knuteløypa": [way/771692069]
+  "run:Olabakken": [way/771692066]
+  "run:Fun park": [way/1360097805]
+  "run:Stolheisbakken": [way/771692071]
+  "run:Direkten i Raudalen": [way/771708677]
+  "run:Henget i Raudalen": [way/771708674]
+  "run:Turisten i Raudalen": [way/771708678]
+  "run:Kulebakken i Carlheisen": [way/771692073] # Raudalen has another Kulebakken
+  "run:Tverrløypa i Knausen": [way/771692056]
+  "run:Bitihorn Express": [way/1360097806]
+  "run:Parkløypa": [way/1360097807]
+  "run:Interski-traseen": [way/771692070] # Interskibakken in OpenStreetMap
+ignore:
+  "run:Kjelkebakken": "a sledging run"
+  "run:Treningsløypa i Raudalen": "no run of that name in OpenStreetMap"
+  "run:Ski Cross": "not in OpenStreetMap"
