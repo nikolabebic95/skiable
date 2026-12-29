@@ -1,7 +1,8 @@
 # Hand matching for items the automatic matcher can't place. The report abbreviates the kind of lift: Tc. (telecabina),
 # Ts. (telesilla), Tq. (telesquí).
 # Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- sierranevada <text>).
-# Checked against zone, colour and place in OpenSkiData, 2026-12-28.
+# Checked against zone, colour and place in OpenSkiData, 2026-12-29, and against the run maps at
+# https://andaltura.com/plano-de-pistas-de-esqui-de-sierra-nevada/
 match:
   "lift:Tc. Al-Andalus": [way/140608490]
   "lift:Tc. Borreguiles": [way/140614269]
@@ -32,16 +33,17 @@ match:
   "run:Sector 3": [way/1594573165]
   "run:Ski Cross": [way/660048598]
   "run:Circuito Fondo Peñones": [way/665040035]
+  # "Circuito de Esquí de Montaña": climbs beside Águila, where the Ana Alonso circuit is; Montebajo's is on Loma de Dílar.
+  "run:Circuito Skimo Ana Alonso": [way/665040034]
 ignore:
-  "run:Diagonal Stadium": "Not in OpenStreetMap"
-  "run:Sector 4": "Snowpark sector that is not in OpenStreetMap"
-  "run:Ramal del Genil": "Not in OpenStreetMap by name"
-  "run:Circuito Skimo Montebajo": "OpenStreetMap has one ski mountaineering circuit, without saying which of the two it is"
-  "run:Circuito Skimo Ana Alonso": "See Circuito Skimo Montebajo"
-  "run:Circuito Fondo Carretera": "Not in OpenStreetMap"
+  "run:Diagonal Stadium": "Not in OpenStreetMap or on the run maps; every named diagonal in Borreguiles is another run in the report"
+  "run:Sector 4": "Snowpark sector; OpenStreetMap has sectors 1 to 3 and the ski cross only"
+  "run:Ramal del Genil": "No run of this name in OpenStreetMap or on the run maps, and no unnamed line in the Río Monachil area"
+  "run:Circuito Skimo Montebajo": "Climbs the western edge of Loma de Dílar; OpenStreetMap only has the circuit beside Águila"
+  "run:Circuito Fondo Carretera": "OpenStreetMap has one cross-country circuit in use here, Circuito Fondo Peñones"
   "run:K12": "A long route over several runs, not one of its own"
   "run:K4.6": "See K12"
-  "run:Shark Fun Trail": "Not in OpenStreetMap"
-  "run:Kids Fun Trail": "Not in OpenStreetMap"
-  "run:Family Fun Trail": "Not in OpenStreetMap"
-  "run:Cauchiles Fun Trail": "Not in OpenStreetMap"
+  "run:Shark Fun Trail": "Themed course set up on other runs, not in OpenStreetMap"
+  "run:Kids Fun Trail": "See Shark Fun Trail"
+  "run:Family Fun Trail": "See Shark Fun Trail"
+  "run:Cauchiles Fun Trail": "See Shark Fun Trail"
