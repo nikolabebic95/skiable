@@ -2,21 +2,21 @@
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- skiwelt <text>).
 # SkiWelt gives several slopes the same number. A number matches every run on the map that carries it, and the most
 # open status wins, so slopes that could show a closed run as open are matched or ignored by name here.
-# Verified against OpenSkiData / OSM 2026-12-25.
+# Verified against OpenSkiData / OSM 2026-12-29.
 match:
   "lift:Osthang": [way/23443724] # mapped as "Osthangbahn"
   "lift:73": [way/339838577] # Schwoich: mapped as "Hochfeldlift", outside the ski area
   "lift:33": [way/1238600132] # Itter: mapped as "Tellerlift Salvista"
   "run:18": [way/1576925406] # Direttissima: mapped as "Skiroute 18", from the top of the Jochbahn
-  "run:24a": [way/28949240, way/263215025, way/399257453, way/263215024] # two of them have 24a only in the name
-  "run:25a": [way/263215023, way/28949234] # the second is "Foischingabfahrt a" with ref 25
+  "run:24a": [way/28949240, way/263215025, way/399257453, way/263215024, way/1249072498, way/399121281, way/399121282, way/330996590] # some have 24a only in the name, the last ones the number 24
+  "run:25a": [way/263215023, way/28949234, way/399257452, relation/4652547] # the second is "Foischingabfahrt a" with ref 25
   "run:25b": [way/30681165] # mapped as "25b - Foischingabfahrt b" but with ref 25c
   "run:25c": [way/1446219282, way/1468576080, way/1597101884] # "Foischingabfahrt c", without the 25b way that shares its ref
   "run:27a": [way/441572866] # the run along Zauberteppich Högerfeld; ref 27a is KitzSki's Brunn
   "run:58": [way/440602696] # mapped as "Übungslift Abfahrt", along Hexenteppich lift 58
   "run:107": [way/1390224977] # mapped as "107 Lanzenberg Abfahrt", along the Maxilift
   "run:Geschwindigkeitsmessstrecke Brixen": [way/1246330841] # "Geschwindigkeits-Messstrecke Filzboden"; shares number 7
-  "run:Hohe Salve - Kraftalmabfahrt": [way/330909353, way/400977082, way/330909352, way/47679142] # shares 40 with the Familienabfahrt
+  "run:Hohe Salve - Kraftalmabfahrt": [way/330909353, way/400977082, way/330909352, way/47679142, way/30681419, way/570374039, way/330928883, way/330928885] # shares 40 with the Familienabfahrt; the last ones are mapped as 30, 40
   "run:Abfahrt Hochlechen": [way/400874167, way/400874168] # shares 60 with the Brandstadl runs
   "run:Brandstadl Talabfahrt Abfahrt S": [way/331505449, way/331996806] # shares 60
   "run:Skimovie Strecke": [way/331304255] # shares 66 with the Südhang runs
@@ -24,32 +24,87 @@ match:
   "run:Verbindung Muldenlift-Kummereralmbahn": [way/30072187] # shares 69
   "run:Übungslift Berg Abfahrt": [way/441579924] # shares 78 with two connections
   "run:Skiweg Fleiding Nord": [way/155775238, way/400788224] # shares 117b with the Höhninger Abfahrt
+  # The rest is placed by the drawn line of each slope on SkiWelt's own panorama map (skimap.skiwelt.at), its length and its drop.
+  # Slopes the map has under another name, another number or none
+  "run:24,25": [way/1246314273, way/330962421] # Skiweg Schernthann Wildbichl - Foisching: two unnamed "25" pieces in a row
+  "run:24b": [way/263500517, way/331093415] # Schernthann: unnamed, along the drawn line; a likely guess
+  "run:31c": [way/329578560] # Skiroute Hexen6er - Kasbichl: mapped as "Skiroute 31"
+  "run:33": [way/1246174319, way/1390230017, way/1246174321, way/1246174320, way/1246174322] # the unnamed slopes along the Salvista T-bar
+  "run:Trainingsstrecke Stöckl": [way/1576924870] # unnamed, along the Stöckl lift
+  "run:Hexenwelle": [way/263222926] # the funpark at the Rinner lift, mapped as "Crazy Kangaroo Park"
+  "run:Boardercross - Red Viper": [way/329697660] # mapped as "Red Viper"
+  "run:Hans im Glück Skiparcours": [way/263230293] # the funslope at Salvenmoos, mapped as "Funny Bird Slope"
+  "run:Verbindung Dorf": [way/548282797] # in Scheffau village; mapped with number 1a, which is the Streif in Brixen
+  "run:Brandstadl Skiroute": [way/1576926401] # mapped as "Skiroute 60"; shares 60
+  "run:64a": [way/28927663] # Tanzboden - Osthang: the map calls it 99c, but it runs down from the Tanzboden to the Osthang
+  "run:99c": [way/28927663] # Ostlift - Tanzboden, as the map says
+  "run:Verbindung Brandstadl Tanzboden": [way/404311234, way/1246397174] # unnamed, from the Ostlift down to the Tanzboden slope; a likely guess
+  "run:99b": [way/1469597187, way/28948921] # the medium slope beside the Tanzboden lift; its upper part is unnamed, the other is mapped as 99
+  "run:Überfahrt Südhang": [way/155182821] # unnamed, between the tops of the Brandstadl and Südhang lifts; a guess
+  "run:Verbindung Köglbahn-Almbahn": [way/30743187] # unnamed, from the top of the Köglbahn to the top of the Almbahn
+  "run:85": [way/1455743191] # Bärenlift / Metzger: unnamed, from Kirchbichl; a likely guess
+  "run:89a": [way/441573022, way/1354690648] # mapped as "Kaiser-Übungslift"
+  "run:89b": [way/441573022, way/1354690648] # the same small area, along the second conveyor
+  "run:100c": [way/574732820] # Umfahrung Steilhang: unnamed bypass of the Astbergbahn Talabfahrt
+  "run:Bichling Abfahrt": [way/1576927839] # unnamed
+  "run:119d": [way/145637004, way/400795180] # Big Playground: mapped as "Funpark - boarders playground"
+  "run:119b": [way/145637004, way/400795180] # part of the Big Playground; the map does not say which line
+  "run:119c": [way/145637004, way/400795180] # part of the Big Playground; the map does not say which line
+  "run:Zufahrt Funpark": [way/145637005] # unnamed, next to the funpark
+  # Parts of a run the map numbers as one; they get their own status here and the run keeps the rest
+  "run:Neuhögen Steilhang": [way/1257917686, way/1597717695] # part of 117a
+  "run:Verbindung Fleidingabfahrt zur 111er Abfahrt": [way/400675622] # mapped as 117
+  "run:Verbindung Neuhögen - Fleiding": [way/765993192] # drawn over the west part of 117, which it shares
+  "run:117": [way/1468567329, way/765993192, way/1468567330] # without the connection to 111 and the Höhninger Abfahrt
+  "run:Höhninger Abfahrt": [way/400788223, way/400786559, way/765993194, way/1597065998] # shares 117b; the lower part is mapped as 117
+  "run:Gampenkogel Abfahrt II Umfahrung": [way/145638269] # part of 119a
+  "run:Ki-West Abfahrt Steilhang Haas Höhe": [way/330857552, way/400721480, way/400721479] # the only black part of 120
+  "run:Skiweg Chor - Talkaser": [way/1150757752] # mapped as 111
+  "run:Umfahrung Alpe Seite": [way/1150757752] # drawn over the same skiweg; shares 110
+  "run:110 d Verbindung Familienabfahrt - 110a Hollernabfahrt": [way/391480858] # mapped as part of the Familienabfahrt
+  "run:Alte Mittelstation bis Kälberpoint": [way/330856975] # a guess: the first part of this way, which 110c also uses
+  "run:110c": [way/329586504, way/400863657, way/330856975] # without 110d
+  "run:Verbindung Übungswiese zur Alpenrosenbahn": [way/330855440, way/1150751336] # mapped as 125
+  "run:125": [way/391480843, way/391480844, way/1150751335] # without the connection to the Alpenrosenbahn
+  "run:1a": [way/400070723] # Streif in Brixen; the other 1a on the map is in Scheffau
+  "run:30": [way/50592417] # the Talabfahrt itself; the map puts 30 on the runs around the Rigi as well
+  "run:Rigi-Kraftalm": [way/28949250, way/1246142746, way/1246142748] # shares 30,31 with the Skiweg
+  "run:80c nach Ellmau": [way/1390216831, way/448478286] # "Skiroute 80c nach Ellmau"; shares 80c with the Talabfahrt Fraunwalden
+  "run:Rigi - Kraftalm Skiweg": [way/404304339] # mapped with the Skiweg name
+  # Number matches plus pieces that carry only a name or another number
+  "run:22": [way/329582784, way/1471104093, way/30681368, way/330928884, way/1246142747, way/330930085, way/404304341, way/330930086, way/329582779, way/263312372, way/330928882]
+  "run:31a": [way/330027374, way/1576924868, way/1576924869, way/1244011415] # two of them are mapped as 31
+  "run:31b": [way/330027374, way/329576755, way/330909751] # shares its lower part with 31a
+  "run:43a": [way/1468573250, way/1468572310, way/330992610, way/50592419, way/1597101889, way/330194414]
+  "run:46": [way/47679139, way/263231135, way/330908307, way/404300394]
+  "run:51a": [way/20463716, way/330991546, way/330984710, way/30066149, way/331095878, way/155344072, way/391480861]
+  "run:67a": [way/331503406, way/331304253, way/331500740, way/1354501237]
+  "run:100b": [way/154532328, way/391480820, way/1390224978]
 ignore:
   "run:36": Kelchsau has no runs on the map; ref 36 nearby is KitzSki's Hahnenkamm
   "run:39": Kelchsau has no runs on the map; ref 39 nearby is KitzSki's Obwiesen
   "lift:36": Kelchsau has no lifts on the map
   "lift:39": Kelchsau has no lifts on the map
-  "run:33": the practice slope at the Salvista T-bar is not mapped as a run; ref 33 nearby is KitzSki's Giggling
-  "run:24b": can't be told apart from the other Schernthann runs on the map; "24b" there is a run in Wildschönau
   "run:Rennstrecke Brixen": not on the map; shares 2 with the Kälberalm Abfahrt
   "run:Umfahrung": not on the map; shares 7 with the Filzboden Abfahrt
-  "run:Umfahrung Otten": not on the map; shares 6a with the Holzalm Abfahrt
-  "run:Umfahrung Marast": not on the map; shares 11 with the Kandleralm Abfahrt
-  "run:Trainingsstrecke Keat": not on the map; shares 43 with the Keatabfahrt
-  "run:Brandstadl Skiroute": not on the map; shares 60 with the Brandstadl runs
-  "run:Verbindung Tanzboden - Scheffau Mittelstation": can't be placed for certain; shares 60 with the Brandstadl runs
-  "run:64a": not on the map; the name also fits the Osthang runs
+  "run:Umfahrung Otten": not on the map; the drawn bypass cuts off a loop of the Holzalm Abfahrt (6a), which has no such short cut
+  "run:Umfahrung Marast": the bypass is mapped as a loop of the Kandleralm Abfahrt (11) itself, so it has no line of its own
+  "run:Trainingsstrecke Keat": only drawn next to the Keatabfahrt; the map has no separate training slope; shares 43
+  "run:Verbindung Tanzboden - Scheffau Mittelstation": probably the same link as 62, which the map has once; shares 60 with the Brandstadl runs
   "run:Skiroute Hochalm": not on the map; shares 72 with the connection from Filzboden to Aualm
-  "run:99b": can't be told apart from the other Tanzboden runs on the map
   "run:Abfahrt Funpark Kaiserpark": not on the map; shares 99 with the Tanzboden runs
-  "run:Verbindung Brandstadl Tanzboden": can't be told apart on the map; shares 99 with the Tanzboden runs
-  "run:Verbindung Dorf": not on the map
-  "run:100c": the Steilhang bypass is not on the map
-  "run:Umfahrung Alpe Seite": not on the map; shares 110 with the Alpenrosenabfahrt
   "run:Umfahrung Dorferwald": not on the map; shares 110 with the Alpenrosenabfahrt
-  "run:110 d Verbindung Familienabfahrt - 110a Hollernabfahrt": not on the map; the name also fits the Hollernabfahrt
-  "run:Trainingsstrecke Talkaser": not on the map; shares 114 with the Talkaserabfahrt
-  "run:Neuhögen Steilhang": can't be told apart on the map; shares 117a with the Fleidingabfahrt
+  "run:Trainingsstrecke Talkaser": drawn over the Talkaserabfahrt I, which has no separate training slope on the map; shares 114
   "run:Skiweg Fleiding": not on the map; the mapped "Skiweg Fleiding Nord" is 117b
-  "run:Gampenkogel Abfahrt II Umfahrung": not on the map; shares 119a with the Gampenkogelabfahrt II
-  "run:Ki-West Abfahrt Steilhang Haas Höhe": can't be told apart on the map; shares 120 with the Ki-West Abfahrt
+  "run:89c": 18 m long, not on the map
+  "lift:89c": 18 m long, not on the map
+  "lift:Mühlbichl (Übungsbereich im Dorf)": the practice conveyor in Söll village is not on the map
+  "run:97e": not on the map
+  "run:Trainingsstrecke Ellmau": not on the map
+  "run:Wellenbahn": not on the map
+  "run:Kinderkaiserland": the children's area at the Brandstadl has no slope on the map
+  "run:Skiweg Kummereralm": not on the map
+  "run:Verbindung Parkplatz 4 - 4 EUB": not on the map
+  "run:Mini Playground ©": not on the map
+  "run:Skiweg Mayerhof": mapped as part of the Hollernabfahrt (110a), without a line of its own
+  "run:Verbindung Samerfeld": not on the map; SkiWelt does not draw it either
