@@ -1,6 +1,7 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- aspen <text>).
-# Verified against OpenSkiData 2026-12-25: every match, automatic ones included, is on the mountain that lists the item.
+# Verified against OpenSkiData 2026-12-29: every match, automatic ones included, is on the mountain that lists the item.
+# "The map" below is the resort's own 2026-27 trail map of that mountain.
 #
 # The resort reports some runs in stretches (Upper/Lower). Where OSM has one line for all of it, the stretches share that
 # line: the app shows it open if any of them is open, and lists the stretches in the run's sheet.
@@ -8,17 +9,11 @@
 # The four mountains reuse names, and the matcher doesn't know mountains apart. An id pinned here is never also matched
 # automatically, so each pin below also keeps the other mountain's run of that name off it.
 #
-# Left unmatched on purpose, because OSM has nothing that is clearly the same thing:
-#   Snowmass: Coyote Hollow, Free Fall Glades, West Garrett, Burn Cliffs, Hang On Halvin's, Sunkiss Glades, Cabin Cut
-#     Off, Burnt Mountain Glades, Elk Camp Meadows, High Pass (Lower BD), Mousetrap, and all parks but Snowmass Park.
-#   Aspen Mountain: Hero's Chutes #1 and #2 (OSM only has the traverse to them), Beattie Way, Tower 7 Road, Gent's Flats.
-#   Aspen Highlands: Child's Play, Northwoods, Finale, Mac 6, Moment Catwalk, Hot Spot, A+, Fran's Love, GLE, Hot Ridge,
-#     Log Jam Gully, Snyder's Ridge, Mystery Gully, Thermal, Cakewalk, Shred It, Easy Street, El's Wood, Sashay, Turk's
-#     Delight; Jerome Park (OSM's plain "Jerome" is likely, but nothing confirms it).
-#   Buttermilk: Northeast Passage; Klaus' Way (an older run renamed in 2019, possibly OSM's "Tiehack Parkway", unconfirmed);
-#     and the parks Family Cross, Mini Pipe, Panda Park, Teaser Park and Tiehack Snow Cross.
-#   Lifts: the Treehouse, Bear Bottom and Meadows carpets and Buttermilk's Magic Carpet. OSM has unnamed carpets at
-#     Snowmass and Buttermilk, and a "Ski School Magic Carpet" at Buttermilk, but not which is which.
+# Terrain parks are matched to the run they are built on, going by the resort's park pages and the map. They share its
+# line, so the line is open when the run is, and the sheet says whether the park is.
+#
+# Still open: Snowmass's Mousetrap. The only candidate is the unnamed way/556749713, from the Campground lift to the bottom
+# of Sam's Knob, but that one is black and the resort lists Mousetrap as intermediate.
 match:
   # Names used on more than one mountain
   "run:Buckskin (Snowmass)": [way/1451781852]
@@ -28,7 +23,7 @@ match:
   "run:Blue Grouse": [way/1049113766] # Buttermilk
   "run:Blue Grouse (Upper)": [way/556749570] # Snowmass
   "run:Blue Grouse (Lower)": [way/1566844037] # continues the upper one; tagged as a park
-  "run:Mousetrap (Aspen Highlands)": [way/1460650123] # Snowmass's isn't in OSM
+  "run:Mousetrap (Aspen Highlands)": [way/1460650123] # not Snowmass's, see above
   "run:No Name": [way/556749601] # Snowmass
   "run:No Name Bowl": [way/1466107548] # Aspen Highlands, OSM "No Name (Highlands)"
 
@@ -36,10 +31,19 @@ match:
   "run:A.M.F.": [way/772798777]
   "run:Adam's Avenue (Upper)": [way/556749625]
   "run:Adam's Avenue (Lower)": [way/556749617]
+  "run:Bull Run": [way/556749613, way/772798781] # the map draws the unnamed second strand as part of it
+  "run:Burnt Mountain Glades": [way/556749594, way/556749592, way/556749593] # OSM names three lines: Split Tree, Rio, A-Line
+  "run:Cabin Cut Off": [way/1566844031] # unnamed, from Sunnyside to the top of Cabin
   "run:Cabin": [way/1566844038, way/556749560] # the lower part is tagged as a park
+  "run:Fanny Hill": [way/556749580]
+  "run:Fanny Hill Park": [way/556749580]
+  "run:Low Down Park": [way/1566844037] # "Lower Blue Grouse trail along Village Express", as are the next two
+  "run:Low Down Mini Pipe": [way/1566844037]
+  "run:Makaha Park": [way/1566844037]
   "run:Hanging Vly Headwall": [way/1451781831] # OSM "Headwall", in Hanging Valley; not Funnel (Headwall)
   "run:High Pass": [way/772798770] # the Cirque run; High Pass (Lower BD) is in Hanging Valley
   "run:Powerline (Snowmass)": [way/1451783652] # OSM "Powerline Glades", also black and on the Big Burn
+  "run:Sheer Bliss": [way/772798778, way/556749687] # OSM spells the second one "Shear Bliss"
   "run:Snowmass Park": [way/1566844032, way/1566844033, way/1566844034]
   "run:West 1 & 2": [way/1451781829, way/1451781830]
   "run:Wildcat (Upper)": [way/556749717] # not way/556749711, Wildcat (Lower)
@@ -49,9 +53,14 @@ match:
   "lift:Sky Cab Gondola": [way/135480769]
 
   # Aspen Mountain
+  "run:Beattie Way": [way/423694108] # OSM "E. 5th Ave"; the map draws Beattie Way there, down from Strawpile
   "run:Buckhorn Cutoff": [way/1049271337, way/423507039] # OSM "Cutoff", ends on Buckhorn
   "run:E=MSKI2 Glade": [way/1443980867]
   "run:Gentleman's Ridge": [way/423526666, way/423966025]
+  "run:Gent's Flats": [way/423526666] # the flat lower end, "Gent's Ridge" on the map
+  # On the map an area with several chutes. OSM has the traverse and three chutes the resort doesn't list by name: The
+  # Shaft, Ute Camp and Rener's Rock.
+  "run:Hero's Chutes #1": [way/1443980868, way/1443980872, way/1443980873, way/1443980884]
   "run:Jim's (expert)": [way/1228342186] # the upper, black half
   "run:Jim's (intermediate)": [way/1228342184]
   "run:Little Nell": [way/423700005, way/423700006, way/423700008]
@@ -59,12 +68,15 @@ match:
   "run:Northstar Steeps": [way/423526657, way/1049271287]
   "run:One And Two Leaf": [way/423512824, way/1443980865, way/1049271330]
   "run:Powerline (Aspen Mountain)": [way/1443980888, way/1443980869] # OSM "Powerline I" and "II"
+  "run:Pumphouse Hill": [way/1462948572, way/1462899483] # the map's label is on the second, unnamed in OSM
   "run:Pussyfoot Flats": [way/423523529]
   "run:Pussyfoot Steeps": [way/423523529]
   "run:Red's": [way/423510565]
   "run:Roch Run (Upper)": [way/423694072, way/1049271342]
   "run:Roch Run": [way/423694127]
   "run:Roch Run (Lower)": [way/423698146]
+  "run:Summer Road": [way/423694075]
+  "run:Tower 7 Road": [way/423694075] # the last stretch of OSM's Summer Road, across to Little Nell
   "run:Sunrise/Sunset": [way/1049271292, way/423526687]
   "lift:Silver Queen Gondola": [way/17117689]
 
@@ -75,6 +87,11 @@ match:
   "run:South Fork": [way/1015108586]
   "run:G-Zero": [way/1049084909]
   "run:Grand Prix": [way/1080644837]
+  "run:Jerome Park": [way/1049084908, way/772755577, way/772755575] # OSM and the map: "Jerome"
+  "run:Lower Golden Horn": [way/772755589, way/1049084954] # "Lower Golden Horn #2"; one label on the map
+  "run:Moment Catwalk": [way/580619680] # the flat black end of Robinson's Run, below Moment of Truth
+  "run:Robinson's Run": [way/580619680]
+  "run:P-Chutes": [way/772755588, way/1049084914] # "P-Chutes #2"; one label on the map
   "run:Meadows": [way/772755559]
   "run:Upper Meadows": [way/772755559]
   "run:Oly Bowl Catwalk": [way/1049084957] # OSM "Olymic Bowl Exit": also black, and nearly flat
@@ -82,8 +99,53 @@ match:
   "run:T-Lazy-7 Catwalk": [way/772755566]
   "run:Thunderbowl": [way/1049084918, way/1049084910, way/1049084966, way/772755573]
   "run:Troyer's": [way/1049084963]
+  "run:Willy's": [way/772755557] # not Snowmass's way/1451781837, which the resort doesn't list
 
   # Buttermilk
   "run:Alex's Alley (formerly Jacob's ladder)": [way/99961337]
+  "run:Klaus' Way": [way/99957858] # OSM "Tiehack Parkway", its name before 2019
+  "run:Northeast Passage": [way/99961335] # unnamed there and on the map; from the top across to Buckskin
+  "run:Baby Doe": [way/772491600]
+  "run:Mini Pipe": [way/772491600]
+  "run:Eagle Hill": [way/99962999, way/1049113757]
+  "run:Tiehack Snow Cross": [way/99962999, way/1049113757]
+  "run:Midway Avenue": [way/772491597]
+  "run:Family Cross": [way/772491597]
+  "run:Panda Hill": [way/772491602]
+  "run:Panda Park": [way/772491602] # by its name only
+  "run:Teaser": [way/99961338, way/1049113755]
+  "run:Teaser Park": [way/99961338] # "right off the top of the Summit Express", so the upper part
+  "lift:Magic Carpet": [way/99948692] # OSM "Ski School Magic Carpet", where the map draws it
 ignore:
-  "run:Willy's": Aspen Highlands' Willy's isn't in OSM; the one of that name is at Snowmass, which doesn't list it
+  "run:Coyote Hollow": Snowmass, on the resort's map but not in OSM
+  "run:Free Fall Glades": Snowmass, on the resort's map but not in OSM
+  "run:West Garrett": Snowmass, on the resort's map but not in OSM
+  "run:Burn Cliffs": Snowmass, on the resort's map but not in OSM
+  "run:Hang On Halvin's": Snowmass, on the resort's map but not in OSM
+  "run:Sunkiss Glades": Snowmass, on the resort's map but not in OSM
+  "run:High Pass (Lower BD)": Snowmass, not in OSM and not on the resort's map; High Pass itself is the Cirque run
+  "run:Elk Camp Meadows (Beginner)": Snowmass, the learning area by the Meadows lift; OSM has no run there
+  "run:13' Pipe": Snowmass, not in OSM, and the resort doesn't say where it is
+  "run:Hero's Chutes #2": Aspen Mountain, an area whose chutes (First Tracks, Lens Cap, Elli's, Ollie's Yot, D'Kine Bowl) are listed and matched one by one
+  "run:Log Jam Gully": Aspen Highlands, on the resort's map but not in OSM
+  "run:Child's Play": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Northwoods": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Finale": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Mac 6": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Hot Spot": Aspen Highlands, not in OSM and not on the resort's map
+  "run:A+": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Fran's Love": Aspen Highlands, not in OSM and not on the resort's map
+  "run:GLE": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Hot Ridge": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Snyder's Ridge": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Mystery Gully": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Thermal": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Cakewalk": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Shred It": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Easy Street": Aspen Highlands, not in OSM and not on the resort's map
+  "run:El's Wood": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Sashay": Aspen Highlands, not in OSM and not on the resort's map
+  "run:Turk's Delight": Aspen Highlands, not in OSM and not on the resort's map
+  "lift:Treehouse Carpet": Snowmass, not in OSM
+  "lift:Bear Bottom Carpet": Snowmass, not in OSM
+  "lift:Meadows Carpet": Snowmass, not in OSM
