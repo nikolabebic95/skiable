@@ -1,4 +1,4 @@
-# Checked against each item's area in the report and its line on the map (OpenSkiData 2026-12-24). (U) and (L) are the upper and lower part.
+# Checked against each item's area in the report, its line on the map (OpenSkiData 2026-12-24) and the resort's 2026/27 trail map. (U) and (L) are the upper and lower part.
 match:
   "lift:Rugrat": [way/1410963169]
   "run:See and Ski": [way/463797964]
@@ -7,33 +7,39 @@ match:
   "run:Central Park on Loverly": [way/146991651]
   "run:Easy Road": [way/908580280] # "EZ Road" on the map; shares a stretch with Coppertone
   "run:Coppertone": [way/126245111]
+  # Parts of one line share it, and it shows open if any part is open
+  "run:Oh No (U)": [way/270662554]
+  "run:Oh No (L)": [way/270662554]
+  "run:Andy's Encore (U)": [way/87103617]
+  "run:Andy's Encore (L)": [way/87103617]
+  "run:Collage (U)": [way/87103623]
+  "run:Collage (L)": [way/87103623]
+  "run:Bouncer (U)": [way/146977620]
+  "run:Bouncer (L)": [way/146977620]
+  "run:Bittersweet (U)": [way/146977619]
+  "run:Bittersweet (L)": [way/146977619]
+  "run:Leap Frog (U)": [way/888461651]
+  "run:Leap Frog (L)": [way/888461651]
+  "run:Vein Glory (U)": [way/146991644]
+  "run:Vein Glory (L)": [way/146991644]
+  "run:Roundabout (U)": [way/146991649]
+  "run:Roundabout (L)": [way/146991649]
+  "run:Revenge (U)": [way/1047147174]
+  "run:Revenge (L)": [way/1047147174]
+  "run:Lillie G (U)": [way/464847377]
+  "run:Lillie G (L)": [way/464847377]
+  "run:Lillie G Traverse": [way/464847377] # the start of the line, along the ridge from the top of Storm King
+  "run:Upper Looking Glass": [way/463797965]
+  "run:Looking Glass": [way/463797965]
+  # Placed with the resort's 2026/27 trail map
+  "run:Family Cross": [way/908580281]
+  "run:Family Cross on High Point": [way/908580281] # the adventure zone along the same line
+  "run:Easy Road Traverse": [way/1268061594] # West Village Traverse; starts where Easy Road ends
+  "run:Upper Enchanted Forest": [way/465011983, way/1047147169] # with its north gate
+  "run:Lower Enchanted Forest": [way/229188259, way/1047147175, way/191640046] # with the way in from Hallelujah Ridge, which the map calls Enchanted Forest
 
 ignore:
-  "lift:Glide": "not in OpenStreetMap by name"
-  "run:Oh No (U)": "the map has one line for all its parts, and they can differ"
-  "run:Oh No (L)": "the map has one line for all its parts, and they can differ"
-  "run:Andy's Encore (U)": "the map has one line for all its parts, and they can differ"
-  "run:Andy's Encore (L)": "the map has one line for all its parts, and they can differ"
-  "run:Collage (U)": "the map has one line for all its parts, and they can differ"
-  "run:Collage (L)": "the map has one line for all its parts, and they can differ"
-  "run:Bouncer (U)": "the map has one line for all its parts, and they can differ"
-  "run:Bouncer (L)": "the map has one line for all its parts, and they can differ"
-  "run:Bittersweet (U)": "the map has one line for all its parts, and they can differ"
-  "run:Bittersweet (L)": "the map has one line for all its parts, and they can differ"
-  "run:Leap Frog (U)": "the map has one line for all its parts, and they can differ"
-  "run:Leap Frog (L)": "the map has one line for all its parts, and they can differ"
-  "run:Vein Glory (U)": "the map has one line for all its parts, and they can differ"
-  "run:Vein Glory (L)": "the map has one line for all its parts, and they can differ"
-  "run:Roundabout (U)": "the map has one line for all its parts, and they can differ"
-  "run:Roundabout (L)": "the map has one line for all its parts, and they can differ"
-  "run:Revenge (U)": "the map has one line for all its parts, and they can differ"
-  "run:Revenge (L)": "the map has one line for all its parts, and they can differ"
-  "run:Lillie G (U)": "the map has one line for all its parts, and they can differ"
-  "run:Lillie G (L)": "the map has one line for all its parts, and they can differ"
-  "run:Looking Glass": "the map has one line for all its parts, and they can differ"
-  "run:Upper Looking Glass": "the map has one line for all its parts, and they can differ"
-  "run:Family Cross": "the report has two, and can't tell which one the map's Family Cross is"
-  "run:Family Cross on High Point": "the report has two, and can't tell which one the map's Family Cross is"
+  "lift:Glide": "not in OpenStreetMap; the resort's map has it above Slingshot, where OpenStreetMap has no lift"
   "run:Superpipe on Main Vein": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
   "run:Pipe Dream on Vein Glory": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
   "run:Peace Park on American Flyer Trail": "a terrain park inside the run, with a status of its own; not in OpenStreetMap"
@@ -43,12 +49,10 @@ ignore:
   "run:Green Acres Progression Park": "a terrain park, not in OpenStreetMap by name"
   "run:Summer Hike Park": "a terrain park, not in OpenStreetMap by name"
   "run:Rocky Mountain Coaster": "a mountain coaster, not a run"
-  "run:EZ Rider/Learning Area": "not in OpenStreetMap by name"
+  "run:EZ Rider/Learning Area": "the beginner area at the Easy Rider carpet, not in OpenStreetMap"
   "run:Nastar": "not in OpenStreetMap by name"
   "run:Kid’s Arena": "not in OpenStreetMap by name"
   "run:Bucksaw": "not in OpenStreetMap by name"
-  "run:Kokomo Glade": "not in OpenStreetMap by name"
+  "run:Kokomo Glade": "a glade below Fairway, not in OpenStreetMap"
   "run:Guthrie’s Chute": "not in OpenStreetMap by name"
-  "run:Easy Road Traverse": "not in OpenStreetMap by name"
-  "run:Lillie G Traverse": "not in OpenStreetMap by name"
   "run:Lower Boulderado Hike Back": "not in OpenStreetMap by name"

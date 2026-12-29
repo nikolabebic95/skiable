@@ -8,7 +8,7 @@ const count = (kind: string, status?: string) => items.filter((i) => i.kind === 
 
 describe('granddomaine adapter', () => {
   it('reads the runs and lifts of both stations', () => {
-    expect([count('run', 'open'), count('run')]).toEqual([32, 94]);
+    expect([count('run', 'open'), count('run')]).toEqual([32, 98]);
     expect([count('lift', 'open'), count('lift')]).toEqual([2, 46]);
     expect(new Set(items.map((i) => i.sector))).toEqual(new Set(['Saint François Longchamp', 'Valmorel']));
   });
