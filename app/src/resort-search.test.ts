@@ -18,6 +18,7 @@ const RESORTS = [
   { name: 'Ski Arlberg', country: 'AT', search_names: ['St. Anton'] },
   { name: 'Silvretta Arena Ischgl/Samnaun', country: 'AT/CH' },
   { name: 'Vail', country: 'US' },
+  { name: 'Mürren-Schilthorn', country: 'CH' },
 ];
 const find = (typed: string) => searchResorts(RESORTS, typed).map((m) => m.resort.name);
 
@@ -56,7 +57,7 @@ describe('searchResorts', () => {
   });
 
   it('finds the resorts of a country, also together with a name', () => {
-    expect(find('switzerland')).toEqual(['Silvretta Arena Ischgl/Samnaun']);
+    expect(find('switzerland')).toEqual(['Silvretta Arena Ischgl/Samnaun', 'Mürren-Schilthorn']);
     expect(find('usa')).toEqual(['Vail']);
     expect(find('val france')).toEqual(['Les 3 Vallées', "Tignes - Val d'Isère"]);
   });
@@ -65,6 +66,7 @@ describe('searchResorts', () => {
     expect(find('courcheval')).toEqual(['Les 3 Vallées']);
     expect(find('kitzbuhl')).toEqual(['KitzSki (Kitzbühel)']);
     expect(find('smitten')).toEqual([]);
+    expect(find('sochi')).toEqual([]);
     expect(find('vale')).toEqual([]);
   });
 

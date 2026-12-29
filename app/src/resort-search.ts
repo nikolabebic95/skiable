@@ -37,11 +37,13 @@ const joined = (text: string[][]): string[] => [...new Set([text.map((w) => w[0]
 const some = (a: string[], b: string[], test: (a: string, b: string) => boolean) => a.some((x) => b.some((y) => test(x, y)));
 const startsWith = (q: string, w: string) => w.startsWith(q);
 
-/** Whether `w` starts with `q` apart from one wrong, missing, extra or swapped letter. */
+/** Whether `w` starts with `q` apart from one wrong, missing, extra or swapped letter after the first two. */
 function startsWithTypo(q: string, w: string): boolean {
   if (q.length < 5) return false;
   let i = 0;
   while (i < q.length && q[i] === w[i]) i++;
+  // Typos that early turn short words into other names: "sochi" into "Schilthorn".
+  if (i < 2) return false;
   return (
     w.slice(i + 1).startsWith(q.slice(i + 1)) ||
     w.slice(i + 1).startsWith(q.slice(i)) ||
