@@ -10,6 +10,7 @@ import { parseTimeRange, widest } from '../../scripts/lib/hours.ts';
 //   td3: a nested table of the slopes served by that lift, each row with a difficulty img (alt LBL_RED/...),
 //   td.td-slope-name "Col dei Rossi ( 1673 m)" and td.aperto-chiuso-piste-impianti "Open"/"Closed".
 // A slope served by several lifts repeats under each one, so slopes are de-duplicated by name + length.
+// Different slopes can share a name (the red and the blue "Frommer"), so those get "Frommer (700 m)" as source_id.
 // Hours: td2 ("08:30-16:40") per lift; a slope gets the widest hours of the lifts serving it.
 // tr.table-collapser rows hold ticket prices, not lifts. A summary box states "20 / 23 Open ski lifts".
 
@@ -32,7 +33,7 @@ function parseArea(html: string, area: string): SourceItem[] {
   if (!table.length) throw new Error(`valdifassa: no lift table on the "${area}" page; page changed?`);
   const rows = table.children('tbody').length ? table.children('tbody').children('tr') : table.children('tr');
   const lifts: SourceItem[] = [];
-  const runs = new Map<string, SourceItem>();
+  const runs = new Map<string, SourceItem & { length?: string }>();
   rows.each((_, tr) => {
     const $tr = $(tr);
     const tds = $tr.children('td');
@@ -70,6 +71,7 @@ function parseArea(html: string, area: string): SourceItem[] {
       runs.set(key, {
         kind: 'run',
         source_name: runName,
+        length: m?.[2],
         status: fassaStatus(runState),
         raw_status: [runState, difficulty, m && `${m[2]} m`].filter(Boolean).join('; '),
         sector: area,
@@ -82,7 +84,12 @@ function parseArea(html: string, area: string): SourceItem[] {
   if (total && Number(total[1]) !== lifts.length) {
     throw new Error(`valdifassa: parsed ${lifts.length} lifts on the "${area}" page but it says ${total[1]}; page changed?`);
   }
-  return [...runs.values(), ...lifts];
+  const slopes = [...runs.values()];
+  const named = (name: string) => slopes.filter((r) => r.source_name === name).length;
+  return [
+    ...slopes.map(({ length, ...r }) => (length && named(r.source_name) > 1 ? { ...r, source_id: `${r.source_name} (${length} m)` } : r)),
+    ...lifts,
+  ];
 }
 
 const adapter: StatusAdapter = {
