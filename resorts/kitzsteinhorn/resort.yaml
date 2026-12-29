@@ -19,4 +19,6 @@ status_sources:
     name: Kitzsteinhorn hours of operation
     url: https://www.kitzsteinhorn.at/en/service/information/hours-of-operation
     optional: true
+# After closing, the website often shows more open than during the day, probably tomorrow's plan (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-08

@@ -29,6 +29,7 @@ export function loadResortConfig(id: string): ResortConfig {
   cfg.matching_last_verified = String(cfg.matching_last_verified);
   if (!cfg.timezone) throw new Error(`${file}: needs a timezone (IANA, e.g. Europe/Vienna)`);
   validateRunConvention(cfg.run_convention, file);
+  if (cfg.evening !== undefined && cfg.evening !== 'live') throw new Error(`${file}: evening "${cfg.evening}" must be live (or left out)`);
   if (cfg.hours) validateHoursConfig(cfg.hours, file);
   return cfg;
 }

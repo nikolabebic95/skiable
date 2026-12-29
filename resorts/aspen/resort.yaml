@@ -40,4 +40,6 @@ status_sources:
   - key: buttermilk-runs
     name: Buttermilk grooming report (aspensnowmass.com)
     url: https://www.aspensnowmass.com/AspenSnowmass/GroomingReport/Feed?mountain=Buttermilk
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25

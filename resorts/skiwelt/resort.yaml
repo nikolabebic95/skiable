@@ -21,4 +21,6 @@ status_sources:
   - key: slopes
     name: SkiWelt slope status
     url: https://www.skiwelt.at/webapi/micadoweb?api=SkigebieteManager/Micado.SkigebieteManager.Plugin.FacilityApi/ListFacilities.api&client=https%3A%2F%2Fsgm.skiwelt.at&lang=de&region=skiwelt&type=piste
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25

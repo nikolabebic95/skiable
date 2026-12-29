@@ -18,4 +18,6 @@ status_sources:
     name: Open Data Hub – Dolomiti Superski lifts and slopes, Plose, Feldthurns, Lüsen and Villnöß
     url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?pagesize=2000&source=dss&fields=Id,IsOpen,Active,Number,Detail.en.Title,Detail.it.Title,Mapping.dss,OperationSchedule,_Meta.LastUpdate,SyncSourceInterface
     fixture_url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?pagesize=500&source=dss&rawfilter=and(eq(Mapping.dss.regionId,%2710%27),ne(Mapping.dss.skiresort_rid,%2770%27))&fields=Id,IsOpen,Active,Number,Detail.en.Title,Detail.it.Title,Mapping.dss,OperationSchedule,_Meta.LastUpdate,SyncSourceInterface
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25

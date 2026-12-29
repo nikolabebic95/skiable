@@ -17,6 +17,8 @@ status_sources:
   - key: intermaps
     name: Intermaps (Silvretta Montafon)
     url: https://winter.intermaps.com/silvretta_montafon/data?lang=en
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25
 
 # Operating hours, hand-maintained (the status source has none). Update each season.

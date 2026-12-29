@@ -3,6 +3,7 @@ import {
   annotate,
   featureHours,
   featureStatus,
+  copyTime,
   freshness,
   hoursText,
   hoursUsable,
@@ -121,6 +122,22 @@ describe('freshness', () => {
     expect(needsRefresh(statusOf([], minutesAgo(10)), 0, NOW)).toBe(false);
     expect(needsRefresh(statusOf([], minutesAgo(20)), 0, NOW)).toBe(true);
     expect(needsRefresh(statusOf([], minutesAgo(20)), NOW - 60_000, NOW)).toBe(false);
+  });
+});
+
+describe('a status kept for the night', () => {
+  const kept = { ...statusOf([], '2025-01-15T13:47:00Z'), kept: { since: '2025-01-15T16:17:00Z', until: '2025-01-16T07:00:00Z' } };
+
+  it('is neither fresh nor old until the morning, then as old as it is', () => {
+    expect(freshness(kept, Date.parse('2025-01-16T06:59:00Z'))).toBe('kept');
+    expect(freshness(kept, Date.parse('2025-01-16T07:00:00Z'))).toBe('expired');
+  });
+
+  it('replaces the evening status a phone already has, and gives way to the next one', () => {
+    const evening = statusOf([], '2025-01-15T15:47:00Z');
+    const morning = statusOf([], '2025-01-16T07:17:00Z');
+    expect(copyTime(kept)).toBeGreaterThan(copyTime(evening));
+    expect(copyTime(morning)).toBeGreaterThan(copyTime(kept));
   });
 });
 

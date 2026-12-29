@@ -26,4 +26,6 @@ status_sources:
     name: Kolašin 1450 – lift status
     url: https://admin.kolasin1450.com/wp-json/ski_data/liftovi
     optional: true
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-09

@@ -16,6 +16,8 @@ status_sources:
     name: Mount Washington snow report (mountwashington.ca)
     url: https://www.mountwashington.ca/the-mountain/snow-report/
     crawl_delay_seconds: 10 # robots.txt
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25
 
 # Operating hours of the alpine lifts, hand-maintained (the report has none). From December 26 they include night skiing

@@ -23,4 +23,6 @@ status_sources:
     name: Gerlitzen Alpe opening hours
     url: https://www.gerlitzen.com/en/gerlitzen-alpe-ski-resort/opening-hours
     optional: true
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-09

@@ -15,4 +15,6 @@ status_sources:
   - key: conditions
     name: Ski centar Ravna planina – Ski info
     url: https://ski-rp.com/wp-json/ravna-planina/v1/conditions
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25

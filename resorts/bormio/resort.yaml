@@ -17,4 +17,6 @@ status_sources:
   - key: impianti
     name: Bormio.eu – Impianti e piste
     url: https://www.bormio.eu/it/live-info/impianti-e-piste
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25

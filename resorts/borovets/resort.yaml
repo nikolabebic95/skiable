@@ -15,4 +15,6 @@ status_sources:
   - key: slopes
     name: Borovets – Slopes status
     url: https://www.borovets-bg.com/en/information/slopes-status
+# The website keeps the day's status after closing (watched December 2026).
+evening: live
 matching_last_verified: 2026-12-25
