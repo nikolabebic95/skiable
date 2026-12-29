@@ -1,3 +1,3 @@
 import { lumiplayAdapter } from '../_shared/lumiplay.ts';
 
-export default lumiplayAdapter();
+export default lumiplayAdapter({ alsoRuns: ['VALKID'] });
