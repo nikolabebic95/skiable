@@ -13,16 +13,22 @@ const page = (rows: string) => `<ul><li><a data-toggle="tab" href="#a">Facilitie
 <div class="tab-pane" id="b"><table><tbody>${rows}</tbody></table></div>`;
 
 describe('schmitten adapter', () => {
-  it('parses all lifts and runs, excluding highlights and ski touring', () => {
+  it('parses all lifts and runs, excluding other highlights and ski touring', () => {
     expect(lifts).toHaveLength(27);
-    expect(runs).toHaveLength(51);
+    expect(runs).toHaveLength(55);
     expect(lifts.every((l) => l.source_id)).toBe(true);
-    expect(items.find((i) => /Ronachkopf|Nightslope|Snowpark|Winter Hiking|Cross Country/.test(i.source_name))).toBeUndefined();
+    expect(items.find((i) => /Ronachkopf|Nightslope|Kidsslope|Winter Hiking|Cross Country/.test(i.source_name))).toBeUndefined();
+  });
+
+  it('reads the slopes on the Highlights tab as runs', () => {
+    for (const source_name of ['Skimovie-Track', 'Snowpark', 'Funslope XXL', 'Schmidolins Dragon Park']) {
+      expect(runs.find((r) => r.source_name === source_name)).toMatchObject({ status: 'closed' });
+    }
   });
 
   it('reports both open and closed items (after lift closing time, early December)', () => {
     expect(runs.filter((r) => r.status === 'open')).toHaveLength(10);
-    expect(runs.filter((r) => r.status === 'closed')).toHaveLength(41);
+    expect(runs.filter((r) => r.status === 'closed')).toHaveLength(45);
     expect(lifts.filter((l) => l.status === 'closed')).toHaveLength(27);
     expect(items.every((i) => i.status !== 'unknown')).toBe(true);
   });
