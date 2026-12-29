@@ -5,7 +5,8 @@
 //   `lumiplay`        dynamicPoiData?lang=fr  the state of every item by id, and today's hours where they differ from the usual
 //   `lumiplay_names`  staticPoiData?lang=fr   each item's name, type and usual hours, and the stations with their items' ids
 //
-// Items that are neither a lift nor a piste (links, parks, cross-country, walks, sledding, shuttles) are left out.
+// Items that are neither a lift nor a piste (links, parks, cross-country, walks, sledding, shuttles) are left out, except those
+// a resort names in `alsoRuns`.
 //
 // States, by the app's own colours:
 //   OPEN, OPEN_PARTIAL                  -> open
@@ -63,7 +64,13 @@ function hoursOf(periods?: Period[]) {
   return periods?.length === 1 ? parseTimeRange(`${periods[0].beginTime} - ${periods[0].endTime}`) : undefined;
 }
 
-export function lumiplayAdapter() {
+export interface LumiplayOptions {
+  /** Names of items of other kinds, such as race stadiums and boardercrosses, that the map draws as runs. */
+  alsoRuns?: string[];
+}
+
+export function lumiplayAdapter({ alsoRuns = [] }: LumiplayOptions = {}) {
+  const extraRuns = new Set(alsoRuns);
   return {
     parse(raw, config) {
       const read = <T>(key: string): T => {
@@ -78,7 +85,7 @@ export function lumiplayAdapter() {
       for (const station of names.resorts) {
         for (const id of station.sectors.flatMap((s) => s.itemIds)) {
           const data = byId.get(id);
-          const kind = data && kindOf(data.type, data.trailType);
+          const kind = data && (data.type === 'TRAIL' && extraRuns.has(data.name.trim()) ? 'run' : kindOf(data.type, data.trailType));
           if (!kind) continue;
           const now = states.get(id);
           const state = now?.openingStatus ?? '';
