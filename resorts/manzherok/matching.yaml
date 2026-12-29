@@ -1,12 +1,13 @@
-# Hand matching for items the automatic matcher can't place. Checked by name and position, 2026-12-28.
+# Hand matching for items the automatic matcher can't place. Checked by name and position, and with the resort's 2025/26 winter piste
+# map (skimap.org/skimaps/view/47634), 2026-12-29.
 # The daily list never says what's closed, so runs and lifts it doesn't name stay without status.
 match:
   "lift:Восход": [way/1058860778] # OpenStreetMap calls it "Восток"; the runs listed under it start at its top
+  "lift:Траволатор": [way/727713968] # OpenStreetMap still has the drag lift the 270 m conveyor replaced in 2021
   "run:Медовая": [way/1493711784] # a snow park, which isn't matched by name
   "run:Аргут (от 1020м)": [way/727715911] # one line for the whole run
   "run:Аргут (от 1240м)": [way/727715911]
 ignore:
-  "lift:Траволатор": a conveyor by the Учебная run, not on OpenStreetMap (which has a drag lift and a tubing lift there)
-  "run:Тундра": not on OpenStreetMap
-  "run:Туманная": not on OpenStreetMap
-  "run:Эндемик": not on OpenStreetMap
+  "run:Эндемик": the short link from the top of Легенда 610 to Лебедь, which OpenStreetMap doesn't have
+  "run:Тундра": new this season; neither on the 2025/26 piste map nor on OpenStreetMap
+  "run:Туманная": new this season; neither on the 2025/26 piste map nor on OpenStreetMap

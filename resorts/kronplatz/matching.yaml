@@ -1,8 +1,8 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- kronplatz <text>).
-# The overrides below are the small areas on the ski pass, where the map has no numbers and few names; each run was
+# The first overrides below are the small areas on the ski pass, where the map has no numbers and few names; each run was
 # checked to lie along its lift, and where a lift has two runs the map's difficulty tells them apart.
-# Verified against OpenSkiData / OSM 2026-12-10.
+# Verified against OpenSkiData / OSM and the piste map (skimap.org/skimaps/view/46939) 2026-12-29.
 match:
   "lift:501": [way/96638931] # Terenten: mapped as "Panorama"
   "run:57": [way/101787951] # Terenten: the unnamed run along lift 501
@@ -10,3 +10,19 @@ match:
   "lift:405": [way/451698077] # Pichl Gsies: mapped as "Skilift Pichl"
   "run:56": [way/982919761] # Puregg: the easy unnamed run along lift 405
   "run:56R": [way/1349462067] # Hintna Riese: the advanced unnamed run along lift 405
+  "run:0": [way/106092160, way/1580241667, way/150413423, way/1580241670] # the second half has no number on the map
+  "run:2": [way/52082336, way/82284880, way/1481689094, way/1580246344] # with the last metres to the lift station
+  "run:3": [way/106096059, way/106110473, way/1580246343] # the unnamed line carries on to the bottom of lift 113, as on the piste map
+  "run:9": [way/106092168, way/106092231, way/423114199, way/106092163, way/106092268, way/106092172, way/106092183, way/498827777, way/106092244] # with its variants 9A, 9B and 9C, which the resort doesn't list (a guess)
+  "run:12": [way/106092263, way/465911336, way/331114847, way/396514757, way/498824547] # with its variant 12A, which the resort doesn't list (a guess)
+  "run:16": [way/143758049, way/257534201, way/886956936, way/886956937, way/886956938, way/1357780018, way/1358627289, way/1358627290]
+  "run:18": [way/29559575, way/106092243]
+  "run:21": [way/29559236, way/106092207, way/106096080] # "23 Gassl" is its lower half: the resort's 21 is 3.3 km and ends at 1164 m
+  "run:31": [way/106092159, way/106092191, way/106092236, way/106092216, way/1210996026, way/951228040, way/951228041, way/52083546]
+  "run:32": [way/31724461, way/31724462, way/562020555] # the red line; the map gives part of it the number 32R
+  "run:32R": [way/498829696, way/562020557] # the black line along lift 204, 866 m like the resort says
+  "run:34": [way/31724463, way/498830852, way/52083647, way/52083547, way/331114845] # with the short black way at its bottom, which the piste map draws without a number
+  "run:39": [way/106092223, way/106092259, way/1046593200]
+  "run:40": [way/52083942, way/1046593199]
+  "run:40B": [way/1109985091, way/1312012885]
+  "run:41": [way/31724466, way/1046593198]

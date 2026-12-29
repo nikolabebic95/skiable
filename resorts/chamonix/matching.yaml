@@ -1,7 +1,8 @@
 # Hand matching for items the automatic matcher can't place, or places wrongly.
 # Some pieces of run carry two OpenStreetMap ways where runs meet, so a run found by name also takes its neighbour's way.
 # Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- chamonix <text>).
-# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+# Checked against sector, colour and place in OpenSkiData, and against the resort's piste maps
+# (skimap.org/skimaps/view/46150, 46148 and 46151), 2026-12-29.
 match:
   "lift:TPH BREVENT": [way/4821092]
   "lift:TS PARSA": [way/435032514]
@@ -19,11 +20,11 @@ match:
   "lift:TK MARMOTTONS": [way/1150889370] # "Marmotton", next to "TK Petit Marmottons"
   "run:STADE GEANT": [way/441950149]
   "run:PRAZ": [way/369220785, way/434880889, way/434880930, way/434880923, way/585141023] # "Les Praz"
-  "run:POSETTES": [way/52124024, way/252657423, relation/5139202] # "Les Posettes"
+  "run:POSETTES": [way/52124024, relation/5139202] # "Les Posettes"
   # The same names in two sectors.
   "run:BLANCHOTS (BREVENT)": [way/240670200]
   "run:BLANCHOTS (GRANDS MONTETS)": [way/881059762, way/217431487]
-  "run:ECURIES (DOMAINE DE BALME)": [way/23186411, way/217779744, way/217779740, way/217779739, way/217801722]
+  "run:ECURIES (DOMAINE DE BALME)": [way/23186411, way/217779744, way/217779740, way/217779739]
   "run:PYLONES": [way/369220793, way/217807408, way/357794100, way/217807422] # not the off-piste "Pylônes" at Grands Montets
   # Without the neighbour's way.
   "run:COMBES": [way/217431072, way/217812980]
@@ -37,15 +38,22 @@ match:
   "run:PIERRE A RIC": [way/23186073, way/325709725, way/217812993, way/379123898, relation/4545768] # "La Pierre à Ric"
   "run:CAISETS": [way/49802960, way/217801716] # "Les Caisets"
   "run:COL": [way/217801715, way/217781135, way/325489439] # "Le Col"
+  "run:LIAISON ECURIE": [way/217801722] # from the top of the Arve lift; "Ecuries" in OpenStreetMap
+  "run:STADE": [way/217801719] # "Stade Balme"
+  "run:MARMOTTES": [way/740929568] # "Béchat Esserts"
+  "run:ESSERTS BAS": [way/123620950, way/1441622374, way/123620956, way/1220285513, way/696377684] # "La Louve"
+  "run:LES CRECHES": [way/252657423] # the "Les Posettes" piece from the top of the Posettes lift to Les Esserts
+  "run:SOLONGES BAS": [way/23186407, way/217801718]
+  "run:BELLE PLACE HAUT": [way/23186408, way/52127548]
+  "run:MELEZE ROUGE": [way/1481136983] # "Variante Vioz"
+  "run:CHARLES BOZON": [way/217804671, way/1556405679, way/217804678, way/217804681]
+  "run:VARIANTE CHARLES BOZON": [way/1556405680] # a guess: the second way down in the middle, "Charles Bozon" too
+  "run:COMBE VIOZ": [way/217804691, way/22876874, way/441750428, way/441750429, way/463223843, way/217804688]
+  "run:RETOUR PLAN PRAZ VERTE": [way/217804702, way/368611366, way/320042767, way/463223842]
+  "run:LE PRÉ": [way/946362119, way/1442625769] # "Petit Marmotton", on the west side of that lift
+  "run:PRADIAN": [way/1442625766, way/875809024, way/629993050] # a guess: "Liaison Plan Joran" is the only blue run here on the map that the list lacks
+  "run:BOCHARD HAUT": [way/1483322423, way/217812976, way/217812977, way/217812979, way/217812986]
+  "run:BOCHARD BAS": [way/134163363, way/217812978, way/320180806]
 ignore:
-  "lift:FUNI 2000": not in OpenStreetMap
-  "run:MELEZE ROUGE": not in OpenStreetMap under this name
-  "run:VARIANTE CHARLES BOZON": no separate variant in OpenStreetMap
-  "run:STADE": a red run; Balme has four stadiums in OpenStreetMap, none of them red
-  "run:LIAISON ECURIE": no run with this name; two short unnamed links are near Ecuries
-  "run:LES CRECHES": not in OpenStreetMap under this name
-  "run:ESSERTS BAS": not in OpenStreetMap under this name
-  "run:MARMOTTES": not in OpenStreetMap under this name
-  "run:PRADIAN": not in OpenStreetMap under this name
-  "run:LE PRÉ": not in OpenStreetMap under this name
-  "run:ECURIES (GRANDS MONTETS)": a green run at Grands Montets; OpenStreetMap only has the red Ecuries at Balme
+  "lift:FUNI 2000": on the piste map at Planpraz, but not in OpenStreetMap
+  "run:ECURIES (GRANDS MONTETS)": on the piste map, east of the Petit Marmotton lift, but not in OpenStreetMap
