@@ -1,8 +1,18 @@
 # Hand matching for items the automatic matcher can't place, or would place wrongly.
 # Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- megeve <text>).
-# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+# Checked against the resort's piste map for 2026-27 and the sector, colour and place in OpenSkiData, 2026-12-29.
+# Where several items share one line of the map, the app shows the most open of them.
 match:
   # Megève - ROCHEBRUNE
+  "run:PISTE A": [way/346242478] # from the top of Caboche to its base
+  "run:TOUR": [way/346242459] # beside the Tour tow
+  "run:TOUR BIS": [way/346242540] # "Verte Tour"
+  "run:VILLAGE": [way/346242448] # to the Village tow
+  "run:ROCHEFORT": [way/346242467] # from Lanchettes to the Rochefort tow
+  "run:RETOUR JARDIN": [way/346242472, way/346242483] # to the Jardin chair
+  "run:SLALOM GEANT": [way/24586811] # a guess: the way down from the top of Radaz; its lower part is not on the map
+  "run:VARIANTE CHAMOIS": [way/1237918054] # the second "Chamois" at the top of Côte 2000
+  "run:SOLEIL": [way/1237918055]
   "run:CHALET FORESTIER": [way/142286014, way/700533355] # "Forestier"
   "run:PISTE A II": [way/346242543] # "a2"
   "run:BOSSES ALPETTE": [way/253349729] # "Bosses", next to Alpette
@@ -11,7 +21,7 @@ match:
   "run:OLYMPIQUE": [way/152451096] # not the one at Saint-Nicolas
   "run:JARDIN": [way/346242497, way/392661493]
   "run:ROSIERE": [way/346242526]
-  "run:FONTAINE": [way/346242444, way/1032352768, way/346242493, way/346242483]
+  "run:FONTAINE": [way/346242444, way/1032352768, way/346242493]
   "lift:TPH ROCHARBOIS": [way/23057540]
   "lift:TPH ROCHEBRUNE": [way/150215154]
   "lift:TC CABOCHE": [way/23037884]
@@ -31,7 +41,15 @@ match:
   "lift:TK VILLAGE": [way/319201321]
   "lift:TP SCHUSS": [way/228374610]
   # Megève - MONT D'ARBOIS
-  "run:SCHUSS (Megève - MONT D'ARBOIS)": [way/373344546]
+  "run:DEBUTANTE (Megève - MONT D'ARBOIS)": [way/373344529] # beside the Débutants tow
+  "run:LANCHES D'ARBOIS": [way/1155594354]
+  "run:LUTIN": [way/1443394410] # beside the foot of the Mont d'Arbois gondola
+  "run:TRAVERSAILLE": [way/1443394412]
+  "run:IDEAL": [way/1155594353, way/1595628086, way/1595628085, way/1595628087]
+  "run:ADRIEN DUVILLARD SR": [way/373344543, way/373344524] # "Pylônes", between Belle d'Arbois and Schuss
+  "run:SANGLIER": [way/1443394314]
+  "lift:TK LA CRY": [way/1029443124]
+  "run:SCHUSS (Megève - MONT D'ARBOIS)": [way/373344546, way/373344522] # and its end below the Petit Vorasset tow
   "run:LA COMBE": [way/373344535]
   "lift:TC MONT D ARBOIS": [way/23057527]
   "lift:TSD IDEAL": [way/23057528]
@@ -40,18 +58,33 @@ match:
   "lift:TK GRAND VORASSET": [way/40842205]
   "lift:TK PETIT VORASSET": [way/40842201]
   # Saint Gervais - PRINCESSE
+  "lift:TP OURSON": [way/1032742840] # "Petit Bois", the only beginner lift at the foot of Princesse
   "run:PLAN": [way/52394329, way/674487908]
-  "run:ENCRATY": [way/674487910, way/674487907]
+  "run:ENCRATY": [way/674487910, way/674487907, way/674487909]
   "lift:TC PRINCESSE": [way/23057532, way/40842200] # both sections
   "lift:TK MANDARINES": [way/319201948]
   # Saint Gervais - SAINT-GERVAIS
-  "run:LA PIERRE": [way/373344523] # the line next to it is "Pierre", which may be another run
+  "run:CHATELUY": [way/1447810414, way/1447810413, way/143356615, way/373344525, way/143356617, way/1443392475] # with its links from La Pierre and from the top of Les Nants ("Monchus")
+  "run:DEBUTANTE (Saint Gervais - SAINT-GERVAIS)": [way/332876695, way/1546824793, way/1546824794] # at the École tow
+  "run:EVASION": [way/48705121] # beside the Évasion tow
+  "run:MARMOTTONS": [way/373344531, way/1443392472, way/1443392474] # beside the Col tow
+  "run:GD MONTAZ": [way/48705272] # the upper part of "Orgères"
+  "run:LES FENILS": [way/52397065] # "Monchus", east of the Freddy tow
+  "run:LES SOURCES": [way/1546824799] # west of the Freddy tow
+  "run:VALAMONTS": [way/1460467231]
+  "run:LA ROSAY": [way/1546819340]
+  "run:POUE BLANCHE": [way/332876705, way/332876707, way/52394331] # with "Chenaz", which the official map draws as one blue line with it
+  "run:MICHEL DUJON": [way/373344526, way/1546818498] # black, from Freddy to the foot of Les Nants
+  "lift:TK COL": [way/1298031835]
+  "lift:TK EVASION": [way/23057530] # "Liaison"
+  "lift:TP MARMOTTONS": [way/1298031834, way/1032742855] # two carpets with this name on the map, one state
+  "run:LA PIERRE": [way/373344523, way/1415642160, way/373344541, way/973291206, way/1460474133] # "La Pierre" and "Pierre", with the variant between them
   "run:CLAIRIERES": [way/143356619]
   "run:LA FINANCE": [way/1460491481, way/52394330]
   "run:LA RAVIERE": [way/373344544]
-  "run:LES ORGERES": [way/48705272]
+  "run:LES ORGERES": [way/48705272, way/373344549, way/373344530] # from the top of Croix and down to Les Communailles; shares the middle with GD MONTAZ
   "run:LA CRETE": [way/332876703]
-  "run:LA JOUX": [way/1443394311, way/52394325] # the red part; the black "Joux" below it may be another run
+  "run:LA JOUX": [way/1443394311, way/52394325, way/52394326, way/1462523987] # the black end to the Étudiants tow has no state of its own
   "run:LA MARMIRE": [way/52394333]
   "run:LES ROLLES": [way/373344545]
   "run:LES VARDASSES": [way/373344547]
@@ -70,15 +103,21 @@ match:
   "lift:TK FREDDY": [way/228828026]
   "lift:TK VENAZ": [way/319202504]
   # Saint Gervais - SAINT-NICOLAS
+  "run:BLANCHOT": [way/48705555, way/68394350, way/48705318, way/48705186] # from the top of Épaule to the top of Croix du Christ
+  "run:CROIX DU CHRIST": [way/52380888] # the branch across the lift into "Coq de bruyère"
+  "run:BLAIREAU": [way/373344533, way/570032275, way/570020779, way/671980425]
+  "run:GRD CHAMOIS": [way/48705529] # one "Chamois" for the big and the small one
+  "run:PT CHAMOIS": [way/48705529]
+  "lift:TSD EPAULE": [way/569997525]
   "run:SCHUSS (Saint Gervais - SAINT-NICOLAS)": [way/52380890]
-  "run:DEBUTANT": [way/52379166]
-  "run:LE CABRI": [way/570028637, way/52379168, way/570051254, way/570051255]
+  "run:DEBUTANT": [way/52379166, way/671869475]
+  "run:LE CABRI": [way/570028637, way/52379168, way/570051254, way/570051255, way/671978127]
   "run:LES CHATTRIX": [way/34592740, way/570051407]
   "run:PLATEAU DEBUTANT": [way/570011683, way/52379170, way/569990560] # the blue lines called "Plateau", not the red ones
-  "run:PT CHOUCAS": [way/570029023, way/373344540, way/671980427]
+  "run:PT CHOUCAS": [way/570029023, way/373344540, way/671980427, way/671980428]
   "run:GRD CHOUCAS": [way/34595713]
-  "run:COQ DE BRUYER": [way/52380887, way/52380888]
-  "run:GDE EPAULE": [way/185370009, way/569994617, way/185378202, way/570010862, way/1430871851, way/1215152189]
+  "run:COQ DE BRUYER": [way/52380887]
+  "run:GDE EPAULE": [way/185370009, way/569994617, way/185378202, way/570010862, way/1430871851, way/1215152189, way/570008000, way/570024154, way/1215152192, way/1215152193]
   "run:PTE EPAULE": [way/345315825]
   "run:LES LOUTRES": [way/52380891]
   "lift:TSD CHATTRIX": [way/34592739]
@@ -93,42 +132,7 @@ match:
   "lift:LE VALLEEN": [way/1160485041]
   "lift:ASCENSEUR DES THERMES": [way/1230812180]
 ignore:
-  "run:TOUR": 'the map has one "Verte Tour" for this blue run and the green TOUR BIS'
-  "run:TOUR BIS": 'the map has one "Verte Tour" for this green run and the blue TOUR'
-  "run:GRD CHAMOIS": 'the map has one "Chamois" for the big and the small one'
-  "run:PT CHAMOIS": 'the map has one "Chamois" for the big and the small one'
-  "run:FLOCON": "not in OpenStreetMap under this name"
-  "run:PISTE A": "not in OpenStreetMap under this name"
-  "run:SLALOM GEANT": "not in OpenStreetMap under this name"
-  "run:RETOUR JARDIN": "not in OpenStreetMap under this name"
-  "run:VILLAGE": "not in OpenStreetMap under this name"
-  "run:ROCHEFORT": "not in OpenStreetMap under this name"
-  "run:VARIANTE CHAMOIS": "not in OpenStreetMap under this name"
-  "run:SOLEIL": "not in OpenStreetMap under this name"
-  "run:DEBUTANTE (Megève - MONT D'ARBOIS)": "not in OpenStreetMap under this name"
-  "run:LANCHES D'ARBOIS": "not in OpenStreetMap under this name"
-  "run:LUTIN": "not in OpenStreetMap under this name"
-  "run:TRAVERSAILLE": "not in OpenStreetMap under this name"
-  "run:IDEAL": "not in OpenStreetMap under this name"
-  "run:ADRIEN DUVILLARD SR": "not in OpenStreetMap under this name"
-  "run:SANGLIER": "not in OpenStreetMap under this name"
-  "run:MYRTILLE": "not in OpenStreetMap under this name"
-  "run:DEBUTANTE (Saint Gervais - SAINT-GERVAIS)": "not in OpenStreetMap under this name"
-  "run:EVASION": "not in OpenStreetMap under this name"
-  "run:MARMOTTONS": "not in OpenStreetMap under this name"
-  "run:GD MONTAZ": "not in OpenStreetMap under this name"
-  "run:LES FENILS": "not in OpenStreetMap under this name"
-  "run:LES SOURCES": "not in OpenStreetMap under this name"
-  "run:VALAMONTS": "not in OpenStreetMap under this name"
-  "run:LA ROSAY": "not in OpenStreetMap under this name"
-  "run:MICHEL DUJON": "not in OpenStreetMap under this name"
-  "run:BLANCHOT": "not in OpenStreetMap under this name"
-  "run:CROIX DU CHRIST": "not in OpenStreetMap under this name"
-  "lift:TP LADY": "not in OpenStreetMap under this name"
-  "lift:TK LA CRY": "not in OpenStreetMap under this name"
-  "lift:TP JARDINEIGE": "not in OpenStreetMap under this name"
-  "lift:TP OURSON": "not in OpenStreetMap under this name"
-  "lift:TK COL": "not in OpenStreetMap under this name"
-  "lift:TK EVASION": "not in OpenStreetMap under this name"
-  "lift:TP MARMOTTONS": "not in OpenStreetMap under this name"
-  "lift:TSD EPAULE": "not in OpenStreetMap under this name"
+  "run:FLOCON": "the green run beside the Schuss carpet isn't on the map"
+  "run:MYRTILLE": "the map has no line for this short run at the foot of Princesse"
+  "lift:TP LADY": "this carpet beside Coccinelle isn't on the map"
+  "lift:TP JARDINEIGE": "this carpet at the foot of the Mont d'Arbois gondola isn't on the map"

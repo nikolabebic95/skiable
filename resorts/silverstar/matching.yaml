@@ -1,4 +1,4 @@
-# Checked against each item's area and lift in the report, and the heights of the lines on the map (OpenSkiData 2026-12-24).
+# Checked on 2026-12-29 against the resort's 2025-26 trail map (the current one), each item's area and lift in the report, and the heights of the lines on the map (OpenSkiData 2026-12-24).
 match:
   "run:F.I.S.": [way/66210558]
   "run:Cloud 9": [way/66209144, way/465358014] # "Cloud Nine" on the map
@@ -7,13 +7,16 @@ match:
   "run:Trinity Trees": [way/1118498782] # shares its last metres with BX Express
   "run:BX Express": [way/66209124]
   "lift:Adventure Centre Carpet": [way/874484358, way/874484359] # the map has two carpets side by side with this name, the report one state
+  "run:Big Dipper - Upper": [way/66210543, way/66210541] # one line on the map for both parts, so it shows the more open one
+  "run:Big Dipper - Lower": [way/66210543, way/66210541]
+  "run:Jimmie's Home Run": [way/66210585, way/101479152, way/101479140] # unnamed, from Ridge Run straight down to Attridge Run Out
+  "run:Broncos Pitch": [way/66207990] # "Bucked Off" on the map, from Gypsy Queen to the Putnam base
+  "run:SilverStar Terrain Park - Main": [way/66210542] # "Terrain Park", below Main Street Skiway beside Big Dipper
+  "run:Robilliard's Rush": [way/66207966, way/66207965] # its unnamed start, from Sunny High
+  "run:North Star": [way/465358017, way/66209136] # its unnamed end, down to Silver Woods Express
+  "run:Spirit Bowl": [way/66110756, way/66110760] # with "Spirit Bowl West", its start from Holy Smokes
 ignore:
-  "run:Big Dipper - Upper": "the map has one line for both parts, and they can differ"
-  "run:Big Dipper - Lower": "the map has one line for both parts, and they can differ"
-  "run:Criss Cross - Uphill Track": "the way up beside Criss Cross, not a run of its own on the map"
-  "run:Jimmie's Home Run": "not in OpenStreetMap by name"
-  "run:Broncos Pitch": "not in OpenStreetMap by name"
-  "run:Campbell's Loop": "not in OpenStreetMap by name"
-  "run:Bannister Terrain Park": "not in OpenStreetMap by name"
-  "run:START Park Terrain Park": "not in OpenStreetMap by name"
-  "run:SilverStar Terrain Park - Main": "not in OpenStreetMap by name"
+  "run:Criss Cross - Uphill Track": "the way up along Criss Cross for ski tourers, which has no line of its own; Criss Cross shows the run"
+  "run:Campbell's Loop": "a short loop off Sunny Ridge on the trail map, which OpenStreetMap doesn't have"
+  "run:Bannister Terrain Park": "a park at the side of Creekside, which OpenStreetMap doesn't have"
+  "run:START Park Terrain Park": "a park at the top of the Silver Queen run, which OpenStreetMap doesn't have"
