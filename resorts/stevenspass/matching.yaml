@@ -2,18 +2,21 @@
 match:
   "lift:Kehr's": [way/26982784] # Kehr's Chair
   "lift:Seventh Heaven": [way/6363087] # 7th Heaven
+  # Placed with the resort's own map. Runs that share a line show open while either is.
+  "run:Double Diamond": [way/386642295]
+  "run:Lower Diamond": [way/386642295] # its lower half
+  "run:Marmot Meadows": [way/103026692, way/1386724023]
+  "run:Hog Wild": [way/103026692] # the rest of that line, from the end of Hog Heaven to the Hogsback lift
+  "run:Training Grounds Park": [way/1386906638] # best guess: the line down the middle of the park between Promenade and Tye Creek
+  # The map has two carpets and two rope tows side by side, all without a name, so a pair shows open while either is
+  "lift:Marmot Carpet": [way/257777875, way/1020119689]
+  "lift:Pika Carpet": [way/257777875, way/1020119689]
+  "lift:Rope Tow 1": [way/1350043174, way/1350043175]
+  "lift:Rope Tow 2": [way/1350043174, way/1350043175]
 
 ignore:
-  "run:Lower Diamond": "not in OpenStreetMap"
-  "run:Hog Wild": "not in OpenStreetMap"
-  "run:Barrier Bowl": "not in OpenStreetMap"
+  "run:Barrier Bowl": "the slope between Skyline and the top of the Skyline lift; OpenStreetMap has no line there"
   # Terrain parks
-  "run:Lower Mavericks Park": "not in OpenStreetMap"
-  "run:Upper Mavericks Park": "not in OpenStreetMap"
-  "run:Midway Park": "not in OpenStreetMap"
-  "run:Training Grounds Park": "not in OpenStreetMap"
-  # The map has two carpets and two rope tows, all without a name
-  "lift:Marmot Carpet": "can't tell which of the two unnamed carpets it is"
-  "lift:Pika Carpet": "can't tell which of the two unnamed carpets it is"
-  "lift:Rope Tow 1": "can't tell which of the two unnamed rope tows it is"
-  "lift:Rope Tow 2": "can't tell which of the two unnamed rope tows it is"
+  "run:Lower Mavericks Park": "an area over other runs, not in OpenStreetMap"
+  "run:Upper Mavericks Park": "an area over other runs, not in OpenStreetMap"
+  "run:Midway Park": "an area over other runs, not in OpenStreetMap"
