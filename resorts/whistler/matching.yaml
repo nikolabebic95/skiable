@@ -9,9 +9,6 @@
 # "GIS" below is the resort's own public layer of run centrelines, with the resort's names, used to see which OSM line a
 # name belongs to: https://services3.arcgis.com/XthfLqjm6BwtGUpE/arcgis/rest/services/Ski_Runs_GDB/FeatureServer/1
 # (lifts: .../Lift_Cables/FeatureServer/0).
-#
-# Left unmatched on purpose: the Bronze, Silver and Gold carpets at Olympic Station and the Silver Carpet run. OSM has two
-# carpets there under other names, the GIS has three under yet other names, and nothing says which is which.
 match:
   # Stretches that OSM splits
   "run:Crabapple Mid": [way/48269895]
@@ -133,7 +130,7 @@ match:
   "run:Grey Line": [way/39993423] # a second line through the same zone
   "run:Choker Park": [way/39993422] # "Blackcomb Terrain Park Intermediate Zone"
   "run:Mini Pipe": [way/1168800864, way/1168800865] # "Blackcomb Upper Halfpipe", the only pipe in the GIS too
-  "run:Chipmunk Park": [way/48269891, way/1175782806] # "Chipmunk", and the "Whistler Train Park" area both parks are in
+  "run:Chipmunk Park": [way/48269891, way/1283617112, way/1175782806] # both "Chipmunk", and the "Whistler Train Park" area both parks are in
   "run:Bobcat Park": [way/1175782807, way/1175782806] # also "Chipmunk" in OSM, but it is on the GIS line of Bobcat Park
   "run:Ego Park": [way/1171004996, way/1171004995] # "Whistler Beginner Terrain Park", beside Ego Bowl
 
@@ -141,6 +138,10 @@ match:
   "run:Adult Learning | Super Carpet": [way/1250600112] # listed twice by the resort
   "run:Blackcomb Base Whistler Kids Only": [way/1250670057] # "Blackcomb Kids Centre"
   "run:CLC Whistler Kids Only": [way/1251510655] # the GIS calls Scampland's carpet "CLC Carpet"
+  # A guess: nothing says which carpet is which, so these go by length and order. Gold is then the GIS's "Fantastic Carpet".
+  "lift:Bronze Carpet - Whistler - Olympic Zone": [way/258646027] # "Never Ever Flats Carpet"
+  "lift:Silver Carpet - Whistler - Olympic Zone": [way/1174906008] # "Top Carpet"
+  "run:Silver Carpet": [way/1174906011] # the unnamed run beside "Top Carpet"
   "lift:Whistler T-Bar": [way/48083101] # "T-Bar 2"; two parallel T-bars in the GIS, one in OSM
   "lift:Base 2 - Blackcomb - Ski and Ride School Only": [way/258644899] # "Base2 Carpet"
   "lift:Admin Carpet - Blackcomb": [way/258644618] # "Blackcomb Kids Carpet"
@@ -148,6 +149,7 @@ match:
 
   # Runs whose bowl, glade area or extra lines have a slightly different name in OSM
   "run:Wally World": [way/1169324284, way/1311506224, way/1311506223]
+  "run:Northern Lights Lower": [way/48269888, way/1314261352, way/1314261353] # with "Northern Lights Connector"
   "run:Olympic Lower": [way/48269887, way/1174890337, way/1174890338]
   "run:Olympic Upper": [way/870601791, way/33211817]
   "run:Crabapple Lower": [way/1308937301, way/1175320138]
@@ -173,5 +175,6 @@ match:
   "run:Rider's Revenge": [way/89773848, way/1314954225]
   "run:So Sweet": [way/89773854, way/89773861, way/1314921769]
 ignore:
+  "lift:Gold Carpet - Whistler - Olympic Zone": probably the resort map's "Fantastic Carpet", which is not in OpenStreetMap
   "run:Green Acres Right": not in OpenStreetMap; the resort's own map has it as a separate run east of Green Acres
   "lift:Bubly Tube Park": the tube park is not in OpenStreetMap
