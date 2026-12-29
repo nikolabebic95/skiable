@@ -1,7 +1,8 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- soelden <text>).
 # Where several items share a way, the app shows it open if any of them is open.
-# Verified against OpenSkiData 2026-12-09.
+# "The panorama" is the drawing behind the resort's live map (winter.intermaps.com/soelden), which has a line per item.
+# Verified against OpenSkiData 2026-12-29.
 match:
   # A way with ref 1 but name 2 (way/432852850) lies on piste 2 at Gaislachkogl middle station, well away from piste 1,
   # and is easy like 2 (1 is intermediate); it stays with 2 only.
@@ -17,15 +18,18 @@ match:
   "run:3a": [way/432852838, way/432852853]
   # Shared segments OSM names "4 / 5", "8 / 10" and "6 / 3b" belong to both pistes.
   "run:4": [way/317805758, way/440291568, way/440156826, way/46760230, way/440291566, way/46760231, way/1583678481, way/440291567]
-  "run:5": [way/315892003, way/317826055, way/316668321, way/317822132, way/30247816, way/30247818, way/440291567]
+  "run:5": [way/315892003, way/317826055, way/316668321, way/30247818, way/440291567]
+  # From the top of the Gratl lift across to 1b just below the top of the Stabele lift. OSM gives it ref 5 (its name was
+  # briefly 5a in November 2026), but the panorama draws that stretch as 5a and 5 further down.
+  "run:5a": [way/30247816, way/317822132]
   "run:8": [way/584358539, way/1099407959, way/316788724]
   "run:10": [way/1324327341, way/316788724]
   "run:6": [way/432769132, way/316400955, way/316400954, way/148203307, way/317835911]
-  "run:3b": [way/1225950543, way/879277527, way/317835911]
+  # way/1594574804 and way/1594574806 are the stretch from the Gratl lift down to the Gaislachkogl middle station.
+  "run:3b": [way/1225950543, way/879277527, way/317835911, way/1594574804, way/1594574806]
   # "Private Skirouten zu Skihütten Gaislachalm": the unnumbered intermediate ways OSM names "Gaislachalm", around the
   # Gaislachalm huts below the Gaislachkogl middle station (several tagged grooming=backcountry).
   "run:Skirouten Gaislachalm": [way/49730416, way/317837036, way/317891880, way/317891881, way/432852849]
 ignore:
-  "run:5a": piste 5a isn't in OpenStreetMap (no run with ref or name 5a)
-  "run:60": ski route 60 isn't in OpenStreetMap (no run with ref or name 60)
-  "run:63": ski route 63 isn't in OpenStreetMap (no run with ref or name 63)
+  "run:60": ski route 60 isn't in OpenStreetMap (the panorama draws it from 3 just below the Gaislachkogl middle station down to 3b; the ways there are lit, groomed parts of 3)
+  "run:63": ski route 63 isn't in OpenStreetMap (the panorama draws it from 1b down to 6, north of the Gaislachkogl middle station; there's no way there)
