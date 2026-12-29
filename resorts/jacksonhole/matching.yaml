@@ -21,30 +21,35 @@ match:
   "run:Ashley Ridge (Lower)": [way/129586594]
   "run:Antelope Flats (Upper)": [way/1293308175]
   "run:Antelope Flats (Lower)": [way/318672235]
+  # The map has one line for all parts of these, so it shows open while any part is
+  "run:Moran (Upper)": [way/1466013387, way/318672172]
+  "run:Moran (Lower)": [way/1466013387, way/318672172]
+  "run:Wide Open (Upper)": [way/445005195, way/318672190]
+  "run:Wide Open (Lower)": [way/445005195, way/318672190]
+  "run:Gros Ventre (Upper)": [way/129586595]
+  "run:Gros Ventre (Lower)": [way/129586595]
+  "run:Dick's Ditch (Upper)": [way/318672157]
+  "run:Dick's Ditch (Lower)": [way/318672157]
+  "run:Amphitheater Traverse (Upper)": [way/1287532805]
+  "run:Amphitheater Traverse (Lower)": [way/1287532805]
+  "run:South Pass Traverse (Sublette to Marmot)": [way/1287838111]
+  "run:South Pass Traverse (Marmot to Casper)": [way/1287838111]
+  "run:South Pass Traverse (Casper to Teton)": [way/1287838111]
+  "run:South Pass Traverse (Teton to Teewinot Gully)": [way/1287838111]
+  "run:South Pass Traverse (Teewinot Switchback)": [way/1287838111]
+  "run:Cirque": [way/1287532807, way/1490029865] # goes on into Cirque Bowl; one name on the resort's map
+  # Best guesses: the face is beside Werner, and the line of St John's goes on down to Lower Teewinot
+  "run:Werner (Lower Face)": [way/318672189]
+  "run:St. John's": [way/318672211]
+  "run:St. John's Extension": [way/318672211]
 ignore:
-  "run:Moran (Upper)": "the map has one line for both halves, and they can differ"
-  "run:Moran (Lower)": "the map has one line for both halves, and they can differ"
-  "run:Wide Open (Upper)": "the map has one line for both halves, and they can differ"
-  "run:Wide Open (Lower)": "the map has one line for both halves, and they can differ"
-  "run:Gros Ventre (Upper)": "the map has one line for both halves, and they can differ"
-  "run:Gros Ventre (Lower)": "the map has one line for both halves, and they can differ"
-  "run:Dick's Ditch (Upper)": "the map has one line for both halves, and they can differ"
-  "run:Dick's Ditch (Lower)": "the map has one line for both halves, and they can differ"
-  "run:Amphitheater Traverse (Upper)": "the map has one line for both halves, and they can differ"
-  "run:Amphitheater Traverse (Lower)": "the map has one line for both halves, and they can differ"
-  "run:South Pass Traverse (Sublette to Marmot)": "the map has one line for all its parts, and they can differ"
-  "run:South Pass Traverse (Marmot to Casper)": "the map has one line for all its parts, and they can differ"
-  "run:South Pass Traverse (Casper to Teton)": "the map has one line for all its parts, and they can differ"
-  "run:South Pass Traverse (Teton to Teewinot Gully)": "the map has one line for all its parts, and they can differ"
-  "run:South Pass Traverse (Teewinot Switchback)": "the map has one line for all its parts, and they can differ"
-  "run:Werner (Lower Face)": "not drawn separately"
-  "run:Headwall": "not in OpenStreetMap, which only has the traverse to it"
-  "run:Saratoga Bowl": "not in OpenStreetMap, which only has the traverse to it"
-  "run:Casper Bowl": "not in OpenStreetMap; the traverse to it is another run in the feed"
-  "run:The Crags": "not in OpenStreetMap; Crags Run is another run in the feed"
-  "run:St. John's Extension": "not in OpenStreetMap; St. John's is another run in the feed"
-  "run:Moran Face": "not in OpenStreetMap; Moran is another run in the feed"
-  "run:Timbered Island": "not in OpenStreetMap"
-  "run:Easiest Way": "not in OpenStreetMap"
-  "run:Ballfield": "not in OpenStreetMap"
-  "run:Yeti or Not": "not in OpenStreetMap"
+  # Open bowls and faces. OpenStreetMap only has a traverse to them or the run beside them, which the feed lists too.
+  "run:Headwall": "an open bowl; OpenStreetMap only has the traverse to it"
+  "run:Saratoga Bowl": "an open bowl; OpenStreetMap only has the traverse to it"
+  "run:Casper Bowl": "an open bowl; OpenStreetMap only has the traverse to it, another run in the feed"
+  "run:The Crags": "an open bowl; OpenStreetMap only has Crags Run, another run in the feed"
+  "run:Moran Face": "an open face; OpenStreetMap only has Moran, another run in the feed"
+  "run:Easiest Way": "from Symmetry down to the traverse on the resort's map; OpenStreetMap has no line there"
+  "run:Yeti or Not": "between Antelope Flats and Lower Werner on the resort's map; OpenStreetMap only has short links there"
+  "run:Timbered Island": "on neither the resort's map nor OpenStreetMap"
+  "run:Ballfield": "on neither the resort's map nor OpenStreetMap"

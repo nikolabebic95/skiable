@@ -15,7 +15,7 @@ status_sources:
   - key: official
     name: Jackson Hole mountain report (jacksonhole.com)
     url: https://jacksonhole-prod.zaneray.com/api/trail-lift.json
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-29
 
 # Operating hours, hand-maintained (the JSON has none; the report page lists them). Update each season.
 hours:

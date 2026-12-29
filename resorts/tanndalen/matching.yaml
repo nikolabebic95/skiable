@@ -1,4 +1,4 @@
-# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the resort's own map.
+# Checked 2026-12-29 against OpenSkiData of 2026-12-24 and the resort's own map.
 # The runs have no status: the resort shows the open ones only on a picture.
 match:
   "lift:L1": [way/49222515]
@@ -19,5 +19,5 @@ match:
   "lift:S2": [way/260319486]
 
 ignore:
-  "lift:R2": "not on our map"
-  "lift:S3": "not on our map"
+  "lift:R2": "the carpet at Krokskogen; our map only has the one at Svansjön, 300 m away"
+  "lift:S3": "runs beside Valliften; our map only has Valliften there"

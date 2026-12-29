@@ -13,7 +13,7 @@ match:
   "run:Lower Thunderbird": [way/1326369669]
   # Crossovers between the base areas
   "run:West to Central Upper": [way/391450592]
-  "run:West to Central Lower": [way/1293287938]
+  "run:West to Central Lower": [way/399150128, way/1293287938] # with Inter-Summit 90, which leads into it
   "run:Central to West Upper": [way/391450591]
   "run:Central to East": [way/402056026] # East Crossover
   "run:East to Central": [way/165660778]
@@ -33,24 +33,32 @@ match:
   "lift:Triple 60 Chair": [way/26353320]
   "lift:East Peak Chair": [way/130202876]
   "lift:Rampart Chair": [way/395201837]
+  # Placed with the resort's own maps, where our map has another name, no name or one line for two runs. Runs that share
+  # a line show open while either is. The neighbours are here too, so that they keep their part.
+  "run:Upper Outback": [way/391450605]
+  "run:Lower Outback": [way/391450605]
+  "run:Pigs In Space": [way/391450606] # Sunrise on our map, but between Easy Street and Reggie's
+  "run:Sluice Box": [way/914241901] # the link from Golden Nugget to Silver Nugget
+  "run:Racers Row": [way/399150129] # Julie's on our map, but the blue run between the Pacific Crest and Julie's lifts
+  "run:Mom's": [way/395201834] # from Sarrah's to Chikamin
+  "run:Sundown": [way/464211804] # the inner branch of Solitude, to the Hidden Valley lift
+  "run:Sunnyside": [way/395201836, way/464217032] # from Rampart's top across Milwaukee Ridge to Solitude
+  "run:Epiphany": [way/464217031] # the western of the two lines called Revelation
+  "run:Revelation": [way/464217031, way/130202846]
+  "run:Edelweiss Valley": [way/126251915] # the long lower part of Edelweiss Bowl
+  "run:Edelweiss Bowl": [way/1075934953, way/126251915]
+  # Best guesses
+  "run:Skiboggan": [way/464464857, way/402056024] # Blowdown on our map, but the resort's Blowdown stays under the lift
+  "run:Easy Gold": [way/402056025] # the last part of Creek Run, to the East Peak lift
+  "run:Creek Run": [way/1314733652, way/1314733653, way/1314736965, way/130202852, way/1326369677, way/554206410, way/1314733654, way/402056025]
+  "run:Snake Dance": [way/127125770, way/1172669107] # with Upper Snake Dance
 
 ignore:
-  "run:Upper Outback": "the map has one line for both halves, and they can differ"
-  "run:Lower Outback": "the map has one line for both halves, and they can differ"
-  "run:Edelweiss Valley": "not in OpenStreetMap"
-  "run:Poma": "not in OpenStreetMap"
-  "run:Strawberry": "not in OpenStreetMap"
-  "run:Canyon Road": "not in OpenStreetMap"
-  "run:Easy Rider": "not in OpenStreetMap"
-  "run:Monster Alley": "not in OpenStreetMap"
-  "run:Racers Row": "not in OpenStreetMap"
-  "run:Rodeo": "not in OpenStreetMap"
-  "run:Pigs In Space": "not in OpenStreetMap"
-  "run:Sluice Box": "not in OpenStreetMap"
-  "run:Easy Gold": "not in OpenStreetMap"
-  "run:Epiphany": "not in OpenStreetMap"
-  "run:Mom's": "not in OpenStreetMap"
-  "run:New Cut": "not in OpenStreetMap"
-  "run:Skiboggan": "not in OpenStreetMap"
-  "run:Sundown": "not in OpenStreetMap"
-  "run:Sunnyside": "not in OpenStreetMap"
+  # On the resort's own maps, but without a line in OpenStreetMap
+  "run:Canyon Road": "goes down to the Wildside lift; OpenStreetMap has no line there"
+  "run:Easy Rider": "goes down to the Wildside lift; OpenStreetMap has no line there"
+  "run:Rodeo": "beside Dodge Ridge; OpenStreetMap only has Dodge Ridge"
+  "run:Monster Alley": "along the ridge from the top of Pacific Crest; OpenStreetMap has no line there"
+  "run:New Cut": "from under the Rampart lift to the foot of Hyak Face; OpenStreetMap has no line there"
+  "run:Poma": "a short run by the bottom of the Internationale lift; OpenStreetMap only has the much longer Felsen"
+  "run:Strawberry": "between Ingrid's Inspiration and Debbie's Gold; OpenStreetMap only has those two"
