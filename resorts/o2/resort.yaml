@@ -1,0 +1,17 @@
+id: o2
+name: O2 Resort
+country: KR
+timezone: Asia/Seoul
+website: https://www.o2resort.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [128.921, 37.164, 128.952, 37.183]
+center: [128.936, 37.173]
+zoom: 14
+ski_areas:
+  - way/791217772
+status_sources:
+  # Slopes only, and no date.
+  - key: official
+    name: O2 Resort slope status
+    url: https://www.o2resort.com/SKI/slopeOpen.jsp
+matching_last_verified: 2026-12-29

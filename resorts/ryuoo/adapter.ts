@@ -1,10 +1,11 @@
 import { load } from 'cheerio';
 import type { SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
-import { clean, withStates, type State } from '../_shared/japanese-pages.ts';
+import { clean, hoursOf, withStates, type State } from '../_shared/japanese-pages.ts';
 
 // Source: https://ryuoo.com/winter/gelande/ (Japanese): a list of lifts with their state and a table of courses (name,
-// level, length, state). Old rows are left in HTML comments. The page doesn't say when it was updated: the date at the
-// top was still yesterday's at 07:30 in Japan while the lifts were being prepared, so it looks like the server's own.
+// level, length, state). Old rows are left in HTML comments. A running lift has its hours instead of a state. The page
+// doesn't say when it was updated: the date at the top was still yesterday's at 07:30 in Japan while the lifts were being
+// prepared, so it looks like the server's own.
 
 const STATES: Record<string, State> = {
   運行中: { status: 'open' },
@@ -30,7 +31,13 @@ const adapter: StatusAdapter = {
     const lifts = $('.list-lift li')
       .toArray()
       // "Base Lift (ベースリフト)"
-      .map((el) => item('lift', nameOf($(el).find('.b-name').text()).replace(/ ?\(.*\)$/, ''), clean($(el).find('.b-time').text())));
+      .map((el): SourceItem => {
+        const time = clean($(el).find('.b-time').text());
+        const lift = item('lift', nameOf($(el).find('.b-name').text()).replace(/ ?\(.*\)$/, ''), time);
+        // <span class="s-move">8:15~17:00</span>
+        const hours = $(el).find('.b-time .s-move').length ? hoursOf(time) : undefined;
+        return hours ? { ...lift, status: 'open', hours } : lift;
+      });
     const runs = $('table.style05 tr')
       .toArray()
       .filter((el) => $(el).children('td').length > 0)
