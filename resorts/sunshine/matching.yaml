@@ -4,7 +4,10 @@ match:
   "lift:Jackrabbit Fixed Grip Quad": [way/23259658]
   "lift:Super Angel Luxury Express Six Pack": [way/23259661]
   "lift:Wawa Fixed Grip Quad": [way/23259660]
-  "run:Banff Ave": [way/51863597, way/1597051737] # Banff Avenue and Banff Ave, one run
+  "lift:Mitey Mite Conveyor": [way/258174501] # the carpet between the Strawberry and Standish chairs
+  "lift:Tiny Tigers Conveyor": [way/258178409] # the carpet by the Wawa chair and the gondola
+  # Banff Avenue, Banff Ave and the Ski-Out; on the trail map it's one run, number 1, down to the car park
+  "run:Banff Ave": [way/51863597, way/1597051737, way/1352142028, way/1186350071]
   "run:Trapper's Trail": [way/93536773, way/55668708] # Trappers
   "run:N. Pocket": [way/842304636, way/842304635]
   "run:S. Pocket": [way/842304637]
@@ -17,14 +20,27 @@ match:
   "run:Kid's Play Terrain Park": [way/1587496129]
   "run:Springhill Terrain Park": [way/1587496130]
   "run:Strawberry Terrain Park": [way/1587496128]
-  "run:Grizzly Terrain Park": [way/686319259, way/686319262] # Grizzly Park and Grizzly XL Park
+  # The trail map draws the Divide park above Green Run, where OpenStreetMap has "Grizzly Park"
+  "run:Divide Terrain Park": [way/686319259]
+  "run:Grizzly Terrain Park": [way/686319262] # Grizzly XL Park, below Green Run
+  # The two freeride zones open as a whole: each zone's area, then the lines inside it
+  "run:Delirium Dive":
+    [
+      way/739168528, way/842327945, way/842327943, way/842327923, way/842327946, way/842327929,
+      way/842310496, way/842327949, way/842327950, way/842327938, way/842327937, way/842327936,
+      way/842327935, way/842327930, way/842327934, way/842327933, way/842327931, way/842327926,
+      way/842327925, way/842327928, way/842327948, way/842327924, way/842327940, way/842327944,
+      way/842327947, way/842327942, way/842327939, way/842327941, way/842327932,
+    ]
+  "run:Wild West":
+    [
+      way/842328287, way/155155535, way/155155537, way/155155534, way/155155533, way/155155538,
+      way/155155536,
+    ]
 
 ignore:
-  "lift:Mitey Mite Conveyor": "can't tell which of the map's two unnamed carpets it is"
-  "lift:Tiny Tigers Conveyor": "can't tell which of the map's two unnamed carpets it is"
-  "run:Mitey Mite Learning Area": "not in OpenStreetMap"
-  "run:Tiny Tigers Learning Area": "not in OpenStreetMap"
-  "run:The Yellowhead": "not in OpenStreetMap by name"
-  "run:Yellowhead North": "not in OpenStreetMap by name"
-  "run:Showboat": "not in OpenStreetMap by name"
-  "run:Divide Terrain Park": "not in OpenStreetMap"
+  "run:Mitey Mite Learning Area": "not in OpenStreetMap, only its carpet"
+  "run:Tiny Tigers Learning Area": "not in OpenStreetMap, only its carpet"
+  "run:The Yellowhead": "no line in OpenStreetMap where the trail map has it, from Green Run to the Great Divide chair"
+  "run:Yellowhead North": "no line in OpenStreetMap where the trail map has it, from Green Run to Angel Gully"
+  "run:Showboat": "no line in OpenStreetMap where the trail map has it, from Prune Pickers Pass to the Standish chair"
