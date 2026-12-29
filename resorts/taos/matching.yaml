@@ -9,27 +9,33 @@ match:
   "run:Kachina 1": [way/1253088001] # "K1" to "K5" on the map, from Highline Ridge
   "run:Kachina 2": [way/1253088002]
   "run:Kachina 3": [way/1253088003]
+  "run:Castor": [way/1151027338] # one line for both
+  "run:Upper Castor": [way/1151027338]
+  # Lines without a name in OpenStreetMap, told by where the resort's trail map draws each run
+  "run:Sir Arnold Lunn": [way/53800673] # between Walkyries Glade and Lorelei
+  "run:Inferno": [way/53770103] # from Porcupine to the top of Lower Inferno
+  "run:Wayne Abbey": [way/53770163] # off Al's Run
+  "run:Snakedance": [way/53770172] # from the top of Lower Inferno; goes on as Showdown
+  "run:Showdown": [way/53770172, way/580637624]
+  "run:Edelweiss": [way/53770181] # off Snakedance
+  "run:Edelweiss Glade": [way/53770183] # the one nearest Lower Inferno
+  # Guesses
+  "run:Twin Trees Tributary": [way/1151058628] # Twin Trees Chute, the only Twin Trees line
+  "run:Walkyries Bowl": [way/1350826091, way/1350826092] # the unnamed lines between Lift 7A's top and Walkyries Glade
+  "run:Top-A-Papa": [way/53800762] # the unnamed easy line across the top of Papa Bear
+  # The trail map draws Pika Peak beside Rueggli, where OpenStreetMap has a second pair of carpets called Zipper
+  "lift:Pika Peak": [way/53215570, way/257380915]
+  "lift:Zipper 1": [way/846884911] # the ones beside Pioneers
+  "lift:Zipper 2": [way/257380916]
 
 ignore:
-  "lift:Pika Peak": "not in OpenStreetMap by name"
-  "run:Blitz Trees": "the map only has West Blitz Trees, which has its own status"
-  "run:Upper Castor": "the map only has Castor, which has its own status"
-  "run:Inferno": "the map only has Lower Inferno, which has its own status"
-  "run:Rubezahl Gully": "the map only has Rubezahl, which has its own status"
-  "run:Twin Trees Tributary": "can't tell if it's Twin Trees Chute on the map"
-  "run:Edelweiss": "not in OpenStreetMap by name"
-  "run:Edelweiss Glade": "not in OpenStreetMap by name"
-  "run:Edelweiss Gully": "not in OpenStreetMap by name"
-  "run:Pollux": "not in OpenStreetMap by name"
-  "run:Showdown": "not in OpenStreetMap by name"
-  "run:Sir Arnold Lunn": "not in OpenStreetMap by name"
-  "run:Snakedance": "not in OpenStreetMap by name"
-  "run:Wayne Abbey": "not in OpenStreetMap by name"
-  "run:Winston": "not in OpenStreetMap by name"
-  "run:Top-A-Papa": "not in OpenStreetMap by name"
-  "run:Walkyries Bowl": "not in OpenStreetMap by name"
-  "run:Eagle Nest": "not in OpenStreetMap by name"
-  "run:Saddle": "not in OpenStreetMap by name"
-  "run:She Gone": "not in OpenStreetMap by name"
-  "run:Slap Shot": "not in OpenStreetMap by name"
-  "run:Z Chute": "not in OpenStreetMap by name"
+  "run:Blitz Trees": "not on the trail map; OpenStreetMap only has West Blitz Trees, which has its own status"
+  "run:Rubezahl Gully": "not on the trail map; OpenStreetMap only has Rubezahl, which has its own status"
+  "run:Edelweiss Gully": "not on the trail map, and no line of its own beside Edelweiss in OpenStreetMap"
+  "run:Pollux": "no line in OpenStreetMap; the trail map has it between Castor and Reforma"
+  "run:Winston": "no line in OpenStreetMap; the trail map has it between Castor and Reforma"
+  "run:Eagle Nest": "a ridge run that isn't on the trail map or in OpenStreetMap"
+  "run:Saddle": "a ridge run that isn't on the trail map or in OpenStreetMap"
+  "run:She Gone": "a ridge run that isn't on the trail map or in OpenStreetMap"
+  "run:Slap Shot": "a ridge run that isn't on the trail map or in OpenStreetMap"
+  "run:Z Chute": "a ridge run that isn't on the trail map or in OpenStreetMap"
