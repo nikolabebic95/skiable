@@ -68,4 +68,4 @@ status_sources:
     name: Ski amadé – Ramsau slopes
     url: https://www.skiamade.com/en/ski-areas/schladming-dachstein/ramsau/facilities?facility-switch=slopes&ajax=1
     headers: { X-Requested-With: XMLHttpRequest }
-matching_last_verified: 2026-12-25
+matching_last_verified: 2026-12-29
