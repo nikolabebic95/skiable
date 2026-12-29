@@ -1,0 +1,19 @@
+id: lescontamines
+name: Les Contamines-Montjoie, Hauteluce
+country: FR
+timezone: Europe/Paris
+website: https://www.lescontamines.net/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [6.63, 45.765, 6.74, 45.825]
+center: [6.685, 45.791]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/5993391
+# The data behind the lift company's live map, for both sides of the area.
+status_sources:
+  - key: official
+    name: Les Contamines – Ouverture des pistes et remontées mécaniques
+    url: https://www.lescontamines.net/json/ouvertures.json
+    page_url: https://www.lescontamines.net/ouverture-fr.html
+matching_last_verified: 2026-12-29
