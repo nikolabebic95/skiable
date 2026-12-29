@@ -16,6 +16,10 @@ match:
   "run:ALPAGES": [way/330679014]
   "run:DIGITALE": [way/330679804, way/1423108615] # "Digitales" and "Digitales - Bas"
   "run:LIEVRE BLANC": [way/330679032] # "Lièvres", also blue and the only hare at La Foux
-ignore:
-  "run:VERDON": a green run; OpenStreetMap only has the red Sources du Verdon, which is its own item
-  "run:LE STADE": not in OpenStreetMap, whose Stade runs are Pra-Loup's
+  "run:PERDRIX": [way/330679034, way/1413032517] # with "Chemin Perdrix", which leaves it and rejoins it
+  "run:SERGE GOUSSEAULT": [way/330679039, way/1418316115, way/1445644708, way/1445646982] # with its "Chemin", which leaves it and rejoins it
+  "run:BUSE": [way/593148435, way/1417943825] # not Génépy, a separate black run that shares two short stretches with it
+  # Likely, not certain: the green stub from the end of Forêt to the Marin Pascal base on the piste maps, unnamed in OpenStreetMap.
+  "run:VERDON": [way/1411284254]
+  # Likely, not certain: the October 2025 piste map has the competition zone along Arnica, which is also red and not on the list.
+  "run:LE STADE": [way/330679015, way/1422746076]
