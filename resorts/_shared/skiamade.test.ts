@@ -20,6 +20,16 @@ describe('parseSkiAmade', () => {
     expect(list.filter(isRun).map((f) => f.name)).toEqual(['A']);
   });
 
+  it('calls a row without a name by its number or its elevations', () => {
+    const unnamed = (type: string, cells: string) => slope('opened', '', type).replace('</tr>', `${cells}</tr>`);
+    const list = parseSkiAmade(page(
+      unnamed('easy', '<td headers="slope-facility-number"> 37a </td>'),
+      unnamed('lift', '<td headers="slope-facility-vally">1535</td><td headers="slope-facility-mountain">1865</td>'),
+      slope('closed', '', 'pistentouren'),
+    ), 'x');
+    expect(list.map((f) => f.name)).toEqual(['37a', '1535-1865']);
+  });
+
   it('throws when nothing is listed', () => {
     expect(() => parseSkiAmade(page(), 'planai-runs')).toThrow(/planai-runs/);
   });

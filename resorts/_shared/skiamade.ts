@@ -9,6 +9,7 @@ import type { Hours, ItemStatus } from '../../scripts/lib/types.ts';
 //   legend-state-opened -> open, legend-state-closed -> closed, anything else (e.g. "preparation") -> unknown
 
 export interface SkiAmadeFacility {
+  /** Some rows have no name: then the slope's number, or a lift's elevations ("1535-1865"). */
   name: string;
   /** Legend id: "easy", "medium", "hard", "route-easy" for runs; "rennstrecke", "snowpark", "pistentouren", ... for the rest. */
   type: string;
@@ -28,7 +29,8 @@ export function parseSkiAmade(raw: string | undefined, what: string): SkiAmadeFa
   $('tbody').each((_, body) => {
     const cell = (name: string) => $(body).find(`[headers="slope-facility-${name}"]`).first();
     const legend = (el: ReturnType<typeof cell>, prefix: string) => (el.attr('aria-describedby') ?? '').replace(prefix, '');
-    const name = cell('name').text().replace(/\s+/g, ' ').trim();
+    const text = (name: string) => cell(name).text().replace(/\s+/g, ' ').trim();
+    const name = text('name') || text('number') || [text('vally'), text('mountain')].filter(Boolean).join('-');
     if (!name) return;
     const raw_status = legend($(body).find('[aria-describedby^="legend-state-"]').first(), 'legend-state-');
     const status: ItemStatus = raw_status === 'opened' ? 'open' : raw_status === 'closed' ? 'closed' : 'unknown';

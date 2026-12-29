@@ -18,10 +18,10 @@ match:
   "run:Extra": [way/1103347934] # Extra Chute
   "run:Slot": [way/248622377] # The Slot
   "run:Attic": [way/553033582] # The Attic
-  "run:Montezuma's": [way/249144511] # Montezuma's Revenge
+  "run:Montezuma's": [way/249144511, way/906424391] # Montezuma's Revenge, and Billabong, which it shares with Strainer
   "run:Saddle": [way/553033665] # The Saddle, below KT-22
   "run:The Keyhole": [way/452731582]
-  "run:Lower 40 Gully": [way/452731634, way/1579948257] # its south and north lines
+  "run:Lower 40 Gully": [way/452731634, way/1579948257, way/1579948256] # its south and north lines, and where they meet
   "run:Meadow Beginner Area": [way/1579458381] # Meadow, by the Meadow lift
   "run:Subway Beginner Area": [way/452731648] # Subway, by the Subway lift
   # The map calls both Wolverine; the upper line is the black one
@@ -35,103 +35,118 @@ match:
   # One gondola, listed once per direction
   "lift:Base to Base Gondola to Alpine": [way/847810336]
   "lift:Base to Base Gondola to Palisades": [way/847810336]
+  # From the resort's 2025-26 trail maps: the same line, under another name on the map. Costello's to Knob Hill are at the Resort Chair
+  "run:Costello's": [way/906424389] # Strainer Alternate
+  "run:Strainer": [way/249144530, way/906424390, way/906424391] # with Controversy and Billabong, its lower end
+  "run:Lake View": [way/906204550, way/906204545, way/906424395, way/906424394, way/906204542, way/906424392, way/906204540, way/906204539] # on by Lone Pine, Twin Pine, North Slope, Mixing Bowl, Squaw Creek Traverse and Crystal Palace
+  "run:Knob Hill": [way/1558345178, way/906204551, way/906424393, way/249144517, way/906204539] # on by Far East, and Crystal Palace, which it shares with Lake View
+  "run:The Mora": [way/249143578] # Bailey's, from the top of Gold Coast along the ridge to High Camp
+  "run:Lower Yellow": [way/553033605] # Easy Slider, from Gold Coast down to Mountain Run
+  "run:To Mountain Run": [way/553033661] # Sunnyside on the map, but it goes from the top of Wa She Shu to the Siberia lift
+  "run:Sunnyside": [way/249144527]
+  # The third to fifth West Face, next to 2nd West Face, are one line: West Face Alternates. The ones with a name and a number, like Atkinson's - 3rd, are on Granite Chief
+  "run:3rd": [way/248622080]
+  "run:4th": [way/248622080]
+  "run:5th": [way/248622080]
+  "run:Alpine Bowl": [way/909851433, way/909851429, way/909851428, way/1103565870, way/1103565879, way/1103565878, way/1103565877, way/1103565882] # with Barn Road, its start from the two lifts
+  "run:Sunspot": [way/909851427, way/1103565866, way/909851426] # with its start from the Summit lift
+  "run:Peril Ridge": [way/909851388, way/909851424] # with its start from Sunspot
+  "run:Charity": [way/909851403, way/452735620, way/909851398, way/909851397] # with Ultraviolet, which is where the trail map draws its lower end
+  "run:Fall Line": [way/909851401] # a guess: Red Ridge, the only line down from the top of the Yellow lift that isn't another listed run
+  "run:Loop Road": [way/909851409, way/909851408, way/909851404, way/909851410] # with Upper Loop Road
+  "run:Upper Weasel One": [way/909851406, way/909851405, way/909851411, way/909851383] # with Lower Rock Garden, past the bottom of the Alpine Bowl lift
+  "run:Lower Beaver Entrance": [way/452731593, way/1580008422] # with Lower Beaver, the way on from it
+  "run:To Lakeview": [way/452731659, way/452731656, way/452731655] # no name on the map; from the Treeline Cirque mid station to the Lakeview lift
+  "run:Lakeview to Weasel": [way/452731670, way/452731669] # the lower half of the Summer Road line, which they share
+  "lift:Ahsoka": [way/258145803] # Tucker, by Start Me Up
+  "lift:Big Carpet": [way/258143191] # Sun Daddy, the longer of the two; the other is Little Carpet, which isn't listed
 
 ignore:
-  # Would otherwise land on another run
-  "run:3rd": "a chute off KT-22, not in OpenStreetMap; Atkinson's - 3rd is a run on Granite Chief"
-  "run:4th": "a chute off KT-22, not in OpenStreetMap; Standteiner's - 4th is a run on Granite Chief"
-  "run:5th": "a chute off KT-22, not in OpenStreetMap; Marillac's - 5th is a run on Granite Chief"
-  "run:Top Alpine Bowl": "not drawn separately; Alpine Bowl is another run in the feed"
-  "run:To Mountain Run": "not drawn separately; Mountain Run is another run in the feed"
-  "run:Easy Return Road": "not drawn separately; Return Road is another run in the feed"
-  # Unclear which one it is
-  "lift:Ahsoka": "the map has several beginner carpets at the Palisades base, none with this name"
-  "lift:Big Carpet": "the map has two beginner carpets at the Alpine base, neither with this name"
-  # Nothing on the map with that name
-  "run:Chicken Bowl": "not in OpenStreetMap"
-  "run:CII Ridge": "not in OpenStreetMap"
-  "run:Garbage Chutes": "not in OpenStreetMap"
-  "run:Groove Tube": "not in OpenStreetMap"
-  "run:Jagged Edge": "not in OpenStreetMap"
-  "run:Norm's": "not in OpenStreetMap"
-  "run:Siberia Ridge": "not in OpenStreetMap"
-  "run:Jimmy Heuga Raceway": "not in OpenStreetMap"
-  "run:Mainline Pocket": "not in OpenStreetMap"
-  "run:The Mora": "not in OpenStreetMap"
-  "run:Akja Cache Pockets": "not in OpenStreetMap"
-  "run:Bailey's Cirque": "not in OpenStreetMap"
-  "run:Billy's": "not in OpenStreetMap"
-  "run:Broken Arrow": "not in OpenStreetMap"
-  "run:Fatal Attraction": "not in OpenStreetMap"
-  "run:Gate 1": "not in OpenStreetMap"
-  "run:Gate 2": "not in OpenStreetMap"
-  "run:Gate 3": "not in OpenStreetMap"
-  "run:Gate 4": "not in OpenStreetMap"
-  "run:Gate 5": "not in OpenStreetMap"
-  "run:Gate 6": "not in OpenStreetMap"
-  "run:Gate 7": "not in OpenStreetMap"
-  "run:Gate 8": "not in OpenStreetMap"
-  "run:Hanging Gardens": "not in OpenStreetMap"
-  "run:Jake's": "not in OpenStreetMap"
-  "run:Kathmandu": "not in OpenStreetMap"
-  "run:Kima's Paw": "not in OpenStreetMap"
-  "run:Little Yosemite": "not in OpenStreetMap"
-  "run:Lost Lake Loop": "not in OpenStreetMap"
-  "run:Lower Yellow": "not in OpenStreetMap"
-  "run:Medusa": "not in OpenStreetMap"
-  "run:Powerline Face": "not in OpenStreetMap"
-  "run:Stump Farm": "not in OpenStreetMap"
-  "run:Summer Road Pockets": "not in OpenStreetMap"
-  "run:Swale": "not in OpenStreetMap"
-  "run:The Far Side": "not in OpenStreetMap"
-  "run:Tower 12 Cliffs": "not in OpenStreetMap"
-  "run:Tram Bowl": "not in OpenStreetMap"
-  "run:Black Forest": "not in OpenStreetMap"
-  "run:High Traverse (Granite Peak)": "not in OpenStreetMap"
-  "run:Inside Ledge": "not in OpenStreetMap"
-  "run:Joe's Garage": "not in OpenStreetMap"
-  "run:Juniper Ledge": "not in OpenStreetMap"
-  "run:Little Rock Pile": "not in OpenStreetMap"
-  "run:Meadow Ledge": "not in OpenStreetMap"
-  "run:Mid Meadow": "not in OpenStreetMap"
-  "run:Punch Bowl": "not in OpenStreetMap"
-  "run:Rock Pile": "not in OpenStreetMap"
-  "run:Sam's Sun Runs": "not in OpenStreetMap"
-  "run:Snag Ledge": "not in OpenStreetMap"
-  "run:Teenage Wasteland": "not in OpenStreetMap"
-  "run:Upper Meadow": "not in OpenStreetMap"
-  "run:Voltage Ledge": "not in OpenStreetMap"
-  "run:White Pine Ledge": "not in OpenStreetMap"
-  "run:Costello's": "not in OpenStreetMap"
-  "run:Paris Glades": "not in OpenStreetMap"
-  "run:Alt 75": "not in OpenStreetMap"
-  "run:Downhill Cliffs": "not in OpenStreetMap"
-  "run:East Face Cliffs": "not in OpenStreetMap"
-  "run:Enchanted Forest": "not in OpenStreetMap"
-  "run:GS Cliffs": "not in OpenStreetMap"
-  "run:Heidi's Glades": "not in OpenStreetMap"
-  "run:Nose Chutes": "not in OpenStreetMap"
-  "run:Powder Horn": "not in OpenStreetMap"
-  "run:Red Trail": "not in OpenStreetMap"
-  "run:Belmont Park": "not in OpenStreetMap"
-  "run:Gold Coast Park": "not in OpenStreetMap"
-  "run:High Camp Start Park": "not in OpenStreetMap"
-  "run:Riviera Boardercross": "not in OpenStreetMap"
-  "run:SnoVentures Start Park": "not in OpenStreetMap"
-  "run:Big Bend Keyhole": "not in OpenStreetMap"
-  "run:CK Bench": "not in OpenStreetMap"
-  "run:Fall Line": "not in OpenStreetMap"
-  "run:Grouse Rock": "not in OpenStreetMap"
-  "run:Grouse Saddle": "not in OpenStreetMap"
-  "run:High Traverse (Summit Peak)": "not in OpenStreetMap"
-  "run:Keyhole Slopes": "not in OpenStreetMap"
-  "run:North Peril": "not in OpenStreetMap"
-  "run:Sandy's Corner": "not in OpenStreetMap"
-  "run:Sherwood Creek": "not in OpenStreetMap"
-  "run:Upper Saddle": "not in OpenStreetMap"
-  "run:Wolverine Saddle": "not in OpenStreetMap"
-  "run:Lakeview to Weasel": "not in OpenStreetMap"
-  "run:Scott Meadow": "not in OpenStreetMap"
-  "run:To Lakeview": "not in OpenStreetMap"
-  "run:Nottingham's Notch": "not in OpenStreetMap"
-  "run:South Face Access": "not in OpenStreetMap"
+  # Drawn on the resort's trail map, but OpenStreetMap has no line there
+  "run:CII Ridge": "on the resort's trail map, but no line in OpenStreetMap"
+  "run:Groove Tube": "on the resort's trail map, but no line in OpenStreetMap"
+  "run:Jagged Edge": "on the resort's trail map, but no line in OpenStreetMap"
+  "run:Scott Meadow": "on the resort's trail map, but no line in OpenStreetMap"
+  "run:Nottingham's Notch": "on the resort's trail map, but no line in OpenStreetMap"
+  # Its line belongs to another run
+  "run:Lost Lake Loop": "the first bend of the Sunnyside line in OpenStreetMap, too small a part to colour all of it"
+  "run:Easy Return Road": "not on the trail map; there is only one Return Road there and in OpenStreetMap, and the feed lists that too"
+  # Faces, glades, cliffs and gates that the trail map names without drawing a line
+  "run:Chicken Bowl": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Norm's": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Siberia Ridge": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Mainline Pocket": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Akja Cache Pockets": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Bailey's Cirque": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Broken Arrow": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Gate 1": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Gate 2": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Gate 3": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Gate 4": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Gate 5": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Gate 6": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Gate 7": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Gate 8": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Kathmandu": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Medusa": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Powerline Face": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Summer Road Pockets": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Swale": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Tower 12 Cliffs": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Tram Bowl": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Paris Glades": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Alt 75": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Downhill Cliffs": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:East Face Cliffs": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Enchanted Forest": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:GS Cliffs": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Heidi's Glades": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Nose Chutes": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Powder Horn": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Red Trail": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Big Bend Keyhole": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:CK Bench": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Grouse Rock": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Grouse Saddle": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:High Traverse (Summit Peak)": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Keyhole Slopes": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:North Peril": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Sandy's Corner": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Sherwood Creek": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Top Alpine Bowl": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Upper Saddle": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:Wolverine Saddle": "only a name on the resort's trail map, no line in OpenStreetMap"
+  "run:South Face Access": "only a name on the resort's trail map, no line in OpenStreetMap"
+  # Terrain parks, not in OpenStreetMap
+  "run:Belmont Park": "a terrain park, not in OpenStreetMap"
+  "run:Gold Coast Park": "a terrain park, not in OpenStreetMap"
+  "run:High Camp Start Park": "a terrain park, not in OpenStreetMap"
+  "run:Riviera Boardercross": "a terrain park, not in OpenStreetMap"
+  "run:SnoVentures Start Park": "a terrain park, not in OpenStreetMap"
+  # Not on the resort's published trail maps either
+  "run:Garbage Chutes": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Billy's": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Fatal Attraction": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Jimmy Heuga Raceway": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Hanging Gardens": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Jake's": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Kima's Paw": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Little Yosemite": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Stump Farm": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:The Far Side": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Black Forest": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:High Traverse (Granite Peak)": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Inside Ledge": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Joe's Garage": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Juniper Ledge": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Little Rock Pile": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Meadow Ledge": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Mid Meadow": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Punch Bowl": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Rock Pile": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Sam's Sun Runs": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Snag Ledge": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Teenage Wasteland": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Upper Meadow": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:Voltage Ledge": "neither in OpenStreetMap nor on the resort's published trail maps"
+  "run:White Pine Ledge": "neither in OpenStreetMap nor on the resort's published trail maps"

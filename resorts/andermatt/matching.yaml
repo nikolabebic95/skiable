@@ -1,5 +1,6 @@
-# Checked by name, number and area against OpenSkiData 2026-12-24. OpenStreetMap numbers the Gemsstock lifts one higher
-# than the resort does, and uses older numbers for the Disentis runs, so neither can be matched by number.
+# Checked by name, number and area against OpenSkiData 2026-12-24, and against the 2026/27 piste map 2026-12-29.
+# OpenStreetMap numbers the Gemsstock lifts one higher than the resort does, and uses older numbers for the Disentis
+# runs, so neither can be matched by number.
 # Where OpenStreetMap has one line for several sections, they share it, and it shows open if any of them is.
 match:
   # Gemsstock
@@ -9,6 +10,9 @@ match:
   "lift:17": [way/47998118, way/47998115, way/1161169383, way/1161169382, way/47998127] # Lutersee-Lift
   "run:71": [way/554991514, way/30919922] # Bernhard Russi Run
   "run:71a": [way/554991522, way/1350009310, way/1577456941] # Gletscherchele
+  "run:76": [way/30919924] # OpenStreetMap has the names of 76 and 76a the other way round; the piste map confirms its numbers
+  "run:76a": [way/554991519]
+  "run:77b": [way/30923764, way/1577456939] # Mühle
   # Andermatt, Oberalppass and Sedrun
   "lift:1": [way/1513982703]
   "lift:1a": [way/549622063]
@@ -16,13 +20,29 @@ match:
   "lift:12": [way/31736700] # Valtgeva-Lift
   "lift:13": [way/31736701] # Strem
   "lift:Zauberteppich Druni KidsArena": [way/31736702]
-  "run:4a": [way/554703533] # Zielegg, 4 in OpenStreetMap
+  "run:1": [way/554703503, way/554703556, way/554703559, way/619876728, way/554703505, way/554703558, way/554703562, way/1520583280, way/554703557, way/554703560, way/554703552, way/1520583281] # Passstrasse, down to 1d
+  "run:1d": [way/554703553, way/1448269225, way/554703555, way/554703492] # Rüti, the last slope to the valley station
+  "run:3": [way/1350006607, way/1457806014, way/671148227, way/671148226, way/1350006608] # Lochstafel
+  "run:4": [way/554703533] # the only 4 on the piste map; OpenStreetMap calls it Zielegg
+  "run:4a": [way/554703533] # Zielegg
+  "run:11": [way/554703522, way/554703510, way/554703523, way/1364846290] # Unterstafel
+  "run:11a": [way/1022379136] # the link from 3a to 11
+  "run:24": [way/671148221, way/671148222, way/1160537437] # Platten
+  "run:26": [way/565775605, way/565775611, way/1160547565, way/1175634632] # Steilstufe
+  "run:30": [way/565775591, way/1160537438] # Hinter Felli
+  "run:35": [way/659166942, way/671328005, way/31954950, way/31954949, way/31954951, way/31954953, way/1350015032, way/30987603] # Ursera
+  "run:37": [way/1350015033, way/30987605, way/671148219] # Tiarms
   "run:40": [way/31736711, way/1350015036] # Funkpark Tegia Gronda
+  "run:47": [way/1175626569, way/671148213, way/30987594, way/671148214, way/1350016738, way/31954931, way/671328002, way/1022379137, way/30987597, way/671328008] # Dieni
+  "run:48": [way/671148211, way/30987595] # Clavadi, down to the Mulinatsch-Flyer; the outline numbered 48 is around 48b
+  "run:50": [way/31736706, way/31736707, way/31736705, way/1154047243] # Valtgeva
+  "run:52": [way/31736703, way/31736708] # Strem
   # Disentis
   "lift:18": [way/27771237] # Disentis-Caischavedra
   "lift:22": [way/100663079] # Parlet
-  "run:100": [way/1025313765, way/1022099963, way/263541294, way/1349796956, way/316156742, way/263541292, way/263541291, way/1053184946, way/93905651] # La Val, both sections
-  "run:101": [way/1025313765, way/1022099963, way/263541294, way/1349796956, way/316156742, way/263541292, way/263541291, way/1053184946, way/93905651]
+  "lift:Skischullift und Snowly Kinderland": [way/329734897] # the lift in the Sax children's area, unnamed
+  "run:100": [way/1053184946, way/93905651] # La Val, down to where 102 leaves
+  "run:101": [way/263541294, way/1349796956, way/316156742, way/263541292, way/263541291, way/1022099963, way/1025313765] # La Val, from there down
   "run:102": [way/856748812, way/263541299] # Val Segnas
   "run:103": [way/856748813] # Segnas
   "run:104": [way/93905652, way/1350359774, way/1349796958, way/1022099966, way/1349796957] # Acletta
@@ -30,21 +50,14 @@ match:
   "run:111": [way/1022099947, way/151945474] # La Paliu
   "run:121": [way/1022099944] # Scursanida
   "run:122": [way/93905648, way/151945483, way/1022099958] # Plaunca Lai Alv
+  "run:123": [way/151945483] # the western way into 122
   "run:124": [way/151945485, way/1022099960] # Pista da cuorsa
   "run:125": [way/1154047263, way/1350018313, way/1350018314] # La Nera
   "run:130": [way/1350360134, way/151945487, way/93905649, way/1022099959] # Péz Ault
-  "run:131": [way/1350360135, way/1154047262] # Péz Ault Variante
+  "run:131": [way/1350360135, way/1154047262, way/1349798000] # Péz Ault Variante
   "run:140": [way/1022099931, way/1022099945, way/1022099946, way/151945478] # Dadens
   "run:150": [way/151945477] # Parlets
   "run:151": [way/1022099936, way/150960352, way/150960348, way/722605671] # Coligiaziun ost
   "run:152": [way/1022099932, way/1022099934, way/1022099933, way/151945475] # Coligiaziun vest
-  "run:160": [way/1022099930, way/936284619, way/761076494, way/1022099941, way/1022099940] # Cuolm da Vi, both runs
-  "run:161": [way/1022099930, way/936284619, way/761076494, way/1022099941, way/1022099940]
-ignore:
-  "lift:Skischullift und Snowly Kinderland": "a ski school lift, not in OpenStreetMap"
-  "run:4": "Gstriel: not in OpenStreetMap"
-  "run:1d": "Rüti: not in OpenStreetMap"
-  "run:11a": "Zubringer Unterstafel: not in OpenStreetMap"
-  "run:76": "OpenStreetMap has the names of 76 and 76a the other way round, so it isn't clear which line is which"
-  "run:76a": "see 76"
-  "run:123": "a variant, not in OpenStreetMap"
+  "run:160": [way/936284619, way/761076494, way/1022099940] # Cuolm da Vi, to the lift's bottom station
+  "run:161": [way/936284619, way/761076494, way/1022099930, way/1022099941] # Cuolm da Vi, past the cable car
