@@ -28,6 +28,13 @@ describe('hintertux adapter', () => {
     expect(items.every((i) => i.status !== 'unknown')).toBe(true);
   });
 
+  it('tells runs with the same number apart by feed id', () => {
+    const named = (name: string) => runs.filter((r) => r.source_name === name).map((r) => r.source_id);
+    expect(named('6 Schlegeis')).toEqual(['6 R_74863', '6 R_74868']);
+    expect(named('9 Olperer innen')).toEqual(['9 R_74864']);
+    expect(new Set(runs.map((r) => r.source_id)).size).toBe(runs.length);
+  });
+
   it('throws on unrecognised input', () => {
     expect(() => adapter.parse({}, config)).toThrow(/missing/);
     expect(() => adapter.parse({ intermaps: '<html>' }, config)).toThrow(/not JSON/);
