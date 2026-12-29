@@ -107,6 +107,8 @@ export interface StatusAdapter {
 export interface ResortConfig {
   id: string;
   name: string;
+  /** Villages, areas and other names people may search for that aren't in `name`. */
+  search_names?: string[];
   country: string;
   /** [west, south, east, north] */
   bbox: [number, number, number, number];
@@ -214,6 +216,7 @@ export interface StatusIndex {
 export interface ResortIndexEntry {
   id: string;
   name: string;
+  search_names?: string[];
   country: string;
   bbox: [number, number, number, number];
   center: [number, number];
