@@ -32,6 +32,8 @@ import { loadProfiles, pointAlong, renderProfile } from './profile.ts';
 import { showDebug } from './debug.ts';
 import { showLegend } from './legend.ts';
 import { conventionsOf, difficultyName, withConvention } from './difficulty.ts';
+import { resortMetrics, type Metrics } from './metrics.ts';
+import { anyKnown, metricsTable, summaryLines } from './resort-view.ts';
 import { addressUpdater, parseLink, viewLink, type LinkTarget } from './permalink.ts';
 
 maplibregl.setWorkerUrl(workerUrl);
@@ -158,6 +160,7 @@ function source(id: string): maplibregl.GeoJSONSource | undefined {
 }
 
 function drawSki(): void {
+  metricsCache.clear();
   // Not map.isStyleLoaded(): that stays false while any tile source is still loading.
   const loaded = state.resorts.filter((r) => state.data[r.id]);
   if (!loaded.length) return;
@@ -358,18 +361,13 @@ function refreshNow(): void {
   else toast(noResortText());
 }
 
-function renderStatusUI(): void {
-  const label = document.getElementById('fresh')!;
-  const refresh = document.getElementById('refresh-btn')!;
-  const refreshing = loadingStatus.size > 0;
-  refresh.classList.toggle('spinning', refreshing);
-  refresh.setAttribute('aria-busy', String(refreshing));
-  const s = state.resort && state.statuses[state.resort.id];
+/** How old a resort's status is, or why there is none, and the colour that goes with it. */
+function statusAge(r: ResortIndexEntry): { text: string; level: '' | 'ok' | 'warn' | 'bad' } {
+  const s = state.statuses[r.id];
   const f = freshness(s);
-  const text = !state.resort
-    ? noResortText()
-    : f === 'none'
-      ? loadingStatus.has(state.resort.id)
+  const text =
+    f === 'none'
+      ? loadingStatus.has(r.id)
         ? 'Loading status…'
         : 'No status yet'
       : f === 'unavailable'
@@ -379,6 +377,20 @@ function renderStatusUI(): void {
           : f === 'kept'
             ? `Before closing, ${ago(s!.fetched_at)}`
             : `Status updated ${ago(s!.fetched_at)}`;
+  const level = f === 'no-source' || (f === 'kept' && !state.offline) ? '' : f === 'fresh' && !state.offline ? 'ok' : f === 'stale' || state.offline ? 'warn' : 'bad';
+  return { text, level };
+}
+
+function renderStatusUI(): void {
+  renderResortView();
+  const label = document.getElementById('fresh')!;
+  const refresh = document.getElementById('refresh-btn')!;
+  const refreshing = loadingStatus.size > 0;
+  refresh.classList.toggle('spinning', refreshing);
+  refresh.setAttribute('aria-busy', String(refreshing));
+  const s = state.resort && state.statuses[state.resort.id];
+  const f = freshness(s);
+  const { text, level } = state.resort ? statusAge(state.resort) : { text: noResortText(), level: '' };
   // Today's closing time of the resort in view, as a second line (the first then drops "Status" to fit a phone).
   const closing = s?.ok ? resortClosing(s, Date.now()) : undefined;
   label.replaceChildren(el('span', {}, closing ? text.replace(/^Status updated/, 'Updated') : text));
@@ -391,7 +403,7 @@ function renderStatusUI(): void {
           : `Lifts close ${closing.closes} · ${duration(closing.minutesLeft)}`;
     label.append(el('span', { class: `hours-line${closing.phase === 'closing' ? ' closing' : ''}` }, line));
   }
-  label.className = `pill fresh ${!state.resort || f === 'no-source' || (f === 'kept' && !state.offline) ? '' : f === 'fresh' && !state.offline ? 'ok' : f === 'stale' || state.offline ? 'warn' : 'bad'}${closing ? ' with-hours' : ''}`;
+  label.className = `pill fresh ${level}${closing ? ' with-hours' : ''}`;
   if (s && s.ok && !s.no_source) {
     const r = s.counts.runs, l = s.counts.lifts;
     label.title = `${r.open}/${r.total} runs and ${l.open}/${l.total} lifts open`;
@@ -417,6 +429,79 @@ function dismissBrokenLink(): void {
   state.brokenLink = false;
   renderStatusUI();
 }
+
+// ---------------------------------------------------------------- resort view
+
+const metricsCache = new Map<string, Metrics>();
+/** A resort's metrics once its map data is loaded; drawSki drops them when any status or map data changes. */
+function metricsOf(r: ResortIndexEntry): Metrics | undefined {
+  const data = state.data[r.id];
+  if (!data) return undefined;
+  let m = metricsCache.get(r.id);
+  if (!m) {
+    m = resortMetrics(data, state.statuses[r.id], [...(state.runs?.features ?? []), ...(state.lifts?.features ?? [])]);
+    metricsCache.set(r.id, m);
+  }
+  return m;
+}
+
+/** The resort view that's open: it stays on its resort while the map moves on. */
+let openView: { resort: ResortIndexEntry; body: HTMLElement } | undefined;
+
+const resortViewBtn = document.getElementById('resort-view-btn')!;
+
+/** Updates the button of the resort in view, and the open view, to the latest status. */
+function renderResortView(): void {
+  const summary = state.resort && metricsOf(state.resort);
+  resortViewBtn.hidden = !summary;
+  if (summary) {
+    const [runs, lifts] = summaryLines(summary);
+    resortViewBtn.querySelector('.summary')!.replaceChildren(el('strong', {}, runs), el('span', {}, lifts));
+  }
+  if (!openView) return;
+  const next = resortViewBody(openView.resort);
+  if (!next || next.isEqualNode(openView.body)) return;
+  openView.body.replaceWith(next);
+  openView.body = next;
+}
+
+function resortViewBody(r: ResortIndexEntry): HTMLElement | undefined {
+  const m = metricsOf(r);
+  if (!m) return undefined;
+  const s = state.statuses[r.id];
+  const age = statusAge(r);
+  const why = s?.no_source
+    ? `Skiable has no live status for ${r.name}, so check with the resort what's open.`
+    : s && !s.ok
+      ? "The resort's website didn't answer, so what's open is unknown right now."
+      : s && !anyKnown(m)
+        ? "None of the resort's runs and lifts could be matched to the map, so what's open is unknown."
+        : undefined;
+  return el(
+    'div',
+    { class: 'resort-view' },
+    el('p', { class: `age ${age.level}` }, age.text),
+    why && el('p', {}, why),
+    metricsTable(m),
+    el(
+      'p',
+      { class: 'muted small' },
+      'Counted from the lines on this map, so the resort’s own totals can differ. A run or lift drawn in several pieces counts once, as open if any piece is. Pieces without a name add to the length only.',
+    ),
+    anyKnown(m) && el('p', { class: 'muted small' }, 'Unknown: on the map, but not found in the resort’s status list.'),
+    s?.source.length ? el('p', { class: 'muted small' }, 'Status from ', ...s.source.flatMap((src, i) => [i ? ', ' : '', el('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.name)])) : null,
+  );
+}
+
+function showResortView(r: ResortIndexEntry): void {
+  const body = resortViewBody(r);
+  if (!body) return;
+  openSheet(r.name, body);
+  openView = { resort: r, body };
+  onSheetClose(() => (openView = undefined));
+}
+
+resortViewBtn.addEventListener('click', () => state.resort && showResortView(state.resort));
 
 // ---------------------------------------------------------------- tap details
 

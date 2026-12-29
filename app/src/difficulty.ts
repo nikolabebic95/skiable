@@ -41,7 +41,7 @@ export function difficultyName(difficulty: unknown, convention: RunConvention): 
   return NAMES[convention][String(difficulty)] ?? 'Run with no difficulty given';
 }
 
-const EASIEST_FIRST = ['novice', 'easy', 'intermediate', 'advanced', 'expert'];
+export const EASIEST_FIRST = ['novice', 'easy', 'intermediate', 'advanced', 'expert'];
 
 export interface DifficultyRow {
   colour: string;

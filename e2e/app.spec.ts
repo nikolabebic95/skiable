@@ -302,6 +302,49 @@ test.describe('map', () => {
     await expect(page.locator('#banners')).not.toContainText('Last lifts');
   });
 
+  test('the resort view splits runs and lifts into open, closed and unknown, and follows the status', async ({ page, context }, info) => {
+    await skipIOSHint(page);
+    let status = syntheticStatus({ closedEvery: 0 });
+    await serveStatus(context, () => status);
+    await page.goto('./');
+    await mapReady(page);
+    const button = page.locator('#resort-view-btn');
+    await expect(button).toHaveText(/^\s*\d+ km open\s*\d+ lifts open\s*$/);
+    expect(await page.evaluate(() => {
+      const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+      return box('#menu-btn').right < box('#resort-view-btn').left && box('#resort-view-btn').right < box('#follow-btn').left;
+    })).toBe(true);
+    await button.click();
+    const view = page.locator('.resort-view');
+    await expect(page.locator('.sheet-head h2')).toHaveText('Schmittenhöhe');
+    const allLifts = view.getByRole('row', { name: /^All lifts/ }).locator('strong');
+    await expect(allLifts).toHaveText([/^\d+$/, '–', '–']);
+    await snap(page, info, 'resort-view');
+
+    // A refresh that comes back while the view is open changes its numbers.
+    status = syntheticStatus({ closedEvery: 1 });
+    await page.evaluate(() => document.getElementById('refresh-btn')!.click());
+    await expect(allLifts).toHaveText(['–', /^\d+$/, '–']);
+    await page.locator('#sheet .close').click();
+    await expect(button).toHaveText(/^\s*0 km open\s*0 lifts open\s*$/);
+
+    // No single resort in view: nothing to show.
+    await page.evaluate(() => (window as any).skiable.map.jumpTo({ center: [18, 45], zoom: 5 }));
+    await expect(button).toBeHidden();
+  });
+
+  test('the resort view shows everything as unknown when the status is unavailable', async ({ page, context }) => {
+    await skipIOSHint(page);
+    await serveStatus(context, () => syntheticStatus({ ok: false }));
+    await page.goto('./');
+    await mapReady(page);
+    await expect(page.locator('#resort-view-btn')).toHaveText(/km of runs/);
+    await page.locator('#resort-view-btn').click();
+    await expect(page.locator('.resort-view')).toContainText("The resort's website didn't answer");
+    await expect(page.locator('.metrics .status-chip.unknown').first()).toBeVisible();
+    await expect(page.locator('.metrics .status-chip.closed')).toHaveCount(0);
+  });
+
   test('follow button centres the map on my position', async ({ page, context }, info) => {
     await skipIOSHint(page);
     await serveStatus(context, () => syntheticStatus());
@@ -390,7 +433,7 @@ test.describe('map', () => {
     await mapReady(page);
     const fontSize = await page.locator('#fresh').evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
     expect(fontSize).toBeGreaterThanOrEqual(16);
-    for (const id of ['#refresh-btn', '#follow-btn', '#menu-btn', '#resort-btn']) {
+    for (const id of ['#refresh-btn', '#follow-btn', '#menu-btn', '#resort-btn', '#resort-view-btn']) {
       const box = await page.locator(id).boundingBox();
       expect(box!.height, id).toBeGreaterThanOrEqual(48);
     }
