@@ -1,4 +1,5 @@
-# Checked against each item's name, colour and length in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# Checked against each item's name, colour and length in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and the
+# resort's piste maps of 2023/24 (which has the lengths) and 2025/26.
 # The runs at La Serra have no names on the map; there they go by colour, length and which lift they start from.
 match:
   "lift:Jouvenceaux (Les Rousses / Jura sur Léman, detachable chairlift)": [way/30634703] # in the source twice
@@ -14,18 +15,22 @@ match:
   "run:Baby Reculet-dessous": [relation/9328423, relation/9328425]
   "run:La Franco-Suisse": [relation/9297717]
   "run:Liaison Jouvencelles - Darbella": [way/670766314]
-  "run:Liaison Darbella - Jouvencelles": [way/187938640]
+  "run:Liaison Darbella - Jouvencelles": [way/187938640, way/187938650]
   "run:Auvernes (Les Rousses / Jura sur Léman, blue)": [way/50258841] # 1.7 km, the only blue run from the chairlift
   "run:Auvernes (Les Rousses / Jura sur Léman, black)": [way/50344881] # the only black run there
   "run:Muriel Mandrillon": [way/284686927, way/52419804] # red from the chairlift
   "run:Serra (bleue)": [way/50345140] # blue from the drag lift
   "run:Serra (rouge)": [way/52419805] # red from the drag lift
+  "lift:Baby Dahut": [way/266623036] # the only Dahut lift, on the resort's map too
+  "lift:Baby Beauregard": [way/30656555] # the only Beauregard lift, on the resort's map too
+  # On the resort's map Jouvencelles goes from its lift's top into the line that OpenStreetMap calls Beauregard all the way up.
+  "run:Jouvencelles": [way/30634731, way/30634732, way/30634725]
+  "run:Beauregard": [way/30634725, way/30656556, way/672824723]
+  "run:Darbella": [way/1039674735, way/30634723] # from the top of Les Tuffes
+  "run:Liaison Dôle - Tuffes": [way/30634753, way/30634761, way/246077635, way/246077636] # "Liaison Franco-Suisse"
+  "run:Liaison Muriel Mandrillon - Auvernes bleue": [way/284686927] # one line with a part of Muriel Mandrillon
+  "run:Gaston Cottet": [way/246077637, way/246077634, way/30634728] # with the 20 m between its halves, "Liaison Franco-Suisse"
 ignore:
-  "lift:Baby Dahut": "the map has one Dahut lift, and it's not clear that it's this one"
-  "lift:Baby Beauregard": "the map has one Beauregard lift, 600 m long, and it's not clear that it's this one"
-  "run:Jouvencelles": "no line on the map has this name"
-  "run:Liaison Dôle - Tuffes": "no line on the map has this name"
-  "run:Tobbogan de Rouxy": "no line on the map has this name"
-  "run:Dahut": "no line on the map has this name"
-  "run:Marmots": "no line on the map has this name"
-  "run:Liaison Muriel Mandrillon - Auvernes bleue": "on the map it's the lower half of one of Muriel Mandrillon's lines"
+  "run:Tobbogan de Rouxy": "a fun run from Les Tuffes toward Darbella on the resort's map; OpenStreetMap has no line there"
+  "run:Dahut": "beside the Dahut lift on the resort's map; OpenStreetMap has no line there"
+  "run:Marmots": "beside the Marmots lift on the resort's map; OpenStreetMap has no line there"
