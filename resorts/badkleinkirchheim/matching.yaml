@@ -1,7 +1,8 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- badkleinkirchheim <text>).
 # Where several items share a way, the app shows it open if any of them is open.
-# Verified against OpenSkiData 2026-12-09.
+# "The official map" is https://winter.intermaps.com/bad_kleinkirchheim?lang=en.
+# Verified against OpenSkiData 2026-12-29.
 match:
   # Kaiserburgabfahrt: the ref 1 ways plus the unnumbered ways OSM names "Kaiserburgabfahrt" at the top
   # (Kaiserburgbahn II mountain station) and the short branch at ~46.791 N on the way down to the middle station.
@@ -9,27 +10,40 @@ match:
   # Talabfahrt Kaiserburg: the ref 1T ways plus the last unnumbered "Kaiserburgabfahrt" way into the Kaiserburgbahn I
   # valley station (way/368370904). The merged "Skiroute 6 FIS K70, Lernhang Kaiserburg" junction stays with 1T.
   "run:1T": [way/368372557, way/368372556, way/674293549, way/674004154, way/368370904]
+  # Skiweg zur Hirschsprungabfahrt (way/368374370) is the access track to piste 5.
+  "run:5": [way/368374371, way/368375286, way/368374370]
   # Unnumbered ways OSM names like the numbered piste they continue: the top of Strohsackabfahrt from the
   # Strohsackbahn mountain station, and the two Sonnenhang pieces at either end of piste 9.
-  "run:7": [way/368370893, way/368370898, way/368370890]
+  # The official map also draws 7 branching to piste 1 and to the Kaiserburgbahn middle station, which OSM has as the
+  # connections way/674286979 and way/674289032.
+  "run:7": [way/368370893, way/368370898, way/368370890, way/674286979, way/674289032]
   "run:9": [way/368370907, way/368370891, way/368370908]
-  # Ski route 6: the way OSM names "Skiroute 6 FIS K70". The separate way named just "FIS K70" (way/368376351,
-  # north-east of the village, not connected to route 6) is left unmatched.
-  "run:6": [way/368376350]
-  # "16/a Priedröfabfahrt" covers both 16 and 16a. way/141827196 has ref 16 but name "Skiroute 17 Priedröfabfahrt"
-  # and lies between two ski route 17 ways, so it goes to 17 only.
-  "run:16": [way/1041940953, way/1041940950, way/1041940951, way/248905941]
+  # "6 FIS K70": the way OSM names "Skiroute 6 FIS K70" and the one named just "FIS K70" (way/368376351), which starts on it.
+  "run:6": [way/368376350, way/368376351]
+  # The Klammerstich (way/368370895) is the steep top section of the Franz Klammer World Cup run.
+  "run:8": [way/368370896, way/368370905, way/368370895]
+  # Maibrunnabfahrt with the bypass of its start (way/674297498) and, a guess, the connection between the Maibrunnbahn
+  # and the Bachlift (way/674003767): the official map draws 11 on past the Maibrunnbahn to the Bach lifts.
+  "run:11": [way/368370888, way/674297498, way/674003767, way/674090349]
+  # "16/a Priedröfabfahrt" covers 16, 16a and the valley run OSM numbers 16T (way/248905952): the official map draws 16 down
+  # to the Nockalmbahn valley station. The two ways that lead from 16 to 16T are shared with ski route 17: way/141827196
+  # has ref 16 but name "Skiroute 17 Priedröfabfahrt", way/1584234637 continues it.
+  "run:16": [way/1041940953, way/1041940950, way/1041940951, way/248905941, way/141827196, way/1584234637, way/248905952]
   "run:17": [way/141813047, way/141827196, way/1584234637, way/195719015, way/141827182]
   # way/674096023 has ref 22 but name "Skiroute 22a Skiweg Nock-In - Rosennockabfahrt": 22a only.
   "run:22": [way/102685318, way/102685317]
   "run:22a": [way/674096023, way/674096476]
+  # Brunnachabfahrt with its easier ending over the practice slope (way/674093915).
+  "run:27": [way/478126763, way/394038796, way/674298143, way/674093915]
   # Practice slopes, placed by the lift beside them: Bachlift (platter), Bach Starlift (magic carpet),
-  # the magic carpet at the Brunnach valley station (St. Oswald) and the Sonnleitenlift.
+  # the magic carpet at the Brunnach valley station (St. Oswald) and the Sonnleitenlift
+  # (with the short ways that link it to the Brunnachabfahrt and the valley station).
   "run:Übungshang Bach": [way/368370901]
   "run:Übungshang Star": [way/674294600]
   "run:Übungshang St. Oswald": [way/674094317]
-  "run:Übungshang Sonnleitn": [way/674092804]
+  "run:Übungshang Sonnleitn": [way/674092804, way/674091826, way/674094524, way/674094618]
   # "Bach-Förderbänder" (plural): the three magic carpets next to the Bachlift.
   "lift:10": [way/674294456, way/1473714331, way/1473714330]
-ignore:
-  "lift:24": Skischullift I St. Oswald isn't in OpenStreetMap (the only lift at the St. Oswald practice slope is a magic carpet, the feed calls 24 a ski lift)
+  # Skischullift I St. Oswald: the feed calls it a ski lift, OSM has a magic carpet, but it's the only lift at the St. Oswald
+  # practice slope and the official map draws 24 right there.
+  "lift:24": [way/674093501]
