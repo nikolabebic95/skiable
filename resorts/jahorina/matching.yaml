@@ -2,7 +2,7 @@
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- jahorina <text>).
 # The source has no lift numbers; OSM lift names carry the official numbers, e.g. "(2) Ogorjelica I šestosjed".
 # Note: an override's ids are withheld from automatic matching, so pistes sharing ways are overridden together.
-# Verified against OpenSkiData / OSM 2026-12-09.
+# Verified against OpenSkiData / OSM and the official map (oc-jahorina.com) 2026-12-29.
 match:
   "lift:Šestosjed Skočine": [way/105481243] # (6) Skočine (Prača) šestosjed
   "lift:Šestosjed Ogorjelica": [way/105475527] # (2) Ogorjelica I šestosjed
@@ -10,13 +10,25 @@ match:
   "lift:Ski lift Javor": [way/990089936] # (11) Javor sidro (T-bar)
   "lift:Ski lift Trnovo": [way/1307498176] # (14) Trnovo I ski lift
   # Connector way/1009132171 (name=1a, route "Vezni put [1a] (1,2,8 -> 1a,9)") was also number-matched to 2 and 9.
-  "run:1a": [way/751515232, way/751795521, way/294175252, way/993857602, way/753365323, way/1009132171]
-  "run:1c": [way/294175252, way/386031224, way/751515233] # top way shared with 1a
+  "run:1a": [way/751515232, way/751795521, way/294175252, way/993857602, way/753365323, way/1009132171, way/1379138474, way/1379138476] # the last two are the "[1a]" links
+  "run:1c": [way/294175252, way/386031224, way/751515233, way/1379138475, way/1246822729] # top way shared with 1a; the last two are the "[1c]" links
   "run:2": [way/294175251, way/386031218, way/753359680, way/1480689307, way/751029702, way/1484478692, way/753359684, way/1379196438]
-  "run:9": [way/993857602, way/990851296] # first section shared with 1a
+  "run:9": [way/993857602, way/990851296, way/1132752966] # first section shared with 1a; the last one is "[9] Ski put" from the Poljice hub
 
-ignore:
-  # OSM's relation "4b Rajska dolina" holds only way/753360881, which is itself named "4a" (latest edit, Mar 2026)
-  # and is matched to 4a; no separate 4b is mapped. (Likewise relation "2b Ogorjelica" holds way/386031219 named
-  # "2а", which is the source's run 2a and is matched by number.)
-  "run:4b": not distinguishable in OpenStreetMap (relation "4b" contains the way named "4a")
+  # Links ("vezna staza", dotted on the official map) carry the number of their run in brackets in OSM ("[3]") or only in a
+  # route relation, which number matching skips. An override replaces number matching, so these list all ways of the run.
+  "run:3": [way/1147176359, way/294175259, way/751067789, way/294175257, way/751029697, way/751029694, way/907497361, way/386031213, way/386031241, way/1143177937, way/1379196436, way/1150200821] # plus "3 Ogorjelica" and the "[3]" links
+  "run:6": [way/753470378, way/992547049, way/751029691, way/753470379, way/753470375, way/644563487, way/321097182, way/753470377] # plus "6 Skočine"; 753470377 is a guess: named only as part of a long route, it leads from the 6a crossing into 6
+  "run:6a": [way/386031243, way/753470376, way/767807456, way/751029688, way/386031209, way/751029687, way/1480682279, way/751029700, way/775553055, way/294175260] # a guess: named only as part of a long route, it is the dotted 6a from the bottom of 6a to Rajska dolina
+  "run:6b": [way/294175253, way/1490968759, way/644563487, way/321097186, way/1490968758, way/294175250] # as matched by number, shares a way with 6
+  "run:7": [way/263702867, way/753359674, way/751029706, way/794344584, way/850504387] # plus OSM "7a", which the official map draws as dotted 7
+  "run:8": [way/753843372, way/753843379, way/753843384, way/753843374, way/775548317, way/753843380, way/753752051, way/753752050, way/1480684313] # plus "8 Novak Đoković"
+  "run:8a": [way/753843373, way/1221725184, way/998506797, way/794351203, way/753843381, way/1480684314] # plus "8a Novak Đoković"
+  "run:8b": [way/1482121675, way/753843376, way/753752046, way/753843374, way/775548317, way/753843380, way/1006173648, way/1482121674] # as matched by number, shares ways with 8
+
+  # On the official map 4b is the western run, which ends where it meets 6a. OSM has that line once: its relation says 4b,
+  # its ways say 4a, and the top part is common to both runs. Both get it. The official 4a turns off to the bottom of the
+  # six-seater, which is OSM's way/1480689306 (numbered 4), so 4 and 4a share that one.
+  "run:4": [way/1480689306, way/991219850] # as matched by number
+  "run:4a": [way/753360881, way/907497362, way/1491745401, way/1137228035, way/1137228034, way/1480689306] # plus the "[4a]" link from 4
+  "run:4b": [way/753360881, way/907497362]
