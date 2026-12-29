@@ -1,38 +1,78 @@
-# Checked against each run's area and difficulty in the feed and its line on the map.
+# Checked against each run's area and difficulty in the feed, its line on the map and the resort's 2023 trail map.
 match:
   "run:Fredo's North Face Cliffs": [way/1046111457, way/546202641] # OpenStreetMap has Fredo's and North Face Cliffs separately
   "run:Little Lizzy": [way/1046111380]
   "run:Peak": [way/547151029] # The Peak, off the High Lift
-  "run:Rollercoaster": [way/377784021]
   "run:Upper Keystone": [way/547137150] # drawn as Keystone, above Lower Keystone
+  "run:Banana High Entrance": [way/1046111477] # Upper Banana Entrance
+  "run:Grounds": [way/546204005] # Coffey Grounds, below Duey's in Teocalli Bowl
+  "run:Painter Boy Park": [way/546358010] # Ten Peaks Progression Park, the only park on the Painter Boy Lift
   "lift:High Lift T-Bar": [way/139943658]
   "lift:Spruce Carpet": [way/546375318]
+  # Two runs in the feed that OpenStreetMap has as one line
+  "run:Rollercoaster": [way/377784021]
+  "run:Upper Roller Coaster": [way/377784021]
+  "run:Third Bowl": [way/1046111369]
+  "run:Upper Third Bowl": [way/1046111369]
+  "run:Upper International": [way/544676852]
+  "run:Middle International": [way/544676852] # guess: Lower International starts where Upper International ends
+  # Runs that OpenStreetMap has in more parts than the feed
+  "run:Crystal": [way/544676851, way/549383162] # and Lower Crystal
+  "run:Upper Championship": [way/546374031, way/549384209] # and Middle Championship, reached only from it (guess)
+  "run:Forest": [way/1046111503, way/547135172] # and Lower Forest, between Upper Forest and Forest
+  "run:Peel": [way/544676847, way/546349120] # and Lower Peel, its way out
+  "run:Yellow Brick Road": [way/208447133, way/549383161, way/549381783, way/549381766] # and its unnamed start from Paradise Bowl
+  "run:Buckley": [way/377783982, way/1046111487] # and Buckley Traverse
+  "run:Headwall": [way/543411487, way/543549013, way/543411484, way/1046111345, way/1046111489, way/1046111452] # and East Side, Upper Triangle, Ridge Traverse
+  "run:Phoenix Bowl": [way/1046111475, way/1046111424, way/1046111347, way/547326802, way/543549024, way/1046111366] # and Phoenix Chutes, Last Steep, the exit shared with Third Bowl
+  "run:Lower Third Bowl": [way/1046111377, way/1046111436, way/1046111366] # and the exit shared with Phoenix Bowl
+  "run:Sock-It-To-Me Ridge": [way/1046111405, way/1046111461, way/1046111360] # and its cat track exit
+  "run:Spellbound Bowl": [way/543549014, way/1046111446, way/1046111395] # and Spellbound Traverse
+  "run:Flatiron": [way/1046111387, way/546209131] # and Flatiron Glades around it (guess)
+  "run:Banana": [way/546208490, way/546209128] # and Banana Glades beside it (guess)
+  "run:Rambo": [way/377784019, way/547335386] # and Rambo Glades beside it (guess)
+  # The whole bowl is one run in the feed; OpenStreetMap has the traverse to it and each line in it
+  "run:Teo 2":
+    - way/1046111445 # Teo 2 Traverse, four parts
+    - way/1046111410
+    - way/1046111372
+    - way/1046111482
+    - way/546350864 # Outta Sight
+    - way/547140206 # Outa Mind
+    - way/547140205 # Bolted Wall
+    - way/547150266 # Land of Little Giants
+    - way/546350280 # Ghost Rider
+    - way/546350281 # Down And Out
+    - way/546350865 # Marley's Glades
+    - way/547150271 # Digger's
+    - way/547150267 # Thor's
+    - way/547150265 # Rockets
+    - way/546350279 # Whatever
+    - way/547150264 # Nunya Glades
+    - way/547150269 # Traverse Glade
+    - way/547150268 # Many Names Traverse
+    - way/547140207 # Land of Many Names
+    - way/547150270 # Schnoid's (guess: on the ridge to Teocalli Bowl, mostly on this side)
+  # Guesses from the trail map: the same place and difficulty, under another name or none
+  "run:Topsy": [way/546370919] # Painter Boy, the second green beside the Painter Boy Lift next to Splain's Gulch
+  "run:Windy Gap": [way/546653833] # the unnamed blue run from the top of the Silver Queen Express
 
 ignore:
-  # Listed next to a run of nearly the same name, which has its own line
-  "run:Upper Roller Coaster": "not drawn separately; Rollercoaster is another run in the feed"
-  "run:Houston Canyon": "not in OpenStreetMap; Houston is another run in the feed"
-  "run:Middle International": "not drawn separately; Upper and Lower International are other runs in the feed"
-  "run:Upper Third Bowl": "not drawn separately; Third Bowl is another run in the feed"
+  # On the resort's trail map, but not in OpenStreetMap
+  "run:Houston Canyon": "not in OpenStreetMap: the end of Splain's Gulch, beside Houston, which is another run in the feed"
+  "run:Lower North Star": "not in OpenStreetMap: North Star is under the High Lift"
+  "run:Ally Loop": "not in OpenStreetMap: a small loop beside Topsy"
+  "run:Elk Ave.": "not in OpenStreetMap: a small loop beside Topsy"
+  "run:Grand Traverse": "not in OpenStreetMap: a small loop beside Topsy"
+  "run:Mary Jo": "not in OpenStreetMap: a small loop beside Topsy"
   "run:Lower Twister Terrain Park": "not in OpenStreetMap; Lower Twister is another run in the feed"
+  # Neither on the resort's trail map nor in OpenStreetMap
   "run:Bubba's Way Jib Park": "not in OpenStreetMap; Bubba's Shortcut is another run in the feed"
-  # Something similar is on the map, but it isn't certain that it's the same
-  "run:Banana High Entrance": "OpenStreetMap has Upper Banana Entrance, which may be another way in"
-  "run:Grounds": "may be OpenStreetMap's Coffey Grounds"
-  "run:Painter Boy Park": "OpenStreetMap has the run Painter Boy and a Ten Peaks Progression Park"
-  "run:Teo 2": "OpenStreetMap has only the traverse to it"
-  # Nothing on the map with that name
-  "run:Short Cut": "not in OpenStreetMap"
-  "run:Ptarmigan": "not in OpenStreetMap"
-  "run:Roosters Run": "not in OpenStreetMap"
-  "run:Windy Gap": "not in OpenStreetMap"
-  "run:Lower North Star": "not in OpenStreetMap"
-  "run:Teocalli Bowl": "not in OpenStreetMap"
-  "run:Ally Loop": "not in OpenStreetMap"
-  "run:Elk Ave.": "not in OpenStreetMap"
-  "run:Grand Traverse": "not in OpenStreetMap"
-  "run:Mary Jo": "not in OpenStreetMap"
-  "run:Topsy": "not in OpenStreetMap"
-  "run:Beginner Area - Aspen Conveyor": "a carpet's learning area, not in OpenStreetMap"
-  "run:Beginner Area - Pine Conveyor": "a carpet's learning area, not in OpenStreetMap"
-  "run:Beginner Area - Spruce Conveyor": "a carpet's learning area, not in OpenStreetMap"
+  "run:Short Cut": "not in OpenStreetMap nor on the trail map"
+  "run:Ptarmigan": "not in OpenStreetMap nor on the trail map"
+  "run:Roosters Run": "not in OpenStreetMap nor on the trail map"
+  # Not a run of its own
+  "run:Teocalli Bowl": "the whole bowl, whose runs are in the feed one by one"
+  "run:Beginner Area - Aspen Conveyor": "a carpet's learning area; the carpet is a lift in the feed"
+  "run:Beginner Area - Pine Conveyor": "a carpet's learning area; the carpet is a lift in the feed"
+  "run:Beginner Area - Spruce Conveyor": "a carpet's learning area; the carpet is a lift in the feed"
