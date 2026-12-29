@@ -15,6 +15,7 @@ match:
   "lift:25-TSF SOLEIL": [way/19735913]
   "lift:29-TK LAUZE": [way/31730096]
   "lift:30-TSF LIAISON": [way/31730094]
+  "lift:51-TK LES NIEBLAIS": [way/789238903, way/789238905, way/31731071] # three in a row called "Nieblais 0", together as long as this one
   "lift:61-TSF LAUZE": [way/32147688]
   "lift:63-TK BOBBY": [way/105067810]
   "lift:64-TK MOLLARD": [way/105067797]
@@ -62,29 +63,32 @@ match:
   "run:LAUZE": [way/723507751]
   "run:LES MARMOTTES": [way/32147671] # the one in Les Bottières
   "run:CABRIS": [way/659557901]
-  "run:MARMOTTES": [way/247813323, way/1356845104] # the one in Saint-Sorlin
-  "run:BOULEVARDS BAS": [way/1220327870]
+  "run:MARMOTTES": [way/247813323, way/1356845101] # the one in Saint-Sorlin
+  "run:MARMOTTE BAS": [way/1356845101]
+  "run:BOULEVARDS BAS": [way/1598100457]
   "run:BOULEVARDS HAUT": [way/1220327870]
   "run:CHOUCAS": [way/105067787] # no name on the map; along the Choucas lift
   "run:MOLLARD": [way/1260607663, way/105067780]
   "run:VACHERS": [way/32147694] # the green one; the map also has a blue one
-  "run:COQ": [way/1228042490]
+  "run:COQ": [way/1228042490, way/1346417555]
   "run:BALME": [way/19735035]
   "run:OUILLON 1": [way/1532022300]
   "run:STADE SLALOM": [way/18135607] # the one in Saint-Sorlin
+  "run:STADE DE SLALOM": [way/723777299] # "Stade" in Le Corbier; the source's coordinates for it are on Stade du Coq, its panorama line is here
   "run:PERRONS HAUT": [way/660956202, way/247805713] # it goes on down Perrons Bas
   "run:ORMET INFERIEUR B": [way/723789602, way/1444002070] # "Ormet 2"
   "run:L'ormet rouge": [way/723789604]
   "run:PLAN FIN": [way/723789596]
   "run:LES CONCHES": [way/723789598]
+  "run:GRANDS LUTINS": [way/560775068, way/723777298, way/577106304] # + "Les Lutins", the end both share
+  "run:PETITS LUTINS": [way/560775069, way/577106304]
+  "run:MYRTILLES": [way/105367551, way/32147654, way/753023926] # + the outline "Rouet"
+  "run:ESPACE DEBUTANT SJA": [way/476957787, way/1484737331] # a guess: "Jardin des neiges", the beginner slope in Saint-Jean-d'Arves
+  "run:BOARDERCROSS LA TOUSSUIRE": [way/723512389] # a guess: "Boarder Cross", the only one no other item is drawn on
 ignore:
-  "lift:41-TAPIS GRANDE OURSE": "not in OpenStreetMap under this name"
-  "lift:51-TK LES NIEBLAIS": "the source draws it on Nieblais 2, and the map has three lifts called Nieblais 0"
-  "run:STADE DE SLALOM": "the source draws it on La Toussuire's Stade du Coq, which has its own item"
-  "run:ESPACE DEBUTANT DES ETOILES": "the source has no place for it, and it is not in OpenStreetMap under this name"
-  "run:ESPACE DEBUTANT SJA": "the source has no place for it, and it is not in OpenStreetMap under this name"
-  "run:BOARDERCROSS LA TOUSSUIRE": "not in OpenStreetMap under this name"
-  "run:PERRONS FREERIDE": "not in OpenStreetMap under this name"
-  "run:MARMOTTE BAS": "the map has no run where the source draws it"
+  "lift:41-TAPIS GRANDE OURSE": "the map only has the shorter Petite Ourse carpet there"
+  "run:ESPACE DEBUTANT DES ETOILES": "the source has no place for it, and the map has several unnamed beginner slopes"
+  "run:PERRONS FREERIDE": "an off-piste way beside Perrons that the map does not have"
   "run:Liaison Coin": "not in OpenStreetMap under this name"
   "run:PISTE VERTE": "one item for several short slopes"
+  "run:PERDRIX": "the map has no black run where the source draws it, only Vallons, which has its own item"
