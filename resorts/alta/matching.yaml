@@ -1,4 +1,5 @@
-# Checked against each item's area and difficulty in the source and the lines around it on the map (OpenSkiData 2026-12-24).
+# Checked against each item's area and difficulty in the source and the lines around it on the map (OpenSkiData 2026-12-24),
+# and against Alta's own 2026-27 trail map 2026-12-29.
 match:
   "run:3 Bears": [way/564199056]
   "run:Nina's": [way/564199005] # "Nina's Curve"
@@ -7,15 +8,27 @@ match:
   "run:Rock N' Roll": [way/564199058]
   "run:Devil's Elbow": [way/564199041, way/564199042]
   "run:East Baldy Traverse (EBT)": [way/564199029]
+  # The map has one line for both halves of these, so each half shows on it
+  "run:High Race Course": [way/564198998]
+  "run:Race Course": [way/564198998]
+  "run:High Sunspot": [way/564198997]
+  "run:Sunspot": [way/564198997]
+  "run:Upper Sleepy Hollow": [way/564199044]
+  "run:Sleepy Hollow": [way/564199044]
+  "run:Upper Big Dipper": [way/564199057]
+  # The trail map's Shoulder Traverse is OSM's "Harold's Traverse", which is also the way into Harold's (not mapped itself)
+  "run:Shoulder Traverse": [way/564199014]
+  "run:Harold's": [way/564199014]
+  "run:Baldy Shoulder": [way/1598074138] # "Lower Baldy Shoulder"
+  "run:Supreme Access": [way/564199025] # "Cecret Cutoff", from Devil's Elbow to the Supreme lift
+  # With the traverse or second chute that carries the run's name
+  "run:Ballroom": [way/770892105, way/564199013]
+  "run:Tombstone": [way/770892107, way/1598074137]
+  "run:Baldy Chutes": [way/770892103, way/1246996010, way/1380440281] # with Main Chute and Little Chute
+  "run:Yellow Trail": [way/776839657, way/1597968661]
 
 ignore:
   "run:Nordic Ski Track - 3km": "a cross-country track"
-  "run:High Race Course": "the map only has Race Course, which has its own status"
-  "run:High Sunspot": "the map only has Sunspot, which has its own status"
-  "run:Upper Sleepy Hollow": "the map only has Sleepy Hollow, which has its own status"
-  "run:Upper Big Dipper": "the map only has Big Dipper, which has its own status"
-  "run:Supreme Access": "not in OpenStreetMap by name"
-  "run:Christmas Tree": "not in OpenStreetMap by name"
-  "run:West Rustler": "not in OpenStreetMap by name"
-  "run:Fred's Slot": "not in OpenStreetMap by name"
-  "run:Baldy Shoulder": "not in OpenStreetMap by name"
+  "run:Christmas Tree": "not in OpenStreetMap: no line between Jitterbug and Stone Crusher, where the trail map has it"
+  "run:West Rustler": "not in OpenStreetMap: the trail map uses it for the whole face that Jitterbug and its neighbours are on"
+  "run:Fred's Slot": "not in OpenStreetMap: no line between Spruces and Spring Valley, where the trail map has it"

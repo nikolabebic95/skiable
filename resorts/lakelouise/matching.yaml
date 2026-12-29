@@ -1,4 +1,7 @@
-# Checked against each item's area and lift in the report, and the heights of the lines on the map (OpenSkiData 2026-12-24).
+# Checked against each item's area and lift in the report, the heights of the lines on the map (OpenSkiData 2026-12-24)
+# and the resort's 2025/26 trail map, whose run numbers are the report's trail ids:
+# https://www.skilouise.com/wp-content/uploads/2025/12/llsr-front-side-and-larch-trail-map-25-26-v1.jpg
+# https://www.skilouise.com/wp-content/uploads/2025/12/llsr-backside-trail-map-25-26-v1.jpg
 match:
   "run:2/3 Shoulder": [way/656590879] # "Two Thirds Shoulder" on the map
   "run:4/5 Shoulder": [way/656590884]
@@ -6,6 +9,9 @@ match:
   "run:Lake Lindsey Way": [way/261630227] # the former Ladies' Downhill: https://lakeloui.se/archive/resort/terrain/lake-lindsey-way/
   "run:Saddleback": [way/23301456] # the easy run; the map calls both "Saddleback Bowl"
   "run:Saddleback Bowl": [way/656597039]
+  "run:Lily Pads": [way/656590887] # "Upper Kiddies'", the old name of run 82
+  "run:Hell's Kitchen": [way/23301804] # called Paradise Bowl on the map, but it's where the trail map draws Hell's Kitchen
+  "run:Paradise Bowl": [way/23301444, way/656590872]
   "lift:Grizzly Gondola": [way/4412028]
   "lift:Top of the World": [way/23259586]
   "lift:Summit Chair": [way/843637677]
@@ -13,15 +19,20 @@ match:
   "lift:Lower Sunny Carpet": [way/474516938]
   "lift:Upper Sunny Carpet": [way/1326513050]
 ignore:
-  "run:Flight Chutes 3": "not in OpenStreetMap by name"
-  "run:Flight Chutes 4": "not in OpenStreetMap by name"
-  "run:Grizzly Bowl": "not in OpenStreetMap by name"
-  "run:Mirkwood": "not in OpenStreetMap by name"
-  "run:Eagle Trees": "not in OpenStreetMap by name"
-  "run:Lower Grouse": "not in OpenStreetMap by name"
-  "run:Kernahan's": "not in OpenStreetMap by name"
-  "run:Pikaboo": "not in OpenStreetMap by name"
-  "run:East Bowl Trees": "not in OpenStreetMap by name"
-  "run:Upper Alley": "not in OpenStreetMap by name"
-  "run:Hell's Kitchen": "not in OpenStreetMap by name"
-  "run:Lily Pads": "not in OpenStreetMap by name"
+  # On the trail map, but OpenStreetMap has no line there
+  "run:Grizzly Bowl": "not in OpenStreetMap; between Grizzly Gully and Upper Wiwaxy"
+  "run:Kernahan's": "not in OpenStreetMap; between Grizzly Gully and Upper Wiwaxy"
+  "run:Mirkwood": "not in OpenStreetMap; trees beside the Flight Chutes"
+  "run:Eagle Trees": "not in OpenStreetMap; trees below Deer Run"
+  "run:Lower Grouse": "not in OpenStreetMap; below Deer Run"
+  "run:Pikaboo": "not in OpenStreetMap; next to Pika, from the Paradise Chair to Old Ptarmigan"
+  "run:East Bowl Trees": "not in OpenStreetMap; trees beside East Bowl"
+  "run:Upper Alley": "not in OpenStreetMap; above Pika, the map's Alley starts below it"
+  # Not on the trail map either
+  "run:Flight Chutes 3": "not in OpenStreetMap or on the trail map, which have Flight Chutes 1 and 2"
+  "run:Flight Chutes 4": "not in OpenStreetMap or on the trail map, which have Flight Chutes 1 and 2"
+  "run:Back Pocket": "new on Richardson's Ridge, not in OpenStreetMap yet"
+  "run:Skoki Glade": "new on Richardson's Ridge, not in OpenStreetMap yet; it isn't Skoki"
+  "run:Unity Glade": "new on Richardson's Ridge, not in OpenStreetMap yet"
+  "run:Deception Glade": "new on Richardson's Ridge, not in OpenStreetMap yet"
+  "run:Rexit": "new on Richardson's Ridge, not in OpenStreetMap yet"
