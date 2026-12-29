@@ -1,9 +1,95 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- altabadia <text>).
-# Verified against OpenSkiData 2026-12-09.
+# altabadia.org names links after both ends ("Boé - Campolongo"), so by name they'd also take the slopes at each end.
+# Checked by the numbers on altabadia.org and by the start, length and heights in the official Dolomiti Superski data
+# (Open Data Hub, region 3). "Guess" marks the likeliest answer where that data doesn't settle it.
+# Verified against OpenSkiData 2026-12-29.
 match:
   "lift:La Vizza": [way/20812391] # no. 25, OSM "Vizza" (ref 25); Arabba's status lists it too
-  "run:Raccordo La Brancia - n.15": [way/1453542304] # OSM "La Brancia 15" (ref 15A)
+  # Boé, Vallon, Crep de Mont, Costoratta
+  "run:Boé": [way/42217193, way/24310390, relation/16681537, way/923006217, way/30074423] # 1
+  "run:Boé variante": [way/51998108] # 1A, starts at the same place; OSM "Crep de Mont - Boè"
+  "run:Collegamento Crep de Munt - Boé": [way/51998108] # guess: the only line with this name; the official data has only placeholder values
+  "run:Raccordo Boé - Crep de Mont": [way/32230287]
+  "run:Crep De Mont": [way/32230293]
+  "run:Boé - Campolongo": [way/208264695, way/1250013264, way/1250013266, way/1499453987, way/1221501987] # 22
+  "run:Pista di collegamento Boé - Costoratta": [way/105855720]
+  "run:Costoratta": [way/135176798, way/1221501985, way/1149728052, way/1221501992] # 22A
+  "run:Vallon": [way/30074420, way/332014023, way/1499453988, way/1250013265] # the last two, down to Boé, are a guess
 
-# Not placed: lift 10 Codes and the Codes run (not in OSM); the La Crusc beginner slopes, which the source names after
-# their lifts ("Baby La Crusc - La Crusc 1") and OSM doesn't split the same way.
+  # Col Alto, Braia Fraida, Costes da l'Ega
+  "run:Col Alt 4": [way/30074469, way/923054913]
+  "run:Col Alt 4 1/2": [way/570500540]
+  "run:Col Alt 5": [way/923006221, way/923006220, way/923006222, way/919755856]
+  "run:Arlara": [way/919755858, way/919755859] # 5, same length
+  "run:Braia Fraida": [way/688726812] # 5B
+  "run:Braia Fraida - Arlara": [way/30074474, way/923006224]
+  "run:Raccordo Col Alt - Braia Fraida": [way/923054911, way/299682092]
+  "run:Costes da l'Ega": [way/32230518, way/208580620, way/923054914, way/32151011, way/32151012] # 8
+  "run:Collegamento Boé - Costes da l'Ega": [way/32151010] # from the end of Boé to the Costes da l'Ega lift
+  "run:Connection Borest - Costes da l'Ega": [way/1110233869, way/1137219285, way/1137219284] # unnamed in OSM; from the Borest lift to the Costes da l'Ega lift
+  "run:Connection slope Piz Arlara - Costes da l'Ega": [way/209187048, way/919755857, way/208580616, way/402966408]
+  "run:Capanna Nera": [way/95453637, way/1125477310] # 8
+  "run:Collegamento Capanna Nera": [way/208580610, way/321150480, way/321150482] # guess: the link from Capanna Nera to the Col Alto lift
+
+  # Pralongiá, San Cassiano
+  "run:Pralongiá I": [way/262473677]
+  "run:Pralongiá II": [way/30074451]
+  "run:Pralongiá I - Arlara": [way/32151008]
+  "run:Arlara - Pralongiá II": [way/444527928]
+  "run:La Brancia - Pralongiá II": [way/32151005]
+  "run:Biok - Pralongiá II": [way/30074455]
+  "run:La Baita - Pralongiá valle": [way/1504498353, way/32151007]
+  "run:Pralongiá - Punta Trieste": [way/95453638]
+  "run:Seggiovia Pralongiá (Punta Trieste - La Marmotta)": [way/30074452]
+  "run:Seggiovia Pralongiá - Pralongiá II": [way/30074453]
+  "run:Punta Trieste - La Baita": [way/30074449, way/1504498354]
+  "run:Seggiovia Pralongiá (21 A)": [way/32151006]
+  "run:Seggiovia Pralongiá (21 B)": [way/32151006] # OSM has one line for both, so it shows open if either is
+  "run:Pralongiá - San Cassiano": [way/48800393, way/1249133105] # 9; OSM "Piz Sorega B - Armentarola" (ref 9B), same start and length
+  "run:Raccordo Piz Sorega B - Armentarola": [way/923054907]
+  "run:Collegamento Armentarola - Piz Sorega": [way/923006230]
+  "run:Piz Sorega B": [way/32150678, way/923006229, way/262473688] # 11
+  "run:Armentarola": [way/621259068, way/42690956, way/923054903, way/923006231, way/919676132, way/49436042, way/919676131, way/771063359] # 1, from Lagazuoi; Cortina lists it too
+
+  # La Villa, Badia
+  "run:Bamby": [way/32150676] # 16A
+  "run:Pista di collegamento Bamby": [way/30074438] # 24, same length
+  "run:Roby - Bamby": [way/30074459] # 15
+  "run:Roby": [way/30074436] # 19
+  "run:Braia Fraida - Roby": [way/30074461] # 20
+  "run:Braia Fraida intermedia - Roby": [way/95083109]
+  "run:Raccordo La Brancia - n.15": [way/1453542304, way/923054910, way/923006225] # OSM "La Brancia 15" (ref 15A); the last two, which lead into it, are a guess
+  "run:La Fraina": [way/30074437] # 23
+  "run:Raccordo Ciampai - La Fraina": [way/51996434]
+  "run:Raccordo Ciampai - n. 10": [way/570501501] # 10A
+  "run:Ciampai": [way/208446675, way/1505386325, way/920996112, way/30074458, way/920996107] # 28
+  "run:Biok": [way/30074456] # 13
+  "run:Biok - Saraghes": [way/30075940] # 10
+  "run:Bordercross La Para": [way/920996108] # same start and length
+  "run:Gardenaccia B": [way/30074444, way/1125706071, way/673609558] # 25
+  "run:Gardenaccia A": [way/30074443, way/673609567] # 26
+  "run:Doninz - Colz": [way/30075928]
+  "run:Colz - Doninz": [way/30075930]
+  "run:Doninz": [way/673609557]
+  "run:Sponata": [way/25549528, way/42324841, way/25549537, way/20925989, way/919815036, way/331117758, way/673609572, way/262565488, way/262565486, way/49436046, way/20925990, way/331117760, way/673609570] # 27
+  "run:La Crusc 1": [way/30075934] # 52
+  "run:La Crusc 1 variante": [way/673429277, way/402501555, way/402966406] # 52A; the last two, red on the same way down, are a guess
+  "run:Baby La Crusc": [way/20925570, way/1125517487] # 51
+  "run:Baby La Crusc - La Crusc 1": [way/30075933] # the flat link between the bottoms of the two lifts
+  "run:La Crusc 1 - Baby La Crusc": [way/673429274, way/673429273] # guess: the link the other way
+
+  # Colfosco, Frara; Val Setus lies on the Val Gardena side
+  "run:Collegamento Sodlisia - Frara": [way/24310434] # 36A
+  "run:Frara": [way/32200060, way/331962046, way/1109078263, way/331962056, way/145024395] # 40
+  "run:Frara - Val Setus": [way/24310615] # 41
+  "run:Gardena": [way/135176793, way/331962053, way/331962048] # 41
+  "run:Val Setus": [way/24310613, way/32548148]
+  "run:Val Setus - Cir": [way/32548148] # guess: the only line between the tops of the two lifts
+  "run:Col Pradat": [way/32126700, way/568761479, way/568761477] # 45
+  "run:Variante Col Pradat": [way/30074424, way/1596818937, way/1596818938] # 45A
+
+  # Cherz, towards Arabba
+  "run:Incisa": [way/30074448] # 33; not San Cassiano's Incisa (21), which altabadia.org doesn't list
+ignore:
+  "run:Codes": no. 30 isn't in OpenStreetMap, only the Codes lift beside it
