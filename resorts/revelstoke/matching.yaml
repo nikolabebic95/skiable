@@ -23,11 +23,13 @@ match:
   "run:Stoke Chair: Ripper Connector": [way/373396462] # The Ripper Connector
   "run:Ripper Chair: Coursier Way": [way/876357460] # its old name, Blowdown
 
+  # Zones. The resort's trail map draws the first two as the hikes themselves ("Sub Peak Climb", "Lemming Line")
+  "run:Subpeak": [way/481720770, way/1317062110, way/1317062111]
+  "run:Lemming Line": [way/397731591]
+  "run:Southside": [way/1148726653] # a guess: Upper South Side, the only such area; the trail map says South Bowl
+
 ignore:
   "run:Stoke Base to Revelation Lodge: Little Bit": "not in OpenStreetMap, only its carpet"
   "run:Stellar Chair: Pole Drop": "not in OpenStreetMap"
-  "run:Southside": "a zone; can't tell if it's only the map's Upper South Side"
-  "run:Lower North Bowl": "a zone, not in OpenStreetMap"
-  "run:Three Bears": "a zone, not in OpenStreetMap"
-  "run:Subpeak": "a zone; the map has only the hikes up to it"
-  "run:Lemming Line": "a zone; the map has only the hike to it"
+  "run:Lower North Bowl": "a zone that isn't on the trail map, so its runs can't be told"
+  "run:Three Bears": "3 Bears on the trail map, from Sweet Spot down to Monkey Bars; no line there in OpenStreetMap"

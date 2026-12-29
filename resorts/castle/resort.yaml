@@ -15,7 +15,7 @@ status_sources:
   - key: official
     name: Castle Mountain snow report (skicastle.ca)
     url: https://www.skicastle.ca/snowreport/
-matching_last_verified: 2026-12-25
+matching_last_verified: 2026-12-29
 
 # Operating hours, hand-maintained (the snow report has them only as prose). Update each season.
 hours:
