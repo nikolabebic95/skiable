@@ -7,23 +7,23 @@ match:
   "lift:Tortin": [way/23153689] # the chairlift, not the cable car to Col des Gentianes
   "lift:id-1980434": [way/239173783] # the platter; 207 is the chairlift
   "lift:304": [way/47001795] # the carpet beside the Esserts platter, which has no name
-  "run:id-99": [way/1053564350, way/1455055836, way/23214318, way/911735423] # La Chaux, blue
-  "run:id-14227_1": [way/161326264] # Chaux, red: no name, drawn in the same place
-  "run:Gentianes": [way/354023421, way/446319353, way/354023423, way/696225604, way/973258503, way/23157562, way/446319371, way/354023416, way/23214320, way/911728621, way/446319346, way/973258502] # Gentianes - La Chaux
+  "run:id-99": [way/1053564350, way/1455055836, way/23214318, way/911735423, way/23153688, way/911735416, way/161326266] # La Chaux, blue, with the easy way down from Col Brunet
+  "run:id-14227_1": [way/161326264, way/911735421, way/1551941468, way/23153695, way/835512512, way/835512513, way/1359636852, way/314117020, way/23153704, way/911735424] # Chaux, red: the unnamed pistes drawn in the same places, and Col Brunet
+  "run:Gentianes": [way/446319353, way/973258503, way/23157562, way/23214320, way/911728621, way/446319346, way/973258502] # Gentianes - La Chaux, down to where Cabane goes on
   "run:Gentianes téléski": [way/135754699] # Gentianes, beside the platter
   "run:Esserts": [way/28283143] # Les Esserts, blue
   "run:Planards - Esserts": [way/303590047] # Les Esserts, red, down from Les Planards
-  "run:Croix-de-coeur - Planards": [way/910556929]
+  "run:Croix-de-coeur - Planards": [way/910556929, way/660239117, way/660239115] # with its short ends at Croix-de-Cœur
   "run:Etablons": [way/213215499] # no name, drawn in the same place
-  "run:Taillay": [way/1366026471, way/1366032702, way/40891595] # Altiport, the blue piste along the Taillay chairlift
+  "run:Taillay": [way/1366026471, way/1366032702, way/40891595, way/23154711] # Altiport, the blue piste along the Taillay chairlift, and Nord, its branch from Croix-de-Cœur
   "run:Rouge": [way/23153651, way/1136752807, way/397808976] # Le Rouge
   "run:Moulins": [way/47001958, way/314117025] # Les Moulins
   "run:FIS - supérieure": [way/256281779] # FIS, down to Médran
   "run:FIS - intermédiaire": [way/256281779] # FIS, down to Médran
   "run:FIS - inférieure": [way/1359845983] # FIS, the lower end
   "run:Piste des Profs": [way/24448833] # Les Profs
-  "run:id-100": [way/23214323, way/1053563775, way/23214324, way/23153669, way/256281778] # Lac, blue
-  "run:id-101": [way/23214325, way/23153667] # Chassoure - Lacs and Lac, red
+  "run:id-100": [way/23214323, way/1053563775, way/23214324, way/23153669, way/256281778, way/23153667] # Lac, blue, with both starts at Attelas
+  "run:id-101": [way/40892546] # Col: Lac, red, the lower end to the Lac des Vaux chairlifts
   "run:Mont Gelé-Chaux": [way/257012967] # Mt-Gelé - La Chaux
   "run:Mont Gelé-Tortin (Grande Journée)": [way/28235365, way/911298246] # La Grande Journée
   "run:Greppon Blanc 1 & 2, partie supérieure": [way/911838593, way/39525794, way/29272083, way/1571169682, way/49840091, way/144003893] # Greppon Blanc 1&2 sup.
@@ -38,20 +38,29 @@ match:
   "run:Pasay": [way/27416152, way/257010023, way/28830975, way/28234728, way/255543780, way/255543758] # La Pasay
   "run:Moneyeu": [way/130309764, way/1410953761, way/1410955440, way/1055020861, way/1055020860, way/28880868, way/1410955442, way/255543782] # Moneyeu
   "run:62": [way/28234454, way/256810884, way/257010030, way/42981923, way/28234453] # Pissevache
+  "lift:208": [way/1284777346, way/1284777345] # TMX Savoleyres: the line runs from Carrefour (Les Esserts) through Les Planards to Savoleyres
+  "lift:53": [way/912543961] # a guess: the longest of the carpets with no name at Tracouet, starting by the lake
+  "run:Cabane": [way/446319371, way/354023416, way/354023421, way/354023423, way/696225604] # the lower half of Gentianes - La Chaux
+  "run:Patiefray": [way/354023419, way/29188052] # no name, drawn in the same place
+  "run:Tsarbonné": [way/24448732] # no name, drawn in the same place
+  "run:id-12232": [way/314117000] # Lac, black: no name, the only black piste there
+  "run:Lacs II": [way/23214325, way/23153683] # Chassoure - Lacs, the red piste from the top of Lac des Vaux 2
+  "run:Combe": [way/911831636, way/23153702, way/314117009, way/24448831] # La Combe, and Mix, its start at Les Ruinettes
+  "run:Planards": [way/28770274] # likely: the red piste from the top of the Taillay chairlift, across the blue one
+  "run:Sud": [way/40891593] # likely: the red piste on the south side of Savoleyres
+  "run:Tournelle": [way/148117343, way/148117339, way/148322695, way/213578922, way/45339709, way/148117340, way/1551934839, way/213578921, way/910556927, way/29434271, way/148117342, way/910556960] # the red pistes along the Tournelle lifts, which have no names
+  "run:Tropicale": [way/910556956, way/910556950, way/472099098, way/910556953, way/1448199925, way/472094898, way/1448199924, way/910556949] # no name, from the bottom of Taillay to Établons
+  "run:Route du Marteau": [way/910556954, way/149880845, way/910556958, way/910556936] # no name, drawn in the same place
+  "run:Route de Médran": [way/397808979, way/397808978, way/1340149742, way/40892549, way/444857199, way/444857214, way/139666917, way/444857206, way/444857198, way/139666916, way/249811543] # Chemin de Daboné and the blue road from Carrefour to Médran
+  "run:Planards - Carrefour": [way/30077405, way/27356178, way/397808977] # with Route des Planards
+  "run:Les Crêtes": [way/544535245, way/29288692, way/31728419] # with Crêtes, from the top of Ethérolla
+  "run:Combe du Nord": [way/213215500, way/23154708, way/910556926, way/28770272] # with Saxon, its branch from Savoleyres
+  "run:L'Alpage": [way/912543972, way/147632057, way/912543999, way/912543965, way/912543967, way/912543968, way/912543970, way/912543992] # Alpage, and the easy loop it goes on in
+  "run:Tracouet - bas de piste": [way/912543971, way/912543995, way/912693095] # no name, below Alpage and La Nationale, down to the Tracouet gondola
+  "run:Snowpark": [way/23154695] # the snow park at La Chaux
+  "run:Skicross": [way/911735422] # Ski Cross
+  "run:Funslope": [way/910556932, way/910556933, way/910556934] # Fun Slope
 ignore:
-  "lift:53": "It isn't clear which of the carpets at Tracouet this is"
   "lift:73": "A snow tube track, not a lift for skiers"
-  "run:id-12232": "The black Lacs piste is not in OpenStreetMap"
-  "run:Lacs II": "Lacs II is not in OpenStreetMap by name"
-  "run:Cabane": "Cabane is not in OpenStreetMap by name"
-  "run:Patiefray": "Patiefray is not in OpenStreetMap by name"
-  "run:Planards": "OpenStreetMap has one piste there, the blue Croix de coeur - Planards"
-  "run:Tournelle": "Tournelle is not in OpenStreetMap by name"
-  "run:Sud": "Sud is not in OpenStreetMap by name"
-  "run:Tropicale": "Tropicale is not in OpenStreetMap by name"
-  "run:Tsarbonné": "Tsarbonné is not in OpenStreetMap by name"
-  "run:Route de Médran": "Route de Médran is not in OpenStreetMap by name"
-  "run:Route du Marteau": "Route du Marteau is not in OpenStreetMap by name; the closest is a sledge run"
-  "run:Theytaz 1": "Theytaz 1 is not in OpenStreetMap by name"
-  "run:Greppon Blanc piste de liaison": "This link is not in OpenStreetMap by name"
-  "run:Tracouet - bas de piste": "This lower end is not in OpenStreetMap by name; it isn't the Tracouet - Prarion piste"
+  "run:Theytaz 1": "Neither OpenStreetMap nor the drawing on the Infosnow map has it; there is only Theytaz 2"
+  "run:Greppon Blanc piste de liaison": "On our map it is the lower ends of the two Greppon Blanc 1 & 2 pistes, in the same lines, so it can't have its own state"
