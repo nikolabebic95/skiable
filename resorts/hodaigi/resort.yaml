@@ -1,0 +1,16 @@
+id: hodaigi
+name: Hodaigi
+country: JP
+timezone: Asia/Tokyo
+website: https://hodaigi.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [139.066, 36.820, 139.100, 36.843]
+center: [139.083, 36.831]
+zoom: 14
+ski_areas:
+  - way/908946630 # 宝台樹スキー場, Hodaigi Ski Resort
+status_sources:
+  - key: official
+    name: Hodaigi lift and course status
+    url: https://hodaigi.jp/
+matching_last_verified: 2026-12-29

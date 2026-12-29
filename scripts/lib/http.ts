@@ -1,3 +1,4 @@
+import { load } from 'cheerio';
 import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import type { StatusSourceConfig } from './types.ts';
 
@@ -198,12 +199,31 @@ async function request(
   };
 }
 
+/** The first link on the page whose address starts with `prefix`. */
+function linkOn(page: FetchResult, prefix: string): string | undefined {
+  const $ = load(page.body);
+  return $('a[href]')
+    .toArray()
+    .map((a) => $(a).attr('href')!)
+    .filter((href) => URL.canParse(href, page.url))
+    .map((href) => new URL(href, page.url).href)
+    .find((href) => href.startsWith(prefix));
+}
+
 export const PAGE_SEPARATOR = '\n<!-- skiable:page -->\n';
 
-/** Fetches a source; a paginated one page by page, one at a time with a pause, joined with PAGE_SEPARATOR.
+/** Fetches a source; one with follow_link by way of the page that links to it, and a paginated one page by page, one at a time with a pause, joined with PAGE_SEPARATOR.
  *  Stops at the first page without the "more" marker, an error status, or max_pages. */
 export async function fetchSource(src: StatusSourceConfig, pauseMs = 1000, budget?: RequestBudget): Promise<FetchResult> {
   const p = src.paginate;
+  if (src.follow_link) {
+    const page = await politeFetch(src, undefined, budget);
+    if (page.status >= 400) return page;
+    const url = linkOn(page, src.follow_link);
+    if (!url) throw new Error(`${src.name}: no link to ${src.follow_link} on ${src.url}`);
+    await new Promise((r) => setTimeout(r, pauseMs));
+    return politeFetch({ ...src, url }, undefined, budget);
+  }
   if (!p) return politeFetch(src, undefined, budget);
   const bodies: string[] = [];
   let last: FetchResult | undefined;
