@@ -1,0 +1,29 @@
+# By name, checked against the resort's course map.
+match:
+  "lift:中央ペアリフト": [way/503232569]
+  "lift:第1ペアリフト": [way/503232566]
+  "lift:第2ペアリフト": [way/503232565]
+  "lift:第3ペアリフト": [way/503232568]
+  "lift:第4スーパーツインリフト": [way/503232570]
+  "lift:第5スーパーツインリフト": [way/503232567]
+  "lift:第8ペアリフト": [way/503232564]
+  "lift:Nikkoshiranesan Ropeway": [way/357211516]
+  "run:しらねA": [way/503232553]
+  "run:しらねB": [way/503232554]
+  "run:シルバー上部": [way/1469809037]
+  "run:シルバー": [way/503232552]
+  "run:ローズ": [way/503232557]
+  "run:グリーン": [way/503232558]
+  "run:バイオレットA": [way/503232555]
+  "run:バイオレットB": [way/503232556]
+  "run:バイオレット連絡路": [way/1469809038]
+  "run:イエローA": [way/503232561]
+  "run:イエローB": [way/1469809040]
+  "run:イエローC": [way/1469809039]
+  "run:レッド": [way/503232559]
+  "run:オレンジ上部": [way/503232560]
+  "run:オレンジ下部": [way/1469809036] # "オレンジコース" in OpenStreetMap, the part below オレンジ上部
+  "run:ブルー": [way/503232562]
+ignore:
+  "run:グリーン連絡路": "not on the map"
+  "run:キッズパーク": "a park, not on the map"

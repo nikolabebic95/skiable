@@ -70,6 +70,31 @@ describe('fetchSource with stop_at', () => {
   });
 });
 
+describe('fetchSource with follow_link', () => {
+  const daily: StatusSourceConfig = { key: 'day', name: 'Day', url: 'https://example.test/', follow_link: 'https://example.test/day/' };
+  const site = (pages: Record<string, string>) => {
+    const fetchMock = vi.fn(async (url: string) => new Response(pages[url] ?? '', { status: url in pages ? 200 : 404 }));
+    vi.stubGlobal('fetch', fetchMock);
+    return fetchMock;
+  };
+
+  it('returns the first page linked under that address, also from a relative link', async () => {
+    const front = '<a href="/other/">x</a> <a href="mailto:a@example.test">x</a> <a class="b" href="/day/2/">today</a> <a href="/day/1/">before</a>';
+    const fetchMock = site({ 'https://example.test/': front, 'https://example.test/day/2/': 'open' });
+    expect((await fetchSource(daily, 0)).body).toBe('open');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("fails when the link is missing, and returns either page's error", async () => {
+    site({ 'https://example.test/': '<a href="/other/">x</a>' });
+    await expect(fetchSource(daily, 0)).rejects.toThrow('no link to https://example.test/day/');
+    site({ 'https://example.test/': '<a href="/day/3/">x</a>' });
+    expect((await fetchSource(daily, 0)).status).toBe(404);
+    site({});
+    expect((await fetchSource(daily, 0)).status).toBe(404);
+  });
+});
+
 describe('a request that fails', () => {
   beforeEach(() => {
     vi.useFakeTimers();

@@ -71,6 +71,9 @@ export interface StatusSourceConfig {
   crawl_delay_seconds?: number;
   /** Stop downloading at this text, for a large page whose data comes first; the response ends just before it. */
   stop_at?: string;
+  /** The data is on a page that `url` links to, for a site that makes a new page every day: the first link there whose
+   *  address starts with this is fetched next, and only that page is the response. */
+  follow_link?: string;
   /** Supplementary source (e.g. an operating-hours page): when it fails, the adapter doesn't get it, and the
    *  items it supplied last time (SourceItem.source_key) keep that status. */
   optional?: boolean;
