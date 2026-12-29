@@ -1,0 +1,17 @@
+id: changbaishanwanda
+name: Changbaishan Wanda
+country: CN
+timezone: Asia/Shanghai
+website: https://www.wandaresorts.com/cn/snow/
+# [west, south, east, north] incl. a small margin around the runs and lifts; the lifts A, C and D 13 km south are another resort
+bbox: [127.470, 42.084, 127.515, 42.119]
+center: [127.492, 42.101]
+zoom: 13
+ski_areas:
+  - skimap.org/12787 # ChangBaiShan International Resort
+status_sources:
+  # Not the English page: it has the same table, but nobody updates it.
+  - key: official
+    name: Changbaishan lifts and runs (wandaresorts.com)
+    url: https://www.wandaresorts.com/cn/snow/
+matching_last_verified: 2026-12-29

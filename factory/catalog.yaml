@@ -2289,8 +2289,8 @@ resorts:
     platform: unknown
     tier: C
     status_url: unknown
-    checked: 2026-12-25
-    note: No website in OSM.
+    checked: 2026-12-29
+    note: "Left out: daily openings are only on its WeChat account. keketuohai.knsyxw.com is a VR tour without states."
 
   - id: obersaxen
     name: Obersaxen Mundaun
@@ -2342,8 +2342,8 @@ resorts:
     platform: unknown
     tier: C
     status_url: unknown
-    checked: 2026-12-25
-    note: No website in OSM.
+    checked: 2026-12-29
+    note: "Left out: daily openings are only on its WeChat account. jikepulin.knsyxw.com is a VR tour without states."
 
   - id: sundayriver
     name: Sunday River
@@ -2657,8 +2657,8 @@ resorts:
     platform: unknown
     tier: C
     status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    checked: 2026-12-29
+    note: "Left out: the opening status on its home page is frozen since November, and the daily plans are WeChat articles."
 
   - id: superbesse
     name: Super Besse - Le Mont-Dore
