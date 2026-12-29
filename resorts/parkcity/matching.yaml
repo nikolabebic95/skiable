@@ -36,30 +36,34 @@ match:
   "lift:Quicksilver MV Side": [way/398430290]
   "lift:Silverlode Lift": [way/168077031]
   "lift:Skyway Gondola": [way/31560006, way/1589918048] # drawn in two sections
+  # From the resort's 2026-27 trail map: the same line, under another name or spelling on the map
+  "run:King Con Access": [way/137761082]
+  "run:Snowonder": [way/260782610] # Snowdancer
+  "run:Pinecone Bowl": [way/1421199836] # Pinecone
+  "run:The Drain": [way/260543223] # The Draw
+  "run:The Chutes": [way/137625231] # East Face, on Jupiter Peak
+  "run:Tombstone Alley": [way/844809432] # Chicane Bypass
+  "run:Middle Crowning Glory": [way/32216036]
+  "run:Upper Crowning Glory": [way/32216036]
+  "run:Limelite": [way/777199439]
+  "run:Lite's Out": [way/777199439] # the lower end of the Limelite line
+  "run:Ligety Split": [way/770890705, way/1103646549] # its end is spelled Ligity Split
+  "run:Boogeyman": [way/266245949, way/301858997, way/301858996] # its end is spelled Bogeyman
+  "run:Shortline": [way/693627322, way/880789818] # its start is called Shortliner
+  "lift:Sweet Pea": [way/257815624] # a guess: the longest of the three unnamed carpets at Red Pine, where only this one is listed
 
 ignore:
-  # Listed next to a run of nearly the same name, which has its own line
-  "run:Bonanza Access": "not in OpenStreetMap; Bonanza is another run in the feed"
-  "run:King Con Access": "not in OpenStreetMap; King Con Run is another run in the feed"
-  "run:Middle Crowning Glory": "not drawn separately; Upper and Lower Crowning Glory are other runs in the feed"
-  "run:Paradise Bowl": "not in OpenStreetMap; Paradise and Paradise Chutes are other runs in the feed"
-  "run:Pinecone Bowl": "may be OpenStreetMap's Pinecone; Pinecone Ridge is another run in the feed"
-  "run:Snowonder": "may be OpenStreetMap's Snowdancer; Snow Dancer is another run in the feed"
-  # Nothing on the map with that name
-  "run:Berg's Bowl": "not in OpenStreetMap"
-  "run:The Chutes": "not in OpenStreetMap"
-  "run:Little Kings": "not in OpenStreetMap"
-  "run:Rendezvous Bowl": "not in OpenStreetMap"
-  "run:Lite's Out": "not in OpenStreetMap"
-  "run:Sweet Pea": "not in OpenStreetMap"
-  "run:The Drain": "not in OpenStreetMap"
-  "run:Tube": "not in OpenStreetMap"
-  "run:Stope": "not in OpenStreetMap"
-  "run:Alloy Alley": "not in OpenStreetMap"
-  "run:Half Pipe": "not in OpenStreetMap"
-  "run:Mini Pipe": "not in OpenStreetMap"
-  "run:Tombstone Alley": "not in OpenStreetMap"
-  "lift:Silver Lining": "not in OpenStreetMap"
-  "lift:Sweet Pea": "the carpets on the map have no names"
-  "lift:Mine Cart": "the carpets on the map have no names"
-  "lift:Mule Train": "the carpets on the map have no names"
+  # On the resort's trail map, but OpenStreetMap has no line there
+  "run:Bonanza Access": "the short way from the top of PayDay to the Bonanza lift, not in OpenStreetMap"
+  "run:Berg's Bowl": "a bowl beside the top of Crescent, no line in OpenStreetMap"
+  "run:Little Kings": "a small terrain park by Flat Iron, no line in OpenStreetMap"
+  "run:Rendezvous Bowl": "between Renegade and Rendezvous Ridge, no line in OpenStreetMap"
+  "run:Tube": "between Grizzly and G-Force, no line in OpenStreetMap"
+  "run:Paradise Bowl": "an open area by the top of Tombstone, no line in OpenStreetMap"
+  "run:Stope": "next to Turtle Trail, no line in OpenStreetMap"
+  "run:Alloy Alley": "an adventure trail by Blanche, no line in OpenStreetMap"
+  "run:Half Pipe": "a park feature, no line in OpenStreetMap"
+  "run:Mini Pipe": "a park feature, no line in OpenStreetMap"
+  "run:Sweet Pea": "the beginner area at Red Pine, no line in OpenStreetMap"
+  "lift:Mine Cart": "a carpet at the Mountain Village base, not in OpenStreetMap"
+  "lift:Mule Train": "a carpet at the Mountain Village base, not in OpenStreetMap"
