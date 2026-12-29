@@ -34,7 +34,7 @@ const NOT_PUBLIC = 44;
 const ZIPLINE = 70;
 
 /** Race and practice runs that the official list has among the ski runs, though the feed gives them no difficulty. */
-const UNGRADED_RUNS = new Set([1259, 1261, 1262, 1264, 1265, 1266, 1267, 1302, 1305, 1318]);
+const UNGRADED_RUNS = new Set([1253, 1259, 1261, 1262, 1264, 1265, 1266, 1267, 1302, 1305, 1318]);
 /** Lines that only help draw the map, for runs that are in the feed as well: their positions are placeholders. */
 const DRAWING_ONLY = new Set([1334, 1348, 1349, 1352, 1354, 1357]);
 /** 469 is a second Plan des Mains at a placeholder position, 470 the hidden stretch of another lift, 471 a pedestrian access. */
