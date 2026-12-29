@@ -1,0 +1,39 @@
+# Compared by the Korean names, and by the lengths on yongpyong.co.kr too.
+match:
+  "run:Yellow": [way/533406246]
+  "run:New Yellow": [way/533406248]
+  "run:Mega Green": [way/533401532]
+  "run:Pink": [way/533204804]
+  "run:Gold Paradise": [way/533194495]
+  "run:Rainbow Paradise": [way/533233476]
+  "run:Red Paradise": [way/996685259, way/533196094]
+  "run:Silver Paradise": [way/533239980]
+  "run:Gold Fantastic": [way/533191528, way/533191527]
+  "run:Blue": [way/533201227]
+  "run:Gold Valley": [way/533192155, way/533192156] # 골드계곡 in OpenStreetMap
+  "run:Rainbow IV": [way/533261715]
+  "run:New Red": [way/533201841]
+  "run:New Gold": [way/533196096]
+  # way/533259303 is the top that Rainbow 1 to 3 share
+  "run:Rainbow I": [way/533259771, way/533259303]
+  "run:Rainbow II": [way/533260311, way/533259303]
+  "run:Rainbow III": [way/533259304, way/533259303]
+  "run:Red": [way/533199662]
+  "run:Silver": [way/533239979]
+  "lift:Gold": [way/477491147]
+  "lift:New Gold": [way/533419419]
+  "lift:Bridge": [way/1464511412]
+  "lift:Red": [way/533419417]
+  "lift:New Red": [way/1562973114]
+  "lift:Yellow": [way/1562973111] # no name in OpenStreetMap; 492 m next to the Yellow slope, 496 m on the website
+  "lift:Green": [way/1457094309]
+  "lift:New Green": [way/477491151] # Mega Green, the only six-seater there
+  "lift:Blue": [way/1457094310]
+  "lift:Silver": [way/533426025]
+  "lift:Rainbow": [way/533413168]
+  "lift:Rainbow Gondola": [way/376364815] # 발왕산케이블카 on the website, 3.7 km
+ignore:
+  "run:레드골드브릿지": "not on the resort's slope map; may be way/533196095 (레드 파라다이스-골드), but nothing confirms it"
+  "run:드래곤파크": "terrain park"
+  "lift:Pink": "not in OpenStreetMap"
+  "lift:New Yellow": "not in OpenStreetMap"

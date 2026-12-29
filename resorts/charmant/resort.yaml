@@ -1,0 +1,16 @@
+id: charmant
+name: Charmant Hiuchi
+country: JP
+timezone: Asia/Tokyo
+website: https://charmant-hiuchi.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.062, 36.989, 138.076, 37.005]
+center: [138.069, 36.997]
+zoom: 14
+ski_areas:
+  - way/349679854 # シャルマン火打
+status_sources:
+  - key: official
+    name: Charmant Hiuchi lift and course status
+    url: https://charmant-hiuchi.jp/
+matching_last_verified: 2026-12-29
