@@ -1,0 +1,18 @@
+id: valberg
+name: Valberg
+country: FR
+timezone: Europe/Paris
+website: https://www.valberg.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [6.910, 44.040, 6.996, 44.117]
+center: [6.953, 44.08]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/368787406
+# The bulletin the official site links. isSoir=false: not the evening forecast.
+status_sources:
+  - key: lumiplan
+    name: Valberg – Bulletin (lumiplan.pro)
+    url: https://bulletinv3.lumiplan.pro/bulletin.php?station=valberg&lang=fr&isSoir=false
+matching_last_verified: 2026-12-29
