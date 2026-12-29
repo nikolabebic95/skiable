@@ -21,6 +21,12 @@ describe('7laux adapter', () => {
     expect(find('Jasse')).toMatchObject({ kind: 'run', status: 'unknown', raw_status: 'Non renseigné' });
   });
 
+  it('reads the sign by its text, not its class', () => {
+    const changed = (alt: string) => find('TSF Lac', parse(page.replaceAll('alt="Fermé — Closed / Gesperrt / Chiuso"', `alt="${alt}"`)));
+    expect(changed('Ouvert — Open / Geöffnet / Aperto')).toMatchObject({ status: 'open', raw_status: 'Ouvert' });
+    expect(changed('Autre')?.status).toBe('unknown');
+  });
+
   it.each([
     ['open', 'open'],
     ['delayed', 'closed'],

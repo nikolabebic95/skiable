@@ -27,6 +27,11 @@ describe('alp2500 adapter', () => {
     expect(status('lift:masella:pia express')).toBe('closed');
   });
 
+  it('reads the day of a report for today, which has only the date', () => {
+    const today = adapter.parse(masella((p) => p.replace('Previsió pel Dimarts', 'Dimarts')), config);
+    expect(today.find((i) => i.source_id === 'masella:feixa')?.basis).toBe('as announced for 29 December');
+  });
+
   it("doesn't close anything in Masella when names are missing", () => {
     const less = adapter.parse(masella((p) => p.replace('27 pistes', '28 pistes')), config);
     expect(status('run:masella:feixa', less)).toBe('unknown');

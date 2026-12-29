@@ -56,8 +56,9 @@ const plain = (name: string) => normalizeName(name).replace(/^(?:la|el|les|els|l
 const words = (name: string) => plain(name).split(' ').filter((w) => w.length > 2 && !COMMON_WORDS.has(w));
 const text = (html: string) => html.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, ' ').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
+/** The page is headed "Previsió pel Dimarts, 29 de Desembre de 2026" the evening before, and only the date on the day itself. */
 function masellaDay(page: string): { iso: string; label: string } {
-  const m = /Previsió pel \S+ (\d{1,2}) (?:de |d')(\S+) de (\d{4})/i.exec(text(page).replace(/’/g, "'"));
+  const m = /(?:dilluns|dimarts|dimecres|dijous|divendres|dissabte|diumenge), (\d{1,2}) (?:de |d')(\S+) de (\d{4})/i.exec(text(page).replace(/’/g, "'"));
   const month = MONTHS.indexOf(m?.[2].toLowerCase() ?? '');
   if (!m || month < 0) throw new Error("alp2500: can't read the day of Masella's report");
   return { iso: `${m[3]}-${String(month + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`, label: `${m[1]} ${MONTHS_EN[month]}` };
