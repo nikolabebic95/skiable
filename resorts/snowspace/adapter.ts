@@ -8,10 +8,12 @@ import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/ty
 //   .lift-status--open|closed, name, type (.slope-type--blue|red|black|skiroute), ...
 // Entries without a type (snowparks, timed tracks, uphill touring routes, WAGRAINi's Winterwelt) aren't runs.
 //
-// The page leaves out Hahnbaum in St. Johann, so that comes from Ski amadé's St. Johann pages.
+// The page leaves out Hahnbaum in St. Johann and the red run of 36 Talabfahrt Alpendorf (it only has the blue one), so
+// those come from Ski amadé's St. Johann pages.
 
 const AREAS: Record<string, string> = { Achterjet: 'Flachau', 'Rote 8er Gondel 1': 'Wagrain', 'Alpendorf Gondelbahn': 'St. Johann' };
 const HAHNBAUM = /Hahnbaum|Hetzenbichl/;
+const TALABFAHRT = '36 Talabfahrt Alpendorf';
 
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 
@@ -50,8 +52,12 @@ const adapter: StatusAdapter = {
     for (const kind of ['lift', 'run'] as const) {
       const key = `stjohann-${kind}s`;
       for (const f of parseSkiAmade(raw[key], `snowspace: ${key}`)) {
-        if (!HAHNBAUM.test(f.name) || (kind === 'run' && !isRun(f))) continue;
-        items.push({ kind, source_name: f.name, status: f.status, raw_status: f.raw_status, sector: 'Hahnbaum', ...(f.hours ? { hours: f.hours } : {}) });
+        const red36 = kind === 'run' && f.name === TALABFAHRT && f.type === 'medium' && !items.some((i) => i.source_name === `${TALABFAHRT} (red)`);
+        if (!red36 && (!HAHNBAUM.test(f.name) || (kind === 'run' && !isRun(f)))) continue;
+        items.push({
+          kind, source_name: red36 ? `${f.name} (red)` : f.name, status: f.status, raw_status: f.raw_status,
+          sector: red36 ? 'St. Johann' : 'Hahnbaum', ...(f.hours ? { hours: f.hours } : {}),
+        });
       }
     }
     return items;

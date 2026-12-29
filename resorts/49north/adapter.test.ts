@@ -11,8 +11,9 @@ const find = (name: string, from = items) => from.find((i) => i.source_name === 
 
 describe('49north adapter', () => {
   it('reads every trail once, with a groomed one as open', () => {
-    // 97 rows: three trails are in two basins, and one row has lost its name
-    expect([count('run', 'open'), count('run', 'closed'), count('run')]).toEqual([64, 29, 93]);
+    // 97 rows: three trails are in two basins, and one row has lost its name. Three more are only in the map's script
+    expect([count('run', 'open'), count('run', 'closed'), count('run')]).toEqual([66, 30, 96]);
+    expect(find('Virtue')).toMatchObject({ status: 'open', sector: 'SUNRISE BASIN' });
     expect(find('4800 Road')).toMatchObject({ status: 'open', basis: 'groomed', sector: 'WEST BASIN' });
     expect(find('Bakken')).toMatchObject({ status: 'closed', sector: 'WEST BASIN' });
     expect(find('Bishop')).toMatchObject({ status: 'open', sector: 'CENTRAL BASIN' });
@@ -28,11 +29,14 @@ describe('49north adapter', () => {
     ]);
     const odd = raw.conditions.replace('Sunrise Quad, Dreamer Quad', 'Sunrise Quad (on hold), Dreamer Quad');
     expect(find('Sunrise Quad (on hold)', adapter.parse({ ...raw, conditions: odd }, config))).toMatchObject({ status: 'unknown' });
+    const and = raw.conditions.replace('Silver Lode Double, Gold Fever Conveyor', 'Silver Lode Double, and Gold Fever Conveyor');
+    expect(and).not.toBe(raw.conditions);
+    expect(find('Gold Fever Conveyor', adapter.parse({ ...raw, conditions: and }, config))).toMatchObject({ status: 'open' });
   });
 
   it('keeps the trails when the conditions report is missing', () => {
     const only = adapter.parse({ trails: raw.trails }, config);
-    expect([count('run', undefined, only), count('lift', undefined, only)]).toEqual([93, 0]);
+    expect([count('run', undefined, only), count('lift', undefined, only)]).toEqual([96, 0]);
   });
 
   it("doesn't guess at a state it doesn't know, or at a trail its two basins disagree on", () => {
