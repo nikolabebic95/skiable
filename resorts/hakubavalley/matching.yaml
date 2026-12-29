@@ -1,7 +1,9 @@
-# Checked by name, ski area, difficulty and length against the lines on the map (OpenSkiData 2026-12-24), and for Goryu,
-# Hakuba 47, Tsugaike, Happo and Iwatake against the resorts' own course maps.
+# Checked by name, ski area, difficulty and length against the lines on the map (OpenSkiData 2026-12-24) and against the course
+# maps of Goryu, Hakuba 47, Tsugaike, Happo, Iwatake, Norikura, Cortina and Kashimayari, last on 2026-12-29. For Iwatake's courses
+# that its current map doesn't name, its 2017-18 map does.
 # Every item is listed: most lines have no name in OpenStreetMap, and names like パノラマ, スネーク, カモシカ and ラビット come back
-# in several ski areas, so matching by name alone links the wrong ones.
+# in several ski areas, so matching by name alone links the wrong ones. Where OpenStreetMap has one line for several runs, each of
+# them is matched to it, and the line shows as open when any of them is.
 match:
   # Goryu Iimori lifts
   "lift:91": [way/309911076] # ミルキーフォーリフト
@@ -9,9 +11,9 @@ match:
   "lift:93": [way/309911077] # いいもり第6ペアリフト
   "lift:92": [way/309911075] # LAND ROVER コスモフォーリフト
   # Goryu Iimori runs
-  "run:95": [way/454570752] # ソフトクリームコース
+  "run:95": [way/454570752, way/454570751] # ソフトクリームコース
   "run:94": [way/454570754] # メリーランドコース
-  "run:96": [way/454570757] # パウダースノーコース
+  "run:96": [way/454570757, way/454570760] # パウダースノーコース
   "run:101": [way/454570750] # サニーウェイコース
   "run:98": [way/454570749] # DISCOVERY SPORT
   "run:97": [way/454570747] # DEFENDER
@@ -31,7 +33,7 @@ match:
   # Hakuba Norikura runs
   "run:206": [way/454962201] # スカイビューコース
   "run:205": [way/454962203, way/454962202] # 里見尾根コース
-  "run:204": [way/454962205, way/546853567] # 里見中央ゲレンデ
+  "run:204": [way/454962205, way/546853567, way/454962204] # 里見中央ゲレンデ
   "run:202": [way/454962200] # 若栗林間コース
   "run:201": [way/454962194] # ラビットコース
   "run:200": [way/454962193] # 若栗中央ゲレンデ
@@ -40,6 +42,7 @@ match:
   "run:197": [way/454962192] # ハイウェイコース
   "run:196": [way/454962191] # カモシカコース
   "run:195": [way/454962188] # はくのりファミリーコース
+  "run:203": [way/1453336416, way/1453336417] # 里見若栗アクセスライン
   # Tsugaike lifts
   "lift:320": [way/375409888] # 栂池ロープウェイ
   "lift:148": [way/309732711] # ゴンドラリフト２区
@@ -59,16 +62,17 @@ match:
   "lift:334": [way/206628848] # 鐘の鳴る丘ロマンスリフト
   # Tsugaike runs
   "run:682": [way/546862553, way/546862552, way/546862554, way/454687712] # 鐘の鳴る丘ゲレンデ
-  "run:683": [way/454687720] # しらかばゲレンデ
-  "run:684": [way/454687723] # チャンピオンゲレンデ
+  "run:683": [way/454687720, way/454687719] # しらかばゲレンデ
+  "run:684": [way/454687723, way/454687725, way/454687724] # チャンピオンゲレンデ
   "run:339": [way/454687704] # 栂の森ゲレンデ
   "run:324": [way/127842729] # 林間コース
   "run:325": [way/454687718] # 馬の背コース
   "run:889": [way/454687705] # ハンの木高速コース
   "run:1942": [way/454687728] # 親の原ゲレンデ
   "run:1957": [way/454687714] # 丸山ゲレンデ
-  "run:1958": [way/454687717] # 鐘の鳴る丘第２ゲレンデ
+  "run:1958": [way/454687717, way/454687713, way/454687716, way/454687715] # 鐘の鳴る丘第２ゲレンデ
   "run:1959": [way/454687727] # からまつゲレンデ
+  "run:561": [way/1453336415] # 御殿場コース
   # Iwatake lifts
   "lift:17": [way/309728747] # ゴンドラリフト
   "lift:681": [way/309728748] # ５線サウス
@@ -90,6 +94,21 @@ match:
   "run:1921": [way/454682842] # DANGAN
   "run:1924": [way/454682841] # SONEZAWA
   "run:1929": [way/454682860] # ホワイトリボン
+  "run:1916": [way/454682853, way/454682851] # サウスゲレンデ
+  "run:1905": [way/454682859] # ビッグバーン
+  "run:1909": [way/454682847] # HIKAGE A
+  "run:1910": [way/454682846] # HIKAGE B
+  "run:1912": [way/454682844, way/454682845] # ヒルトップ
+  "run:1914": [way/454682857] # かもしかポケット
+  "run:1920": [way/454682866, way/454682865, way/454682854] # パラダイスゲレンデ
+  "run:1923": [way/454682867, way/454682861] # こめつがコース
+  "run:1926": [way/454682858] # アップバーン
+  "run:1927": [way/454682840] # かも4ゲレンデ
+  "run:1930": [way/454682850] # FIVE SIDE
+  "run:1931": [way/454682862, way/454682867] # サニーバレーコース
+  "run:1932": [way/454682853] # 下山コース
+  "run:1933": [way/454682855, way/454682856] # かもしかレーシング
+  "run:1935": [way/454682856] # ツートップコース
   # Happo-One lifts
   "lift:54": [way/31895857] # アルペンクワッド
   "lift:73": [way/309906552] # 北尾根第3ペア
@@ -113,18 +132,18 @@ match:
   # Happo-One runs
   "run:36": [way/454576762] # 黒菱オフピステ “裏黒・URAKURO”
   "run:37": [way/454576761] # リーゼングラートコース
-  "run:38": [way/454576787, way/454576788] # リーゼンスラロームコース
-  "run:39": [way/454576777] # オリンピックコースI
+  "run:38": [way/454576787, way/454576788, way/454576793, way/1560753387, way/1560753384] # リーゼンスラロームコース
+  "run:39": [way/454576777, way/454576780] # オリンピックコースI
   "run:40": [way/454576778] # オリンピックコースII
-  "run:41": [way/454576786, way/454576785, way/1560753379] # セントラルコース
-  "run:42": [way/454576783, way/454576782] # パノラマコース
-  "run:43": [way/454576768] # スカイラインコース
-  "run:44": [way/454576767] # 北尾根コース
-  "run:45": [way/454576784] # 兎平ゲレンデ
+  "run:41": [way/454576786, way/454576785, way/1560753379, way/1560753378] # セントラルコース
+  "run:42": [way/454576783, way/454576782, way/154251354] # パノラマコース
+  "run:43": [way/454576768, way/454576764, way/154251357, way/454576769, way/933392307] # スカイラインコース
+  "run:44": [way/454576767, way/454576765] # 北尾根コース
+  "run:45": [way/454576784, way/822608907] # 兎平ゲレンデ
   "run:46": [way/454576763] # 黒菱ゲレンデ
-  "run:47": [way/454576789, way/1560753382] # 名木山ゲレンデ
-  "run:48": [way/454576792, way/1560753377, way/539965621] # 白樺ゲレンデ
-  "run:49": [way/454576775, way/454576766, way/454576776] # 咲花ゲレンデ
+  "run:47": [way/454576789, way/1560753382, way/454576790, way/454576794, way/1560753383] # 名木山ゲレンデ
+  "run:48": [way/454576792, way/1560753377, way/539965621, way/1560753380, way/1560753381] # 白樺ゲレンデ
+  "run:49": [way/454576775, way/454576766, way/454576776, way/454576774, way/454576781] # 咲花ゲレンデ
   # Goryu lifts
   "lift:553": [way/309911071] # 五竜テレキャビン
   "lift:557": [way/309911070] # アルプス第1ペアリフト
@@ -137,13 +156,17 @@ match:
   "lift:556": [way/309911073] # とおみ第2ペアリフト
   "lift:841": [way/309911073] # とおみ第2ペアリフト（ナイター営業時）
   # Goryu runs
-  "run:663": [way/454570734] # パノラマコース
+  "run:663": [way/454570734, way/454570742] # パノラマコース
   "run:665": [way/454570739] # スーパーコース
   "run:668": [way/454570736] # チャンピオンエキスパートコース
   "run:669": [way/454570764] # とおみゲレンデ
   "run:837": [way/454570764] # とおみゲレンデ（早朝営業）
   "run:838": [way/454570764] # とおみゲレンデ（ナイター営業）
   "run:890": [way/454570762] # とおみゲレンデ（上部）
+  "run:664": [way/454570744, way/454570745] # グランプリコース
+  "run:855": [way/454570738] # テクニカルコース
+  "run:666": [way/454570745] # チャンピオンダイナミックコース
+  "run:667": [way/454570745] # ウッディーコース
   # Kashimayari lifts
   "lift:276": [way/454518767] # 第1クワッドリフト
   "lift:277": [way/454518770] # 第2ペアリフト
@@ -173,6 +196,7 @@ match:
   "run:4210": [way/1562540088] # 林間コース
   "run:4211": [way/454512170, way/454512168] # 雷鳥コース
   "run:4212": [way/454512178] # ラビットコース
+  "run:4213": [way/454512174] # ポルルコース
   # Hakuba Cortina lifts
   "lift:117": [way/331661403] # コルチナ第1ペアリフト
   "lift:118": [way/454962231] # コルチナ第2クワッドリフト
@@ -181,12 +205,12 @@ match:
   "lift:121": [way/454962228] # コルチナ第5ペアリフト
   "lift:122": [way/454962227] # コルチナ第6ペアリフト
   # Hakuba Cortina runs
-  "run:138": [way/454962214, way/454962215] # わらび平ゲレンデ
+  "run:138": [way/454962214, way/454962215, way/1453336418] # わらび平ゲレンデ
   "run:137": [way/546853563] # ラビットコース
   "run:136": [way/1441871350] # スネークコース
   "run:134": [way/454962222] # 板平コース
   "run:135": [way/454962219] # カモシカコース
-  "run:133": [way/454962225] # 一本松コース
+  "run:133": [way/454962225, way/1453336419] # 一本松コース
   "run:132": [way/546853564] # 稗田山コース3
   "run:123": [way/454962226] # 池の田ゲレンデ
   "run:125": [way/454962224] # 稗田山林間コース
@@ -203,92 +227,70 @@ match:
   "lift:6": [way/383933117] # ペアリフトLine-D
   "lift:7": [way/309911069] # 高速ペアリフトLine-E
   # Hakuba 47 runs
-  "run:18": [way/454570726] # R-1上部（ルート1上部）
+  "run:18": [way/454570726, way/454570729] # R-1上部（ルート1上部）
   "run:19": [way/454570723] # R-2（ルート2）
   "run:20": [way/454570722] # R-3（ルート3）
   "run:21": [way/454570732] # R-4（ルート4）
   "run:22": [way/454570740] # R-5（ルート5）
-  "run:23": [way/454570741] # R-6（ルート6）
+  "run:23": [way/454570741, way/454570721] # R-6（ルート6）
+  "run:857": [way/454570729, way/454570727] # R-1中部（ルート1中部）
+  "run:312": [way/454570729] # R-1下部（ルート1下部）
+  "run:24": [way/454570742] # R-7上部（ルート7上部）
+  "run:856": [way/454570742] # R-7下部（ルート7下部）
+  "run:25": [way/454570742, way/1453341585] # R-8上部（ルート8上部）
+  "run:313": [way/454570742] # R-8下部（ルート8下部）
+  "run:3262": [way/454570742] # *R-7上部A
+  "run:3263": [way/454570742] # *R-7上部B
+  "run:3799": [way/454570742] # *R-7下部A
+  "run:3800": [way/454570742] # *R-7下部B
+  "run:3801": [way/454570742] # *R-7下部C
+  "run:3802": [way/454570729] # *R-1下部A
+  "run:3803": [way/454570729] # *R-1下部B
+  "run:3804": [way/454570729] # *R-1下部C
 ignore:
   # Goryu Iimori runs
-  "run:3584": "beginners' area, not a run" # [THE BEGINNERS] デビューエリア
-  "run:711": "beginners' area, not a run" # [THE BEGINNERS] フレンドリーパーク
-  "run:1735": "beginners' area, not a run" # [THE BEGINNERS] アドベンチャーツリーラン
-  "run:3585": "beginners' area, not a run" # [THE BEGINNERS]ステップアップテレイン
-  "run:3586": "beginners' area, not a run" # [THE BEGINNERS] アクティビティエリア
+  "run:3584": "part of the beginners' park at the Iimori base (STEP UP LAND on the official map), an area without a line" # [THE BEGINNERS] デビューエリア
+  "run:711": "part of the beginners' park at the Iimori base (STEP UP LAND on the official map), an area without a line" # [THE BEGINNERS] フレンドリーパーク
+  "run:1735": "part of the beginners' park at the Iimori base (STEP UP LAND on the official map), an area without a line" # [THE BEGINNERS] アドベンチャーツリーラン
+  "run:3585": "part of the beginners' park at the Iimori base (STEP UP LAND on the official map), an area without a line" # [THE BEGINNERS]ステップアップテレイン
+  "run:3586": "part of the beginners' park at the Iimori base (STEP UP LAND on the official map), an area without a line" # [THE BEGINNERS] アクティビティエリア
   # Hakuba Norikura runs
-  "run:207": "not named on the map" # モーグルコース
-  "run:203": "not named on the map" # 里見若栗アクセスライン
-  "run:3979": "not on the map" # はくのりクロスコース
-  "run:3980": "children's area, not a run" # ちびっこ広場
+  "run:207": "a mogul field on the slope under Alps lift 3, without a line of its own" # モーグルコース
+  "run:3979": "obstacles built beside Alps lift 5, without a line of their own" # はくのりクロスコース
+  "run:3980": "a snow-play park for children at the base, without a line" # ちびっこ広場
   # Tsugaike lifts
-  "lift:319": "not on the map" # つが第1ペアリフト
-  "lift:329": "not on the map" # 鐘の鳴る丘スカイライナーⅠ
-  "lift:332": "not on the map" # 鐘の鳴る丘スカイライナーⅣ
-  "lift:335": "not on the map" # 鐘の鳴る丘11ロマンスリフト
-  "lift:1260": "not on the map" # ハンの木第２ペアリフト
+  "lift:319": "removed: not on the 2026-27 official map, and no lift line there" # つが第1ペアリフト
+  "lift:329": "removed: not on the 2026-27 official map, and no lift line there" # 鐘の鳴る丘スカイライナーⅠ
+  "lift:332": "removed: not on the 2026-27 official map, and no lift line there" # 鐘の鳴る丘スカイライナーⅣ
+  "lift:335": "removed: not on the 2026-27 official map, and no lift line there" # 鐘の鳴る丘11ロマンスリフト
+  "lift:1260": "removed: not on the 2026-27 official map, and no lift line there" # ハンの木第２ペアリフト
   # Tsugaike runs
-  "run:151": "off-piste area, not a run" # TSUGAPOW DBD
-  "run:561": "not named on the map" # 御殿場コース
+  "run:151": "an ungroomed powder area behind gates, without a line" # TSUGAPOW DBD
   # Iwatake lifts
-  "lift:686": "not on the map" # パラダイストリプル
+  "lift:686": "removed: not on the official map or lift list, and no lift line there" # パラダイストリプル
   # Iwatake runs
-  "run:1916": "not named on the map, and more than one line could be it" # サウスゲレンデ
-  "run:1905": "not named on the map" # ビッグバーン
-  "run:1908": "not named on the map" # by3
-  "run:1909": "not named on the map, and more than one line could be it" # HIKAGE A
-  "run:1910": "not named on the map, and more than one line could be it" # HIKAGE B
-  "run:1911": "not named on the map" # by1
-  "run:1912": "not named on the map" # ヒルトップ
-  "run:1913": "not named on the map" # by2
-  "run:1914": "not named on the map" # かもしかポケット
-  "run:1917": "not named on the map" # by4
-  "run:1920": "not named on the map" # パラダイスゲレンデ
-  "run:1923": "not named on the map, and more than one line could be it" # こめつがコース
-  "run:1926": "not named on the map" # アップバーン
-  "run:1927": "not named on the map" # かも4ゲレンデ
-  "run:1928": "not named on the map" # クロスカントリーコース
-  "run:1930": "not named on the map" # FIVE SIDE
-  "run:1931": "not named on the map, and more than one line could be it" # サニーバレーコース
-  "run:1932": "not named on the map" # 下山コース
-  "run:1933": "not named on the map, and more than one line could be it" # かもしかレーシング
-  "run:1934": "not named on the map" # VIEW +α
-  "run:1935": "not named on the map" # ツートップコース
+  "run:1908": "on none of the official course maps or lists, so its place is unknown" # by3
+  "run:1911": "on none of the official course maps or lists, so its place is unknown" # by1
+  "run:1913": "on none of the official course maps or lists, so its place is unknown" # by2
+  "run:1917": "on none of the official course maps or lists, so its place is unknown" # by4
+  "run:1928": "a cross-country track; no such line on the map at Iwatake" # クロスカントリーコース
+  "run:1934": "the official map draws it between View A and the View 2 lift, where OpenStreetMap has no line" # VIEW +α
   # Happo-One lifts
-  "lift:57": "not on the map" # 八方第1ペア
-  "lift:4277": "not on the map" # バニーエリア マジックカーペット
+  "lift:57": "not on the official map, and no lift line without a match in that part of Happo" # 八方第1ペア
+  "lift:4277": "the magic carpet of the Usagi-daira children's area, not in OpenStreetMap" # バニーエリア マジックカーペット
   # Happo-One runs
-  "run:4220": "not on the map" # うさぎ平バニーエリア
+  "run:4220": "a children's area at Usagi-daira, without a line" # うさぎ平バニーエリア
   # Goryu runs
-  "run:664": "the map has one line for this, Champion Dynamic and Woody, and they can differ" # グランプリコース
-  "run:855": "not named on the map, and two lines could be it" # テクニカルコース
-  "run:666": "the map has one line for this, Grand Prix and Woody, and they can differ" # チャンピオンダイナミックコース
-  "run:667": "the map has one line for this, Grand Prix and Champion Dynamic, and they can differ" # ウッディーコース
-  "run:845": "tree-skiing area, not a run" # 非圧雪ツリーエリア
+  "run:845": "a tree-skiing area at Goryu, without a line" # 非圧雪ツリーエリア
   # Kashimayari runs
-  "run:296": "not named on the map" # 中綱スーパー林道コース
+  "run:296": "the official map draws it from the Maruyama Bypass around to the Nakatsuna base; not in OpenStreetMap" # 中綱スーパー林道コース
   # Jiigatake lifts
-  "lift:674": "not on the map" # ちびっこトロイカ
+  "lift:674": "a children's carpet, not in OpenStreetMap" # ちびっこトロイカ
   # Jiigatake runs
-  "run:4208": "children's area, not a run" # 初心者・ちびっこゲレンデ（キッズパーク内）
-  "run:4213": "not named on the map" # ポルルコース
+  "run:4208": "the slope inside the children's park, without a line" # 初心者・ちびっこゲレンデ（キッズパーク内）
   # Hakuba Cortina runs
-  "run:124": "not named on the map" # 池の田林間コース
+  "run:124": "the official map draws it from the top of Ikenota to the Cortina 3 base; not in OpenStreetMap" # 池の田林間コース
   # Hakuba 47 runs
-  "run:857": "the map has one line for all three parts of route 1, and they can differ" # R-1中部（ルート1中部）
-  "run:312": "the map has one line for all three parts of route 1, and they can differ" # R-1下部（ルート1下部）
-  "run:24": "the map has one line for routes 7 and 8 and Goryu Panorama, and they can differ" # R-7上部（ルート7上部）
-  "run:856": "the map has one line for routes 7 and 8 and Goryu Panorama, and they can differ" # R-7下部（ルート7下部）
-  "run:25": "the map has one line for routes 7 and 8 and Goryu Panorama, and they can differ" # R-8上部（ルート8上部）
-  "run:313": "the map has one line for routes 7 and 8 and Goryu Panorama, and they can differ" # R-8下部（ルート8下部）
-  "run:858": "not named on the map" # フリーダムコース
-  "run:34": "tree-skiing area, not a run" # Tree Riding Zone かもしかエリア（上部）
-  "run:859": "tree-skiing area, not a run" # Tree Riding Zone おさるエリア（下部）
-  "run:3262": "a stretch of a route, not marked on the map" # *R-7上部A
-  "run:3263": "a stretch of a route, not marked on the map" # *R-7上部B
-  "run:3799": "a stretch of a route, not marked on the map" # *R-7下部A
-  "run:3800": "a stretch of a route, not marked on the map" # *R-7下部B
-  "run:3801": "a stretch of a route, not marked on the map" # *R-7下部C
-  "run:3802": "a stretch of a route, not marked on the map" # *R-1下部A
-  "run:3803": "a stretch of a route, not marked on the map" # *R-1下部B
-  "run:3804": "a stretch of a route, not marked on the map" # *R-1下部C
+  "run:858": "a planned run: the resort says it's still preparing it for 2026-27, and it's on no map yet" # フリーダムコース
+  "run:34": "a tree-skiing area at Hakuba 47, without a line" # Tree Riding Zone かもしかエリア（上部）
+  "run:859": "a tree-skiing area at Hakuba 47, without a line" # Tree Riding Zone おさるエリア（下部）
