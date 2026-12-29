@@ -1,0 +1,23 @@
+# By name, checked against the resort's course map. The パイオニア lift and the courses beside it are outside the ski area in
+# OpenStreetMap.
+match:
+  "lift:パイオニアリフト": [way/455827028]
+  "lift:スカイリフト": [way/455827029]
+  "lift:シルクリフト": [way/455827030]
+  "lift:エーアイリフト": [way/455827031]
+  "lift:ロマンスリフト": [way/455827026]
+  "lift:ファミリーリフト": [way/455827032]
+  "run:パイオニアコース": [way/1562538921, way/1562538920]
+  "run:ウッドランコース": [way/1562538922]
+  "run:パッションコース": [way/455827020]
+  "run:スカイコース": [way/455827021]
+  "run:シルクコース": [way/455827017]
+  "run:アモーレコース": [way/455827014]
+  "run:ヤマビココース": [way/455827013]
+  "run:パーフェクトコース": [way/455827022]
+  "run:ロマンスコース": [way/455827023]
+  "run:ファミリーコース": [way/455827025]
+  "run:エーアイコース": [way/1562538919]
+ignore:
+  "run:キッズパーク": "a snow play area, not on the map"
+  "run:そりコース": "a sledging area, not on the map"

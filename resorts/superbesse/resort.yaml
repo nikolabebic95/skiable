@@ -1,0 +1,22 @@
+id: superbesse
+name: Super-Besse, Le Mont-Dore
+country: FR
+timezone: Europe/Paris
+website: https://www.superbesse.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [2.80, 45.495, 2.875, 45.56]
+center: [2.835, 45.515]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/3545070
+# One bulletin for each side of the mountain. isSoir=false: not the evening forecast.
+status_sources:
+  - key: superbesse
+    name: Super-Besse – Bulletin (lumiplan.pro)
+    url: https://bulletinv3.lumiplan.pro/bulletin.php?station=super-besse&lang=fr&isSoir=false
+  - key: montdore
+    name: Le Mont-Dore – Bulletin (lumiplan.pro)
+    url: https://bulletinv3.lumiplan.pro/bulletin.php?station=mont-dore&lang=fr&isSoir=false
+    optional: true # Super-Besse still publishes without it
+matching_last_verified: 2026-12-29

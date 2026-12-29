@@ -1,0 +1,16 @@
+id: maiko
+name: Maiko
+country: JP
+timezone: Asia/Tokyo
+website: https://www.maiko-resort.com/winter/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.819, 36.957, 138.854, 36.992]
+center: [138.837, 36.975]
+zoom: 13
+ski_areas:
+  - way/679253285 # 舞子スノーリゾート
+status_sources:
+  - key: official
+    name: Maiko lift and course map
+    url: https://www.maiko-resort.com/liftmap.html
+matching_last_verified: 2026-12-29

@@ -1,0 +1,7 @@
+# The lifts have no names in OpenStreetMap; matched by where they are on the resort's course map.
+match:
+  "lift:No. 1 Quad": [way/323049799]
+  "lift:No. 2 Pair": [way/323049793]
+  "lift:No. 3 Pair": [way/323049797]
+  "lift:No. 5 Pair": [way/323049791]
+  "lift:No. 6 Pair": [way/323049792]

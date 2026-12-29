@@ -1,0 +1,10 @@
+# The lifts have no names in OpenStreetMap; matched by where they are on the resort's course map and by the lengths on it.
+match:
+  "lift:Raicho Valley No. 2 Pair B": [way/627383017] # 724 m on the course map, 714 m here; line A is 870 m
+  "lift:Raicho Valley No. 3 Pair": [way/627383020]
+  "lift:Raicho Valley No. 5 Pair": [way/627383016]
+  "lift:Gokurakuzaka No. 1 Quad": [way/627383018]
+  "lift:Gokurakuzaka Vista Quad": [way/627383019]
+  "lift:Gokurakuzaka No. 3 Pair": [way/627383021]
+ignore:
+  "lift:Raicho Valley No. 2 Pair A": "not on the map: only line B next to it is"
