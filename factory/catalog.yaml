@@ -2049,7 +2049,7 @@ resorts:
     lifts: 69
     osm: [relation/5994258]
     website: https://www.flaine.com/
-    platform: own
+    platform: own-site
     tier: C
     status_url: https://www.grand-massif.com/infos-ouverture-pistes/
     checked: 2026-12-29
@@ -2062,11 +2062,11 @@ resorts:
     lifts: 82
     osm: [way/45438982]
     website: https://skipass.alpedhuez.com/
-    platform: unknown
+    platform: own-site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://live.aten-altitude.com/alpehuez/
+    checked: 2026-12-29
+    note: Built with its own adapter, 2026-12-29. The official site embeds this list; the same host serves Les 2 Alpes, so requests are 90 s apart.
 
   - id: grandvalira
     name: Grandvalira
@@ -2101,11 +2101,11 @@ resorts:
     lifts: 73
     osm: [relation/6960124]
     website: https://www.sybelles.ski/
-    platform: unknown
+    platform: lumiplay
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://public.lumiplay.link/interactive-map/v1/map/b82cea9e-8974-4741-b04c-db0aaff12d8d/dynamicPoiData?lang=fr
+    checked: 2026-12-29
+    note: Built with the shared Lumiplay adapter plus its own reading of the messages, 2026-12-29.
 
   - id: serrechevalier
     name: Serre Chevalier
@@ -2140,11 +2140,11 @@ resorts:
     lifts: 38
     osm: [relation/17247901]
     website: https://www.risoul.com/
-    platform: woody
+    platform: lumiplay
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: The live pages fetched have no per-lift or per-run states in their HTML (vars.com); risoul.com only gives dates.
+    status_url: https://public.lumiplay.link/interactive-map/v1/map/47ab4d23-36f8-4bff-b618-c30cedfe2d58/dynamicPoiData?lang=fr
+    checked: 2026-12-29
+    note: Built with the shared Lumiplay adapter, 2026-12-29. One map covers both Vars and Risoul.
 
   - id: galibierthabor
     name: Galibier-Thabor (Valloire, Valmeinier)
@@ -2207,11 +2207,11 @@ resorts:
     lifts: 46
     osm: [way/45146739]
     website: https://www.les2alpes.com
-    platform: woody
+    platform: own-site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: The live pages fetched have no per-lift or per-run states in their HTML.
+    status_url: https://live.aten-altitude.com/2alpes/index.php?lang=fr
+    checked: 2026-12-29
+    note: Built with its own adapter, 2026-12-29. The status page embeds this list.
 
   - id: sierranevada
     name: Sierra Nevada
@@ -2628,11 +2628,11 @@ resorts:
     lifts: 23
     osm: [way/294826110]
     website: http://www.les7laux.com/
-    platform: woody
+    platform: own-site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: The live pages fetched have no per-lift or per-run states in their HTML.
+    status_url: https://infomontagne.les7laux.com/infos-pistes.php
+    checked: 2026-12-29
+    note: Built with its own adapter, 2026-12-29. The status page embeds this list.
 
   - id: manzherok
     name: Manzherok
@@ -2733,11 +2733,11 @@ resorts:
     lifts: 25
     osm: [way/368787406]
     website: https://www.valberg.com
-    platform: unknown
+    platform: lumiplan-bulletin
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=valberg&lang=fr&isSoir=false
+    checked: 2026-12-29
+    note: Built with the shared Lumiplan adapter, 2026-12-29.
 
   - id: thredbo
     name: Thredbo

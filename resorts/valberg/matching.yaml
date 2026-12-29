@@ -1,0 +1,28 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- valberg <text>).
+# Checked against sector, colour and place in OpenSkiData, 2026-12-29.
+match:
+  "lift:TK Raton": [way/278725690]
+  "lift:TK La Condamine": [way/319787360]
+  "lift:TS Clos de Maty": [way/240502170]
+  "lift:TK Cinivières": [way/1035869260, way/240501989] # two side by side, reported as one
+  "lift:TSD Eguilles": [way/229923772]
+  "lift:Télécorde liaison Saint Jean-Eguilles": [way/279003852]
+  "lift:Tapis Garibeuil": [way/744174869, way/1035869265] # two side by side, reported as one
+  "lift:TK Olympic": [way/279003823] # "Olympique"
+  "lift:TK Saint Jean": [way/279003826]
+  "lift:TS Cimes de Ragès": [way/278725689]
+  "run:Tony": [way/401250579, way/278725687, way/363619125]
+  "run:KL": [way/279003827] # "Stade KL"
+  "run:Débutants Beuil": [way/368790890, way/368790889] # "Débutant", at the Condamine lift
+  "run:Débutants Launes": [way/368790883] # "Débutant", at the Olympic lift
+  "run:Pinsons Beuil": [way/368790884] # "Pinsons", from the Condamine lift
+  "run:Pinsons Launes": [way/368790882] # "Pinsons", along the Olympic lift
+  "run:Géants Rouge": [way/368790887]
+  "run:Géants Noire": [way/368790886]
+  "run:Bartavelles": [way/363619138, way/363619139] # the map gives one stretch of this and one of Faucons to both; each keeps its own here
+  "run:Faucons": [way/279003815]
+  "run:Centaurées": [way/279003810, way/279003809, way/510967484, way/363619122]
+  "run:Liaison Eguilles-Dreccia": [way/363619128]
+  "run:Myosotis": [way/363610814]
+  "run:Chemin des Fouines": [way/229923755, way/126506004, way/278725704, way/363610826, way/369087960, way/511312911, way/511312908]

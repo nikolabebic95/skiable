@@ -1,0 +1,16 @@
+id: takatsue
+name: Aizu Kogen Takatsue
+country: JP
+timezone: Asia/Tokyo
+website: https://www.takatsue.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [139.614, 37.105, 139.651, 37.126]
+center: [139.633, 37.116]
+zoom: 14
+ski_areas:
+  - way/319842653 # 会津高原たかつえスキー場
+status_sources:
+  - key: official
+    name: Aizu Kogen Takatsue lift and course status
+    url: https://www.takatsue.jp/gelande/
+matching_last_verified: 2026-12-29

@@ -1,0 +1,90 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- sybelles <text>).
+# Checked against colour and the place of each item on Lumiplay's map, 2026-12-29. The stations share many names.
+# Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
+match:
+  "lift:42-TAPIS PETITE OURSE": [way/1029890533]
+  "lift:44-TSF OURSON": [way/554508535]
+  "lift:46-TK BAIKO": [way/248000171]
+  "lift:47-TSF ENVERS": [way/31724438]
+  "lift:20-TSF 2 CROIX": [way/105223253] # the chairlift
+  "lift:21-TK 2 CROIX": [way/249428691] # the drag lift beside it
+  "lift:17-TSD RAVIERES": [way/243926695]
+  "lift:18-TK LES CABRIS": [way/163906844]
+  "lift:24-TSF LE CHAPUT": [way/626001581]
+  "lift:25-TSF SOLEIL": [way/19735913]
+  "lift:29-TK LAUZE": [way/31730096]
+  "lift:30-TSF LIAISON": [way/31730094]
+  "lift:61-TSF LAUZE": [way/32147688]
+  "lift:63-TK BOBBY": [way/105067810]
+  "lift:64-TK MOLLARD": [way/105067797]
+  "lift:65-TAPIS MOLLARD": [way/105067809]
+  "lift:66-TAPIS BOBY": [way/1030114688] # "Mollard 1"
+  "lift:67-TAPIS CHOSEAUX": [way/1030114697]
+  "lift:69-TSF BALME": [way/18351368] # "Chalets de la Balme"
+  "lift:70-TSD CHOSEAUX": [way/18138305]
+  "lift:71-TSD ROUET": [way/18138308]
+  "lift:72-TK BANCS": [way/32147653]
+  "lift:73-TSF 3 LACS": [way/28565958]
+  "lift:75-TSD EAU D OLLE": [way/18138310]
+  "lift:1-TAPIS OURSON": [way/256696790]
+  "lift:4-TS ORMET": [way/18349547]
+  "lift:8-TS BELLARD": [way/18351323]
+  "run:BAIKO": [way/723688187]
+  "run:JARDINS": [way/723730143, way/1482181808, way/1482181809]
+  "run:GRANDE VADROUILLE BAS": [way/554515215, way/1483857542]
+  "run:GRANDE VADROUILLE HAUT": [way/554515215, way/1491337450, way/1220485506]
+  "run:PIROUETTE": [way/1484286563, way/1484290488, way/1483857543, way/1483857545] # without the stretch it shares with Combe
+  "run:COMBE BAS": [way/723730146]
+  "run:COMBE HAUT": [way/723730146]
+  "run:FRITE BAS": [way/723688191, way/1491337448]
+  "run:FRITE HAUT": [way/723688191]
+  "run:CHARDON HAUT": [way/554515216]
+  "run:CHARDON BAS": [way/1026093877]
+  "run:CHAMOIS (Le Corbier - Saint-Jean-d'Arves)": [way/1353403877]
+  "run:CHAMOIS (La Toussuire - Les Bottières)": [way/32147656] # the upper part of "Plan de la Combe"
+  "run:PLAN DE LA COMBE": [way/32147656]
+  "run:ESCARGOT (Le Corbier - Saint-Jean-d'Arves)": [way/32147642]
+  "run:ESCARGOT (La Toussuire - Les Bottières)": [way/723505217]
+  "run:RENARD (Le Corbier - Saint-Jean-d'Arves)": [way/247851807]
+  "run:RENARD (La Toussuire - Les Bottières)": [way/313840551]
+  "run:CHALETS (Le Corbier - Saint-Jean-d'Arves)": [way/32147639]
+  "run:CHALETS (Saint-Sorlin-d'Arves)": [way/1257910603]
+  "run:BELLARD (La Toussuire - Les Bottières)": [way/32147659, way/250725381]
+  "run:BELLARD (Saint-Sorlin-d'Arves)": [way/1532022301]
+  "run:LES DEUX CROIX": [way/723508666] # "Pierre du Turc"
+  "run:LES CRETES DU FOEHN": [way/32147667, way/760122505, way/1228056981]
+  "run:LES RAVIERES": [way/753137928]
+  "run:LES RETENUES": [way/248105690]
+  "run:LE COQ": [way/1267724216]
+  "run:LES GORGES": [way/1491282346]
+  "run:STADE J-P AUGERT": [way/249419942]
+  "run:LAUZE": [way/723507751]
+  "run:LES MARMOTTES": [way/32147671] # the one in Les Bottières
+  "run:CABRIS": [way/659557901]
+  "run:MARMOTTES": [way/247813323, way/1356845104] # the one in Saint-Sorlin
+  "run:BOULEVARDS BAS": [way/1220327870]
+  "run:BOULEVARDS HAUT": [way/1220327870]
+  "run:CHOUCAS": [way/105067787] # no name on the map; along the Choucas lift
+  "run:MOLLARD": [way/1260607663, way/105067780]
+  "run:VACHERS": [way/32147694] # the green one; the map also has a blue one
+  "run:COQ": [way/1228042490]
+  "run:BALME": [way/19735035]
+  "run:OUILLON 1": [way/1532022300]
+  "run:STADE SLALOM": [way/18135607] # the one in Saint-Sorlin
+  "run:PERRONS HAUT": [way/660956202, way/247805713] # it goes on down Perrons Bas
+  "run:ORMET INFERIEUR B": [way/723789602, way/1444002070] # "Ormet 2"
+  "run:L'ormet rouge": [way/723789604]
+  "run:PLAN FIN": [way/723789596]
+  "run:LES CONCHES": [way/723789598]
+ignore:
+  "lift:41-TAPIS GRANDE OURSE": "not in OpenStreetMap under this name"
+  "lift:51-TK LES NIEBLAIS": "the source draws it on Nieblais 2, and the map has three lifts called Nieblais 0"
+  "run:STADE DE SLALOM": "the source draws it on La Toussuire's Stade du Coq, which has its own item"
+  "run:ESPACE DEBUTANT DES ETOILES": "the source has no place for it, and it is not in OpenStreetMap under this name"
+  "run:ESPACE DEBUTANT SJA": "the source has no place for it, and it is not in OpenStreetMap under this name"
+  "run:BOARDERCROSS LA TOUSSUIRE": "not in OpenStreetMap under this name"
+  "run:PERRONS FREERIDE": "not in OpenStreetMap under this name"
+  "run:MARMOTTE BAS": "the map has no run where the source draws it"
+  "run:Liaison Coin": "not in OpenStreetMap under this name"
+  "run:PISTE VERTE": "one item for several short slopes"
