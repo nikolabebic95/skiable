@@ -1,6 +1,6 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- saalbach <text>).
-# Verified against OpenSkiData 2026-12-08.
+# Checked against the lines on the resort's own map, 2026-12-29.
 match:
   "lift:A7": [way/93220496, way/642161979] # "Oberschwarzachlifte" = Oberschwarzachlift I + II (no ref in OSM)
   "lift:D1b": [way/1514822049] # Reiterkogel II, OSM "Reiterkogelbahn II" (no ref)
@@ -8,6 +8,33 @@ match:
   "lift:I6": [way/440930069] # Übungslift Viehhofen, OSM "Babylift Viehhofen"
   "lift:L9": [way/204806058] # Beginner's lift Asitz, OSM "Übungslift Asitz"
   "lift:Timoks Zauberteppich": [way/1565499027] # OSM "Zauberteppich"
-
-# Not yet in OpenStreetMap (left unmatched so they auto-match once mapped):
-#   runs 103, 104, 214, 11a, 40b and the unnumbered side runs/ski routes; lift L13 Leos Kids Area.
+  "lift:L13": [way/595642792, way/1547459469] # Leos Kids Area, OSM "Förderband 1" and "Förderband 2"
+  "run:Abzweigung der Piste 86": [way/664986364] # "Skiroute Eibing", the only other branch of run 86
+  "run:103": [way/102045751] # no number in OSM
+  "run:104": [way/377212240] # OSM numbers it 4, but it is in Fieberbrunn
+  "run:4": [way/1445794361, way/30004618, way/1240729324, way/30043833] # without the one in Fieberbrunn
+  "run:11a": [way/103906380, way/550466134] # OSM numbers it 11
+  "run:11": [way/550175515, way/1445836555] # without 11a
+  "run:40b": [way/478045087] # the black stretch OSM numbers 40
+  "run:40": [way/1445794316, way/1445836571, way/1445836569, way/1445836570, way/1017765469, way/49435918, way/325933160, way/478045088, way/665006060] # without 40b
+  "run:214": [way/478045090, way/478045091] # both sides of the Schanteilift, no number in OSM
+  # Runs with a stretch that has no number in OSM, or only a name.
+  "run:2a": [way/1240729321, way/52253329, way/1127665721] # + a link
+  "run:8a": [way/1445836577, way/30004623, way/1445836578, way/1017638571, way/1017638573, way/1017638570] # + "Westabfahrt"
+  "run:30": [way/1445794320, way/1445794319, way/1445836573, way/1445794318, way/30043316, way/30044943] # + a link
+  "run:35": [way/30043566, way/1032658985, way/1568314130] # + "Women DH Start" and the outline "WM-Strecke"
+  "run:58": [way/1017568619, way/30042907, way/1017568618, way/550649913] # + a link
+  "run:74": [way/628083727, way/628083728] # + "Ausfahrt Anakonda-Hochalm"
+  "run:110": [way/1445794332, way/1390214145, way/31991130, way/1445794331, way/31991135] # + a link
+  "run:121": [way/171065669, way/551105870, way/1445794333] # + a link
+  "run:123a": [way/1363977530, way/1363977532, way/1189194957, way/1363977533, way/29831452, way/1422714336] # + a link
+  "run:125": [way/377059923, way/791544198] # + "Umfahrung Steilhang"
+  "run:145": [way/1240983417, way/816279953, way/765157945, way/1270704858] # + two links
+  "run:146": [way/1239834880, way/1240983415, way/48507872, way/104394888, way/1445836561, way/1240983416, way/30473348, way/1445794292, way/763602079, way/1239834879] # + three links
+  "run:152": [way/1019764348, way/1240408913, way/1240408912, way/30004632, way/1445794339, way/30004627, way/179476490, way/336983954, way/336983951, way/1445823328, way/1019764347] # + a link
+  "run:164": [way/26562670, way/26562568, way/1017649129, way/1017649127, way/1445794359, way/30729604, way/766068939] # + a link
+  "run:206": [way/30729602, way/766036748, way/766034558, way/762905901, way/766036747, way/766036746] # + four links
+ignore:
+  "run:21": "the map has no run where the resort draws this ski route; the map's own run 21 is near Viehhofen"
+  "run:Skiroute von Piste 152a zum Spielberghaus": "the map has no run where the resort draws it"
+  "run:Nebenabfahrt zur Seekar Talstation": "the resort has no place for it, and the map has several side slopes there"
