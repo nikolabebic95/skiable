@@ -2,8 +2,8 @@
 # Keys: "<run|lift>:<source_id>". Values: OpenStreetMap ids (npm run find -- gstaad <text>).
 # Most runs here have no number in OpenStreetMap, and some have an old one. They were placed with the official piste map
 # for 2026/27: https://bow.datacycle.cloud/assets/pistenplan-winter-2027.pdf (south is up).
-# Some OpenStreetMap lines cover two official runs, which can differ in state. Those lines get no status (see ignore).
-# Verified against OpenSkiData 2026-12-24.
+# Some OpenStreetMap lines cover several official runs. All of them are matched to the line, which shows open while one is.
+# Verified against OpenSkiData 2026-12-29.
 match:
   # Zweisimmen, St. Stephan
   # The upper stretch from Parwengesattel. The lower one isn't in OpenStreetMap.
@@ -21,18 +21,28 @@ match:
   "run:12": [way/95409401, way/95409411]
   "run:13": [way/95407315, way/86249819]
   "run:15": [way/34560162, way/86249814, way/655063733, way/655063732]
-  # Saanenmöser, Schönried
+  # The only way beside 15 that leaves and rejoins it like 16 does. OpenStreetMap marks it easy.
+  "run:16": [way/34560160]
+  # Saanenmöser, Schönried. way/34203406 goes from Hornberg to Schönried, and way/34206307 from Horevorschess to Saanenwald.
   "run:17": [way/34374760]
   "run:23": [way/34374998]
   "run:24": [way/86249816, way/34325253, way/34325254, way/34325251]
   "run:25": [way/34374759, way/675595008, way/34374997, way/34375035, way/93374992]
   "run:26": [way/34325252]
   "run:27": [way/34325250]
-  "run:29": [way/93374482]
+  "run:29": [way/93374482, way/34203406, way/34206307]
+  "run:30": [way/34203424]
   "run:31": [way/34319266, way/34203407]
-  # The lower stretch.
-  "run:32": [way/93374485, way/86249815]
+  "run:32": [way/34203406, way/34206307, way/93374485, way/86249815]
+  "run:33": [way/34206307, way/95407311, way/34203406]
+  "run:Connection 29-32": [way/34203406]
   "run:34": [way/34167725, way/34319210]
+  # All the ways beside the Läger lift. The straight one has the number 39, which is no longer on the piste map.
+  "run:37": [way/34203405, way/34319208, way/1422977386]
+  # The end of 34's line, which crosses over to the end of 38.
+  "run:47": [way/34319210]
+  # The race piste at Mettlen.
+  "run:Rüebeldorf Rennpiste": [way/783373356]
   # Eggli. OpenStreetMap's 71, 73 and 75 are old numbers.
   "run:46": [way/86249830]
   "run:70": [way/86249824, way/95463096]
@@ -41,15 +51,26 @@ match:
   "run:74": [way/86249811]
   # The upper stretch. The rest is shared with 74.
   "run:75": [way/95409410]
+  # The lower and the upper half.
+  "run:76": [way/86249802]
+  "run:77": [way/86249802]
+  "run:Rougemont Rennpiste": [way/1462657011]
   # Wispile
   "run:62": [way/95407321, way/783373360, way/1488531082, way/1488531081, way/783373359]
+  "run:63": [way/95407365]
   "run:64": [way/95407337, way/1551982192, way/783373363]
   "run:65": [way/95407371]
   "run:67": [way/783373357, way/783373358]
   "run:68": [way/1551982194]
   # Wasserngrat, Gsteig
   "run:55": [way/525008889]
+  # Tiger Run covers the upper (56) and the lower half (59).
+  "run:56": [way/525008890]
+  "run:59": [way/525008890]
+  # On the piste map the blue run is south of the Lauenen lift and the red one north of it.
+  "run:90": [way/389094173]
   "run:91": [way/389093903]
+  "run:92": [way/389094172]
   "run:93": [way/389093902]
 
   # The gondola's two sections have the same name in OpenStreetMap, and most of the other lifts have no number.
@@ -61,30 +82,15 @@ match:
   "lift:H1": [way/78342184, way/327171395]
   "lift:L3": [way/82714880]
   "lift:O2": [way/327171212]
+  # The drag lifts of the two race pistes. The feed has no state for them.
+  "lift:Rougemont Rennpiste": [way/1462657010]
+  "lift:Rüebeldorf Rennpiste": [way/386943453]
 
 ignore:
-  # Lines that cover several official runs, whose states can differ. They need a split in OpenStreetMap first.
-  "run:30": way/34203424 is also the link from Hornfluh to Hornberg (27 and 29)
-  "run:33": Its lower part is in way/34203406, which starts at Hornberg and also covers 29 and 32
-  "run:56": The line Tiger Run (way/525008890) also covers 59, the lower half
-  "run:59": The line Tiger Run (way/525008890) also covers 56, the upper half
-  "run:63": way/95407365 goes on to the valley, beyond the end of 63
-  "run:76": way/86249802 (ref 73) covers 77 above and 76 below
-  "run:77": way/86249802 (ref 73) covers 77 above and 76 below
-  # Not in OpenStreetMap, or not clearly.
-  "run:1": Not in OpenStreetMap; way/688051099 with ref 1 is a former red run
-  "run:16": Only one way beside 15 (way/34560160), marked easy while 16 is intermediate
-  "run:35": Not in OpenStreetMap; the difficult way/95407311 is somewhere else than 35 on the piste map
-  "run:47": Not separate in OpenStreetMap; probably the end of way/34319210 (34)
-  "run:53": Not in OpenStreetMap, which has two runs at Wasserngrat
-  "run:54": Not in OpenStreetMap, which has two runs at Wasserngrat
-  "run:57": Not in OpenStreetMap, which has two runs at Wasserngrat
-  "run:58": Not in OpenStreetMap, which has two runs at Wasserngrat
-  "run:90": Two easy ways at the Lauenen lift, and it isn't clear which is the blue run
-  "run:92": Two easy ways at the Lauenen lift, and it isn't clear which is the red run
-  # Items the feed always has without a state.
-  "run:Rougemont Rennpiste": No state in the feed, and not in OpenStreetMap
-  "run:Rüebeldorf Rennpiste": No state in the feed
-  "run:Connection 29-32": No state in the feed
-  "lift:Rougemont Rennpiste": No state in the feed
-  "lift:Rüebeldorf Rennpiste": No state in the feed
+  "run:1": A short blue branch off 3 that isn't in OpenStreetMap; way/688051099 with ref 1 is a former red run
+  "run:35": The black run from 38 down to 34 isn't in OpenStreetMap
+  # OpenStreetMap has two runs at Wasserngrat, 55 and Tiger Run (56 and 59).
+  "run:53": Not in OpenStreetMap
+  "run:54": Not in OpenStreetMap
+  "run:57": Not in OpenStreetMap
+  "run:58": Not in OpenStreetMap
