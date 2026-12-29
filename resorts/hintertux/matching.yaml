@@ -1,19 +1,27 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- hintertux <text>).
-# A key by number also catches every item with that number, so pairs that share a number are split by full name:
-# the named one gets an override, and the other keeps the rest of that number's ways automatically
-# (ids claimed by overrides are never handed out automatically).
-# Verified against OpenSkiData 2026-12-09.
+# "3 R_74859" is one of several runs with that number, with its Intermaps id (see adapter.ts). OpenStreetMap doesn't tell
+# them apart by number, so each lists its ways; difficulty and the panorama (the drawing behind the resort's live map,
+# winter.intermaps.com/hintertuxer_gletscher, which has a line per item) say which is which.
+# Verified against OpenSkiData 2026-12-29.
 match:
-  # "2 Spannagelabfahrt" and "2 Unterm Eisbruch" share number 2; OSM names the two "Unterm Eisbruch" ways.
-  "run:2 Unterm Eisbruch": [way/796573639, way/796573640]
-  # "3 Tuxer Fernerhaus" is Intermediate and the bare "3" is Easy in the feed; OSM tags ref 3 ways of both
-  # difficulties, so the intermediate ones go to "3 Tuxer Fernerhaus" and the easy ones stay with "3".
-  "run:3 Tuxer Fernerhaus": [way/89838102, way/1482024019, way/97871928, way/1459379425, way/1459379419, way/1482024020, way/97871911, way/8143551, way/1459379426]
-  # Ski routes 13 Gletscherzunge and 13a Haxenbrecher: OSM mixes refs 13/13a between them, so match by OSM name.
-  # The easy ref 13 Gletscherzunge ways (down to the Kaserer valley station) stay with the bare easy piste "13".
-  "run:13 Gletscherzunge": [way/796573641, way/796573637, way/4388481]
-  "run:13a Haxenbrecher": [way/796573638, way/1136727114, way/1574928491, way/1574928492]
+  # Spannagelabfahrt, and the ski route Unterm Eisbruch, which OSM names.
+  "run:2 R_74820": [way/1459391244, way/97871940, way/1459391249, way/1459391245, way/1459391243, way/29219134, way/4388482, way/97871912]
+  "run:2 R_74822": [way/796573639, way/796573640]
+  # Tuxer Fernerhaus is intermediate, the 3 without a name easy.
+  "run:3 R_74823": [way/89838102, way/1482024019, way/97871928, way/1459379425, way/1459379419, way/1482024020, way/97871911, way/8143551, way/1459379426]
+  "run:3 R_74859": [way/1459379412, way/1459379417, way/1459391236, way/97871952, way/390192476, way/1136727116, way/1459391237, way/1459379421, way/1459391235, way/1136727118, way/1459379393, way/1482024021, way/1123171419, way/1459379392]
+  # Two called Schlegeis: the difficult one is the black line beside the chairlift, the other is intermediate.
+  "run:6 R_74863": [way/4388485]
+  "run:6 R_74868": [way/1458657046, way/1459391241, way/1459391239, way/29159898, way/1319225844, way/1319225845, way/1459391240]
+  # Olperer 1 (easy) and Olperer innen (intermediate), on either side of the T-bars. They share the start (way/390192460).
+  "run:9 R_74828": [way/97871916, way/28523420, way/390192460, way/1458657040, way/1458657041, way/1458657042]
+  "run:9 R_74864": [way/28523419, way/1458657043, way/390192460]
+  # Ski route Gletscherzunge; Lärmstange, the black run under the Lärmstange 1 chairlift (the feed used to call it
+  # "13a Haxenbrecher"); and the easy 13 without a name at the Kaserer lifts.
+  "run:13 R_74834": [way/796573641, way/796573637, way/4388481]
+  "run:13 R_74835": [way/796573638, way/1136727114, way/1574928491, way/1574928492]
+  "run:13 R_74848": [way/1459379403, way/4388480, way/1459379408, way/1136727115]
   # The ref 1 ways plus OSM's unnumbered "1 Schwarze Pfanne" segment.
   "run:1": [way/4388467, way/69221830, way/27069370, way/1254688878, way/1254688879, way/394469912]
   # The ref 12 ways plus OSM's unnumbered "Höllscharte" segment at the Kaserer valley station.
@@ -27,5 +35,9 @@ match:
   "lift:6er Lärmstange 2": [way/390185349]
   # 10-seat gondola from Tuxer Fernerhaus to Gefrorene Wand; OSM "Gefrorene Wand" gondola (pinned, was a fuzzy match).
   "lift:10 EUB Gefrorene Wand": [way/4388476]
+  # The feed still says "4er Fernerhaus", but the 10er Tuxer Ferner replaced that lift in October 2026, and the resort's
+  # page about it (hintertuxergletscher.at/de/short-urls/neu-in-hintertux/) links to this item (L_74808) as the new lift.
+  # The old lift (way/4388470) is still in OSM and gets no status.
+  "lift:4er Fernerhaus": [way/1458666414]
 ignore:
   "lift:Flohpark Hintertux (Beginners Area)": the Flohpark beginners' T-bar isn't in OpenStreetMap (the only unnamed drag lift is at the glacier top)
