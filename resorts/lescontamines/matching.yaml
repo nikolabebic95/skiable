@@ -1,0 +1,53 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- lescontamines <text>).
+# Checked against colour and place on the site's live piste plan, 2026-12-29: https://www.lescontamines.net/live/
+match:
+  "lift:TK DES LOYERS": [way/143745585]
+  "lift:TC DE MONTJOIE LAY": [way/142819885]
+  "lift:TSD DE MONTJOIE": [way/193358492]
+  "lift:TC DE LA GORGE": [way/142819886]
+  "lift:TC DU SIGNAL": [way/142819887]
+  "lift:TK DU SIGNAL": [way/249203256]
+  "lift:TK DES FOYERES": [way/231694894]
+  "lift:TK DE ROSELETTE": [way/29181389]
+  "lift:TK PIERRE BLANCHE": [way/228841839]
+  "lift:TSD DES TIERCES": [way/29181376]
+  "lift:TSD DE NANT ROUGE": [way/29181369]
+  "lift:TS DE JONCTION": [way/29181375, way/29181378] # up both sides of the valley from the station between them
+  "lift:TK DU MONUMENT": [way/229063071]
+  "lift:TK DE LA GREVETTAZ": [way/240801585]
+  "lift:TK DU VELERAY": [way/231694901]
+  "lift:TLC DES FEUX": [way/678514085]
+  "lift:TC DE LA RUELLE": [way/29179617]
+  "lift:TK DE LA RUELLE": [way/319198615]
+  "lift:TSD DU COL": [way/29179624]
+  "lift:TK DU CHOTON": [way/29179629]
+  "lift:TK DU PLAN": [way/319198868]
+  "run:LES MORGIERS": [way/249203526]
+  "run:LES FOYERES": [way/249203151]
+  "run:LA VARIANTE": [way/240801581, way/240801583] # the one by the Montjoie lift, not the Variante Boulevard
+  "run:CHON LAY": [way/240801584, way/678512788] # "Retour Lay"
+  "run:CHON GORGE": [way/678512787] # "Retour Gorge"
+  "run:LA JOUX": [way/240801586]
+  "run:LA COMBE": [way/813176059, way/1486880914]
+  "run:COL SIGNAL": [way/678515062]
+  "run:LES CHAMOIS": [way/228841842]
+  "run:LA BUCHE": [way/1486880916, way/1486880915]
+  "run:LES COINS HAUT": [way/229063077, way/29181382] # down to the bottom of the Tierces lift
+  "run:LES COINS BAS": [way/29181381, way/29181379, way/263494935] # below it
+  "run:LES TIERCES": [way/1362355671, way/1486904362, way/263494932, way/1362355670]
+  "run:LES BESOENS": [way/29179628]
+  "run:LES RHODOS": [way/240801578, way/263494936]
+  "run:AIGUILLE": [way/229063072]
+  "run:LA CROCHE": [way/229063078]
+  "run:LIAISON": [way/678514093, way/678514087]
+  "run:REBANS HAUT": [way/263494933, way/678514091]
+  "run:LA RUELLE": [way/1546826405] # beside the drag lift, not the Route Col - Ruelle
+  "run:LA CROIX": [way/770905340, way/770905341, way/1462066791]
+  "run:LES CHOUCAS": [way/29180039, way/770905338]
+  "run:LES PLANS": [way/29179626]
+  "run:LES MARMOTTES": [way/770896929]
+ignore:
+  "run:ECUREUILS": not in OpenStreetMap
+  "run:LE COL": not in OpenStreetMap under this name; the Col on the map is the red one
+  "run:LES PRES": not in OpenStreetMap

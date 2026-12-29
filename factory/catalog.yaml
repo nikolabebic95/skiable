@@ -2289,8 +2289,8 @@ resorts:
     platform: unknown
     tier: C
     status_url: unknown
-    checked: 2026-12-25
-    note: No website in OSM.
+    checked: 2026-12-29
+    note: "Left out: daily openings are only on its WeChat account. keketuohai.knsyxw.com is a VR tour without states."
 
   - id: obersaxen
     name: Obersaxen Mundaun
@@ -2342,8 +2342,8 @@ resorts:
     platform: unknown
     tier: C
     status_url: unknown
-    checked: 2026-12-25
-    note: No website in OSM.
+    checked: 2026-12-29
+    note: "Left out: daily openings are only on its WeChat account. jikepulin.knsyxw.com is a VR tour without states."
 
   - id: sundayriver
     name: Sunday River
@@ -2657,8 +2657,8 @@ resorts:
     platform: unknown
     tier: C
     status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    checked: 2026-12-29
+    note: "Left out: the opening status on its home page is frozen since November, and the daily plans are WeChat articles."
 
   - id: superbesse
     name: Super Besse - Le Mont-Dore
@@ -2667,11 +2667,11 @@ resorts:
     lifts: 37
     osm: [relation/3545070]
     website: https://lemontdore.fr
-    platform: unknown
+    platform: lumiplan-bulletin
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
-    note: No per-lift or per-run states in the pages fetched from its site.
+    status_url: https://bulletinv3.lumiplan.pro/bulletin.php?station=super-besse&lang=fr&isSoir=false
+    checked: 2026-12-29
+    note: Built with the shared Lumiplan bulletin adapter; Le Mont-Dore's own bulletin (station=mont-dore) is an optional second source.
 
   - id: bukovel
     name: Bukovel
@@ -2719,12 +2719,12 @@ resorts:
     lifts: 25
     osm: [relation/5993391]
     website: https://www.lescontamines.net/
-    platform: unknown
+    platform: own-site
     tier: C
-    status_url: unknown
-    checked: 2026-12-25
+    status_url: https://www.lescontamines.net/json/ouvertures.json
+    checked: 2026-12-29
     scope: "Separate Evasion Mont Blanc area: shared pass, own operator and status page."
-    note: https://www.lescontamines.net/live/ names the lifts and runs, but no per-item state was found in its HTML. Worth a closer look.
+    note: Built from the data behind the lift company's live map.
 
   - id: valberg
     name: Valberg
@@ -2826,11 +2826,11 @@ resorts:
     lifts: 24
     osm: [relation/2927215]
     website: https://www.ax-ski.com/
-    platform: unknown
+    platform: digisnow
     tier: C
     status_url: unknown
-    checked: 2026-12-25
-    note: Site timed out.
+    checked: 2026-12-29
+    note: "Not built: www.ax.ski shows states only through Digisnow widgets that log in to a message broker."
 
   - id: bearvalley
     name: Bear Valley

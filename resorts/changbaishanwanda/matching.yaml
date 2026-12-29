@@ -1,0 +1,28 @@
+# Checked against the trail map on the status page, which draws each code. OpenStreetMap's refs are those codes, except S6; the
+# codes in its names are older ones.
+match:
+  "lift:S": [way/669443672] # 帅索
+  "lift:G": [way/669443675] # 将军索
+  "lift:F": [way/669443676] # 绅士索
+  "lift:E": [way/669443701] # 白虎索
+  "lift:L": [way/669453937] # 龙索
+  "lift:SN": [way/669443738] # 淑女索; only "M" in OpenStreetMap
+  "run:S": [way/669443747] # 统帅
+  "run:S3": [way/1092453761] # 三帅
+  "run:S4": [way/1092453762] # 四帅
+  "run:S5": [way/669503570] # 将帅; S6 in OpenStreetMap
+  "run:S6": [way/669443671] # 小帅
+  "run:G3": [way/1246264854] # 三将军
+  "run:L4": [way/1092453757] # 小龙
+  "run:小镇初级区": [way/1092500619] # the slope between the two magic carpets south of lift G
+ignore:
+  "lift:MOMO魔毯": "magic carpet at the bottom of lift L, not in OpenStreetMap"
+  "lift:格蕾丝魔毯": "one of the two magic carpets south of lift G, but not clear which"
+  "run:巴克初级区": "beginner area at the bottom of lift E, not in OpenStreetMap; the slope next to lift F is another one"
+  "run:MOMO树林道": "tree run, not in OpenStreetMap"
+  "run:大将军树林道": "tree run, not in OpenStreetMap"
+  "run:U型池": "halfpipe, not in OpenStreetMap"
+  "run:三将军趣味公园": "fun park, not in OpenStreetMap"
+  "run:小白虎趣味道": "fun run, not in OpenStreetMap"
+  "run:将帅野雪公园": "off-piste park, not in OpenStreetMap"
+  "run:小镇中级公园": "snow park, not in OpenStreetMap"
