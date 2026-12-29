@@ -10,7 +10,9 @@ interface Item {
   type?: string;
   trailType?: string;
   level?: string;
+  liftType?: string;
   state?: string;
+  message?: string;
   usual?: [string, string][];
   today?: [string, string][];
 }
@@ -22,11 +24,11 @@ function responses(extra: Item[]) {
   const stations = [...new Set(all.map((i) => i.station ?? 'Bas'))];
   return {
     lumiplay: JSON.stringify({
-      items: all.flatMap((i, id) => (i.state === undefined ? [] : [{ id, openingStatus: i.state, openingTimesReal: periods(i.today) }])),
+      items: all.flatMap((i, id) => (i.state === undefined ? [] : [{ id, openingStatus: i.state, message: i.message && { content: i.message }, openingTimesReal: periods(i.today) }])),
     }, null, 2).replaceAll('\n', '\r\n'),
     lumiplay_names: JSON.stringify({
       items: all.map((i, id) => ({
-        data: { id, name: i.name, type: i.type ?? 'TRAIL', trailType: i.trailType ?? 'DOWNHILL_SKIING', trailLevel: i.level ?? 'BLUE', openingTimesTheoretic: periods(i.usual) },
+        data: { id, name: i.name, type: i.type ?? 'TRAIL', trailType: i.trailType ?? 'DOWNHILL_SKIING', trailLevel: i.liftType ? undefined : i.level ?? 'BLUE', liftType: i.liftType, openingTimesTheoretic: periods(i.usual) },
       })),
       resorts: stations.map((name) => ({ name, sectors: [{ itemIds: all.flatMap((i, id) => ((i.station ?? 'Bas') === name ? [String(id)] : [])) }] })),
     }, null, 2).replaceAll('\n', '\r\n'),
@@ -56,6 +58,12 @@ describe('Lumiplay adapter', () => {
     expect(item.basis).toBe(basis);
   });
 
+  it.each(['PISTE PARTIELLEMENT OUVERTE', 'Partially open', 'SLOPE PARTICIALLY OPEN', 'EN PARTIE HAUTE UNIQUEMENT'])('reads an open run noted "%s" as partly open', (message) => {
+    const [open, planned] = parse({ name: 'Mur', state: 'OPEN', message }, { name: 'Bois', state: 'FORECAST', message });
+    expect(open).toMatchObject({ status: 'open', basis: 'partly open' });
+    expect(planned).toMatchObject({ status: 'closed', basis: 'planned to open' });
+  });
+
   it('takes mogul pistes, and leaves out what is neither a lift nor a piste', () => {
     const items = parse(
       { name: 'Bosses', trailType: 'BUMP_TRAIL', state: 'OPEN' },
@@ -83,6 +91,14 @@ describe('Lumiplay adapter', () => {
       { name: 'Ban Rouge', state: 'CLOSED', level: 'BLACK' },
     );
     expect(items.map((i) => i.source_name).sort()).toEqual(['Ban Rouge (Bas, black)', 'Ban. Rouge (Bas, red)', 'RETOUR (Haut)', 'Retour (Bas)']);
+  });
+
+  it('tells lifts with the same name in one station apart by their kind', () => {
+    const items = parse(
+      { name: 'Serra', type: 'LIFT', liftType: 'CHAIRLIFT', state: 'OPEN' },
+      { name: 'Serra', type: 'LIFT', liftType: 'SURFACE_LIFT', state: 'CLOSED' },
+    );
+    expect(items.map((i) => i.source_name)).toEqual(['Serra (Bas, chairlift)', 'Serra (Bas, surface lift)']);
   });
 
   it('refuses responses without states it knows, or without one of the files', () => {

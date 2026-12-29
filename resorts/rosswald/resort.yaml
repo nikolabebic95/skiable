@@ -1,0 +1,16 @@
+id: rosswald
+name: Rosswald
+country: CH
+timezone: Europe/Zurich
+website: https://www.rosswald-bahnen.ch/
+bbox: [8.021, 46.299, 8.071, 46.323]
+center: [8.046, 46.311]
+zoom: 13
+ski_areas:
+  - relation/9144886
+status_sources:
+  - key: infosnow
+    name: Infosnow (Rosswald)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=224&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

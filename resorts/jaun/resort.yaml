@@ -1,0 +1,17 @@
+id: jaun
+name: Jaun
+country: CH
+timezone: Europe/Zurich
+website: https://www.jaun-bergbahnen.ch/
+bbox: [7.27, 46.59, 7.303, 46.615]
+center: [7.287, 46.602]
+zoom: 13
+ski_areas:
+  - relation/4772764
+status_sources:
+  - key: official
+    name: Jaun-Gastlosen
+    url: https://www.jaun-bergbahnen.ch/live-info/
+    crawl_delay_seconds: 10
+    stop_at: 'data-jgb-wert="jetzt:3/'
+matching_last_verified: 2026-12-28

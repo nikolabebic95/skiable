@@ -1,0 +1,8 @@
+# Checked against Espot's piste map of 2027 (OpenSkiData 2026-12-24).
+match:
+  "run:Múixing": [way/179949424, way/422495433] # Mushing on the piste map
+  "lift:TSD La Roca": [way/176563116]
+  "lift:TSD Bosc": [way/176563114]
+  "lift:TK La Font": [way/259967237]
+  "lift:Debutants I": [way/176563099]
+  "lift:Debutants II": [way/176563100]

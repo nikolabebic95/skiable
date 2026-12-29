@@ -1,0 +1,19 @@
+# Placed with Vallter's piste map of 2027. In OpenStreetMap (OpenSkiData 2026-12-24) every run is a line with this map's
+# number and an area (the relations) with an older number and sometimes another run's name.
+match:
+  "run:Pla Morens I": [way/296573922, relation/9444718] # the area is called Pla de Morens II
+  "run:Pla Morens II": [way/296573921, relation/9444719]
+  "run:Barquins": [way/548347493, way/548344722, way/296573920, relation/9444704]
+  "run:La Ronda de Barquins": [way/311574765, way/711117135, way/548347495, relation/9444700] # the loop at the top, called Naixament Riu Ter
+  "run:Tub de Barquins": [way/311574768, relation/9444702]
+  "run:Pala dels Bumbs": [way/296573924, relation/9444701]
+  # The line of Jordi Pujol goes on to the bottom, over Pala del Clot, which has only its own area
+  "run:Jordi Pujol": [way/548210215, way/296573916, way/311968711, relation/9444694]
+  "run:Pala del Clot": [relation/9444697]
+  # Without the variant and Enllaç Estadi, which isn't in the report
+  "run:Pista de l'Estadi": [way/779364727, way/296573911, way/548210214, way/296573914, way/548210213, way/311968713, relation/9444692, relation/9444695, relation/9444696]
+  "run:Variant de l'Estadi-Tartera": [way/311968714]
+  "lift:Telecadira J.Pujol Planella": [way/28257040]
+
+ignore:
+  "run:Pista de l'Esquirol": "not in OpenStreetMap"

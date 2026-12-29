@@ -1,0 +1,8 @@
+# Compared with the official slope map's numbers (OpenSkiData 2026-12-24).
+match:
+  "run:2": [way/471126054]
+  "lift:1": [way/81977657]
+  "lift:2": [way/263283516]
+  "lift:3": [way/471126050]
+  "lift:4": [way/1463976402]
+  "lift:5": [way/371863286]

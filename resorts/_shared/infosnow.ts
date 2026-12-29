@@ -13,7 +13,7 @@ import { normalizeRef } from '../../scripts/lib/match.ts';
 /** The symbols of lifts and runs. Everything else on a map is something other than a run or lift: hiking (12, 26), sledging
  *  (11, 22), cross-country (28, 29), ski touring (216), snow parks and fun slopes (19, 21, 30, 75, 162), timed and race
  *  slopes (23, 68), children's areas (24), restaurants, parking, stations, webcams, … */
-const KINDS: Record<string, ItemKind> = {
+export const KINDS: Record<string, ItemKind> = {
   1: 'lift', // small drag lift
   2: 'lift', // T-bar or platter
   3: 'lift', // chairlift
@@ -49,6 +49,8 @@ const STATES: Record<string, ItemStatus> = {
   'in Vorbereitung': 'closed',
   'geschlossen Lawinengefahr': 'closed',
   'geschlossen betriebl.': 'closed',
+  'geschlossen atmosph.': 'closed',
+  'geschlossen Sturm/Sicht': 'closed',
 };
 
 export interface InfosnowItem {
@@ -107,9 +109,10 @@ export function listItems(list: string): InfosnowItem[] {
   return cards.flatMap((card) => {
     const id = /[?&]e=(\d+)/.exec(card)?.[1];
     const symbol = /\/(\d+)\.svg/.exec(card)?.[1];
-    const title = /class="panorama-card__title"(?:[^>]|(?<==)>)*>([^<]*)</.exec(card)?.[1];
+    // An open item's title has a tag in it: 6 <span …>&bull;</span>Easy run.
+    const title = /class="panorama-card__title"(?:[^>]|(?<==)>)*>([^]*?)<\/(?:button|div)>/.exec(card)?.[1];
     if (!id || !symbol || title === undefined) return [];
-    const [, number, name] = /^(?:(\S+) • )?(.*)$/.exec(clean(title))!;
+    const [, number, name] = /^(?:(\S+) • ?)?(.*)$/.exec(clean(title))!;
     const state = clean(/aria-label="([^"]*)" title=/.exec(card)?.[1] ?? '') || (card.includes('panorama-card__icon--closed') ? 'geschlossen' : '');
     return [{ id, name, ...(number ? { number } : {}), symbol, ...(state ? { state } : {}) }];
   });

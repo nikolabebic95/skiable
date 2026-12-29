@@ -1,0 +1,28 @@
+id: himos
+name: Himos
+country: FI
+timezone: Europe/Helsinki
+website: https://www.himos.fi
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [25.286, 61.87, 25.338, 61.896]
+center: [25.312, 61.883]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/836497785 # Luoteis-Himos
+  - relation/11497191 # Himosvuori
+# The data files behind the slope map on the resort's website. See adapter.ts.
+status_sources:
+  - key: scripti
+    name: Himos slopes and lifts (panoraama.com)
+    url: https://panoraama.com/himos/rinnekartta/hs_scripti.php
+    crawl_delay_seconds: 8
+  - key: hi
+    name: Himos lift hours today (panoraama.com)
+    url: https://panoraama.com/himos/rinnekartta/paivan_tarkistettu.php
+    crawl_delay_seconds: 8
+  - key: ri
+    name: Himos slope hours today (panoraama.com)
+    url: https://panoraama.com/himos/rinnekartta/ri_paivan_tarkistettu.php
+    crawl_delay_seconds: 8
+matching_last_verified: 2026-12-28

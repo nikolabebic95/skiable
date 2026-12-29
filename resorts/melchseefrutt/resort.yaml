@@ -1,0 +1,16 @@
+id: melchseefrutt
+name: Melchsee-Frutt
+country: CH
+timezone: Europe/Zurich
+website: https://www.melchsee-frutt.ch/
+bbox: [8.248, 46.745, 8.338, 46.81]
+center: [8.293, 46.778]
+zoom: 12
+ski_areas:
+  - relation/9202821
+status_sources:
+  - key: infosnow
+    name: Infosnow (Melchsee-Frutt)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=117&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

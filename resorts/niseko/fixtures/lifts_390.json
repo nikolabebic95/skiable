@@ -1,0 +1,11 @@
+{"results":[
+{"id":250,"name":"エースゴンドラ(10人乗り)","status":"TODAY_CLOSED","start_time":"8:30","end_time":"19:00","updateDate":"2026-12-27T22:40:10.000000Z"},
+{"id":257,"name":"キングゴンドラ(8人乗り)","status":"TODAY_CLOSED","start_time":"8:30","end_time":"19:00","updateDate":"2026-12-26T22:36:27.000000Z"},
+{"id":248,"name":"エースファミリークワッド","status":"TODAY_CLOSED","start_time":"8:30","end_time":"19:00","updateDate":"2026-12-17T23:57:00.000000Z"},
+{"id":251,"name":"エース第3クワッド","status":"TODAY_CLOSED","start_time":"8:40","end_time":"15:15","updateDate":"2026-12-26T23:55:43.000000Z"},
+{"id":252,"name":"エース第4ペア","status":"SUSPENDED","start_time":"9:00","end_time":"15:00","updateDate":"2026-12-18T08:43:51.000000Z"},
+{"id":255,"name":"キング第３シックス","status":"TODAY_CLOSED","start_time":"8:40","end_time":"15:15","updateDate":"2026-12-26T23:55:43.000000Z"},
+{"id":256,"name":"キング第４シングル","status":"SUSPENDED","start_time":"8:50","end_time":"15:00","updateDate":"2026-12-12T08:20:23.000000Z"},
+{"id":258,"name":"キングホリデーペア","status":"TODAY_CLOSED","start_time":"8:30","end_time":"19:00","updateDate":"2026-12-25T23:45:13.000000Z"},
+{"id":259,"name":"スインギングモンキー","status":"TODAY_CLOSED","start_time":"8:40","end_time":"15:15","updateDate":"2026-12-26T23:55:43.000000Z"}
+]}

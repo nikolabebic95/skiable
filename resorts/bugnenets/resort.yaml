@@ -1,0 +1,26 @@
+id: bugnenets
+name: Les Bugnenets-Savagnières
+country: CH
+timezone: Europe/Zurich
+website: https://www.chasseral-snow.ch/
+bbox: [6.995, 47.108, 7.039, 47.141]
+center: [7.017, 47.125]
+zoom: 13
+ski_areas:
+  - relation/9387991
+status_sources:
+  - key: official
+    name: Les Bugnenets-Savagnières
+    url: https://www.chasseral-snow.ch/installations/
+    crawl_delay_seconds: 10
+  - key: report # only for its date
+    name: Switzerland Tourism – Snow report
+    url: https://snow.myswitzerland.com/schneebericht/bugnenets-savagnieres-197/
+    optional: true
+matching_last_verified: 2026-12-28
+hours:
+  source:
+    name: Switzerland Tourism – Operating hours
+    url: https://snow.myswitzerland.com/schneebericht/bugnenets-savagnieres-197/
+  periods:
+    - { opens: "09:00", closes: "16:30", from: 2026-12-19, to: 2027-04-30 }

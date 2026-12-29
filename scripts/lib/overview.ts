@@ -1,4 +1,5 @@
 // One page over all match reports, showing where to look first. Pure functions: ../match-overview.ts reads and writes the files.
+import { distanceM, lines } from './geo.ts';
 import { canonicalName, isCandidate, normalizeRef, refVariants, similarity, type MapFeature, type MatchReport } from './match.ts';
 import type { ItemKind, MatchingOverrides, ResortIndexEntry, ResortStatus } from './types.ts';
 
@@ -30,6 +31,8 @@ export interface OverviewResort {
   state: 'ok' | 'failed' | 'partly_failed' | 'no_source';
   failure?: string;
   reported_at?: string;
+  /** Length of all downhill runs, ungraded and freeride included, so more than most resorts advertise. The same measure as run_km in factory/catalog.yaml. */
+  run_km: number;
   /** Named or numbered runs and lifts on the map; stretches with the same name and number count once. */
   on_map: Record<ItemKind, number>;
   /** Items the source lists. */
@@ -73,6 +76,15 @@ function place(geometry: { coordinates: unknown }): string {
   return `${+lat.toFixed(5)},${+lon.toFixed(5)},${PLACE_ZOOM}`;
 }
 
+function runKm(features: OverviewInput['features']): number {
+  let metres = 0;
+  for (const f of features) {
+    if (f.kind !== 'run' || !f.in_resort || !f.uses?.includes('downhill')) continue;
+    for (const line of lines(f.geometry)) for (let i = 1; i < line.length; i++) metres += distanceM(line[i - 1]!, line[i]!);
+  }
+  return Math.round(metres / 1000);
+}
+
 export function overviewOf({ resort, features, overrides, status, report }: OverviewInput): OverviewResort {
   const candidates = features.filter((f) => f.in_resort && isCandidate(f));
   const keyOf = (f: MapFeature) => `${f.kind}:${label(f)}`;
@@ -86,6 +98,7 @@ export function overviewOf({ resort, features, overrides, status, report }: Over
     country: resort.country,
     state: 'ok',
     reported_at: report?.generated_at,
+    run_km: runKm(features),
     on_map: count(new Set(candidates.filter((f) => label(f)).map(keyOf))),
     listed: { run: report?.runs.total ?? 0, lift: report?.lifts.total ?? 0 },
     grey: [],
@@ -95,7 +108,8 @@ export function overviewOf({ resort, features, overrides, status, report }: Over
     stale: [],
   };
   if (status?.no_source) return { ...out, state: 'no_source' };
-  if (!status || !status.ok || status.failed_at || !report) {
+  // With only some sources failed, the rest was still matched after that.
+  if (!status || !status.ok || !report || (status.failed_at && !(report.failed_sources?.length && report.generated_at >= status.failed_at))) {
     return { ...out, state: 'failed', failure: status?.error ?? (status ? 'no match report' : 'no status file') };
   }
   if (report.failed_sources?.length) Object.assign(out, { state: 'partly_failed', failure: report.failed_sources.join('; ') });
@@ -195,49 +209,32 @@ export function problems(r: OverviewResort): number {
 }
 
 // The catalog's tiers A, B and C are something else: how hard a resort's source is to read.
-export const TIERS = ['top', 'likely', 'maybe', 'unlikely'] as const;
+export const TIERS = ['high', 'middle', 'low'] as const;
 export type Tier = (typeof TIERS)[number];
-const TIER_WEIGHT: Record<Tier, number> = { top: 8, likely: 4, maybe: 2, unlikely: 1 };
+const TIER_WEIGHT: Record<Tier, number> = { high: 8, middle: 3, low: 1 };
 
-type TierRule = Tier | [Tier, string];
+/** The local tiers file: resort ids per tier. The other resorts are middle with more than `middle_over_km` of runs, and low without. */
+export type TiersFile = Partial<Record<Tier, string[] | null>> & { middle_over_km?: number };
 
-/** The local tiers file. `confirmed` and `proposed` are by resort id, `countries` by country code. */
-export interface TiersFile {
-  confirmed?: Record<string, TierRule> | null;
-  proposed?: Record<string, TierRule> | null;
-  countries?: Record<string, TierRule> | null;
-}
-
-export interface ResortTier {
-  tier: Tier;
-  reason: string;
-  basis: 'confirmed' | 'proposed' | 'country';
-}
-
-export function tierOf(resort: Pick<OverviewResort, 'id' | 'country'>, file: TiersFile): ResortTier {
-  const read = (rule: TierRule, basis: ResortTier['basis']): ResortTier => {
-    const [tier, reason = ''] = Array.isArray(rule) ? rule : [rule];
-    if (!TIERS.includes(tier)) throw new Error(`Tier "${tier}" must be one of ${TIERS.join(', ')}`);
-    return { tier, reason, basis };
-  };
-  const confirmed = file.confirmed?.[resort.id];
-  const proposed = file.proposed?.[resort.id];
-  if (confirmed) {
-    const c = read(confirmed, 'confirmed');
-    return { ...c, reason: c.reason || (proposed ? read(proposed, 'proposed').reason : '') };
+export function checkTiers(file: TiersFile): TiersFile {
+  for (const [key, value] of Object.entries(file)) {
+    if (key === 'middle_over_km' ? typeof value !== 'number' : !TIERS.includes(key as Tier) || (value !== null && !Array.isArray(value))) {
+      throw new Error(`Tiers file: "${key}" must be a list of resort ids under ${TIERS.join(', ')}, or a number under middle_over_km`);
+    }
   }
-  if (proposed) return read(proposed, 'proposed');
-  // A resort across a border ("CH/IT") gets the higher tier of its countries.
-  const byCountry = resort.country.split('/').flatMap((c) => (file.countries?.[c] ? [read(file.countries[c], 'country')] : []));
-  return byCountry.sort((a, b) => TIER_WEIGHT[b.tier] - TIER_WEIGHT[a.tier])[0] ?? { tier: 'unlikely', reason: `no rule for ${resort.country}`, basis: 'country' };
+  return file;
 }
 
-/** Most worth looking at first. The logarithm lets one problem in a top resort beat a hundred in an unlikely one. */
-export function ranked(overview: Overview, tiers?: TiersFile): { r: OverviewResort; tier?: ResortTier }[] {
+export function tierOf(resort: Pick<OverviewResort, 'id' | 'run_km'>, file: TiersFile): Tier {
+  return TIERS.find((t) => file[t]?.includes(resort.id)) ?? (resort.run_km > (file.middle_over_km ?? Infinity) ? 'middle' : 'low');
+}
+
+/** Most worth looking at first. The logarithm lets one problem in a high resort beat a hundred in a low one. */
+export function ranked(overview: Overview, tiers?: TiersFile): { r: OverviewResort; tier?: Tier }[] {
   return overview.resorts
     .map((r) => {
       const tier = tiers && tierOf(r, tiers);
-      const weight = tier ? TIER_WEIGHT[tier.tier] : 1;
+      const weight = tier ? TIER_WEIGHT[tier] : 1;
       return { r, tier, weight, score: weight * Math.log2(1 + problems(r)) };
     })
     .sort((a, b) => b.score - a.score || b.weight - a.weight || a.r.name.localeCompare(b.r.name))
@@ -257,7 +254,7 @@ const WHY: Record<GreyReason, string> = {
 
 const STATE = { failed: 'SOURCE FAILED', partly_failed: 'PART OF THE SOURCE FAILED', no_source: 'no live status' } as const;
 
-function resortHtml(r: OverviewResort, tier: ResortTier | undefined, root: string, position: number): string {
+function resortHtml(r: OverviewResort, tier: Tier | undefined, root: string, position: number): string {
   const link = (text: string, at: string) => `<a href="${esc(root)}?at=${at}" target="_blank" rel="noopener">${esc(text)}</a>`;
   const c = r.changes;
   const changed = c && [
@@ -270,8 +267,7 @@ function resortHtml(r: OverviewResort, tier: ResortTier | undefined, root: strin
   const better = c ? c.no_longer_unmatched.length + c.no_longer_grey.length : 0;
   const grey = (k: ItemKind) => r.grey.filter((g) => g.kind === k).length;
   const known = r.state === 'ok' || r.state === 'partly_failed';
-  const parts: string[] = [`<p><a href="${esc(root)}?resort=${encodeURIComponent(r.id)}" target="_blank" rel="noopener">Open on the map</a></p>`];
-  if (tier) parts.push(`<p>Tier <b>${tier.tier}</b> (${tier.basis === 'confirmed' ? 'confirmed' : tier.basis === 'proposed' ? 'proposed, not confirmed' : 'default for its country, not confirmed'}): ${esc(tier.reason)}</p>`);
+  const parts: string[] = [];
   if (r.state === 'failed') parts.push(`<p class="bad">The last fetch failed, so its matching wasn't checked: ${esc(r.failure!)}</p>`);
   if (r.state === 'partly_failed') parts.push(`<p class="bad">Grey runs and lifts here may only be grey because this failed: ${esc(r.failure!)}</p>`);
   if (r.state === 'no_source') parts.push('<p>The resort publishes no live status that we can read, so everything is grey. Nothing is wrong.</p>');
@@ -306,7 +302,8 @@ function resortHtml(r: OverviewResort, tier: ResortTier | undefined, root: strin
         ...(!c ? ['not compared'] : worse || better ? [`<span class="${worse ? 'bad' : 'good'}">${worse} worse, ${better} better</span>`] : ['no change']),
       ]
     : [`${plural(r.on_map.run, 'run')}, ${plural(r.on_map.lift, 'lift')} on the map`];
-  return `<details id="${esc(r.id)}"><summary><b>${position}. ${esc(r.name)}</b> ${esc(r.country)}${tier ? ` <span class="tier ${tier.tier}">${tier.tier}${tier.basis === 'confirmed' ? '' : '?'}</span>` : ''}${
+  const map = `<a class="map" href="${esc(root)}?resort=${encodeURIComponent(r.id)}" target="_blank" rel="noopener" title="Open on the map">${esc(r.name)}</a>`;
+  return `<details id="${esc(r.id)}"><summary><b>${position}. ${map}</b> ${esc(r.country)}, ${r.run_km} km${tier ? ` <span class="tier ${tier}">${tier}</span>` : ''}${
     r.state === 'ok' ? '' : ` <span class="${r.state === 'no_source' ? 'muted' : 'bad'}">${STATE[r.state]}</span>`
   }<br><small>${facts.join(' · ')}</small></summary>${parts.join('\n')}</details>`;
 }
@@ -323,13 +320,15 @@ export function overviewHtml(overview: Overview, root: string, tiers?: TiersFile
 body{font:16px/1.45 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;color:#111;background:#fff}
 details{border-top:1px solid #ccc;padding:.5rem 0}summary{cursor:pointer}h3{font-size:1rem;margin:1rem 0 .25rem}ul{margin:.25rem 0;padding-left:1.25rem}
 small,.muted{color:#555}.bad{color:#c40000;font-weight:600}.warn{color:#b25e00;font-weight:600}.good{color:#0a7d28}
-.tier{border:1px solid;border-radius:1rem;padding:0 .5rem;font-size:.85rem}.top{color:#c40000}.likely{color:#b25e00}.maybe{color:#0b3d91}.unlikely{color:#555}
+.tier{border:1px solid;border-radius:1rem;padding:0 .5rem;font-size:.85rem}.high{color:#c40000}.middle{color:#b25e00}.low{color:#555}
+.map{display:inline-block;padding:.35rem 0}
 .box{border:2px solid #c40000;padding:.5rem 1rem}
 </style>
 <h1>Matching overview</h1>
-<p>${plural(rows.length, 'resort')}, made ${time(overview.generated_at)}, ${overview.previous_at ? `compared with the report of ${time(overview.previous_at)}` : 'with no earlier report to compare with'}. The ones most worth looking at come first${tiers ? ', by tier and number of problems together. A tier with a question mark is not confirmed' : ''}. Open one to see the names; each link shows its place on the map.</p>
+<p>${plural(rows.length, 'resort')}, made ${time(overview.generated_at)}, ${overview.previous_at ? `compared with the report of ${time(overview.previous_at)}` : 'with no earlier report to compare with'}. The ones most worth looking at come first${tiers ? ', by tier and number of problems together' : ''}. Click a resort's name to open it on the map, or the rest of its row to see the runs and lifts; each of those links to its place on the map.</p>
+<p class="muted">The km are all downhill runs on the map, ungraded and freeride included, so more than most resorts advertise.</p>
 <p class="muted">The report shows how it was at that time. A website that names things differently while the lifts are running can match worse during the day.</p>
-${failed.length ? `<div class="box"><b class="bad">A source failed for ${plural(failed.length, 'resort')}.</b> Grey runs there are not a matching problem.${list(failed.map(({ r }) => `<a href="#${esc(r.id)}">${esc(r.name)}</a>: ${esc(r.failure ?? '')}`))}</div>` : '<p class="good">No source failed.</p>'}
+${failed.length ? `<details class="box"><summary><b class="bad">A source failed for ${plural(failed.length, 'resort')}</b>: ${failed.slice(0, 5).map(({ r }) => esc(r.name)).join(', ')}${failed.length > 5 ? ` and ${failed.length - 5} more` : ''}. Grey runs there are not a matching problem.</summary>${list(failed.map(({ r }) => `<a href="#${esc(r.id)}">${esc(r.name)}</a>: ${esc(r.failure ?? '')}`))}</details>` : '<p class="good">No source failed.</p>'}
 ${rows.map(({ r, tier }, i) => resortHtml(r, tier, root, i + 1)).join('\n')}
 </html>
 `;

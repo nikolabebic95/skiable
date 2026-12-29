@@ -1,0 +1,9 @@
+# Checked against the piste map of 2016 (https://fnugg.no/content/uploads/sites/94/2016/12/l%C3%B8ypekart-Sogn_2016-U-LOGO.jpg), which has the names.
+match:
+  "lift:BARNETREKKET": [way/1120033186] # Juniortrekket in OpenStreetMap, the only other lift
+  "run:JUNIORBAKKEN": [way/1120033174]
+  "run:SOGNEFJORDLØYPA": [way/1120033168, way/1246688208]
+  "run:SELJEFLATLØYPA": [way/1120033178, way/1246688207, way/1120033176, way/1246688206]
+ignore:
+  "run:LAUSHELLØYPA": "not on the piste map"
+  "run:PANORAMALØYPA": "not on the piste map"

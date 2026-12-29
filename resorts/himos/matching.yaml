@@ -1,0 +1,37 @@
+# Checked against the official slope maps of both sides (OpenSkiData 2026-12-24). OpenStreetMap has few of the numbers.
+match:
+  "run:1-2": [way/52021722] # North Park; the numbers would also match slope 12
+  "run:3": [way/31744005, way/31744006]
+  "run:4": [way/31744004, way/1033933381, way/643366342] # Turistirinne
+  "run:5": [way/31829285] # Kilparinne
+  "run:6": [way/648150894] # Hiihtokoulurinne
+  "run:7": [way/31829286, way/31829279] # Pussilan baana
+  "run:15": [way/648150893] # Keskimaa
+  "run:17": [way/31758523] # Himmin rinne
+  "run:19": [way/31758454] # Hiskin rinne
+  "run:20": [way/31758391] # MC-rinne Mukkeli
+  "run:22": [way/52021714] # Edwardin rinne
+  "run:25": [way/648111777] # Murrin Streettis, now West Park
+  "lift:1": [way/31691670]
+  "lift:2": [way/643366341]
+  "lift:3": [way/31691669]
+  "lift:4": [way/365594434]
+  "lift:5": [way/31691668]
+  "lift:6": [way/31691667]
+  "lift:11": [way/31691661]
+  "lift:12": [way/31691662]
+  "lift:13": [way/1361445477]
+  "lift:14": [way/31691664]
+  "lift:15": [way/31691663]
+  "lift:18": [way/31743239] # Peikkosompa
+  "lift:19": [way/1101557203] # Peikkonaru
+  "lift:20": [way/1101557200] # Peikkometro
+  "lift:21": [way/31743162] # Peikkomatto
+
+ignore:
+  "run:15b": "Banaani-rinne is not in OpenStreetMap"
+  "run:26": "OpenStreetMap has two slopes called Peikkorinne, and not which is which"
+  "run:27": "OpenStreetMap has two slopes called Peikkorinne, and not which is which"
+  "run:28": "Joonan kumpu is not in OpenStreetMap"
+  "run:29": "Kanttipeikon rinne is not in OpenStreetMap"
+  "run:30": "Pikku-Sumpin rinne is not in OpenStreetMap"

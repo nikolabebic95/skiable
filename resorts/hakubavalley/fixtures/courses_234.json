@@ -1,0 +1,11 @@
+{
+  "results": [
+    {"id":4207,"name":"エコーゲレンデ","status":"OPEN","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-26T23:43:43.000000Z"},
+    {"id":4208,"name":"初心者・ちびっこゲレンデ（キッズパーク内）","status":"CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-21T00:09:35.000000Z"},
+    {"id":4209,"name":"かもしかコース","status":"CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-21T00:09:35.000000Z"},
+    {"id":4210,"name":"林間コース","status":"CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-21T00:09:35.000000Z"},
+    {"id":4211,"name":"雷鳥コース","status":"CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-21T00:09:35.000000Z"},
+    {"id":4212,"name":"ラビットコース","status":"CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-21T00:09:35.000000Z"},
+    {"id":4213,"name":"ポルルコース","status":"CLOSED","start_time":"8:30","end_time":"16:00","updateDate":"2026-12-21T00:09:35.000000Z"}
+  ]
+}

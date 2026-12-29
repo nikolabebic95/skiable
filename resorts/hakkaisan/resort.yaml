@@ -1,0 +1,20 @@
+id: hakkaisan
+name: Muikamachi Hakkaisan
+country: JP
+timezone: Asia/Tokyo
+website: https://www.princehotels.co.jp/ski/hakkaisan/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.971, 37.103, 139, 37.13]
+center: [138.985, 37.117]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas.
+ski_areas:
+  - way/626844179
+# The resort's own page on princehotels.co.jp, which the other Prince resorts use, answers with a bot check here. SNOLIO
+# reads it a few times a day and says when.
+status_sources:
+  - key: official
+    name: Muikamachi Hakkaisan courses and lifts (snolio.ski)
+    url: https://live.snolio.ski/v1/status/jp-muikamachi-hakkaisan.json
+    page_url: https://snolio.ski/en/resorts/jp-muikamachi-hakkaisan/
+matching_last_verified: 2026-12-28

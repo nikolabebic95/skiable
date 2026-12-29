@@ -1,0 +1,21 @@
+id: bjorli
+name: Bjorli
+country: 'NO'
+timezone: Europe/Oslo
+website: https://bjorli.no/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [8.209, 62.263, 8.236, 62.29]
+center: [8.2225, 62.2765]
+zoom: 11.9
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/7909071
+status_sources:
+  - key: fnugg
+    name: fnugg.no
+    page_url: https://fnugg.no/bjorli/
+    # All resorts in Norway in one response. Keep this the same for every Fnugg resort, so that they share one request.
+    url: https://api.fnugg.no/search?size=300&sourceFields=id,name,resort_open,resort_open_override,resort_opening_date,resort_closing_date,opening_hours,lifts.list,slopes.list
+    # The same response, with only this resort in it.
+    fixture_url: https://api.fnugg.no/search?q=Bjorli&size=1&sourceFields=id,name,resort_open,resort_open_override,resort_opening_date,resort_closing_date,opening_hours,lifts.list,slopes.list
+matching_last_verified: 2026-12-28

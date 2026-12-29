@@ -1,0 +1,16 @@
+id: palcall
+name: Palcall Tsumagoi
+country: JP
+timezone: Asia/Tokyo
+website: https://palcallresort.com/en/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.424, 36.547, 138.471, 36.567]
+center: [138.448, 36.557]
+zoom: 14
+ski_areas:
+  - way/1188381817 # パルコール嬬恋リゾート スキー & ホテル, Palcall Tsumagoi Resort Ski & Hotel
+status_sources:
+  - key: official
+    name: Palcall Tsumagoi lift status
+    url: https://palcallresort.com/en/
+matching_last_verified: 2026-12-29

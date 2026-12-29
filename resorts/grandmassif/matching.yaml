@@ -1,0 +1,105 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Where runs meet, a piece of the map carries both runs' ways, so a run found by name also takes its neighbour's way.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- grandmassif <text>).
+# Checked against station, colour and place in OpenSkiData, 2026-12-29.
+match:
+  # Flaine
+  "lift:ts lindars": [way/198740205] # "Lindars Nord"
+  "lift:tk aujon": [way/23401977]
+  "lift:tk stade de slalom": [way/55792199]
+  "lift:tapis michalet": [way/990980149]
+  "lift:tapis pre": [way/386819328]
+  "lift:tk gers": [way/188402345]
+  "lift:tsd de vernant": [way/188389633]
+  "lift:tsd du lac": [way/32450160]
+  "lift:tk balacha": [way/201281721]
+  "lift:telebenne": [way/30700972]
+  "lift:tsd grands vans": [way/188389637]
+  "lift:tk la foret": [way/386818416]
+  "lift:tk veret": [way/31117147]
+  "lift:tapis bissac": [way/55792205]
+  "run:calcedoine": [way/198738240]
+  "run:cornaline": [way/30791206]
+  "run:mephisto inf.": [way/32860930, way/1429046921]
+  "run:mephisto sup.": [way/828925194]
+  "run:trav.diamant noir": [way/32860939, way/32860937, way/55792196, way/30791521]
+  "run:fred": [way/32860941]
+  "run:agate": [way/32860927]
+  "run:les cascades": [way/30160824, way/718343860]
+  "run:opale": [way/398368105]
+  "run:aigue marine": [way/32450481, way/1485663538]
+  # Les Carroz
+  "lift:tsd molliets": [way/201292365]
+  "lift:tk oasis": [way/31116674]
+  "lift:tapis louveteau": [way/1434424741] # the carpet along the Louveteau run
+  "lift:tc kedeuze": [way/30160828]
+  "lift:tk kedeuze": [way/142973368]
+  "lift:ts plein soleil": [way/317746248]
+  "lift:tk plein soleil": [way/142967224]
+  "lift:tsd gron": [way/188413117]
+  "lift:tk cretes": [way/142977657]
+  "lift:tapis des cretes": [way/783713266]
+  "lift:tapis esf ourson 1": [way/1005795856]
+  "lift:tapis esf ourson 2": [way/1005795857]
+  "lift:tapis figaro": [way/142964926]
+  "run:blanchot (Les Carroz)": [way/30160817]
+  "run:marmottes": [way/713036660, way/1484533496, way/201286384, way/1223430147, way/1485704488, way/1220025948, way/206021756]
+  "run:portet": [way/715306858, way/1223430148, way/31104629, way/713036661]
+  "run:chamois (Les Carroz)": [way/29357319, way/264210408, way/1223430149] # red
+  "run:veroces": [way/142976300] # "Véroce"
+  # Morillon
+  "lift:tsd sairon": [way/317743664]
+  "run:sept freres": [way/243034935, way/1223483520]
+  "run:stade morillon": [way/675061153, way/1232698211] # "Stade", the red run above Les Esserts
+  "run:paccoty": [way/142977659, way/1356165537]
+  # Samoëns
+  "lift:tapis oratoire": [way/459387732]
+  "run:babuche": [way/775794578, way/1485615078]
+  "run:chateau": [way/264202346, way/264202348, way/31103093, way/1485615079]
+  "run:stade soleil": [way/30160804, way/264202382, way/1223513250] # "Stade", along the Soleil lift
+  "run:gouilles": [way/23455376, way/1356165525, way/1356165526]
+  "run:verosse": [way/30160825, way/1223513249, way/1356165524, way/1220026585]
+  "run:plateau": [way/242610213, way/1232693479, way/1232693480]
+  "run:chamois (Samoëns)": [way/206021496, way/1356165532] # black
+  # Sixt
+  "lift:tk balme": [way/198748757]
+  "run:combe": [way/1226778845, way/315463492, way/684474006] # "La Combe"; the map's "Combe" is Les Carroz'
+ignore:
+  "run:combe bas": "one line on the map covers both parts, and they can differ"
+  "run:combe haut": "one line on the map covers both parts, and they can differ"
+  "run:marvel bas": "one line on the map covers both parts, and they can differ"
+  "run:marvel haut": "one line on the map covers both parts, and they can differ"
+  "run:chalets bas": "one line on the map covers both parts, and they can differ"
+  "run:chalets haut": "one line on the map covers both parts, and they can differ"
+  "run:charnia bas": "one line on the map covers both parts, and they can differ"
+  "run:charnia haut": "one line on the map covers both parts, and they can differ"
+  "run:crete bas": "one line on the map covers both parts, and they can differ"
+  "run:crete haut": "one line on the map covers both parts, and they can differ"
+  "run:aouia bas": "one line on the map covers both parts, and they can differ"
+  "run:aouia haut": "one line on the map covers both parts, and they can differ"
+  "run:oratoire bas": "one line on the map covers both parts, and they can differ"
+  "run:oratoire haut": "one line on the map covers both parts, and they can differ"
+  "run:aigle noir bas": "one line on the map covers both parts, and they can differ"
+  "run:aigle noir haut": "one line on the map covers both parts, and they can differ"
+  "run:corne bas": "one line on the map covers both parts, and they can differ"
+  "run:corne haut": "one line on the map covers both parts, and they can differ"
+  "run:les chars bas": "the source doesn't say where one part ends, and they can differ"
+  "run:les chars haut": "the source doesn't say where one part ends, and they can differ"
+  "run:marmotte bas": "the source doesn't say where one part ends, and they can differ"
+  "run:marmotte haut": "the source doesn't say where one part ends, and they can differ"
+  "run:blanchot (Samoëns)": "the map has one Blanchot, on Les Carroz' side"
+  "run:calcite": "no line on the map has this name"
+  "run:diable": "no line on the map has this name"
+  "run:pre carre": "no line on the map has this name"
+  "run:debutant": "no line on the map has this name"
+  "run:essertoux": "no line on the map has this name"
+  "run:etoiles": "no line on the map has this name"
+  "run:itineraire lanche": "no line on the map has this name"
+  "run:stade plateau": "no line on the map has this name"
+  "run:chemin a moccand": "no line on the map has this name"
+  "run:verosse direct": "no line on the map has this name"
+  "run:zone pedagogique": "no line on the map has this name"
+  "run:lac": "no line on the map has this name"
+  "run:stade de la croix": "no line on the map has this name"
+  "lift:telecorde de l'airon": "no line on the map has this name"
+  "lift:ts chariande 2": "no line on the map has this name"

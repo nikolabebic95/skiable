@@ -1,0 +1,24 @@
+# Checked against each item's name, number and difficulty in the source, the lines on the map (OpenSkiData as extracted 2026-12-28) and
+# where the source's own map draws them.
+match:
+  "lift:A": [way/220862536]
+  "lift:C": [way/220862545]
+  "lift:D": [way/332752204, way/220862537]
+  "lift:l": [way/220730600]
+  "run:3": [way/1495469120, way/388954136, way/1495469115, way/1495469119]
+  # The map calls 7 "4" as well. 4 goes round by Schwarzenberg.
+  "run:4": [way/1230292450, way/1495469119, way/1495469115, way/1495469116, way/1495469114]
+  "run:5": [way/388954141]
+  "run:7": [way/388954139]
+  # The map has 6 and the steep slope below it (11) as one line, which gets no status: either can be open without the other. This is 6's end.
+  "run:6": [way/1230292449]
+  "run:21": [way/1495472006]
+  "run:22": [way/1495472003, way/1495472004, way/1495472005]
+  "run:23": [way/1495472007]
+ignore:
+  "lift:B": the ski school's lift by the holiday centre, not on the map
+  "lift:m": children's lift, not on the map
+  "lift:n": children's lift, not on the map
+  "run:11": Tubelfärrich Steilhang, one line with 6 on the map
+  "run:24": obere Gsässweid, not on the map
+  "run:Pisten Kinderlifte": pistes at the children's lifts m and n, not on the map

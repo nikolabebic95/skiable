@@ -1,0 +1,16 @@
+id: minschuns
+name: Minschuns
+country: CH
+timezone: Europe/Zurich
+website: https://minschuns.ch/
+bbox: [10.299, 46.617, 10.349, 46.67]
+center: [10.324, 46.644]
+zoom: 12.5
+ski_areas:
+  - relation/8997512
+status_sources:
+  - key: infosnow
+    name: Infosnow (Minschuns)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=403&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

@@ -1,0 +1,225 @@
+{
+ "data": {
+  "updated": "28/12/2026 08:44",
+  "skislopes": {
+   "items": [
+    {
+     "name": "Amateur",
+     "open_status": "open"
+    },
+    {
+     "name": "Basseta",
+     "open_status": "open"
+    },
+    {
+     "name": "Boulevard",
+     "open_status": "open"
+    },
+    {
+     "name": "Neret I",
+     "open_status": "open"
+    },
+    {
+     "name": "Neret II",
+     "open_status": "open"
+    },
+    {
+     "name": "Tobogan",
+     "open_status": "open"
+    },
+    {
+     "name": "Cervi",
+     "open_status": "closed"
+    },
+    {
+     "name": "Ginebrell",
+     "open_status": "closed"
+    },
+    {
+     "name": "Junior",
+     "open_status": "open"
+    },
+    {
+     "name": "Llevata",
+     "open_status": "closed"
+    },
+    {
+     "name": "Regalèssia",
+     "open_status": "open"
+    },
+    {
+     "name": "Tub de Llevata",
+     "open_status": "closed"
+    },
+    {
+     "name": "Border Cross",
+     "open_status": "closed"
+    },
+    {
+     "name": "Carena",
+     "open_status": "open"
+    },
+    {
+     "name": "Carreretes",
+     "open_status": "open"
+    },
+    {
+     "name": "Erta",
+     "open_status": "open"
+    },
+    {
+     "name": "Falconera",
+     "open_status": "closed"
+    },
+    {
+     "name": "Forcall",
+     "open_status": "closed"
+    },
+    {
+     "name": "Gran Diagonal",
+     "open_status": "closed"
+    },
+    {
+     "name": "Mulleres",
+     "open_status": "open"
+    },
+    {
+     "name": "Pala Gran Diagonal",
+     "open_status": "closed"
+    },
+    {
+     "name": "Snow Park",
+     "open_status": "closed"
+    },
+    {
+     "name": "Tuc",
+     "open_status": "open"
+    },
+    {
+     "name": "Vaques",
+     "open_status": "closed"
+    },
+    {
+     "name": "Vista Aran Collbirrós",
+     "open_status": "closed"
+    },
+    {
+     "name": "Vista Pallars",
+     "open_status": "closed"
+    },
+    {
+     "name": "Volta del Tuc",
+     "open_status": "open"
+    },
+    {
+     "name": "Bassada",
+     "open_status": "closed"
+    },
+    {
+     "name": "Directa",
+     "open_status": "closed"
+    },
+    {
+     "name": "Estanyets",
+     "open_status": "closed"
+    },
+    {
+     "name": "L'Embut",
+     "open_status": "closed"
+    },
+    {
+     "name": "L'Eslàlom",
+     "open_status": "closed"
+    },
+    {
+     "name": "La Pala",
+     "open_status": "closed"
+    },
+    {
+     "name": "Lluqueta",
+     "open_status": "closed"
+    },
+    {
+     "name": "Marmotes",
+     "open_status": "closed"
+    },
+    {
+     "name": "Muntanyó",
+     "open_status": "closed"
+    },
+    {
+     "name": "Pica",
+     "open_status": "closed"
+    },
+    {
+     "name": "Raspa Roies",
+     "open_status": "closed"
+    },
+    {
+     "name": "Roques Altes",
+     "open_status": "closed"
+    },
+    {
+     "name": "Tora",
+     "open_status": "closed"
+    },
+    {
+     "name": "Vista Aneto",
+     "open_status": "closed"
+    },
+    {
+     "name": "Vista Cerví",
+     "open_status": "closed"
+    },
+    {
+     "name": "Vista Taüll",
+     "open_status": "closed"
+    }
+   ]
+  },
+  "skilifts": {
+   "items": [
+    {
+     "name": "Cinta Viuet",
+     "open_status": "open"
+    },
+    {
+     "name": "Cinta Irgo",
+     "open_status": "open"
+    },
+    {
+     "name": "Cinta Neret",
+     "open_status": "open"
+    },
+    {
+     "name": "Telecadira Junior",
+     "open_status": "closed"
+    },
+    {
+     "name": "Telecadira Roies",
+     "open_status": "open"
+    },
+    {
+     "name": "Telecadira Vaques",
+     "open_status": "open"
+    },
+    {
+     "name": "Telecadira Mulleres",
+     "open_status": "open"
+    },
+    {
+     "name": "Telecadira Resort Express",
+     "open_status": "open"
+    },
+    {
+     "name": "Telesquí Puig Falcó",
+     "open_status": "closed"
+    },
+    {
+     "name": "Teleesqui Edelweiss",
+     "open_status": "closed"
+    }
+   ]
+  }
+ }
+}

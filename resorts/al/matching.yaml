@@ -1,0 +1,24 @@
+# Checked against the piste map of 2015 (https://fnugg.no/content/uploads/sites/62/2015/07/%C3%85lSkisenter_l%C3%B8ypeoversikt-2015-www.jpg), which has the names.
+match:
+  "lift:Primhovdaheisen": [way/1596137388] # newer than the piste map; the only lift there
+  "lift:Paralellheisen": [way/262071397, way/48151552]
+  "run:3": [way/267731874]
+  "run:4": [way/267562769, way/267562773, way/267562774, way/267731868, way/708974374, way/267731877]
+  "run:5": [way/267562768, way/267562770, way/267731869, way/267562781, way/267562778, way/267562783, way/267731865, way/267731872]
+  "run:6": [way/267731873]
+  "run:8": [way/267562779, way/267738324, way/267738329, way/267731862, way/267738312]
+  "run:9": [way/267562767, way/267562780, way/267562772, way/267562853]
+  "run:10": [way/227588371, way/267562782]
+  "run:11": [way/267738314]
+  "run:13": [way/267731878]
+  "run:14": [way/267738316] # Skiløypa in OpenStreetMap
+  "run:16": [way/1596137389] # beside Primhovdaheisen, and as long as Fnugg says
+  "run:17": [way/1596146708, way/1596146710, way/1596146711] # the only other run at Primhovda
+ignore:
+  "lift:Taustumpen": "not in OpenStreetMap"
+  "lift:Transportbånd for barn ved Primhovdaheisen": "not in OpenStreetMap"
+  "run:1": "Barnebakken, not in OpenStreetMap"
+  "run:2": "the children's park, not in OpenStreetMap"
+  "run:12": "the terrain park, not in OpenStreetMap"
+  "run:Akeløypa": "a sledging run, not in OpenStreetMap"
+  "run:Henget": "not in OpenStreetMap"

@@ -1,0 +1,424 @@
+{
+ "storm_closure": {
+  "active": false,
+  "since": null
+ },
+ "sections": {
+  "lifts": {
+   "reported_at": "2026-12-27T08:31:13Z",
+   "open": 1,
+   "reported": 5,
+   "items": [
+    {
+     "name": "Lappbergsliften",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": [],
+     "open_hours": [
+      {
+       "day": 1,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 2,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 3,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 4,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 5,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 6,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 7,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      }
+     ]
+    },
+    {
+     "name": "Rakkasliften",
+     "reported": true,
+     "status": "open",
+     "open": true,
+     "reasons": [],
+     "open_hours": [
+      {
+       "day": 5,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 6,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 7,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      }
+     ]
+    },
+    {
+     "name": "Kåppasliften",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": [],
+     "open_hours": [
+      {
+       "day": 1,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 2,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 3,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 4,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 5,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 6,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 7,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      }
+     ]
+    },
+    {
+     "name": "Grytliften",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": [],
+     "open_hours": [
+      {
+       "day": 5,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 6,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 7,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      }
+     ]
+    },
+    {
+     "name": "Kitteldalsliften",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": [],
+     "open_hours": [
+      {
+       "day": 1,
+       "open": "10:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 2,
+       "open": "10:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 3,
+       "open": "10:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 4,
+       "open": "10:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 5,
+       "open": "10:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 6,
+       "open": "10:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 7,
+       "open": "10:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      }
+     ]
+    }
+   ]
+  },
+  "pistes": {
+   "reported_at": "2026-12-27T08:31:13Z",
+   "open": 1,
+   "reported": 15,
+   "items": [
+    {
+     "name": "Räven",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Haren",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Teknikbacken",
+     "reported": true,
+     "status": "open",
+     "open": true,
+     "reasons": []
+    },
+    {
+     "name": "Äventyrsspåret",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Vintergatan",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Urspårningen",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Rallarsvängen",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Himlabacken",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Rälsbrottet",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Lilla Björn",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Solkurvan",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Växeln",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Karven",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Raka Spåret",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Hemvändaren",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    }
+   ]
+  },
+  "offpiste": {
+   "reported_at": "2026-12-27T08:31:13Z",
+   "open": 0,
+   "reported": 3,
+   "items": [
+    {
+     "name": "Svarta Björn",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Stora Drivan",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Isfallet",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Ängarna",
+     "reported": false,
+     "status": null,
+     "open": null,
+     "reasons": []
+    },
+    {
+     "name": "Banvallen",
+     "reported": false,
+     "status": null,
+     "open": null,
+     "reasons": []
+    },
+    {
+     "name": "Grytan",
+     "reported": false,
+     "status": null,
+     "open": null,
+     "reasons": []
+    },
+    {
+     "name": "Grytspåret",
+     "reported": false,
+     "status": null,
+     "open": null,
+     "reasons": []
+    },
+    {
+     "name": "Tunneln",
+     "reported": false,
+     "status": null,
+     "open": null,
+     "reasons": []
+    }
+   ]
+  }
+ }
+}

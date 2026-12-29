@@ -1,0 +1,15 @@
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the resort's own map of 2026-27.
+match:
+  # Older names on the map, with the letters of the resort's map
+  "lift:Parkliften 1": [way/29385491] # F
+  "lift:Parkliften 2": [way/29385493] # G
+  "lift:Rävens rullband": [way/29405441] # N
+  "lift:Knatteknappen": [way/29384452] # O
+  "lift:Sydknappen": [way/29355942] # P
+  # The map in OpenStreetMap has 25 on Chocken; at the resort 24 is Chocken and 25 Svarten 1
+  "run:24": [way/32071527, way/1593671307]
+  "run:25": [way/1593517583, way/32071350]
+  # Snowparks are only matched by hand
+  "run:2": [way/1594086524, way/1594086525]
+  "run:7": [way/1594088543, way/1594088544, way/1594088545, way/1594088546] # "Snowpark red", Äventyret on both maps
+  "run:8": [way/1594088542, relation/23099911]

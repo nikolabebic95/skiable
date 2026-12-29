@@ -1,0 +1,34 @@
+# Checked against the official course map. In OpenStreetMap the courses have English names and the lifts none.
+match:
+  "lift:ヨーデル第1トリプル": [way/455394435]
+  "lift:ヨーデル第2クワッド": [way/455394427]
+  "lift:ヨーデル第3トリプル": [way/455394429]
+  "lift:ヨーデル第4ペア": [way/455394430]
+  "lift:ヨーデル第5トリプル": [way/455394437]
+  "lift:くまどー第1クワッド": [way/455394424]
+  "lift:くまどー第2ペア": [way/455394409]
+  "lift:くまどー第3ペア": [way/455394400]
+  "lift:くまどー第4トリプル": [way/455394407]
+  "lift:くまどー第5ペア": [way/455394426]
+  "lift:銀嶺第1ペア": [way/455394399]
+  "lift:銀嶺第2ペア": [way/455394398]
+  "lift:銀嶺第3ペア": [way/455394397]
+  "lift:銀嶺第5ペア": [way/455394386]
+  "run:パノラマコース": [way/455394401]
+  "run:シルバーコース": [way/455394391]
+  "run:ラビットコース": [way/455394393]
+  "run:ユートピアAコース": [way/455394402]
+  "run:ユートピアBコース": [way/455394403]
+  "run:スラロームコース": [way/455394410]
+  "run:ダウンヒル中央コース": [way/455394422]
+  "run:関見ゲレンデ": [way/1353754199]
+  "run:モーグルチャレンジコース(上部のみ)": [way/455394418]
+  "run:アルペンコース": [way/455394420]
+  "run:エレガントコース": [way/455394433]
+  "run:銀嶺第1ゲレンデ": [way/455394390]
+  "run:銀嶺第2ゲレンデ": [way/455394389]
+  "run:銀嶺第5ゲレンデ": [way/455394384]
+ignore:
+  "run:ファミリーゲレンデ": "the map's lines are split differently from the courses"
+  "run:カラマツコース": "the map's lines are split differently from the courses"
+  "run:銀嶺第3ゲレンデ": "the map's lines are split differently from the courses"

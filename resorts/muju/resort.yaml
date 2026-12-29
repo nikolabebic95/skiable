@@ -1,0 +1,17 @@
+id: muju
+name: Muju Deogyusan
+country: KR
+timezone: Asia/Seoul
+website: https://www.mdysresort.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [127.722, 35.860, 127.760, 35.894]
+center: [127.741, 35.877]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/9075171
+status_sources:
+  - key: official
+    name: Muju Deogyusan slopes and lifts
+    url: https://www.mdysresort.com/convert_main_slope_221207.asp
+matching_last_verified: 2026-12-29

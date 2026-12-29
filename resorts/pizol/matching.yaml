@@ -1,0 +1,33 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+# OpenStreetMap has older numbers for several runs, so those are matched by name and place.
+match:
+  "lift:D": [way/555311975]
+  "lift:E": [way/30496285, way/30674801]
+  "lift:G": [way/30495770]
+  "lift:H": [way/30495758]
+  "lift:J": [way/30674356]
+  "lift:L": [way/1034266507]
+  "lift:K": [way/759456300, way/1588978898, way/1588978893, way/1588978892]
+  "run:3": [way/906998644, way/906998642]
+  "run:11": [way/30496582, way/909395819]
+  "run:14": [way/30496513]
+  # Only below the SAC lift: above it, what OpenStreetMap calls 15 is now 10 and 19.
+  "run:15": [way/906998646, way/906998647, way/909395850, way/906998652]
+  "run:16": [way/659550759, way/906998659]
+  "run:17b": [way/659550757, way/907017612, way/907017613]
+  "run:21": [way/909395817, way/475606094]
+  "run:22": [way/659550747]
+  "run:23": [way/659550746]
+  "run:37": [way/659550744]
+  "run:38": [way/659550768]
+ignore:
+  "run:10": "shares its line in OpenStreetMap with run 19"
+  "run:19": "shares its line in OpenStreetMap with run 10"
+  "run:24": "not in OpenStreetMap; its 24 is the Talabfahrt"
+  "run:1b": "not in OpenStreetMap"
+  "run:8b": "not in OpenStreetMap"
+  "run:9b": "one line with run 9 in OpenStreetMap"
+  "run:11b": "not in OpenStreetMap"
+  "run:12b": "not in OpenStreetMap"
+  "run:13b": "not in OpenStreetMap"
+  "run:32": "not in OpenStreetMap"

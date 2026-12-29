@@ -1,0 +1,32 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+match:
+  "lift:A": [way/26402822]
+  "lift:C": [way/208149175]
+  "lift:D": [way/71599930]
+  "lift:E": [way/911870714]
+  "lift:Le Tzaté": [way/334259463]
+  # The baby lift at La Forclaz has the village in its name too.
+  "lift:La Forclaz": [way/208617634]
+  "lift:Babylift La Forclaz": [way/911870712]
+  "lift:La Remointse": [way/233346942]
+  # OpenStreetMap also has a red run with number 1 and a blue one with number 2, which are other runs.
+  "run:1": [relation/19311389, way/907676313, way/1411286616]
+  "run:2": [relation/19311388, way/907676312]
+  # 14 to 16 are the runs at the Arpilles lift, which have other numbers or none in OpenStreetMap: 14 runs into 5, 15 goes down along the lift, 16 goes around behind it.
+  "run:14": [way/522889830]
+  "run:15": [way/1037910163]
+  "run:16": [way/644855656, way/233240111, way/921330304, way/319093146]
+  "run:La bleue du Fontanesse 1": [way/781307412, way/781307413]
+  "run:Le Fontanesse 2": [way/781307416]
+  "run:La bleue du Fontanesse 3": [way/156839352]
+  "run:La rouge de la Remointse": [way/908733923, way/1144866858]
+  "run:Itinéraire n°5 - La bleue de Pragra": [way/1146892890, way/1144866859]
+  "run:Babylift": [way/911870713]
+  "run:l’Homazo (aux Haudères)": [way/911870711]
+  "run:La Terra": [way/907676317, way/907676319, way/1235226156]
+  # The source draws two red ways down.
+  "run:Tzaté - Rouge": [way/907676320, way/907676325, way/644855660, way/907676321, way/1361988375, way/1361988376]
+  "run:Tzaté - Noire": [way/644855665, way/907676323]
+ignore:
+  "lift:La Terraz": "not in OpenStreetMap"
+  "run:L'Alpe": "not in OpenStreetMap"

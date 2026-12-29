@@ -1,0 +1,50 @@
+# Hand matching for items the automatic matcher can't place, or would misplace.
+# Keys: "<run|lift>:<name on the page>". Values: OpenStreetMap ids (npm run find -- 2alpes <text>).
+# Verified against OpenSkiData / OSM 2026-12-29.
+match:
+  # The page puts the lift type in front of the name.
+  "lift:TK Vikings": [way/1026455301]
+  "lift:Tapis Vikings": [way/1026455299]
+  "lift:Tapis Bosquets": [way/1341235760]
+  "lift:Tapis Coolidge": [way/1246124474]
+  "lift:TSF La Côte": [way/30483367]
+  "lift:TK Séa": [way/1381076260]
+  "lift:TSD Village": [way/30483352]
+  "lift:Tapis de la Voûte": [way/1381076261]
+  "lift:TMX diable": [way/30483362]
+  "lift:TSD Crêtes": [way/1026455287]
+  "lift:TSD Fée": [way/30483318]
+  "lift:TSF Sautet": [way/148482936]
+  "lift:Jandri Tronçon 1": [way/1229057878]
+  "lift:Jandri Tronçon 2": [way/1361005452]
+  "lift:Tapis Express 2600": [way/1488678658]
+  "lift:Tapis du Grand Plan": [way/644315307]
+  "lift:TSD Toura": [way/1026455307]
+  "lift:Funiculaire Dôme Express": [way/23425063, way/1422101045]
+  "lift:TK Lauze": [way/30483272]
+  "lift:TSD Signal": [way/23425065]
+  "lift:Tapis de 3200": [way/1410918442]
+
+  # Named differently.
+  "run:Le Fioc": [way/30483423]
+  "run:La Sure": [way/1026455310, way/1421709565]
+  "run:Courbe": [way/1421709590]
+  "run:Aiguilles Rouges": [way/660937161]
+  "run:Les whoops du Jandri": [way/1424134668, way/48429029]
+  "run:Diable": [way/219409078, way/219291378]
+  # The beginners' runs down from the top of the lift of the same name.
+  "run:Espace apprentissage Coolidges": [way/219409069, way/219409079]
+  "run:Espace apprentissage Vikings": [way/219409076, way/219409061]
+ignore:
+  "run:Accès Lutins": Not on the map under this name
+  "run:Lutins": Not on the map as a run; only its lift is
+  "run:Orée des pistes": Not on the map under this name; the run beside its lift is a beginners' area without a name of its own
+  "run:Gentianes": Not on the map as a run; only its lift is
+  "run:Accès 1800": Not on the map under this name
+  "run:Accès 2 Alpes": Not on the map under this name
+  "run:Accès Bosquets": The map has one Bosquet run, which could be this or the learning area
+  "run:Espace apprentissage Bosquets": The map has one Bosquet run, which could be this or the access to it
+  "run:Accès Sagnes": Not on the map under this name
+  "run:Espace apprentissage Crêtes": Not on the map under this name
+  "run:Espace apprentissage 2600": Not on the map under this name
+  "run:Espace apprentissage 3200": Not on the map under this name

@@ -1,0 +1,17 @@
+id: wiriehorn
+name: Wiriehorn-Springenboden
+country: CH
+timezone: Europe/Zurich
+website: https://www.wiriehorn.ch/
+bbox: [7.526, 46.585, 7.59, 46.624]
+center: [7.558, 46.605]
+zoom: 13
+ski_areas:
+  - relation/9362719
+  - way/1446373111
+status_sources:
+  - key: infosnow
+    name: Infosnow (Diemtigtal)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=214&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

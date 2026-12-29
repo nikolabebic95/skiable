@@ -1,0 +1,20 @@
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# The Hürlisboden run is on the map but not in the source. Run 9 lies outside the ski area's own runs in OpenStreetMap, but starts and ends on them.
+match:
+  "lift:A": [way/29986908] # Riggisalp
+  "lift:B": [way/138010060] # Kaiseregg
+  "lift:C": [way/48447829] # Riggisalpboden
+  "lift:D": [way/48447825] # Trainerlift
+  "run:1": [way/39215317, way/159152791, way/128727071, way/159152775, way/159152787, way/159152779, way/159152794, way/159152790, way/159510078, way/159310521, way/159310519] # Riggisalp blau
+  "run:2": [way/159152792, way/159310530] # Riggisalp rot oben
+  "run:3": [way/1239983315, way/1021872104] # Riggisalp rot unten (FIS)
+  "run:4": [way/1021872100] # Trainerliftpiste
+  "run:5": [way/159152800] # Bodenlift-Piste
+  "run:6": [way/1569075221] # Oberweg
+  "run:7": [way/159152799, way/1239983318, way/1239983319, way/1239983317, way/159152796, way/293580092] # Kaiseregg blau, with its unnamed continuation to the lift
+  "run:8": [way/159152801] # Kaiseregg rot
+  "run:9": [way/1239983320] # Kaiseregg schwarz ("Kanonenrohr" on the map)
+ignore:
+  "lift:E": one of two lifts for beginners; the map has a single unnamed one, and nothing says which it is
+  "lift:F": see E
+  "run:10": the ski school ground is not on the map

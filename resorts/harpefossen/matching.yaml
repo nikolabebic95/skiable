@@ -1,0 +1,25 @@
+# Checked against the piste map (https://fnugg.no/content/uploads/sites/29/2015/09/HFS_l%C3%B8ypekart_fnugg.jpg), which only has numbers and letters,
+# and the resort's numbered list of runs (https://www.harpefossen.no/skisenter/loyper-og-heiser/). OpenStreetMap has no names for the runs.
+match:
+  "lift:Fjellheis H": [way/262481032]
+  "lift:UNUheisen": [way/262481035] # the J-heisen; UNU sponsors the lift up the mountain
+  "lift:Enerskiheisen": [way/262481036]
+  "lift:Toyotaheisen": [way/262481238] # the Kjenndalsheisen: the only long lift left
+  "lift:Miniheis vest": [way/262481034]
+  "lift:Din Bustadheisen": [way/262481033] # a rope tow, so the Miniheis aust
+  "run:Skileikområdet": [way/1119393828] # 2
+  # OpenStreetMap has 3 (the lower stretch) and 7 (the upper loop) in one line, so it shows open if either of them is.
+  "run:Kristianløypa": [way/1119393853, way/1119393850] # 3
+  "run:Olaløypa, (frikøyring)": [way/1119393851] # 4
+  "run:Turistløypa": [way/1119393848] # 5, along the forest roads
+  "run:Botnaløypa": [way/1119393852, way/1119393849] # 6
+  "run:Utforløypa": [way/1119393853, way/1119393850] # 7
+  "run:Furuhogløypa": [way/1119393843] # 9
+  "run:Høgebakkløypa": [way/1119393838, way/1119393842, way/1119393840, way/1119393839] # 10
+  "run:Bjønnasletta": [way/1119393845, way/1119393836] # 11
+  "run:Bjønnaløypa": [way/618486468, way/1119393844] # 12
+  "run:Kjenndalsløypa": [way/1119393847] # 13
+ignore:
+  "run:Barnebakken": "1: not in OpenStreetMap"
+  "run:Fosseholtløypa, (frikøyring)": "8: not in OpenStreetMap"
+  "run:Setreløypa": "not on the piste map"

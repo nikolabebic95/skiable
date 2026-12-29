@@ -1,0 +1,34 @@
+id: storlien
+name: Storlien
+country: SE
+timezone: Europe/Stockholm
+website: https://www.storlienhogfjallshotell.se
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [12.06, 63.305, 12.17, 63.34]
+center: [12.115, 63.322]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/1445886511
+status_sources:
+  - key: official
+    name: Storlien lifts and slopes
+    url: https://www.storlienhogfjallshotell.se/nedfarter-liftar.php
+hours:
+  source:
+    name: Storlien Högfjällshotell – Öppettider
+    url: https://www.storlienhogfjallshotell.se/oppettider.html
+  periods:
+    - { item: Westliften, from: 2026-12-12, to: 2027-02-12, opens: "09:30", closes: "15:00" }
+    - { item: Slalomliften, from: 2026-12-12, to: 2027-04-25, opens: "09:30", closes: "16:00", note: "Fridays also 17:00–20:00" }
+    - { item: Lill-lien, from: 2026-12-12, to: 2027-04-25, opens: "09:30", closes: "16:00", note: "Fridays also 17:00–20:00" }
+    - { item: Skurdalsliften, from: 2026-12-12, to: 2027-02-12, opens: "09:30", closes: "15:00" }
+    - { item: Fjäll-lien, from: 2026-12-12, to: 2027-02-12, opens: "09:30", closes: "15:00" }
+    - { item: Bånggårdsliften, from: 2026-12-12, to: 2027-02-12, opens: "09:15", closes: "15:00" }
+    - { item: Smålien, from: 2026-12-12, to: 2027-02-12, opens: "09:15", closes: "15:00" }
+    - { item: Westliften, from: 2027-02-13, to: 2027-04-25, opens: "09:30", closes: "16:00" }
+    - { item: Skurdalsliften, from: 2027-02-13, to: 2027-04-25, opens: "09:30", closes: "16:00" }
+    - { item: Fjäll-lien, from: 2027-02-13, to: 2027-04-25, opens: "09:30", closes: "16:00" }
+    - { item: Bånggårdsliften, from: 2027-02-13, to: 2027-04-25, opens: "09:15", closes: "16:00" }
+    - { item: Smålien, from: 2027-02-13, to: 2027-04-25, opens: "09:15", closes: "16:00" }
+matching_last_verified: 2026-12-28

@@ -1,0 +1,16 @@
+id: kijimadaira
+name: Kijimadaira
+country: JP
+timezone: Asia/Tokyo
+website: https://kijimadaira-ski.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.397, 36.805, 138.411, 36.829]
+center: [138.404, 36.817]
+zoom: 14
+ski_areas:
+  - way/955246841 # スノーリゾート ロマンスの神様
+status_sources:
+  - key: official
+    name: Kijimadaira lift and course status
+    url: https://kijimadaira-ski.com/gelande/
+matching_last_verified: 2026-12-29

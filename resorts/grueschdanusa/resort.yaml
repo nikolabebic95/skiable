@@ -1,0 +1,26 @@
+id: grueschdanusa
+name: Grüsch-Danusa
+country: CH
+timezone: Europe/Zurich
+website: https://www.gruesch-danusa.ch/
+bbox: [9.612, 46.937, 9.668, 46.978]
+center: [9.64, 46.957]
+zoom: 13
+ski_areas:
+  - relation/9052147
+status_sources:
+  - key: official
+    name: Grüsch-Danusa
+    url: https://www.gruesch-danusa.ch/pistenbericht
+  - key: report # only for its date
+    name: Switzerland Tourism – Snow report
+    url: https://snow.myswitzerland.com/schneebericht/gruesch-danusa-122/
+    optional: true
+matching_last_verified: 2026-12-28
+hours:
+  source:
+    name: Grüsch-Danusa – Opening hours
+    url: https://www.gruesch-danusa.ch/pistenbericht
+  periods: # the gondola's
+    - { opens: "08:15", closes: "16:45", from: 2026-12-19, to: 2027-01-03 }
+    - { opens: "08:30", closes: "16:45", from: 2027-01-04, to: 2027-03-29 } # weekends from 8:15

@@ -32,6 +32,7 @@ describe('Infosnow adapter', () => {
     ['geschlossen', 'closed'],
     ['ausser Betrieb', 'closed'],
     ['in Vorbereitung', 'closed'],
+    ['geschlossen Sturm/Sicht', 'closed'],
     ['some new state', 'unknown'],
     [undefined, 'unknown'],
   ])('reads %s as %s', (state, status) => {
@@ -66,6 +67,11 @@ describe('Infosnow adapter', () => {
 });
 
 describe('Infosnow lists', () => {
+  it("reads the name of an open item, whose title has a tag in it", () => {
+    const list = '<div class="panorama-card"><a href="?e=1"></a><button class="panorama-card__title">6 <span class="dot">&bull;</span>Easy run</button><img src="/x/13.svg"><i aria-label="offen" title="offen"></i></div>';
+    expect(listItems(list)).toEqual([{ id: '1', number: '6', name: 'Easy run', symbol: '13', state: 'offen' }]);
+  });
+
   it('reads a card whose state is only in its icon as closed', () => {
     const card = (id: string, title: string, icon: string) =>
       `<div class="panorama-card"><a href="?e=${id}"><img src="/x/14.svg"><span class="panorama-card__title">${title}</span>${icon}</a></div>`;

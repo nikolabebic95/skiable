@@ -51,7 +51,7 @@ function parseSlopes(html: string, lifts: SourceItem[]): SourceItem[] {
     const states = nos.map((no) => liftStatus.get(no.toLowerCase()) ?? 'unknown');
     const status: ItemStatus = states.includes('open') ? 'open' : states.every((s) => s === 'closed') ? 'closed' : 'unknown';
     const label = nos.length === 1 ? `lift ${nos[0]}` : `lifts ${nos.join(', ')}`;
-    return { kind: 'run', source_name: name, status, raw_status: `served by ${label}`, basis: `from its ${label}` };
+    return { kind: 'run', source_name: name, status, raw_status: `served by ${label}`, basis: `from its ${label}`, source_key: 'slopes' };
   });
 }
 

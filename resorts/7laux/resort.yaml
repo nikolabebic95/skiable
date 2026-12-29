@@ -1,0 +1,16 @@
+id: 7laux
+name: Les 7 Laux
+country: FR
+timezone: Europe/Paris
+website: https://www.les7laux.com
+bbox: [5.984, 45.232, 6.065, 45.289]
+center: [6.024, 45.26]
+zoom: 13
+ski_areas:
+  - way/294826110
+# The list les7laux.com shows on its "Infos pistes" page.
+status_sources:
+  - key: official
+    name: Les 7 Laux – Infos pistes (infomontagne.les7laux.com)
+    url: https://infomontagne.les7laux.com/infos-pistes.php
+matching_last_verified: 2026-12-29

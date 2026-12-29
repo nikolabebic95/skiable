@@ -1,0 +1,16 @@
+id: lafouly
+name: La Fouly
+country: CH
+timezone: Europe/Zurich
+website: https://www.saint-bernard.ch/
+bbox: [7.094, 45.923, 7.117, 45.939]
+center: [7.106, 45.931]
+zoom: 13.5
+ski_areas:
+  - way/1225714414
+status_sources:
+  - key: infosnow
+    name: Infosnow (Pays du Saint-Bernard)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&pid=83&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

@@ -1,0 +1,35 @@
+# Matched by name and by position on the piste map on x-jam.jp (OpenSkiData 2026-12-24).
+# The map also has a lift (way/455830651) and a run beside it (way/455830645) that the resort's map no longer has: no status.
+match:
+  "lift:takaifuji-第1ペアリフト": [way/455830650]
+  "lift:takaifuji-第3連絡リフト": [way/1562516452]
+  "lift:takaifuji-第5ペアリフト": [way/455830649]
+  "lift:takaifuji-第6ペアリフト": [way/455830652]
+  "lift:yomase-第1ペアリフト": [way/161032389]
+  "lift:yomase-第2クワッドリフト": [way/161032488]
+  "lift:yomase-第3ペアリフト": [way/455835031]
+  "lift:yomase-第5ペアリフト": [way/161032679]
+  "run:takaifuji-なんじゃこりゃコース": [way/455830648]
+  "run:takaifuji-がんばるコース": [way/1562516446]
+  "run:takaifuji-大波小波コース": [way/1562516448]
+  "run:takaifuji-あっちっちコース": [way/455830647]
+  "run:takaifuji-セピアコース": [way/1562516449]
+  "run:takaifuji-ぴょこたんコース": [way/1562516447]
+  "run:takaifuji-楽ちんコース": [way/1562516444]
+  "run:takaifuji-おったまげ(連絡)コース": [way/1562516445]
+  "run:takaifuji-ダウンスロープコース": [way/1562516451]
+  "run:takaifuji-フリーウォールコース": [way/1562516450]
+  "run:takaifuji-じゃむじゃむコース": [way/1562516443]
+  "run:takaifuji-イケイケコース": [way/455830646]
+  "run:yomase-乙女コース": [way/1562516456]
+  "run:yomase-メインバーン": [way/455835030, way/1562516455]
+  "run:yomase-ビッグベアーコース": [way/1448322523] # Big Bear
+  "run:yomase-ハミングバードコース": [way/1448322156] # Hummingbird
+  "run:yomase-シルバーフォックスコース": [way/1448322052] # Silver Fox
+  "run:yomase-メイプルリーフコース": [way/1448322051] # Maple Leaf
+  "run:yomase-ポール専用バーン": [way/455835027] # race training slope
+  "run:yomase-かもしかコース": [way/455835017]
+  "run:yomase-チャンピオンコース": [way/455835022] # Champion
+  "run:yomase-エースコース": [way/1562516453, way/1562516454] # Ace
+ignore:
+  "run:yomase-プロムナードコース": "not on the map" # Promenade

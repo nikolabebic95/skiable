@@ -1,0 +1,20 @@
+id: kandatsu
+name: Kandatsu
+country: JP
+timezone: Asia/Tokyo
+website: https://www.kandatsu.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.792, 36.887, 138.824, 36.919]
+center: [138.808, 36.903]
+zoom: 13
+ski_areas:
+  - way/948360186
+# The Yukiyama feed the resort's own site loads: every lift and course with its hours, and when it was last changed.
+status_sources:
+  - key: lifts
+    name: Kandatsu lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=153&facilityType=lift
+  - key: courses
+    name: Kandatsu courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=153&facilityType=course
+matching_last_verified: 2026-12-28

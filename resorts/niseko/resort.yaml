@@ -1,0 +1,51 @@
+id: niseko
+name: Niseko United
+country: JP
+timezone: Asia/Tokyo
+website: https://www.niseko.ne.jp/en/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [140.642, 42.842, 140.705, 42.894]
+center: [140.67, 42.86]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/14756845
+# The Yukiyama feed that the resort's lift status page loads. Annupuri's courses (skiareaId=393) aren't used: they still say
+# open from February 2026, although the resort was closed in between.
+status_sources:
+  - key: lifts_393
+    name: Annupuri lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=393&facilityType=lift
+    page_url: https://www.niseko.ne.jp/en/niseko-lift-status/
+    optional: true
+  - key: lifts_394
+    name: Niseko Village lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=394&facilityType=lift
+    page_url: https://www.niseko.ne.jp/en/niseko-lift-status/
+    optional: true
+  - key: courses_394
+    name: Niseko Village courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=394&facilityType=course
+    page_url: https://www.niseko.ne.jp/en/niseko-lift-status/
+    optional: true
+  - key: lifts_390
+    name: Grand Hirafu lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=390&facilityType=lift
+    page_url: https://www.niseko.ne.jp/en/niseko-lift-status/
+    optional: true
+  - key: courses_390
+    name: Grand Hirafu courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=390&facilityType=course
+    page_url: https://www.niseko.ne.jp/en/niseko-lift-status/
+    optional: true
+  - key: lifts_379
+    name: Hanazono lifts
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=379&facilityType=lift
+    page_url: https://www.niseko.ne.jp/en/niseko-lift-status/
+    optional: true
+  - key: courses_379
+    name: Hanazono courses
+    url: https://web-api.yukiyama.biz/web-api/latest-facility/backward?skiareaId=379&facilityType=course
+    page_url: https://www.niseko.ne.jp/en/niseko-lift-status/
+    optional: true
+matching_last_verified: 2026-12-28

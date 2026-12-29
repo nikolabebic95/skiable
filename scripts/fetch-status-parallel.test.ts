@@ -17,7 +17,13 @@ vi.mock('./lib/resorts.ts', async (original) => ({
   loadResort: async (id: string) => ({
     config: { id, timezone: 'Europe/Vienna', status_sources: fake.sources[id], min_interval_minutes: fake.interval },
     adapter: {
-      parse: (raw: Record<string, string>) => {
+      parse: (raw: Record<string, string>, _config: unknown, failed: (key: string, why: string) => void) => {
+        if (raw.north || raw.south) {
+          return ['north', 'south'].flatMap((key) => {
+            if (raw[key] === 'garbage') failed(key, 'cannot parse');
+            return raw[key] && raw[key] !== 'garbage' ? [{ kind: 'run', source_name: key, status: raw[key], source_key: key }] : [];
+          });
+        }
         if (!raw.main) return [];
         if (raw.main === 'garbage') throw new Error('cannot parse');
         return [{ kind: 'run', source_name: raw.main, status: 'open' }];
@@ -85,6 +91,55 @@ afterEach(() => {
   rmSync(fake.root, { recursive: true, force: true });
 });
 
+describe('a resort with an optional source per side', () => {
+  const OLD = '2025-01-15T08:00:00.000Z';
+  const statuses = (s: ResortStatus) => Object.fromEntries(s.items.map((i) => [i.source_name, i.status]));
+  let south: () => Response;
+
+  beforeEach(() => {
+    resorts({ a: [] });
+    fake.sources.a = ['north', 'south', 'hours'].map((key) => ({ key, name: key, url: `https://${key}.test/`, optional: true }));
+    writeFileSync(join(fake.root, 'public', 'data', 'a', 'runs.geojson'), JSON.stringify({ features: [{ properties: { osm: ['way/2'], name: 'south', in_resort: true, uses: ['downhill'] } }] }));
+    mkdirSync(join(fake.root, 'public', 'status'), { recursive: true });
+    const last = ['north', 'south'].map((key) => ({ kind: 'run', source_name: key, status: 'open', source_key: key, osm_ids: ['way/1'], match: 'name' }));
+    writeFileSync(statusFile('a'), JSON.stringify({ resort: 'a', ok: true, fetched_at: OLD, counts: {}, items: last, by_osm: {} }));
+    south = () => new Response('gone', { status: 404 });
+    network((url) => (url.host === 'south.test' ? south() : url.host === 'north.test' ? new Response('closed') : new Response('9-16')));
+  });
+
+  it('keeps the last good status of the side that fails, with its age, until it answers again', async () => {
+    for (let run = 0; run < 2; run++) {
+      const [summary] = await fetchStatus(['a']);
+      expect(statuses(published('a'))).toEqual({ north: 'closed', south: 'open' });
+      expect(published('a')).toMatchObject({ ok: true, fetched_at: OLD, error: 'south: HTTP 404', failed_at: expect.any(String), by_osm: { 'way/2': 1 } });
+      expect(summary).toMatchObject({ ok: false, fetched_at: OLD, attention: expect.stringContaining('shows an old status') });
+    }
+    south = () => new Response('closed');
+    const [summary] = await fetchStatus(['a']);
+    expect(statuses(published('a'))).toEqual({ north: 'closed', south: 'closed' });
+    expect(published('a').failed_at).toBeUndefined();
+    expect(published('a').fetched_at > OLD).toBe(true);
+    expect(summary!.ok).toBe(true);
+  });
+
+  it('does the same for a side whose response makes no sense', async () => {
+    south = () => new Response('garbage');
+    await fetchStatus(['a']);
+    expect(statuses(published('a'))).toEqual({ north: 'closed', south: 'open' });
+    expect(published('a')).toMatchObject({ fetched_at: OLD, error: 'cannot parse' });
+  });
+
+  it('stays up to date when the source that fails has no runs or lifts', async () => {
+    south = () => new Response('open');
+    fake.sources.a[2].url = 'https://south.test/hours';
+    network((url) => (url.pathname === '/hours' ? new Response('gone', { status: 404 }) : new Response('open')));
+    const [summary] = await fetchStatus(['a']);
+    expect(summary).toMatchObject({ ok: true });
+    expect(published('a').failed_at).toBeUndefined();
+    expect(published('a').fetched_at > OLD).toBe(true);
+  });
+});
+
 describe('fetching many resorts', () => {
   it('sends at most 8 requests at once, and keeps the order of the resorts', async () => {
     const seen = network();
@@ -92,6 +147,14 @@ describe('fetching many resorts', () => {
     const summary = await fetchStatus(ids);
     expect(seen.most).toBe(8);
     expect(summary.map((s) => [s.resort, s.ok])).toEqual(ids.map((id) => [id, true]));
+  });
+
+  it("links to a source's page instead of its data when it has one", async () => {
+    network();
+    resorts({ a: ['https://api.test/a', 'https://other.test/a'] });
+    fake.sources.a[0].page_url = 'https://site.test/a';
+    await fetchStatus(['a']);
+    expect(published('a').source.map((s) => s.url)).toEqual(['https://site.test/a', 'https://other.test/a']);
   });
 
   it('never sends a website two requests at once, and fetches a shared source once', async () => {

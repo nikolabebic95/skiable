@@ -1,0 +1,31 @@
+# Checked against each item's name, number and difficulty in the source, the lines on the map (OpenSkiData as extracted 2026-12-28) and
+# where the source's own map draws them.
+match:
+  "lift:A01": [way/29376884]
+  "lift:A02": [way/4380591]
+  "lift:A03": [way/150786571]
+  "lift:A04": [way/26309383]
+  "lift:A05": [way/4380584]
+  "lift:A06": [way/4380597]
+  "lift:A07": [way/332354578]
+  "lift:A08": [way/4380592]
+  "lift:A10": [way/556438985]
+  "lift:A11": [way/1541024297]
+  "run:2": [way/148806196, way/783684282]
+  # The map calls this 2 as well.
+  "run:2a": [way/148806225]
+  "run:3": [way/29376879, way/783684284]
+  "run:4": [way/148806234]
+  "run:5": [way/4380588, way/783684283, way/783684281]
+  "run:8": [way/4380582, way/783687112, way/783687113]
+  # The line from 10 to Mauren and on to the valley station (way/783687114, way/783687115) gets no status: its first half is 10, its second 6.
+  "run:10": [way/4380587, way/148806223]
+  # Red on the map, blue in the source; the only line there.
+  "run:11": [way/4380590]
+  # 14 on the map. It shares its first stretch with 11.
+  "run:15": [way/446057478]
+  "run:16": [way/783684286, way/783684288]
+  "run:17": [way/4380598]
+ignore:
+  "lift:A09": Kleinskilift Stoss, not on the map
+  "lift:LSE": the ski school's magic carpets at Stoss, not on the map

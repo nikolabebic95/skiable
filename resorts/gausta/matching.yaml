@@ -1,0 +1,23 @@
+# Checked against the piste map of 2026 (https://fnugg.no/content/uploads/sites/14/2026/11/Loypekart-beskrivelse_70x100_NO.jpg).
+# Where OpenStreetMap has one line for two sections, they share it, and it shows open if either of them is.
+match:
+  "lift:I": [way/52463035] # Fyriegg Exspressen in OpenStreetMap
+  "run:19b": [way/1020947239]
+  "run:19c": [way/1020947239]
+  "run:21a": [way/1020947242]
+  "run:21b": [way/1020947242]
+  "run:22a": [way/1020947244] # the steep upper part
+  "run:22b": [way/1020947243]
+  "run:24a": [way/1022096610]
+  "run:24b": [way/1022096610]
+  "run:27a": [way/1022096618]
+  "run:27b": [way/1022096617]
+  "run:34a": [way/1546675775] # the upper part
+  "run:34b": [way/1022096620] # the lower part
+ignore:
+  "lift:L": "Barneheisen: not in OpenStreetMap"
+  "run:3": "Kofferten: not in OpenStreetMap"
+  "run:19a": "Linken: OpenStreetMap has this first stretch as part of 14"
+  "run:36": "Barnebakken: not in OpenStreetMap"
+  "run:37": "Fjellinken: OpenStreetMap has it in one line with the longer 27b"
+  "run:39": "Transporten: not in OpenStreetMap"

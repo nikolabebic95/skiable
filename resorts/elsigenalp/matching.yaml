@@ -1,0 +1,24 @@
+# Checked against each item's name, number and difficulty in the source, the lines on the map (OpenSkiData as extracted 2026-12-28) and
+# where the source's own map draws them.
+match:
+  "lift:F01": [way/20016054]
+  "lift:F02a": [way/20016056]
+  "lift:F02b": [way/20016057]
+  "lift:F03": [way/20016059]
+  "lift:F04": [way/20016055]
+  "lift:F05": [way/1348064066, way/1348064067]
+  "lift:F06": [way/212003408]
+  "lift:F07": [way/20016060]
+  "lift:F08": [way/20016061]
+  "lift:F10": [way/262108889]
+  "run:112": [way/783704056, way/783704054, way/783704055, way/20016065]
+  "run:114": [way/20016066, way/949455819, way/783704051]
+  "run:118": [way/262108888, way/949455815, way/949455816, way/1348064063, way/262116825, way/783704061, way/212003410]
+  "run:119": [way/20016069, way/783704057]
+  "run:122": [way/212009802, way/262116824]
+  "run:123": [way/212009805]
+  "run:124": [way/20016071]
+  "run:125": [way/212003405]
+  "run:126": [way/949455813]
+ignore:
+  "run:127": Kinderpiste, at the children's lifts, not on the map

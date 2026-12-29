@@ -1,0 +1,16 @@
+id: vercorin
+name: Vercorin
+country: CH
+timezone: Europe/Zurich
+website: https://www.vercorin.ch/
+bbox: [7.5, 46.213, 7.556, 46.275]
+center: [7.528, 46.244]
+zoom: 12.5
+ski_areas:
+  - relation/9195450
+status_sources:
+  - key: infosnow
+    name: Infosnow (Vercorin)
+    url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=56&tab=map-wi
+    stop_at: <svg
+matching_last_verified: 2026-12-28

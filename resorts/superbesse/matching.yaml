@@ -1,0 +1,58 @@
+# Hand matching for items the automatic matcher can't place, or places wrongly.
+# Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- superbesse <text>).
+# Checked against colour and place on both stations' piste plans, 2026-12-29:
+# https://superbesse.com/plan_pistes_hiver_2025_2026_superbesse-web-2/ and the plan on https://www.lemontdore.fr
+match:
+  # Super-Besse
+  "lift:TPH PERDRIX": [way/31098019] # the gondola, not the drag lifts
+  "lift:TSD FALAISE": [way/31098015]
+  "lift:TK BICHE": [way/50848845]
+  "lift:TK BLEUE": [way/31098021]
+  "lift:TK DEBUTANT": [way/82959975]
+  "lift:TK LAC 1": [way/82959971]
+  "lift:TK LAC 2": [way/1038370577]
+  "lift:TK MADALET": [way/50848846]
+  "lift:TAPIS LOU PETIOT": [way/89071967]
+  "lift:TAPIS PATINOIRE": [way/82959973]
+  "run:BOIS JOLI RESIDENCES": [way/50848865] # from the Falaise lift down to the houses
+  "run:BOIS JOLI STATION": [way/130755574] # from there back to the lifts
+  "run:CHEMIN DU LOUP": [way/1018487228] # "Chant du loup"
+  "run:BERGERIE": [way/1018476285, way/1018476286] # without the link to the Chemin de Ronde
+  "run:CAPUCIN H": [way/50848825, way/1346974300]
+  "run:GRIVE": [way/50848841]
+  "run:SOURCE": [way/50848833]
+  "run:TRAPPEURS": [way/1018454502]
+  "run:HERMINES": [way/50865854]
+  "run:MADO": [way/50848824, way/1346974298]
+  "run:STADE DESDAMES": [way/50848830]
+  "run:LYS MARTAGON": [way/1346975695] # the red one; Le Mont-Dore's is blue
+  # Le Mont-Dore
+  "lift:LES LONGES": [way/207178874]
+  "lift:CHOMET1": [way/70122594]
+  "lift:CHOMET2": [way/70122599]
+  "lift:LA DORE": [way/70122613]
+  "lift:TELEPHERIQUE DU SANCY": [way/70122606]
+  "run:LES AIGLONS": [way/1018746425, way/1018746427, way/1018746429, way/207178886]
+  "run:LES BURONS": [way/162673403, way/82307566, way/79637273]
+  "run:LES CABRIS": [way/79651929, way/79651930]
+  "run:LES CHAMOIS": [way/79637142]
+  "run:LES CHEVRES": [way/79651928]
+  "run:LES FRESSEAUX": [way/79651932]
+  "run:LES ISARDS": [way/1018746424, way/807539028, way/82310500]
+  "run:LES MARMOTTES": [way/1018746430, way/207181025]
+  "run:LES MOUFLONS": [way/79643113]
+  "run:LES SAPINS": [way/1018746428, way/79651936, way/815473370, way/815473372]
+  "run:LES TETRAS": [way/79651937, way/234169925, way/234169924]
+  "run:LYS MARTAGON (Mont-Dore)": [way/207178868, way/807539026]
+  "run:LA CACADOGNE": [way/79637481, way/79642919]
+  "run:LA GDT": [way/79422762, way/207178872] # Gauthier de Tessière
+  "run:LE PAN DE LA GRANGE": [way/146171347, way/1018746422, way/1018746423, way/965968115] # one piece is spelt "Plan"
+  "run:LA SANCY": [way/491978438, way/79420987]
+ignore:
+  "run:CHAMBOURGUET": the bottom of the Chemin de Ronde, which OpenStreetMap draws as one run
+  "run:LA CASCADE": not on Le Mont-Dore's piste plan; the Cascade on the map is Super-Besse's
+  "run:LA SOURCE": not on Le Mont-Dore's piste plan; the Source on the map is Super-Besse's
+  "run:LA DOGNE": not in OpenStreetMap under this name; it partly follows the Pan de la Grange
+  "run:LE REDON": not in OpenStreetMap
+  "run:LA VALLEE": not in OpenStreetMap under this name
+  "lift:REMONTE LUGE SANCY PARK": carpet of the sledging hill

@@ -1,0 +1,21 @@
+# Checked against the piste map of 2015 (https://fnugg.no/content/uploads/sites/68/2015/10/L%C3%B8ypekart.jpg), which has no run names.
+# Only the runs that are clear from their lift are matched.
+match:
+  "lift:Skibåndet": [way/334292094] # Barneparken on the map, the only belt
+  "lift:Familietrekket": [way/262282544] # Trekk 5 in OpenStreetMap
+  "lift:Trekk1": [way/262282545]
+  "run:Familiebakken": [way/1123526931] # along Familietrekket
+  "run:Trekk 4 nedfarten": [way/1123526920, way/1123526929]
+ignore:
+  "run:Skibåndet": "not in OpenStreetMap"
+  "run:Skicross-løypa": "not in OpenStreetMap"
+  "run:Skogsløypa - Trekk 4": "not in OpenStreetMap"
+  "run:Vesthenget": "unclear which line it is in OpenStreetMap"
+  "run:Bratthenget": "unclear which line it is in OpenStreetMap"
+  "run:Sletta": "unclear which line it is in OpenStreetMap"
+  "run:Millionknausen": "unclear which line it is in OpenStreetMap"
+  "run:Trekk 3 henget vest": "unclear which line it is in OpenStreetMap"
+  "run:Trekk 3 henget øst": "unclear which line it is in OpenStreetMap"
+  "run:Parken": "unclear which line it is in OpenStreetMap"
+  "run:Bestemorløypa": "unclear which line it is in OpenStreetMap"
+  "run:Villmannsdalen": "unclear which line it is in OpenStreetMap"

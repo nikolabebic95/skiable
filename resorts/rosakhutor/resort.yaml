@@ -1,0 +1,22 @@
+id: rosakhutor
+name: Rosa Khutor
+country: RU
+timezone: Europe/Moscow
+website: https://rosaski.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [40.284, 43.6, 40.342, 43.674]
+center: [40.31, 43.64]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/6929820
+status_sources:
+  - key: lifts
+    name: Rosa Khutor lifts (rosaski.com)
+    url: https://rosaski.com/skiing/lifts/
+    stop_at: subscription-column
+  - key: trails
+    name: Rosa Khutor trails (rosaski.com)
+    url: https://rosaski.com/skiing/trails/
+    stop_at: subscription-column
+matching_last_verified: 2026-12-28

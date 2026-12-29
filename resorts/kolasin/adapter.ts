@@ -19,7 +19,7 @@ import { parseTimeRange } from '../../scripts/lib/hours.ts';
 // "1" = running. It is undated and has no run flags, so 1450's runs are closed while all its lifts are closed and
 // unknown otherwise. k7/k8 are Kolašin 1600's lifts, already reported above. Its OSM runs reuse the numbers 1..5, so
 // they are matched by hand in matching.yaml under "run:1450-<number>". When this feed is missing or unreadable,
-// Kolašin 1450 is simply left without status rather than failing Kolašin 1600.
+// Kolašin 1450 keeps its last good status rather than failing Kolašin 1600.
 
 interface Trail {
   id: string;
@@ -75,6 +75,7 @@ function parseLifts(html: string): Lift[] {
 }
 
 const SECTOR_1450 = 'Kolašin 1450';
+const SOURCE_1450 = 'lifts1450';
 const LIFTS_1450: [key: string, name: string][] = [
   ['vilina_voda', 'Vilina voda'],
   ['cupovi', 'Ćupovi'],
@@ -86,15 +87,16 @@ const LIFTS_1450: [key: string, name: string][] = [
 /** Run numbers on Kolašin 1450's OpenStreetMap ways; "other" covers its unnumbered ways. */
 const RUNS_1450 = ['1', '2', '3', '3a', '3b', '4', '5', '5c', 'other'];
 
-function parse1450(json: string | undefined): SourceItem[] {
+function parse1450(json: string | undefined, failed?: (sourceKey: string, why: string) => void): SourceItem[] {
   if (!json) return [];
+  const unreadable = (): SourceItem[] => (failed?.(SOURCE_1450, 'kolasin: unrecognised Kolašin 1450 response'), []);
   let row: Record<string, unknown> | undefined;
   try {
     row = (JSON.parse(json) as Record<string, unknown>[])[0];
   } catch {
-    return [];
+    return unreadable();
   }
-  if (!row || typeof row !== 'object' || !LIFTS_1450.some(([k]) => k in row!)) return [];
+  if (!row || typeof row !== 'object' || !LIFTS_1450.some(([k]) => k in row!)) return unreadable();
 
   const lifts: SourceItem[] = LIFTS_1450.map(([k, name]) => ({
     kind: 'lift',
@@ -102,6 +104,7 @@ function parse1450(json: string | undefined): SourceItem[] {
     status: row![k] === '1' ? 'open' : row![k] === '0' ? 'closed' : 'unknown',
     raw_status: String(row![k]),
     sector: SECTOR_1450,
+    source_key: SOURCE_1450,
   }));
   const allClosed = lifts.every((l) => l.status === 'closed');
   const runs: SourceItem[] = RUNS_1450.map((n) => ({
@@ -110,6 +113,7 @@ function parse1450(json: string | undefined): SourceItem[] {
     source_id: `1450-${n}`,
     status: allClosed ? 'closed' : 'unknown',
     sector: SECTOR_1450,
+    source_key: SOURCE_1450,
     basis: allClosed ? 'no run status published; closed because all Kolašin 1450 lifts are closed' : 'no run status published by Kolašin 1450',
   }));
   return [...lifts, ...runs];
@@ -136,7 +140,7 @@ const adapter: StatusAdapter = {
     const h = parseTimeRange(m?.[1]);
     return h ? [h] : [];
   },
-  parse(raw) {
+  parse(raw, _config, failed) {
     const html = raw.skiinfo;
     if (!html) throw new Error('kolasin: missing raw response "skiinfo"');
     const lifts = parseLifts(html);
@@ -170,7 +174,7 @@ const adapter: StatusAdapter = {
     if (items.length === runs.size || runs.size === 0) {
       throw new Error(`kolasin: unrecognised page structure (parsed ${items.length - runs.size} lifts, ${runs.size} runs)`);
     }
-    return [...items, ...parse1450(raw.lifts1450)];
+    return [...items, ...parse1450(raw[SOURCE_1450], failed)];
   },
 };
 

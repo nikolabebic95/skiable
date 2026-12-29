@@ -1,0 +1,19 @@
+# Matched by name and position on the piste map on grandecoresort.co.jp (OpenSkiData 2026-12-24). way/254086284 is a
+# removed lift with the name of the second quad.
+match:
+  "lift:ゴンドラ": [way/254086263] # Gondola
+  "lift:第一クワッドリフト": [way/254086283] # Quad 1
+  "lift:第二クワッドリフト": [way/254086285] # Quad 2
+  "lift:第三クワッドリフト": [way/254086286] # Quad 3
+  "run:The Rock": [way/254086264, way/254086265]
+  "run:View": [way/254090116]
+  "run:Powder": [way/254090121]
+  "run:Tree": [way/254090119, way/254090118]
+  "run:Main Street": [way/254090103, way/254090105, way/254090108]
+  "run:Freeride": [way/254090120]
+  "run:Alpen": [way/254090109]
+  "run:Forest": [way/254090104]
+  "run:Fall Line": [way/254090107]
+ignore:
+  "run:Hotel Road": "can't tell which line near the hotel it is"
+  "run:Road To Powder": "hike route, one line on the map with the end of View"

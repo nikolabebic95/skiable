@@ -1,0 +1,548 @@
+{
+ "storm_closure": {
+  "active": false,
+  "since": null
+ },
+ "sections": {
+  "lifts": {
+   "reported_at": "2026-06-19T07:40:09Z",
+   "open": 1,
+   "reported": 6,
+   "items": [
+    {
+     "name": "Katterjåkksliften",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": [
+      "weather"
+     ],
+     "open_hours": [
+      {
+       "day": 1,
+       "open": "10:00",
+       "close": "12:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 2,
+       "open": "10:00",
+       "close": "12:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 3,
+       "open": "10:00",
+       "close": "12:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 4,
+       "open": "10:00",
+       "close": "12:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 5,
+       "open": "10:00",
+       "close": "12:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 6,
+       "open": "10:00",
+       "close": "12:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 7,
+       "open": "10:00",
+       "close": "12:00",
+       "evening_open": null,
+       "evening_close": null
+      }
+     ]
+    },
+    {
+     "name": "Nordalsliften",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": [
+      "weather"
+     ],
+     "open_hours": [
+      {
+       "day": 1,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 2,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 3,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 4,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 5,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 6,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 7,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      }
+     ]
+    },
+    {
+     "name": "Solliften",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": [
+      "weather"
+     ],
+     "open_hours": [
+      {
+       "day": 1,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 2,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 3,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 4,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 5,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 6,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 7,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      }
+     ]
+    },
+    {
+     "name": "Vinkelliften",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": [
+      "weather"
+     ],
+     "open_hours": [
+      {
+       "day": 5,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 6,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 7,
+       "open": "10:00",
+       "close": "15:00",
+       "evening_open": null,
+       "evening_close": null
+      }
+     ]
+    },
+    {
+     "name": "Nedre stolliften",
+     "reported": true,
+     "status": "open",
+     "open": true,
+     "reasons": [],
+     "open_hours": [
+      {
+       "day": 1,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 2,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 3,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 4,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 5,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 6,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 7,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      }
+     ]
+    },
+    {
+     "name": "Övre stolliften",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": [
+      "technical"
+     ],
+     "open_hours": [
+      {
+       "day": 1,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 2,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 3,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 4,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 5,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 6,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      },
+      {
+       "day": 7,
+       "open": "09:00",
+       "close": "16:00",
+       "evening_open": null,
+       "evening_close": null
+      }
+     ]
+    }
+   ]
+  },
+  "pistes": {
+   "reported_at": "2026-06-19T07:40:35Z",
+   "open": 1,
+   "reported": 17,
+   "items": [
+    {
+     "name": "Skimastern",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Kanan",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Gränsleden 1",
+     "reported": true,
+     "status": "not_prepared",
+     "open": true,
+     "reasons": []
+    },
+    {
+     "name": "Gränsleden 2",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "BH-löpan",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Mössan",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Blåbärsbacken",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Lingonstigen",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Vargtassen",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Lämmeln",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Ripan",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Fjällräven",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Klunken",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Smygarn",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Apelsinklyftan",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Yankee",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Transporten",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    }
+   ]
+  },
+  "offpiste": {
+   "reported_at": "2026-06-19T07:40:17Z",
+   "open": 0,
+   "reported": 4,
+   "items": [
+    {
+     "name": "Branten",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Uffes vägg",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Klumpen",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Rimfors",
+     "reported": true,
+     "status": "closed",
+     "open": false,
+     "reasons": []
+    },
+    {
+     "name": "Snobben",
+     "reported": false,
+     "status": null,
+     "open": null,
+     "reasons": []
+    },
+    {
+     "name": "Keps",
+     "reported": false,
+     "status": null,
+     "open": null,
+     "reasons": []
+    },
+    {
+     "name": "Sommarstigen",
+     "reported": false,
+     "status": null,
+     "open": null,
+     "reasons": []
+    },
+    {
+     "name": "Skrattvallen",
+     "reported": false,
+     "status": null,
+     "open": null,
+     "reasons": []
+    },
+    {
+     "name": "Gränsängarna",
+     "reported": false,
+     "status": null,
+     "open": null,
+     "reasons": []
+    },
+    {
+     "name": "Jokken",
+     "reported": false,
+     "status": null,
+     "open": null,
+     "reasons": []
+    }
+   ]
+  }
+ }
+}

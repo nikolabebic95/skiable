@@ -1,0 +1,11 @@
+# Checked against each item's name in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# The Bärenfang, Hochstuckli and Verbindung lifts are out of use, so the source has none of their runs. The ski run down to Sattel
+# (Talabfahrt) isn't in it either: "Schlittelpiste Talabfahrt" is the toboggan run.
+match:
+  "lift:Drehgondelbahn Sattel - Mostelberg": [way/27517489]
+  "lift:Skilift Engelstock": [way/32100989]
+  "lift:Rückführtunnel": [way/394409096] # "Zaubertunnel" in OSM: the covered carpet from the bottom of the Rondos area back up to the gondola
+  "lift:Rondos Lern- und Spassland": [way/662018668, way/666300959, way/662018667] # the three practice lifts
+  "run:Engelstock blau": [way/100496693]
+  "run:Engelstock rot": [way/661110389]
+  "run:Rondos Lern- und Spassland": [way/662018664] # the line along the practice lift

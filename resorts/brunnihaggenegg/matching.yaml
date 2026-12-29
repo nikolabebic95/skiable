@@ -1,0 +1,14 @@
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+match:
+  "lift:Brunni – Haggenegg 1. Sektion": [way/161957216, way/1472522754, way/1472522755]
+  "lift:Brunni – Haggenegg 2. Sektion": [way/161957217]
+  "lift:Zauberteppich Haggenegg": [way/1037918687] # the only carpet there, unnamed on the map
+  "run:55": [way/198419775, way/723894020]
+  "run:56": [way/198419773, way/198419777]
+  "run:57": [way/198419776, way/723894022]
+  "run:58": [way/198419774]
+  "run:59": [way/723894019]
+  "run:61": [way/198419772]
+ignore:
+  "run:54": the race piste is not marked on the map
+  "run:60": one of the unnamed lines there, and nothing says which

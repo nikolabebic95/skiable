@@ -1,0 +1,18 @@
+id: bjorkliden
+name: Björkliden
+country: SE
+timezone: Europe/Stockholm
+website: https://bjorkliden.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [18.628, 68.38, 18.689, 68.412]
+center: [18.6583, 68.3962]
+zoom: 12
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - way/691080634
+status_sources:
+  - key: laplandresorts
+    name: Björkliden
+    page_url: https://bjorkliden.com/snorapport-fjallstatus/
+    url: https://bjorkliden.com/wp-json/app/v2/sites/2/status
+matching_last_verified: 2026-12-28

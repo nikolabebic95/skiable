@@ -1,0 +1,13 @@
+# Checked against each item's name and letter in the source, the resort's piste map and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# The children's runs in the valley, and the line west of the gondola (way/548908742), aren't in the source.
+match:
+  "lift:Gondelbahn Marbachegg": [way/29389400]
+  "lift:Skilifte Marbachegg": [way/29389451, way/329980105] # both Lochsitenberg lifts, side by side
+  "lift:Kinderskilift Tal": [way/548908750]
+  "run:A": [way/1460753929, way/1460753928, way/1299192927, way/1460753927, way/1299192926, way/1460756495, way/1460756494, way/1460753926, way/131884197, way/1460753925, way/519139291, way/548908743] # Brunnenmoos
+  "run:E": [way/548908747] # Schafport-Piste
+  "run:F": [way/548908746] # Mittelpiste
+  "run:G": [way/548908745] # Burehof-Piste / Familienpiste
+ignore:
+  "run:B": not on the map (Obersidenmoos)
+  "run:C": not on the map (Sidenmoos)

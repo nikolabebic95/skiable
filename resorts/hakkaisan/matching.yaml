@@ -1,0 +1,18 @@
+# OpenStreetMap has the courses by their English names (前倉 is Maekura), so each is listed; checked by length and height too.
+match:
+  "lift:A": [way/436910597] # 八海山ロープウェー
+  "lift:B": [way/626699787] # 八海山第1ロマンスリフト
+  "lift:C": [way/626699788] # 八海山第2ロマンスリフト
+  "lift:D": [way/626699786] # 八海山第3ロマンスリフト
+  "run:A1": [way/626844185, way/626844187, way/626844193, way/626844191] # 山頂ゲレンデ~ポプラ平ゲレンデ
+  "run:A2": [way/626844190] # ロープウェー連絡コース
+  "run:A3": [way/626844192] # ダウンヒルコース
+  "run:A6": [way/626844189] # チャレンジコース
+  "run:A7": [way/626844188] # セパレートBコース
+  "run:B1": [way/626844196] # うさぎ平コース
+  "run:C1": [way/626844195] # 前倉コース
+  "run:D1": [way/626844184] # エキスパートコース
+  "run:D2": [way/626844186] # チャンピオンコース
+ignore:
+  "run:A4": "セパレートA is not in OpenStreetMap"
+  "run:A5": "尾根コース is not in OpenStreetMap"

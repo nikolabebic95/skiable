@@ -1,0 +1,25 @@
+id: krasnayapolyana
+name: Krasnaya Polyana
+country: RU
+timezone: Europe/Moscow
+website: https://krasnayapolyanaresort.ru
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [40.241, 43.634, 40.277, 43.685]
+center: [40.26, 43.658]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas; OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/6929819
+# With this header the site answers with only the page's data, as it does for its own links: a third less than the page.
+status_sources:
+  - key: lifts
+    name: Krasnaya Polyana lifts (krasnayapolyanaresort.ru)
+    url: https://krasnayapolyanaresort.ru/lifts
+    page_url: https://krasnayapolyanaresort.ru/lifts
+    headers: { RSC: "1" }
+  - key: trails
+    name: Krasnaya Polyana runs (krasnayapolyanaresort.ru)
+    url: https://krasnayapolyanaresort.ru/ski-slopes
+    page_url: https://krasnayapolyanaresort.ru/ski-slopes
+    headers: { RSC: "1" }
+matching_last_verified: 2026-12-28

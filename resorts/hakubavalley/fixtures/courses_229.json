@@ -1,0 +1,19 @@
+{
+  "results": [
+    {"id":36,"name":"黒菱オフピステ “裏黒・URAKURO”","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-04-09T03:14:30.000000Z"},
+    {"id":37,"name":"リーゼングラートコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-04-09T03:14:30.000000Z"},
+    {"id":38,"name":"リーゼンスラロームコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-31T07:33:52.000000Z"},
+    {"id":39,"name":"オリンピックコースI","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-01T08:54:18.000000Z"},
+    {"id":40,"name":"オリンピックコースII","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-08T07:41:10.000000Z"},
+    {"id":41,"name":"セントラルコース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-08T07:41:10.000000Z"},
+    {"id":42,"name":"パノラマコース","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-21T08:22:31.000000Z"},
+    {"id":43,"name":"スカイラインコース","status":"OPEN","start_time":"13:30","end_time":"","updateDate":"2026-12-26T04:25:06.000000Z"},
+    {"id":44,"name":"北尾根コース","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-22T22:45:27.000000Z"},
+    {"id":45,"name":"兎平ゲレンデ","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-18T06:04:51.000000Z"},
+    {"id":46,"name":"黒菱ゲレンデ","status":"OPEN","start_time":"","end_time":"","updateDate":"2026-12-18T06:04:51.000000Z"},
+    {"id":47,"name":"名木山ゲレンデ","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-31T07:33:52.000000Z"},
+    {"id":48,"name":"白樺ゲレンデ","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-08T07:41:10.000000Z"},
+    {"id":49,"name":"咲花ゲレンデ","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-03-08T07:41:10.000000Z"},
+    {"id":4220,"name":"うさぎ平バニーエリア","status":"CLOSED","start_time":"","end_time":"","updateDate":"2026-10-30T11:13:13.000000Z"}
+  ]
+}

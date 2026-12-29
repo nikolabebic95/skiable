@@ -11,7 +11,7 @@ import { parse as parseYaml } from 'yaml';
 import { isMain } from './lib/cli.ts';
 import { politeFetch } from './lib/http.ts';
 import type { MatchReport } from './lib/match.ts';
-import { overviewHtml, overviewOf, ranked, withChanges, type Overview, type OverviewInput, type TiersFile } from './lib/overview.ts';
+import { checkTiers, overviewHtml, overviewOf, ranked, TIERS, withChanges, type Overview, type OverviewInput, type TiersFile } from './lib/overview.ts';
 import { loadOverrides, MAIN_CHECKOUT, PUBLIC_DIR, ROOT } from './lib/resorts.ts';
 import type { ResortIndexEntry, ResortStatus } from './lib/types.ts';
 
@@ -72,8 +72,8 @@ if (isMain(import.meta.url)) {
     overview = { generated_at, previous_at: previous?.generated_at, resorts };
     writeFileSync(jsonFile, JSON.stringify(overview));
   }
-  const tiers = existsSync(TIERS_FILE) ? ((parseYaml(readFileSync(TIERS_FILE, 'utf8')) as TiersFile | null) ?? {}) : undefined;
-  for (const id of Object.keys({ ...tiers?.confirmed, ...tiers?.proposed })) {
+  const tiers = existsSync(TIERS_FILE) ? checkTiers((parseYaml(readFileSync(TIERS_FILE, 'utf8')) as TiersFile | null) ?? {}) : undefined;
+  for (const id of TIERS.flatMap((t) => tiers?.[t] ?? [])) {
     if (!overview.resorts.some((r) => r.id === id)) console.warn(`${TIERS_FILE}: no resort "${id}" in this report`);
   }
   writeFileSync(htmlFile, overviewHtml(overview, published ? SITE : '../', tiers));

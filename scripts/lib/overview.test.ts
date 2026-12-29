@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { matchItems } from './match.ts';
-import { overviewHtml, overviewOf, ranked, tierOf, withChanges, type Overview, type OverviewResort, type TiersFile } from './overview.ts';
+import { checkTiers, overviewHtml, overviewOf, ranked, tierOf, withChanges, type Overview, type OverviewResort, type TiersFile } from './overview.ts';
 import type { ItemKind, ResortStatus, SourceItem } from './types.ts';
 
 const resort = { id: 'testberg', name: 'Testberg', country: 'AT' };
@@ -18,7 +18,7 @@ function look(features: ReturnType<typeof onMap>[], items: SourceItem[], { overr
 }
 
 const looked = (id: string, unmatched: number, over: Partial<OverviewResort> = {}): OverviewResort => ({
-  id, name: id, country: 'AT', state: 'ok', on_map: { run: 9, lift: 9 }, listed: { run: 9, lift: 9 }, grey: [], grey_unnamed: 0, ignored: [], stale: [],
+  id, name: id, country: 'AT', state: 'ok', run_km: 20, on_map: { run: 9, lift: 9 }, listed: { run: 9, lift: 9 }, grey: [], grey_unnamed: 0, ignored: [], stale: [],
   unmatched: Array.from({ length: unmatched }, (_, i) => ({ kind: 'run', name: `Item ${i}`, reason: 'no name match' })),
   ...over,
 });
@@ -63,10 +63,25 @@ describe('overviewOf', () => {
   it("doesn't take a failed source for bad matching", () => {
     const features = [onMap('way/1', 'Blue Valley'), onMap('way/2', 'North Face')];
     expect(look(features, [item('Blue Valley')], { failed: ['North side: timed out'] })).toMatchObject({ state: 'partly_failed', failure: 'North side: timed out' });
+    // The failed part kept its last status, and everything was matched after the failure.
+    expect(look(features, [item('Blue Valley')], { failed: ['North side: timed out'], status: { failed_at: '2026-01-10T18:00:00Z', error: 'timed out' } }).state).toBe('partly_failed');
     // The status shown is an old one, republished.
     expect(look(features, [item('Blue Valley')], { status: { failed_at: '2026-01-10T18:00:00Z', error: 'HTTP 503' } })).toMatchObject({ state: 'failed', failure: 'HTTP 503', grey: [] });
     expect(look(features, [], { status: { no_source: true } })).toMatchObject({ state: 'no_source', on_map: { run: 2, lift: 0 }, grey: [] });
   });
+});
+
+it('measures the downhill runs in the resort, without areas and connections', () => {
+  const degree = { type: 'LineString', coordinates: [[13, 47], [13, 48]] };
+  const features = [
+    onMap('way/1', 'Blue Valley', { geometry: degree }),
+    onMap('way/2', undefined, { geometry: { type: 'MultiLineString', coordinates: [degree.coordinates] } }),
+    onMap('way/3', 'Wide One', { geometry: area }),
+    onMap('way/4', 'Track', { uses: ['nordic'] }),
+    onMap('way/5', 'Next Door', { in_resort: false }),
+    onMap('way/6', 'Chair', { kind: 'lift' }),
+  ];
+  expect(look(features, []).run_km).toBe(222);
 });
 
 describe('withChanges', () => {
@@ -79,15 +94,13 @@ describe('withChanges', () => {
 });
 
 describe('tiers', () => {
-  const tiers: TiersFile = { confirmed: { a: 'unlikely' }, proposed: { a: ['top', 'a guess'], b: ['top', 'secret reason'] }, countries: { AT: 'likely', CH: 'maybe', IT: 'likely' } };
-  const tier = (id: string, country = 'AT') => tierOf({ id, country }, tiers);
+  const tiers: TiersFile = { high: ['b'], low: ['named'], middle_over_km: 100 };
 
-  it('prefers a confirmed tier, then a proposed one, then the highest of its countries', () => {
-    expect(tier('a')).toEqual({ tier: 'unlikely', reason: 'a guess', basis: 'confirmed' });
-    expect(tier('b')).toMatchObject({ tier: 'top', basis: 'proposed' });
-    expect(tier('c', 'CH/IT')).toMatchObject({ tier: 'likely', basis: 'country' });
-    expect(tier('d', 'JP').tier).toBe('unlikely');
-    expect(() => tierOf({ id: 'a', country: 'AT' }, { confirmed: { a: 'best' as never } })).toThrow('must be one of');
+  it('uses the lists first, then the size', () => {
+    const tier = (id: string, run_km: number) => tierOf({ id, run_km }, tiers);
+    expect([tier('b', 5), tier('named', 500), tier('c', 101), tier('c', 100)]).toEqual(['high', 'low', 'middle', 'low']);
+    expect(tierOf({ id: 'c', run_km: 500 }, {})).toBe('low');
+    expect(() => checkTiers({ best: ['a'] } as never)).toThrow('"best" must be');
   });
 
   it('orders by tier and problems together, and by problems alone without tiers', () => {
@@ -96,12 +109,12 @@ describe('tiers', () => {
     expect(ranked(o).map((x) => x.r.id)).toEqual(['a', 'b', 'c']);
   });
 
-  it('puts tiers on the page only when given, marks failures and escapes names', () => {
+  it('links each name to the map, puts tiers on the page only when given, marks failures and escapes names', () => {
     const o = overview(looked('b', 1, { name: 'B <i>', state: 'partly_failed', failure: 'North side: timed out' }));
     const page = overviewHtml(o, '../');
-    expect(page).toContain('B &lt;i&gt;');
+    expect(page).toMatch(/<summary>.*href="\.\.\/\?resort=b"[^>]*>B &lt;i&gt;<\/a>.*<\/summary>/s);
     expect(page).toContain('PART OF THE SOURCE FAILED');
-    expect(page).not.toMatch(/class="tier|secret|not confirmed/);
-    expect(overviewHtml(o, '../', tiers)).toContain('secret reason');
+    expect(page).not.toContain('class="tier');
+    expect(overviewHtml(o, '../', tiers)).toContain('class="tier high"');
   });
 });

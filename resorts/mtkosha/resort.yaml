@@ -1,0 +1,17 @@
+id: mtkosha
+name: X-JAM Takaifuji & Yomase Onsen
+country: JP
+timezone: Asia/Tokyo
+website: https://x-jam.jp/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.403, 36.780, 138.430, 36.805]
+center: [138.416, 36.793]
+zoom: 14
+ski_areas:
+  - way/954664891 # X-JAM Takaifuji
+  - way/954663673 # Yomase Onsen
+status_sources:
+  - key: official
+    name: X-JAM Takaifuji and Yomase Onsen lift and course status
+    url: https://x-jam.jp/
+matching_last_verified: 2026-12-29

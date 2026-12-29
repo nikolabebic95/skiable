@@ -1,0 +1,17 @@
+id: myokosuginohara
+name: Myoko Suginohara
+country: JP
+timezone: Asia/Tokyo
+website: https://www.princehotels.co.jp/ski/myoko/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [138.106, 36.843, 138.167, 36.882]
+center: [138.137, 36.863]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski areas.
+ski_areas:
+  - way/937086872
+status_sources:
+  - key: official
+    name: Myoko Suginohara courses and lifts (princehotels.co.jp)
+    url: https://www.princehotels.co.jp/ski/myoko/winter/coursemap/
+matching_last_verified: 2026-12-28

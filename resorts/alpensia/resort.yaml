@@ -1,0 +1,17 @@
+id: alpensia
+name: Alpensia
+country: KR
+timezone: Asia/Seoul
+website: https://www.alpensia.com/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [128.665, 37.646, 128.679, 37.659]
+center: [128.6725, 37.6528]
+zoom: 14
+ski_areas:
+  - relation/6958726
+status_sources:
+  # Slopes only, by the first and last day of each; the resort can still change them, or close some for a competition.
+  - key: official
+    name: Alpensia slope status
+    url: https://www.alpensia.com/ski/slope-now.do
+matching_last_verified: 2026-12-29

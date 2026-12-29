@@ -1,0 +1,22 @@
+# Checked against Boí Taüll's piste map of 2025 (OpenSkiData 2026-12-24).
+match:
+  "run:Border Cross": [way/1371218608]
+  "run:Pala Gran Diagonal": [way/423216635] # 24, Pala Gran on the piste map
+  "run:Gran Diagonal": [way/423216631] # 23; a short piece at the bottom of Vista Aneto has the name too
+  "run:Vista Aran Collbirrós": [way/297356289, way/423216632] # its last stretch is spelled Collbiros
+  "run:Volta del Tuc": [way/423216623, way/423216627, way/423216624]
+  # Lines that carry the name of a neighbouring run as well
+  "run:Mulleres": [way/1371218615, way/423216618]
+  "run:Basseta": [way/424362562]
+  "run:Vaques": [way/221449967, way/423216615]
+  "run:Junior": [way/424362561, way/424362559]
+  "lift:Telesquí Puig Falcó": [way/197863357] # a drag lift on the piste map too, a chairlift in OpenStreetMap
+  "lift:Telecadira Resort Express": [way/197863353]
+  "lift:Teleesqui Edelweiss": [way/259954684]
+
+ignore:
+  "run:Neret I": "not in OpenStreetMap"
+  "run:Neret II": "not in OpenStreetMap"
+  "run:Snow Park": "not in OpenStreetMap"
+  "lift:Cinta Viuet": "not in OpenStreetMap"
+  "lift:Cinta Neret": "not in OpenStreetMap"

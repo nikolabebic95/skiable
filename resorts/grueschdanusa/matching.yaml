@@ -1,0 +1,26 @@
+# Checked against the resort's piste plan and its numbered run list (https://www.gruesch-danusa.ch/informationen/pistenplan), and the
+# lines on the map (OpenSkiData as extracted 2026-12-28).
+match:
+  "lift:Gondel Sektion 1": [way/1526169871]
+  "lift:Gondel Sektion 2": [way/82712779]
+  "lift:Danusa": [way/303560134] # the only chairlift
+  "run:Danusa Links": [way/945543075] # number 1 in the run list
+  "run:Danusa Rechts": [way/458933082] # number 2
+  "run:Schwänzelegg – Bünda (11)": [way/945543077] # from the top of the gondola to the bottom of the Bünda lift
+  "run:Bünda – Schwendi (11)": [way/945543078] # from the Bünda lift down to run 6
+  "run:Familienpiste (4)": [way/458933083, way/458933084]
+  "run:Schwendi (6)": [way/458933081]
+  "run:Vacca (7)": [way/458933078]
+  "run:Herbstgaden (8)": [way/458933080]
+  "run:Talabfahrt Vacca (9)": [way/1463685938]
+  "run:Fuchs (3)": [way/458933086]
+  "run:FIS-Hang (5)": [way/458933085]
+ignore:
+  "lift:Förderband Fux": "the map has three practice carpets without names, the source four, so none can be told apart"
+  "lift:Förderband Musiktunnel": "see Förderband Fux"
+  "lift:Förderband Ovo": "see Förderband Fux"
+  "lift:Förderband Schellenursli": "see Förderband Fux"
+  "run:Kinderland": "the practice area, not on the map"
+  "run:Bünda (11)": "200 m along the Bünda lift; on the map it's part of the line of Bünda – Schwendi"
+  "run:Stützlipiste": "the timed race course next to Danusa Rechts, not on the map as a line of its own"
+  "run:Danusa-Fuchs Erlebnispiste": "the children's course under the Danusa chairlift, not on the map"

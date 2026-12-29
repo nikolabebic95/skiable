@@ -1,0 +1,49 @@
+# Hand matching, checked by number, name, position, altitude and length, 2026-12-28.
+match:
+  "lift:A/A1": [way/452286083, way/86264236] # two gondolas side by side with one row
+  "lift:A3": [way/232071033]
+  "lift:C1": [way/86320039] # "C" on OpenStreetMap
+  "lift:E1": [way/86264217] # "E" on OpenStreetMap
+  # Alpika. OpenStreetMap has the numbers 1, 3, 4, 5, 10, 11 and 12.
+  "run:1": [way/260000655]
+  "run:4 верх": [way/550102537] # the black part; the blue one below it is also "4"
+  "run:5": [way/548768553]
+  "run:10": [way/548768569]
+  "run:11": [way/548768559]
+  # OpenStreetMap has 12 as one run from top to bottom, so both parts share it: open if either is.
+  "run:12.1": [way/553117206, way/1194017795, way/1194017796, way/468282212, way/468282211, way/273735301, way/548768548]
+  "run:12.2": [way/553117206, way/1194017795, way/1194017796, way/468282212, way/468282211, way/273735301, way/548768548]
+  # Laura
+  "run:B2": [way/246118448]
+  "run:B3": [way/246119685, way/246119687, way/932006712]
+  "run:B4": [way/246119686]
+  "run:C": [way/246357039, relation/6925507] # "C1" on OpenStreetMap
+  "run:E": [way/329632094, relation/6925508] # "E1" on OpenStreetMap
+  "run:F1": [way/246357041]
+  "run:F3": [way/246357042]
+  "run:F4": [way/246357043]
+  "run:F5 верх": [way/246357044]
+  "run:F5 низ": [way/246357045]
+  "run:F6": [way/394907668]
+  "run:F7": [way/246357046, way/551230002]
+  "run:F8": [way/551230001, way/246357047]
+  "run:G1": [way/317116752]
+  "run:G2": [way/317116753]
+  "run:G3": [way/246357062]
+  "run:G4": [way/246357055]
+  "run:G5": [way/246357063]
+  "run:H": [way/246357061]
+  "run:H1": [way/317116754]
+  "run:I": [way/317116755]
+  "run:F1-G1": [way/317116751] # "F->G", with the same length and drop
+  "run:1389-B4": [way/800556556] # "Траверс на B", from the hotel at 1389 m to the B runs
+ignore:
+  "run:1.1": not on OpenStreetMap under this number
+  "run:2": not on OpenStreetMap under this number; "3" is about as long, but that isn't enough to be sure
+  "run:4.3": not on OpenStreetMap under this number
+  "run:5.1": not on OpenStreetMap
+  "run:F2": not on OpenStreetMap
+  "run:1389-F8": not on OpenStreetMap; "траверс на F" is ten times as long
+  "run:G1-F5": not on OpenStreetMap
+  "run:H-F1": not on OpenStreetMap
+  "run:G1-F1": not on OpenStreetMap

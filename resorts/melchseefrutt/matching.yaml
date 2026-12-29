@@ -1,0 +1,8 @@
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+match:
+  "lift:D": [way/23154727]
+  "lift:E": [way/52395263]
+  # OpenStreetMap also has a sledge run 3.
+  "run:3": [way/23154728]
+  "run:5": [way/52395185, way/645317901]
+  "run:6": [way/52395097, way/1493264615, way/1493264659, way/1493264616]
