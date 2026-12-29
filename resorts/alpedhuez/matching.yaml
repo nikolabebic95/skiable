@@ -19,10 +19,10 @@ match:
   "run:Allouettes": [way/1219735264]
   "run:Clarines": [way/214778289, way/318129602, way/214778287]
   "run:Dolines": [way/1219500850]
-  "run:Jacques le bûcheron": [way/1255999706, way/32268301] # "Les Bûcherons", also green and in Auris
+  "run:Jacques le bûcheron": [way/1255999706, way/32268301, way/226755403] # "Les Bûcherons", also green and in Auris, and the piece that joins its two parts
   "run:Les Moutons": [way/1219562172]
   "run:Rif Nel": [way/23257999]
-  "run:Altiport": [way/1219562174, way/184653606] # the green one; the map also has a red one
+  "run:Altiport": [way/1219562174, way/184653606, way/1219562173] # the green one and the short red piece off it; only one Altiport is listed
   "run:Ancolies": [way/247917456, way/247870804] # "Ancolies" and "Ancolie", one after the other
   "run:Bergers": [way/247870784, way/247870791, way/23257935] # the blue ones; the map also has a green one
   "run:Gentianes": [way/49152991, way/49152993]
@@ -31,20 +31,26 @@ match:
   "run:Dôme": [way/676093478, way/1430193657]
   "run:Olmet": [way/675668579, way/675668584, way/363222612, way/675977114, way/23257290, way/23257277, way/676009618, way/676009619]
   "run:Canetons": [way/23257280, way/23427502, way/23427501, way/395869947, way/395869948] # without its link with Olmet
-  "run:Poutran": [way/23422996, way/256295596] # without the link it shares with Chardons
+  "run:Poutran": [way/23422996, way/256295596, way/23422995, way/1219500862] # with Boulevard des Lutins and Variante Poutran, the blue ways there from Les Jeux; without the link it shares with Chardons
   "run:Chardons": [way/258517319, way/184653559]
   "run:Rhodos": [way/333651841, way/333651840, way/32270441, way/333651838, way/333651839]
   "run:Forêt": [way/1219735266, way/255384421]
   "run:Balme": [way/23257919]
   "run:Stade Montfrais": [way/1219500854, way/1219500857, way/1219500858] # "Stade", at the Vallonnet and Montfrais lifts
+  # From the resort's 2026-27 piste map, and each run's sector and colour in the source
+  "run:Chez Marcel": [way/439717105] # Marcel's Farm
+  "run:Retour skieurs": [way/23258054, way/1421331097, way/1445294755, way/1445294754, way/1445294753, way/1445294752, way/23258945, way/1421331099, way/23258946, way/268228867, way/1421331102, way/1421331103, way/268228868, way/93995461, way/93995460] # Léopold and L'Estacade, along the Télécentre to the village
+  "run:Epicéas": [way/32271309, way/1218808772] # Marmottes, beside the Forêt lift
+  "run:Gua": [way/1267556631] # both are Le Gua on the map; which is which is a guess: this is the upper one, from Pré-rond
+  "run:Le Gua Sarenne": [way/23257817, way/702129057, way/335328404, way/1267556629, way/702163325, way/702163326, way/119744556, way/119744553] # the lower one, along the Sarenne to the Alpauris lift
+  "run:Stade Débutant Villard": [way/1218722772] # Escargot, the beginner slope at Villard
+  "run:Stade Débutants Alpette": [way/23422683] # Lama, the beginner slope at Alpette
+  "run:Ascenceur": [way/255068948] # to the bottom of the Villard lift; Erables on the map, but branches off it
+  "run:Erables": [way/405198701, way/1250586952]
+  "run:Signal": [way/23258034, way/23258011] # red on both sides of the lift; the second is Signal Bis on the map
+  "run:Chemin des Demoiselles": [way/1218495220, way/679135861, way/49152997, way/679135858, way/679135864] # with its variant
+
 ignore:
-  "lift:Ascenseur de l'Eau d'Olle Express": "not in OpenStreetMap under this name"
-  "run:Gua": "the map calls both this and Le Gua Sarenne just Le Gua, and they can differ"
-  "run:Le Gua Sarenne": "the map calls both this and Gua just Le Gua, and they can differ"
-  "run:Ascenceur": "not in OpenStreetMap under this name"
-  "run:Epicéas": "not in OpenStreetMap under this name"
-  "run:Premier": "not in OpenStreetMap under this name"
-  "run:Retour skieurs": "not in OpenStreetMap under this name"
-  "run:Chez Marcel": "perhaps Marcel's Farm on the map, but not certain"
-  "run:Stade Débutant Villard": "not in OpenStreetMap under this name"
-  "run:Stade Débutants Alpette": "not in OpenStreetMap under this name"
+  # No ski run or lift there in OpenStreetMap
+  "run:Premier": "the green premier tronçon under Pic Blanc 1; OpenStreetMap has no ski run there"
+  "lift:Ascenseur de l'Eau d'Olle Express": "not in OpenStreetMap"
