@@ -11,10 +11,16 @@ const count = (kind: string, sector: string) => {
 
 describe('paradiski adapter', () => {
   it('reads the runs and lifts of both areas', () => {
-    expect(count('run', 'La Plagne')).toEqual([15, 139]); // as la-plagne.com counted them at the time
-    expect(count('run', 'Les Arcs')).toEqual([3, 115]);
+    expect(count('run', 'La Plagne')).toEqual([15, 148]); // 139 pistes, as la-plagne.com counted them at the time, and 9 stadiums and fun runs
+    expect(count('run', 'Les Arcs')).toEqual([3, 118]);
     expect(items.filter((i) => i.kind === 'lift')).toHaveLength(129);
     expect(items.filter((i) => i.kind === 'lift' && i.status === 'open')).toHaveLength(27);
+  });
+
+  it('reads the stadiums and fun runs that are named, and no others', () => {
+    const names = items.filter((i) => /^(STADE|BOARDER|FUN|BUFFALO)/.test(i.source_name) && i.kind === 'run').map((i) => i.source_name);
+    expect(names).toHaveLength(12);
+    expect(names).not.toContain('BUFFALO PARK');
   });
 
   it('tells the runs that both areas have apart', () => {
