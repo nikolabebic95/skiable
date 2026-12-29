@@ -1,6 +1,8 @@
-# Checked against each item's area and difficulty in the source and the lines around it on the map (OpenSkiData 2026-12-24).
+# Checked against each item's area and difficulty in the source, the lines around it on the map (OpenSkiData 2026-12-29) and the
+# resort's 2026-27 trail map (https://powdermountain.com/trail-map).
 match:
   "lift:Sundown Express": [way/194711791]
+  "lift:Sun Tunnel": [way/194794108] # "Tiger" on the map, the only surface lift at Sundown's base, where the trail map has Sun Tunnel
   "run:Lower Sanctuary": [way/771502679] # the blue half
   "run:Upper Sanctuary": [way/1385659526] # the black half
   "run:Lower Burntwood": [way/766578658] # the green lower half
@@ -12,23 +14,27 @@ match:
   "run:Shug's": [way/1385466293] # "Shug'r Bowl", between the other James Peak runs
   "run:Powder Chamber 1": [way/1274639935] # "Powder Chamber" on the map, next to 2 and 3
   "run:Friend Zone": [way/1593905557] # without the "Powder Country Boundary" line it shares a stretch with
-  # These two share a stretch on the map, so each keeps to its own line
+  # Lake View 4 and the lower Snowchaser line share a short stretch on the map
   "run:Lake View 4": [way/778986117]
-  "run:Snowchaser": [way/778986115]
-  "run:Sidewinder": [way/274653746] # the short second line may be the connector
+  "run:Snowchaser": [way/778986115, way/778986118] # the second line goes to the bottom of Hidden Lake Express, as on the trail map
+  "run:Sidewinder": [way/274653746]
+  "run:Sidewinder Connector": [way/770893671] # the short second Sidewinder, which leaves the long one halfway down
+  "run:East 40 to Sunrise Lift Connector": [way/766578669] # no name on the map; from East 40 to the bottom of the Sunrise lift
+  # The trail map has Paradise, Silver Bowl and Powder Horn next to each other, in the same order as these
+  "run:Silver Bowl": [way/778986122] # "Silver Horn" on the map
+  "run:Powder Horn": [way/778986123] # "Powder Puff" on the map
+  # Rail Garden, Jump Line and Pinball Alley, which the trail map labels together as this park
+  "run:Hidden Lake Terrain Park": [way/1385656727, way/1272570024, way/1274639941]
+  # The black "Dead Horse" line leaves Dead Horse Point into Powder Country; the green Dead Horse is at Sundown
+  "run:Dead Horse": [way/1385465888, way/770893661]
+  "run:Dead Horse Point": [way/1272570022, way/1385465338]
+  "run:Short Fuse": [way/1274639940] # likely: "Short Shot" on the map and "Short Snort" on the trail map, black and at Timberline too
 
 ignore:
-  "lift:Sun Tunnel": "can't tell if it's one of the map's rope tows"
-  "run:Lower Snowchaser": "can't tell which part of the map's Snowchaser it is"
-  "run:Sidewinder Connector": "can't tell if it's the short second Sidewinder line on the map"
-  "run:Powder Horn": "can't tell if it's Silver Horn or Powder Puff on the map"
-  "run:Silver Bowl": "can't tell if it's Silver Horn or Powder Puff on the map"
-  "run:Bootleg": "not in OpenStreetMap by name"
-  "run:Hooch": "not in OpenStreetMap by name"
-  "run:Moonshine Bowl": "not in OpenStreetMap by name"
-  "run:East 40 to Sunrise Lift Connector": "not in OpenStreetMap by name"
-  "run:Hidden Lake": "not in OpenStreetMap by name"
-  "run:Hidden Lake Terrain Park": "not in OpenStreetMap by name"
-  "run:T.O.M.": "not in OpenStreetMap by name"
-  "run:Hey Maybe Not": "not in OpenStreetMap by name"
-  "run:Short Fuse": "not in OpenStreetMap by name"
+  "run:Lower Snowchaser": "the map has one line for it and the upper part of Snowchaser, and they can differ"
+  "run:Hey Maybe Not": "not in OpenStreetMap; the trail map has it from the bottom of the Sunrise lift to East 40"
+  "run:T.O.M.": "not in OpenStreetMap; the trail map has it between Weber Bowl and Boot Hill"
+  "run:Hidden Lake": "not in OpenStreetMap or on the resort's trail map"
+  "run:Bootleg": "not in OpenStreetMap by name or on the resort's trail map"
+  "run:Hooch": "not in OpenStreetMap by name or on the resort's trail map"
+  "run:Moonshine Bowl": "not in OpenStreetMap by name or on the resort's trail map"
