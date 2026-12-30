@@ -12,6 +12,13 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
     <title>Skiable</title>
+    <!-- Here and not in styles.css: Safari may run main.ts before the stylesheet arrives, and the map is built at the size it finds. -->
+    <style>
+      #map {
+        position: fixed;
+        inset: 0;
+      }
+    </style>
   </head>
   <body>
     <div id="map" aria-label="Ski map"></div>

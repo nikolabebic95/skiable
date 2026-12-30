@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page, type Route } from '@playwright/test';
 
 // Links that open the map at a given place. Runs on a desktop screen as well as the two phones.
 
@@ -88,6 +88,19 @@ test.describe('links', () => {
     });
   }
 
+  test('the map opens at a link even when the stylesheet is slow', async ({ page }) => {
+    // Safari may run the app before the stylesheet has arrived. The map must not be built at the wrong size then:
+    // correcting that counts as a move, and before the resort list is there it's one at the wrong place.
+    const slow = (ms: number) => async (route: Route) => {
+      await new Promise((done) => setTimeout(done, ms));
+      await route.continue();
+    };
+    await page.route('**/assets/*.css', slow(500));
+    await page.route('**/data/resorts.json', slow(1_000));
+    await prepare(page);
+    await page.goto('./?resort=hintertux');
+    await expectOpenedAt(page, HINTERTUX);
+  });
   test('the address follows a pan, a zoom and a picked resort, and a reload opens the same view', async ({ page }) => {
     await prepare(page, 'schmitten');
     await page.goto('./');

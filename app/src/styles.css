@@ -29,11 +29,6 @@ body {
   background: #f2efe9;
 }
 
-#map {
-  position: fixed;
-  inset: 0;
-}
-
 button {
   font: inherit;
   color: inherit;
