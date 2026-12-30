@@ -1,6 +1,8 @@
 # Checked by name and height against the lines on the map (OpenSkiData 2026-12-24) and the resort's own course map.
 # Every item is listed, because the source splits a course into other parts than OpenStreetMap does. By way and never by
 # relation, because the parts of a course share one.
+# Parts that share one line on the map are all matched to it, so it shows as open while one of them is. The connections were
+# placed by where the course map draws them.
 match:
   "lift:11": [way/261598033] # セントラルクワッド
   "lift:12": [way/1130628000] # セントラル第2リフト
@@ -15,9 +17,9 @@ match:
   "run:18": [way/1131109048] # カッコウコース 下部
   "run:27": [way/1057255958] # イヌワシコース
   "run:28": [way/1057255959] # ヤマガラコース
-  "run:29": [way/1057255951] # セキレイコース
+  "run:29": [way/1057255951, way/1057255952, way/1131109046] # セキレイコース
   "run:31": [way/1057255948] # ザイラーロングコース 上部
-  "run:32": [way/1131109059] # ザイラーロングコース 中部
+  "run:32": [way/1131109059, way/1131109044] # ザイラーロングコース 中部, drawn down to the base; there is no 下部
   "run:34": [way/1131109058] # 第1ザイラーコースA
   "run:35": [way/1057255950] # 第1ザイラーコースB
   "run:36": [way/1057255949] # 第1ザイラーコースC
@@ -37,28 +39,27 @@ match:
   "run:02": [way/1131109049] # ハヤブサコース 中部
   "run:03": [way/1131109045] # ハヤブサコース 下部
   "run:08": [way/1131109056] # オオタカコース 下部
-ignore:
-  "run:04": "the map has one line for several parts, and they can differ" # オオタカコース 第4上部
-  "run:05": "the map has one line for several parts, and they can differ" # オオタカコース 第4下部
-  "run:06": "the map has one line for several parts, and they can differ" # オオタカコース 第3上部
-  "run:07": "the map has one line for several parts, and they can differ" # オオタカコース 第3下部
-  "run:09": "the map has one line for several parts, and they can differ" # 白樺ゲレンデ 中央
-  "run:10": "the map has one line for several parts, and they can differ" # 白樺ゲレンデ ホテル側
-  "run:11": "the map has one line for several parts, and they can differ" # 白樺ゲレンデ 安比ゴンドラ側
-  "run:14": "the map has one line for several parts, and they can differ" # カッコウコース 最上部
-  "run:15": "the map has one line for several parts, and they can differ" # カッコウコース 中間部
-  "run:19": "the map has one line for several parts, and they can differ" # キツツキコース 最上部
-  "run:20": "the map has one line for several parts, and they can differ" # キツツキコース 中間部
-  "run:23": "the map has one line for several parts, and they can differ" # ヤマバトコース 上部
-  "run:24": "the map has one line for several parts, and they can differ" # ヤマバトコース 中部
-  "run:25": "the map has one line for several parts, and they can differ" # ヤマバトコース 下部
-  "run:26": "the map has one line for several parts, and they can differ" # ヤマバトコース 最下部
-  "run:41": "the map has one line for several parts, and they can differ" # セカンド第1コース 上部
-  "run:42": "the map has one line for several parts, and they can differ" # セカンド第1コース 中部
-  "run:43": "the map has one line for several parts, and they can differ" # セカンド第1コース 下部
-  "run:16": "can't tell which line on the map it is" # カッコウコース 第5乗場方向
-  "run:17": "can't tell which line on the map it is" # カッコウコース 第6乗場方向
-  "run:21": "can't tell which line on the map it is" # キツツキコース 西森ハウス方向
-  "run:22": "can't tell which line on the map it is" # キツツキコース 第6乗場方向
-  "run:30": "can't tell which line on the map it is" # セキレイコース 連絡
-  "run:46": "can't tell which line on the map it is" # セカンド第1コース 中部迂回
+  "run:04": [way/1057255954] # オオタカコース 第4上部
+  "run:05": [way/1057255954] # オオタカコース 第4下部
+  "run:06": [way/1131109064] # オオタカコース 第3上部
+  "run:07": [way/1131109064] # オオタカコース 第3下部
+  "run:09": [way/1057255955] # 白樺ゲレンデ 中央
+  "run:10": [way/1057255955] # 白樺ゲレンデ ホテル側
+  "run:11": [way/1057255955] # 白樺ゲレンデ 安比ゴンドラ側
+  "run:14": [way/1057255964] # カッコウコース 最上部
+  "run:15": [way/1057255964] # カッコウコース 中間部
+  "run:16": [way/1130628005] # カッコウコース 第5乗場方向, unnamed, to lift 5
+  "run:17": [way/1131109061, way/1131109065, way/1131109051] # カッコウコース 第6乗場方向, unnamed, over to ヤマバト
+  "run:19": [way/1131109047] # キツツキコース 最上部
+  "run:20": [way/1131109047] # キツツキコース 中間部
+  "run:21": [way/1057255966] # キツツキコース 西森ハウス方向, "Kitsutsuki Bypass"
+  "run:22": [way/1131109047] # キツツキコース 第6乗場方向
+  "run:23": [way/1057255957] # ヤマバトコース 上部
+  "run:24": [way/1057255957] # ヤマバトコース 中部
+  "run:25": [way/1057255957] # ヤマバトコース 下部
+  "run:26": [way/1057255957] # ヤマバトコース 最下部
+  "run:30": [way/1131109062] # セキレイコース 連絡, from the top of lift 3
+  "run:41": [way/1057255944] # セカンド第1コース 上部
+  "run:42": [way/1057255944, way/1469799715] # セカンド第1コース 中部
+  "run:43": [way/1130140540] # セカンド第1コース 下部
+  "run:46": [way/1130920685] # セカンド第1コース 中部迂回

@@ -1,16 +1,21 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- gastein <text>).
-# Checked 2026-12-25.
+# Checked 2026-12-30.
 match:
   "lift:Buchebenlift": [way/448912799]
   "lift:Jungeralm": [way/48974093]
   "lift:Graukogelbahn I": [way/443576005]
   "lift:Graukogelbahn II": [way/187922256]
+  # The resort's interactive map (winter.intermaps.com/ski_gastein) has S1a and S1b elsewhere than OpenStreetMap: S1a is the
+  # upper link from S1 and the T-bar's top back to S1 (S1 in OpenStreetMap), S1b the shortcut past the T-bar's base (S1a there).
+  "run:S1": [way/143205615, way/177542812, way/1125797665]
+  "run:S1a": [way/448861776, way/448861777]
+  "run:S1b": [way/177542813]
 
 ignore:
-  "run:S1b": "isn't in OpenStreetMap; S1, S1a and S5 are all named Schideck there"
   "run:Skiroute 1 - Golden Powder": "not identifiable in OpenStreetMap"
   "run:Skiroute 2 - Golden Rush": "not identifiable in OpenStreetMap"
   "run:Skiroute 3 - Golden Ride": "not identifiable in OpenStreetMap"
 
-# No status in the source: the runs on Graukogel (B1-B5), Bellevuealm, Reichebenlift and Übungslift Rossalm.
+# No status in the source: Bellevuealm, Übungslift Rossalm, and the runs (B1-B5) and Reichebenlift on Graukogel, which has no winter
+# operation from 2026/27 on.

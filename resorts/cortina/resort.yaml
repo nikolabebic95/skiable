@@ -22,4 +22,4 @@ status_sources:
     fixture_url: https://tourism.api.opendatahub.com/v1/ODHActivityPoi?pagesize=500&source=dss&rawfilter=eq(Mapping.dss.regionId,%271%27)&fields=Id,IsOpen,Active,Number,Detail.en.Title,Detail.it.Title,Mapping.dss,OperationSchedule,_Meta.LastUpdate,SyncSourceInterface
 # The website keeps the day's status after closing (watched December 2026).
 evening: live
-matching_last_verified: 2026-12-25
+matching_last_verified: 2026-12-30

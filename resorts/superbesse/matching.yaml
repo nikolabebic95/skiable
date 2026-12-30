@@ -1,7 +1,7 @@
 # Hand matching for items the automatic matcher can't place, or places wrongly.
 # Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- superbesse <text>).
 # Checked against colour and place on both stations' piste plans, 2026-12-29:
-# https://superbesse.com/plan_pistes_hiver_2025_2026_superbesse-web-2/ and the plan on https://www.lemontdore.fr
+# https://superbesse.com/plan_pistes_hiver_2025_2026_superbesse-web-2/ and https://www.lemontdore.fr/ski/plan-des-pistes
 match:
   # Super-Besse
   "lift:TPH PERDRIX": [way/31098019] # the gondola, not the drag lifts
@@ -18,9 +18,13 @@ match:
   "run:BOIS JOLI STATION": [way/130755574] # from there back to the lifts
   "run:CHEMIN DU LOUP": [way/1018487228] # "Chant du loup"
   "run:BERGERIE": [way/1018476285, way/1018476286] # without the link to the Chemin de Ronde
-  "run:CAPUCIN H": [way/50848825, way/1346974300]
+  "run:CHEMIN DE RONDE": [way/1018471378, way/50848834, way/1018476284]
+  "run:CHAMBOURGUET": [way/50848834] # the bottom of the Chemin de Ronde, which OpenStreetMap draws as one run
+  "run:BICHE": [way/50848843, way/1247057944]
+  "run:ECOLE": [way/50865857, way/1247064005]
+  "run:CAPUCIN H": [way/50848825, way/1346974300, way/1018320498, way/1239033861] # with the two links from the Paillaret lifts, also "Capucin" on the plan
   "run:GRIVE": [way/50848841]
-  "run:SOURCE": [way/50848833]
+  "run:SOURCE": [way/50848833, way/50865853] # goes on to the Falaise lift, by what OpenStreetMap calls "Liaison"
   "run:TRAPPEURS": [way/1018454502]
   "run:HERMINES": [way/50865854]
   "run:MADO": [way/50848824, way/1346974298]
@@ -45,14 +49,13 @@ match:
   "run:LES TETRAS": [way/79651937, way/234169925, way/234169924]
   "run:LYS MARTAGON (Mont-Dore)": [way/207178868, way/807539026]
   "run:LA CACADOGNE": [way/79637481, way/79642919]
+  "run:LA DOGNE": [way/807539024, way/1018746423, way/965968115] # from the Gauthier de Tessière, then the end of the Pan de la Grange
   "run:LA GDT": [way/79422762, way/207178872] # Gauthier de Tessière
   "run:LE PAN DE LA GRANGE": [way/146171347, way/1018746422, way/1018746423, way/965968115] # one piece is spelt "Plan"
   "run:LA SANCY": [way/491978438, way/79420987]
 ignore:
-  "run:CHAMBOURGUET": the bottom of the Chemin de Ronde, which OpenStreetMap draws as one run
-  "run:LA CASCADE": not on Le Mont-Dore's piste plan; the Cascade on the map is Super-Besse's
-  "run:LA SOURCE": not on Le Mont-Dore's piste plan; the Source on the map is Super-Besse's
-  "run:LA DOGNE": not in OpenStreetMap under this name; it partly follows the Pan de la Grange
-  "run:LE REDON": not in OpenStreetMap
-  "run:LA VALLEE": not in OpenStreetMap under this name
+  "run:LA CASCADE": not in OpenStreetMap; the Cascade on the map is Super-Besse's
+  "run:LA SOURCE": a short link by the Pas de l'Ane lift, not in OpenStreetMap; the Source on the map is Super-Besse's
+  "run:LE REDON": a short link below the Cacadogne, not in OpenStreetMap
+  "run:LA VALLEE": the straight way down to the Longes lift, not in OpenStreetMap
   "lift:REMONTE LUGE SANCY PARK": carpet of the sledging hill
