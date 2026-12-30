@@ -15,17 +15,18 @@ match:
   "run:COULOIR DE LA SONNERIE": [way/934729260]
 
   # Listed as an upper (haut) and a lower (bas) part; the map has the same name on every piece, so the altitude decides. The
-  # middle piece of Les Lanches (way/199915313, 1779 to 1626 m) could belong to either part and is left without a status.
-  "run:LES LANCHES HAUT": [way/346383932]
-  "run:LES LANCHES BAS": [way/199915312, way/346383935]
+  # middle piece of Les Lanches (way/199915313, 1779 to 1626 m) could belong to either part, so it is open when either is.
+  "run:LES LANCHES HAUT": [way/346383932, way/199915313]
+  "run:LES LANCHES BAS": [way/199915312, way/346383935, way/199915313]
   "run:L ABONDANCE Haut": [way/199915320, way/199915299]
   "run:L ABONDANCE Bas": [way/199915298]
 
   # Named differently.
   "run:LA PISTE DU LAC": [way/1133148097, way/23265492, way/364905280]
-  "run:ESPACE DEBUTANTS LES RAICHES": [way/199915322]
+  "run:ESPACE DEBUTANTS LES RAICHES": [way/199915322, way/199915330, way/199915321, relation/2684346] # "Espace débutant Rosay"
   "lift:CHATILLON": [way/147192602]
   "lift:RAICHES": [way/199915293]
   "lift:FIL NEIGE LE CASTOR": [way/1152725733]
-ignore:
-  "run:ESPACE DEBUTANTS LE CASTOR": Not on the map as a run; only its magic carpet is
+  "run:LA FREERIDE": [way/1546810701, way/1598098569, way/934729259] # the upper piece is outside the resort area on the map
+  "run:ESPACE DEBUTANTS LE CASTOR": [way/1152725732] # no name on the map; the beginners' area beside the Castor carpet
+ignore: {}

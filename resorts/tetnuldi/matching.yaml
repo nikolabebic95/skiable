@@ -6,9 +6,12 @@ match:
   "lift:BORIS KAKHIANI": [way/395765938] # T-H, the top one
   "lift:Tsaldashi": [way/395765943] # T6, the drag lift
   "run:Jumber": [way/395765915, way/878781526] # Jumber Kakhiani 2, the easier of the two
-  "run:Goji 2": [way/395765930] # "Boris Kakhiani 3" on the map, but it runs from the top to the bottom of Goji Zurebiani
+  "run:Goji 2": [way/1435848927, way/1435848929, way/395765930] # winds across the straight line, first on one side and then on the other
+  "run:aae91696-f74e-4a3d-a1da-16ff7f20f11c": [way/395765930] # Goji: "Boris Kakhiani 3" on the map, the straight line from the top to the bottom of Goji Zurebiani
+  "run:f9566cc8-65c9-4be6-8de8-dd6b33ce6d1b": [way/1310624641] # Goji: the one that ends at the bottom of Tsaldashi
+  "run:04664c35-ac87-4f22-862d-87976f7d368d": [way/878781527] # Boris: a guess between the two lines, by the side of the lift
+  "run:91911835-7933-4f6f-85f8-3ff803e69d09": [way/878781528] # Boris: the other one
+  "run:Ioseb": [way/1227308698] # Jumber Kakhiani 1 on the map
+  "run:a4991ffe-dbf9-4cc4-a3b5-9fe5a3913e1e": [way/395765936] # Ski Way: a guess, the link between Jumber and Ioseb
 ignore:
-  "run:Goji": "off-piste lines on the map; can't tell which"
-  "run:Boris": "two trails with this name and two lines from the top lift (Boris Kakhiani 4); can't tell which is which"
-  "run:Ioseb": "off-piste lines on the map; can't tell which"
-  "run:Ski Way": "no clear match on the map (probably missing in OpenStreetMap)"
+  "run:2bb6571a-6ab3-40d3-a4d2-dc0e0ac97974": "Ski Way from the bottom of Tsaldashi to Chvabiani; OpenStreetMap has no line there"

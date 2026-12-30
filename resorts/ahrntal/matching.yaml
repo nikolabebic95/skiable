@@ -27,7 +27,7 @@ match:
   "run:Speedy | Seenock": [way/29202667] # number 3b
   # By position: OSM has the numbers of these two the other way round (4a and 4b).
   "run:Bernhard Glück": [way/674389245]
-  "run:Zirm | Bernhard Glück": [way/824259028]
+  "run:Zirm | Bernhard Glück": [way/824259028, way/824259029]
   "run:Gamslaiten | Sonnklar": [way/674389238]
   "run:Tottomandl 1": [way/29202664, way/774944604, way/824273912, way/824273913] # number 6a
   "run:Tottomandl 2": [way/824259030] # number 6b
@@ -40,6 +40,8 @@ match:
   "lift:Rein in Taufers – Berger Schlepplift": [way/51046051]
   "run:Rein in Taufers – Pichler": [way/51046044, way/51046046]
   "run:Rein in Taufers – Berger": [way/51046052]
+  'run:Family Skilift Weißenbach "Kiddi"': [way/818900137] # 1b, a guess: the easier of the two, and the page calls Kiddi the one for the smallest
+  'run:Family Skilift Weißenbach "Maxi"': [way/818900136] # 1a, the other one
 
 ignore:
   "lift:Klausiland | Zauberteppich (21m)": not in OpenStreetMap
@@ -56,5 +58,3 @@ ignore:
   "run:Speedline - Speedcheck": a speed measuring track, not in OpenStreetMap
   "run:Snowpark | Seenock": not in OpenStreetMap
   "run:Skimovie": a filmed slalom track, not in OpenStreetMap
-  'run:Family Skilift Weißenbach "Kiddi"': OpenStreetMap has 1a and 1b at this lift; which is which isn't known
-  'run:Family Skilift Weißenbach "Maxi"': OpenStreetMap has 1a and 1b at this lift; which is which isn't known

@@ -17,6 +17,6 @@ match:
   "run:BARTAVELLE": [way/767398360, way/767398361] # Haut and Bas
   "run:SUPER VALLON": [way/31398311, way/767401019]
 ignore:
-  "run:ACCES CHALETS MERCANTOUR": not in OpenStreetMap under this name
-  "run:PISTE DE COMPETITION": not in OpenStreetMap under this name
-  "run:LEVANT": a green run; OpenStreetMap's Levant is an off-piste one above the Grande Combe
+  "run:ACCES CHALETS MERCANTOUR": "a blue run in the Front de Neige sector, where every blue line belongs to another run"
+  "run:PISTE DE COMPETITION": "red, at Pelevos; the slalom and giant slalom stadiums there are listed separately, and the one line without a name is easy"
+  "run:LEVANT": "a green run in the Front de Neige sector; OpenStreetMap's Levant is an off-piste one above the Grande Combe"

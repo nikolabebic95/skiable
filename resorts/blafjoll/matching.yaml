@@ -14,11 +14,11 @@ match:
   "lift:Jón Bjarni": [way/259104852]
   "lift:Gosinn": [way/1348057643]
   "run:Kóngsgil": [way/337459209] # Gilið on our map, next to the Kóngurinn lift
+  "run:Norðurleið frá Kóngi": [way/337459202] # Öxlin on our map: the resort's map draws one northern run, from the top of Kóngurinn to the bottom of Drottningin
+  "run:Norðurleið": [way/337459202] # the common lower part of the two ways, on the same line
+  "run:Norðurleið frá Drottningu": [way/1348059179, way/1348059180] # from the top of Drottningin to that run
 
 ignore:
-  "run:Norðurleið": "unclear which of the northern runs it is"
-  "run:Norðurleið frá Drottningu": "unclear which of the northern runs it is"
-  "run:Norðurleið frá Kóngi": "unclear which of the northern runs it is"
   "lift:Hringekja": "a carousel for children"
   "lift:Dew dýnan": "an airbag"
   "lift:Púkinn Park": "a park"

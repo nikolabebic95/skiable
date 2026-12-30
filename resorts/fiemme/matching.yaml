@@ -17,4 +17,8 @@ match:
   "lift:14": [way/31261410] # Corno Nero I.
   "lift:14a": [way/31261407] # Corno Nero II.
   "lift:7": [way/933368870] # Campo Scuola Doss dei Laresi: the magic carpet beside run 72
+  "run:10": [way/29495226, way/51646824] # Pampeago, with its piece without a ref
+  "run:21": [way/203462715, way/1037326184] # Variante Bosco, with its piece without a ref
+  "run:27": [way/229699929, way/1586452265, way/122901428, way/675509462] # Panoramica, with its piece without a ref
+  "run:20": [way/51646823, way/41141088, way/829737426, way/929279897, way/746140004, way/904504645, way/1011004349] # Pala di Santa, with its piece without a ref
 ignore: {}
