@@ -13,15 +13,16 @@
 // different runs. Names repeat between areas too, so check those by hand in matching.yaml.
 import * as cheerio from 'cheerio';
 import { parseTimeRange } from '../../scripts/lib/hours.ts';
-import type { ItemKind, ItemStatus, RawResponses, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import type { ItemKind, RawResponses, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 
 const LISTS: Record<ItemKind, string> = { lift: '.lpvliftlistblock', run: '.lpvslopelistblock' };
 
-/** The text and the colour have to agree. "Partially open" is unknown, because the site doesn't say which part is. */
-function statusOf(text: string, classes: string): ItemStatus {
-  if (/^open\b/i.test(text) && classes.includes('--is-open')) return 'open';
-  if (/^closed\b/i.test(text) && classes.includes('--is-closed')) return 'closed';
-  return 'unknown';
+/** The text and the colour have to agree. The site colours "Partially open" as open. */
+function statusOf(text: string, classes: string): Pick<SourceItem, 'status' | 'basis'> {
+  if (/^open\b/i.test(text) && classes.includes('--is-open')) return { status: 'open' };
+  if (/^partially open\b/i.test(text) && classes.includes('--is-open')) return { status: 'open', basis: 'partly open' };
+  if (/^closed\b/i.test(text) && classes.includes('--is-closed')) return { status: 'closed' };
+  return { status: 'unknown' };
 }
 
 /** The lifts and runs in one area's fragment. */
@@ -42,7 +43,7 @@ export function areaItems(html: string, sector: string): SourceItem[] {
         kind,
         source_name: name,
         ...(id ? { source_id: id } : {}),
-        status: statusOf(text, state.attr('class') ?? ''),
+        ...statusOf(text, state.attr('class') ?? ''),
         ...(text ? { raw_status: text } : {}),
         sector,
         ...(hours ? { hours } : {}),
