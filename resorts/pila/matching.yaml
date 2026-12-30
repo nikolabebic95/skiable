@@ -6,24 +6,31 @@ match:
 
   # Pieces of a run that have its name but not its number.
   "run:3": [way/107695182, way/917788071]
-  "run:8": [way/107695191, way/1387054960, way/1387054961, way/1387054962]
-  "run:10": [way/107695175, way/917788093]
+  "run:5": [way/44581908, way/44581905] # with its second line near the top, 5b in OSM
+  "run:8": [way/107695191, way/1387054960, way/1387054961, way/1387054962, way/1544579284] # with the link from 27, black on the resort's map
+  # With its second line above Gorraz - Couis ("Variante Cousin 1" and a link), which the resort's map draws as 9,
+  # and way/1551198630, a shortcut across its top hairpin that isn't on that map (a guess: both ends are on 9).
+  "run:9": [way/44581909, way/44581912, way/44581911, way/1551198630, way/917788076, way/917788075]
+  "run:10": [way/107695175, way/917788093, way/1263513695]
   "run:11": [way/44581892, way/917788094, way/917788095]
-  "run:12": [way/107695193, way/917788074]
+  "run:12": [way/107695193, way/917788074, way/917788077] # its second start from 15, "Variante Du Lac" in OSM
+  "run:13": [way/107695196, way/917788078, way/917788079] # with "Variante Leissé"
   "run:14": [way/107695202, way/917788080, way/917788081]
   "run:15": [way/44581891, way/44581893, way/44581889, way/107695177, way/917788085, way/917788086, way/917788087, way/917788088, way/917788089]
   "run:16": [way/44581914, way/44581915, way/917788096, way/917788097, way/917788098]
-  "run:17": [way/107695204, way/44581899, way/917788099] # not "Raccordo Couis-Grimondet", which has the same number
+  "run:17": [way/107695204, way/44581899, way/917788099, way/44581887, way/917788102, way/917788101, way/44581883] # with the links from the bottom of Couis 2, drawn without a number on the resort's map (likely 17: they end on it, and OSM gives one that number)
+  "run:19": [way/107695209, way/1263513926]
+  "run:19a": [way/107695215, way/1263513926]
   "run:27": [way/107695264, way/571354740, way/665034265, way/917788091, way/917788092]
 
   # Links, placed by the slopes at their ends.
+  "run:Raccordo n. 2-3": [way/917788070, way/107695267] # the resort's map draws two links between 2 and 3
   "run:Raccordo n. 2-3-4-5": [way/44581904, way/107695184] # from the top of 2 and 3 to the top of 4 and 5
-  "run:Raccordo n. 6-27-9-7": [way/665034264] # from 6 past the end of 27 to the end of 9 and the top of 7
+  "run:Raccordo n. 6-27-9-7": [way/665034264, way/107695176] # from 6 past the end of 27 to the end of 9 and the top of 7, and from 27 to 9
   "run:Raccordo 15-14": [way/917788084, way/107695271] # Raccordo Grimod-Prè Noir
+  "run:Skiweg 9-10-19": [way/1356358982] # from the top of 9 to the top of 10, 16 and 19
 
 ignore:
-  "run:Skiweg 9-10-19": no link in OpenStreetMap clearly joins all three
   "lift:Fun Park Chacard": not in OpenStreetMap
   "run:28": Fun Park Chacard, not in OpenStreetMap
-  "run:30": Fun Slope, not in OpenStreetMap
-  "run:Raccordo n. 2-3": two links in OpenStreetMap join 2 and 3, and neither is clearly this one
+  "run:30": Fun Slope, not in OpenStreetMap (between 12 and 13, just below 15)
