@@ -1,4 +1,5 @@
 # Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
+# The feed doesn't list the Catamount and Redlands carpets or the tube park's Slider lift, so they have no status.
 match:
   # Named a little differently on the map
   "run:Janeway Junction": [way/33067199] # Janeway Jct.
