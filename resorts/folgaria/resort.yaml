@@ -1,5 +1,6 @@
 id: folgaria
 name: Alpe Cimbra
+search_names: [Folgaria, Lavarone]
 country: IT
 timezone: Europe/Rome
 website: https://www.alpecimbra.it
@@ -23,4 +24,4 @@ status_sources:
   - key: runs_lavarone
     name: alpecimbra.it – Piste Lavarone
     url: https://www.alpecimbra.it/it/ski-area-alpe-cimbra/ski-area-alpe-cimbra/piste-ski-center-lavarone/157-0.html
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30

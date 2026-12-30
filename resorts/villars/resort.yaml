@@ -1,5 +1,6 @@
 id: villars
 name: Villars–Gryon–Les Diablerets
+search_names: [Bretaye]
 country: CH
 timezone: Europe/Zurich
 website: https://www.alpesvaudoises.ch
@@ -14,4 +15,4 @@ status_sources:
     name: Infosnow (Alpes Vaudoises)
     url: https://www.infosnow.ch/~apgmontagne/?lang=de&id=60&tab=map-wi
     stop_at: <svg
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30

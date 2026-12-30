@@ -15,11 +15,12 @@ match:
   # One way in OSM for both halves. The adapter makes them unknown when they disagree.
   "run:B8": [way/914671436]
   "run:B9": [way/914671436]
+  "run:B10": [way/87656329, way/914671429, way/914671431, way/914671430] # both "Sant Anna": the piste map has B10 along the Sant'Anna carpets
+  "run:V3": [way/87656316, way/560997470, way/87656322] # the last has no code, and carries on where V3 ends, down to Pianalunga
   "run:SB": [way/914671426] # a toboggan run
 
 ignore:
   "run:C19": not in OpenStreetMap
-  "run:B10": OpenStreetMap has two runs "Sant Anna" without a code, and neither is clearly this one
   "run:B11": the training part of Diretta Stafal, not separate in OpenStreetMap
   "run:V4B": not in OpenStreetMap
   "run:V4C": not in OpenStreetMap

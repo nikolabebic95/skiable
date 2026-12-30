@@ -30,6 +30,13 @@ describe('Grandvalira Resorts adapter', () => {
     expect(item?.basis).toBe(basis);
   });
 
+  it('reads a lift between sectors only if it is named', () => {
+    const raw = page(BASIC + pane('Connections between sectors', [['Cable car', 'Closed'], ['Pal - Arinsal', 'Opened']]));
+    const lifts = (a: typeof adapter) => a.parse(raw, config).filter((i) => i.kind === 'lift').map((i) => [i.source_name, i.status]);
+    expect(lifts(adapter)).toEqual([['La Serra II', 'closed']]);
+    expect(lifts(grandvaliraResortsAdapter({ alsoLifts: ['Cable car'] }))).toEqual([['La Serra II', 'closed'], ['Cable car', 'closed']]);
+  });
+
   it('reads only the lifts and the runs', () => {
     const more = pane('Snowshoes', [['Cabirol', 'Enabled']]) + pane('Snowparks', [['Snowpark', 'Opened']]);
     expect(adapter.parse(page(sector('Pal', [['El Beç', 'Slope Blue - Opened']], [['Setúria', 'Chairlift - Opened']], more)), config).map((i) => [i.kind, i.source_name])).toEqual([

@@ -2,9 +2,9 @@
 # Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- mondole <text>).
 # The runs were placed by eye on the operators' piste map (https://www.artesina.it, "Skimap"), which has the same numbers and
 # names as the status pages. OpenStreetMap's numbers are from older maps: its A15 is today's A12, its A19 is A18, its A23 is
-# A22, its A25 is A24, and its f7 is a different run. Don't match by them.
+# A22 and its A25 is A24. Don't match by them.
 # Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
-# Verified against OpenSkiData / OSM 2026-12-25.
+# Verified against OpenSkiData / OSM 2026-12-30.
 match:
   # Prato Nevoso
   "lift:Traski 1": [way/1455542672] # Arlecchino, the carpet at the foot of Blu
@@ -12,12 +12,14 @@ match:
   "lift:Blu 8": [way/1445714808]
   "lift:La Rossa Panoramica": [way/707872285]
   "run:3b Tre bis": [way/44364386, way/1234240363]
-  "run:5 Azzurra": [way/44364344, way/44364346]
-  "run:6 Easy": [way/711058079, way/1234241198, way/697274753] # the last is named Artesinera but numbered 6
+  "run:4 Genzianella": [way/711064485, way/44364347] # the last is the blue stretch down to the Caudano lift
+  "run:5 Azzurra": [way/44364344, way/44364346, way/44364345] # the last is Gorghi, the older name of its top
+  "run:6 Easy": [way/711058079, way/1234241198, way/697274753, way/44365943, way/44364347] # 697274753 is named Artesinera but numbered 6; the last two run down to the Caudano lift
   "run:6b Balma": [way/1234241197, way/44364934, way/697274754, way/1234240364]
   "run:6t Ontano": [way/44364936]
-  "run:7 Seirasso": [way/44364932, way/44364938]
+  "run:7 Seirasso": [way/44364932, way/44364938, way/23298852] # the last is its top, from the Rossa lift
   "run:7bis Variante Seirasso": [way/44364937]
+  "run:11 Alpet bis": [way/44365178, way/44365176, way/44365177] # two arms down to A24
   # Frabosa Soprana
   "lift:Mongrosso Burrino": [way/44373689]
   "lift:Burrino Malanotte": [way/44373690]
@@ -25,15 +27,17 @@ match:
   "lift:Moro": [way/44373693]
   "run:f1 Baby Frabolandia": [way/44374285]
   "run:f2 Malanotte Bassa": [way/44374298, way/697276187, way/44374283]
-  "run:f3 Malanotte Alta": [way/1234239796] # one line with f5
-  "run:f4 Muro Malanotte": [way/44374281]
+  "run:f3 Malanotte Alta": [way/1234239796, way/837603562] # one line with f5, and the link from Monte Moro
+  "run:f4 Muro Malanotte": [way/44374281, way/1551195870]
   "run:f5 Pian d le Pre": [way/44374300, way/44374282]
   "run:f6 Muro Bauzano": [way/1234239794]
+  "run:f7 Chiotti": [way/44374295, way/1234239795] # level, from f9 past f10 to the Mongrosso lift; the second is tagged f7 (likely)
   "run:f8 Monte Moro Plateau": [relation/21241661, way/1550501104, way/1550501105]
   "run:f9 Lusera": [way/1550501106, way/44374291] # its lower end is named Lanza Villa, the older name
   "run:f10 Passau": [way/697276190, way/143298563, way/143298564, way/143298565]
   "run:f11 Paskireaux": [way/44374288]
   "run:f12 Campetto": [way/44374290, way/44375981]
+  "run:f13 Pian Brun": [way/44374292, way/1550501111, way/672748077, way/44374296] # the last two are its ways over to f9; one line with f7
   # Artesina
   "lift:CASTELLINO": [way/44375983] # Trucca Turra
   "lift:TURRA": [way/1445712290]
@@ -43,23 +47,25 @@ match:
   "run:A3 COLLETTO": [way/44376927]
   "run:A5 COSTABELLA": [way/44376929] # the slope beside the Costabella carpet; named Primavera
   "run:A6 QUARTI BASSA": [way/44376926] # from the foot of Colletto to the foot of Mirafiori; named Colletto
-  "run:A8 LIBERA": [way/697273022] # the line also has the steep stretch above, from Cima Durand
-  "run:A11 CIMA DURAND": [way/44376917]
+  "run:A7 MIRAFIORI": [way/697273025, way/44377626, way/812880502] # and the line beside it from the top of the lift, also numbered 19
+  "run:A8 LIBERA": [way/697273022, way/44376923] # the first also has the steep stretch above, from Cima Durand; the second is the arm over to A10
+  "run:A11 CIMA DURAND": [way/44376917, way/44376919]
   "run:A12 CIMA DURAND RACCORDO": [way/1234241785]
-  "run:A15 TURRA DIRETTA": [way/1539479245, way/1539476977] # straight down along the lift
+  "run:A13 BELVEDERE": [way/1539479245, way/44376921, way/44377625] # the slope along the top carpet and on to A16
+  "run:A15 TURRA DIRETTA": [way/1539476977, way/1539479243] # straight down along the lift, and a second arm near the bottom
   "run:A16 TURRA CENTRALE": [way/44376907] # Turra Standard
-  "run:A18 TURRA RACE": [way/1234241786]
-  "run:A21 SELLETTA": [way/44376909, way/1234241788]
+  "run:A17 TURRA ELLERO": [way/44376913, way/1539477767] # and its start from the top of the carpet
+  "run:A18 TURRA RACE": [way/1234241786, way/1539477766]
+  "run:A19 TURRA CS": [way/1421302201] # the short blue slope at the foot of the Turra lift (likely)
+  "run:A20 BORRELLO": [way/697273020, way/44376935, way/1234241787, way/44376908]
+  "run:A21 SELLETTA": [way/44376909, way/1234241788, way/1234241789]
   "run:A22 RASTELLO PERCORSO MISTO": [way/697271961]
-  "run:A23 ROCCHE GIARDINA": [way/44376930, way/44365942]
-  "run:A24 COLLEGAMENTO MONDOLESKI": [way/697274751, way/936510627, way/44365941, way/711399628]
-  "run:A25 RIENTRO MIRAFIORI": [way/697273024]
+  "run:A23 ROCCHE GIARDINA": [way/44376930, way/44365942, way/697274749, way/44376932, way/812880501]
+  "run:A24 COLLEGAMENTO MONDOLESKI": [way/697274751, way/936510627, way/44365941, way/711399628, way/812597390, way/1595471545] # the last two are its branch to the foot of 6 and 7
+  "run:A25 RIENTRO MIRAFIORI": [way/697273024, way/44376934, way/44376933] # and the way over from the top of Mirafiori
 
 ignore:
-  "run:f7 Chiotti": the last stretch of a 2.4 km line from Monte Moro in OpenStreetMap, whose upper part isn't f7
   "lift:TAPIS TURRA": the carpet at the foot of the Turra lift isn't in OpenStreetMap
   "run:A9bis CANALONE MURO": a short steep variant at the top of A9, not in OpenStreetMap on its own
-  "run:A13 BELVEDERE": the slope at the top carpet on Cima Durand, not in OpenStreetMap on its own
-  "run:A19 TURRA CS": the learners' slope at TAPIS TURRA, not in OpenStreetMap
   "run:A30 FUN SLOPE ALTAVIA": not in OpenStreetMap
   "run:A31 ITINERARIO SKIALP": a ski touring route uphill, not a run

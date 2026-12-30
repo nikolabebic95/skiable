@@ -2,15 +2,21 @@
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- obertauern <text>).
 # Every lift and nearly every run matches by its piste number. The runs below have no number on the map, and without
 # one the name fallback would join them to every segment of their lift's other runs ("3f Plattenkar" onto 3a-3e), so
-# they're left off the map instead. The exception is 8c and 8d: the only unnumbered Grünwaldkopf run on the map,
-# "Grünwaldkopf Osthang" (way/427775654), is one of them, but neither the map nor the official panorama says which, so
-# both are drawn on it (shown open if either is). Revisit once someone has checked on the slope.
-# Verified against OpenSkiData / OSM 2026-12-12.
+# they're left off the map instead.
+# Placed by the slopes on the official panorama (winter.intermaps.com/obertauern) and by OpenStreetMap's loc_ref, which has
+# the resort's own number where the piste:ref differs.
+# Verified against OpenSkiData / OSM 2026-12-30.
 match:
-  "run:8c": [way/427775654]
-  "run:8d": [way/427775654]
+  "run:8c": [way/427775654] # "Grünwaldkopf Osthang" starts partway down 8b, as 8c does; 8d starts at the top of the lift
+  "run:3g": [way/473001228] # numbered 3a, but its loc_ref is 3g
+  # All that's numbered 3a but the line of 3g, and an unnamed "18" that the panorama draws as the end of 3a
+  "run:3a": [way/1378099017, way/997999306, way/23112690, way/997999305, way/997999310, way/47664917, way/31812014, way/997999307, way/428540233]
+  "run:13c": [way/1355492032] # numbered 2b, but its loc_ref is 13c
+  # All that's numbered 18a and 18d, and the pieces at the bottom of the Edelweissbahn numbered 3 and 18
+  "run:18a": [way/31422823, way/31422826, way/1377889214, way/998025584, way/997999315]
+  "run:18d": [way/31422818, way/31422819, way/31422820, way/1018734180, way/997999316]
+  "run:19a": [way/1019706619, way/1453291488] # and the last 15 m to the lift
 ignore:
-  "run:3f": map has Plattenkar runs 3a-3e only
-  "run:3g": map has Plattenkar runs 3a-3e only
-  "run:4c": map has Hundskogel runs 4a, 4b, 4d and 4e only
-  "run:13c": map has Achenrain runs 13a and 13b only
+  "run:3f": not in OpenStreetMap
+  "run:4c": not in OpenStreetMap
+  "run:8d": not in OpenStreetMap

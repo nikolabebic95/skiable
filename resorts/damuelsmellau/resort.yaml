@@ -1,5 +1,6 @@
 id: damuelsmellau
 name: Damüls-Mellau-Faschina
+search_names: [Bregenzerwald]
 country: AT
 timezone: Europe/Vienna
 website: https://www.damuels-mellau.at
@@ -19,7 +20,7 @@ status_sources:
     url: https://winter.intermaps.com/damuels_mellau_faschina/data?lang=en
 # The website keeps the day's status after closing (watched December 2026).
 evening: live
-matching_last_verified: 2026-12-25
+matching_last_verified: 2026-12-30
 
 # Operating hours, hand-maintained (the status source has none). Update each season.
 hours:

@@ -37,10 +37,13 @@ function load(raw: RawResponses, resortId: string) {
 interface GrandvaliraResortsOptions {
   /** Snowparks and fun runs to read as runs, by their name on the page. */
   alsoRuns?: string[];
+  /** Lifts between sectors, by their name under "Connections between sectors", which is outside the sectors. Not all of
+   *  that list are lifts: Grandvalira's has directions like "Encamp - Soldeu". */
+  alsoLifts?: string[];
 }
 
 /** The adapter for a resort whose `official` source is its snow report, in English. */
-export function grandvaliraResortsAdapter({ alsoRuns = [] }: GrandvaliraResortsOptions = {}) {
+export function grandvaliraResortsAdapter({ alsoRuns = [], alsoLifts = [] }: GrandvaliraResortsOptions = {}) {
   const extraRuns = new Set(alsoRuns);
   return {
     parse(raw, config) {
@@ -66,6 +69,12 @@ export function grandvaliraResortsAdapter({ alsoRuns = [] }: GrandvaliraResortsO
             });
           });
         });
+      });
+      $('.badge').not('details .badge').each((_, badge) => {
+        const name = clean($(badge).find('.badge__label').first().text());
+        if (!alsoLifts.includes(name)) return;
+        const state = clean($(badge).find('.badge__icon').first().attr('aria-label'));
+        items.push({ kind: 'lift', source_name: name, ...(STATES[state] ?? { status: 'unknown' }), raw_status: state, type: '' });
       });
       for (const kind of Object.values(LISTS)) {
         if (!items.some((i) => i.kind === kind && i.status !== 'unknown')) throw new Error(`${config.id}: no ${kind}s with a state in the "official" response`);
