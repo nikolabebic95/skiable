@@ -9,10 +9,10 @@ match:
   "run:A3": [way/626844192] # ダウンヒルコース
   "run:A6": [way/626844189] # チャレンジコース
   "run:A7": [way/626844188] # セパレートBコース
-  "run:B1": [way/626844196] # うさぎ平コース
+  "run:B1": [way/626844196, way/626844194] # うさぎ平コース; the last part, to the bottom of lift 1, is Kid's Trail in OpenStreetMap
   "run:C1": [way/626844195] # 前倉コース
   "run:D1": [way/626844184] # エキスパートコース
   "run:D2": [way/626844186] # チャンピオンコース
 ignore:
-  "run:A4": "セパレートA is not in OpenStreetMap"
-  "run:A5": "尾根コース is not in OpenStreetMap"
+  "run:A4": "セパレートA has no line of its own: a short stretch (about 350 m) of the 2,010 m line of A3, so it could make a closed run look open"
+  "run:A5": "尾根コース has no line of its own: a short stretch (about 460 m) of the 2,010 m line of A3, so it could make a closed run look open"

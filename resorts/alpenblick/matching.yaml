@@ -1,25 +1,25 @@
-# Checked against the official course map. None of the runs has a name in OpenStreetMap.
+# Checked against the official course map. Only one of the runs has a name in OpenStreetMap.
 match:
   "lift:しらかばカプセルペア": [way/397896563]
   "lift:カラマツペア": [way/397904737]
   "lift:池の平クワッド": [way/397896400]
   "lift:アルペンブリック第1ペア": [way/397896336]
   "lift:アルペンブリック第2ペア": [way/397896603]
-  "run:やまばと林間コース": [way/455397210]
+  "run:やまばと林間コース": [way/455397210, way/455397209]
   "run:カラマツコース": [way/455397211, way/455397212]
   "run:ワイドロングランコース": [way/455397213]
   "run:やまばとコース": [way/455512652]
   "run:頂(イタダキ)": [way/455512648]
-  "run:ヤッホーコース": [way/455512651]
+  "run:ヤッホーコース": [way/455512651, way/1353445130]
   "run:ガッシュタイナーコース": [way/455512649]
   "run:アルペンダイナミック": [way/455512650]
-  "run:ハッピーゲレンデ": [way/455397217]
-  "run:ドリームコース": [way/455397215, way/455397216]
+  "run:ハッピーゲレンデ": [way/455397217, way/398092904]
+  "run:ドリームコース": [way/455397215, way/455397216, way/455397214]
+  "run:カナメゲレンデ": [way/1497572958] # named in OpenStreetMap, but outside its ski area
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:レイクビューコース": [way/455512653]
-  "run:クワッドコース": [way/455512653]
+  "run:クワッドコース": [way/455512653, way/1353445129]
 ignore:
-  "run:カヤバコース(閉鎖中)": "not in OpenStreetMap"
+  "run:カヤバコース(閉鎖中)": "closed for good, and not in OpenStreetMap"
   "run:クワッドツリーランコース": "not in OpenStreetMap"
   "run:サイドツリーコース": "not in OpenStreetMap"
-  "run:カナメゲレンデ": "not in OpenStreetMap"

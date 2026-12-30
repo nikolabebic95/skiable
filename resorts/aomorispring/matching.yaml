@@ -2,8 +2,10 @@
 match:
   "lift:Gondola": [way/505927680]
   "lift:Diamond": [way/505927675] # Diamond Lift
-  "run:Panorama": [way/505927642]
-  "run:Sunshine": [way/505927639, way/1497537275]
+  "run:Panorama": [way/505927642, way/505927635]
+  "run:Sunshine": [way/505927639]
+  "run:Upper Wave": [way/1497537275] # Sunshine in OpenStreetMap, but intermediate and right above Lower Wave
+  "run:Skyline": [way/505927655, way/505927659]
   "run:Family": [way/505927661]
   "run:Aspen": [way/505927630]
   "run:Paradise": [way/505927620]
@@ -11,5 +13,4 @@ match:
   "run:Diamond": [way/505927648]
   "run:Link": [way/505927664] # The Link
 ignore:
-  "run:Upper Wave": "not on the map"
   "run:Piste Off": "not on the map"
