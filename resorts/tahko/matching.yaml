@@ -26,10 +26,9 @@ match:
   "lift:2": [way/41339698] # the four-seat chairlift, 15 in OpenStreetMap, whose 2 is one of those T-bars
   "lift:4 & 5": [way/41339699, way/41426720] # two lifts side by side, reported as one
   "lift:8 & 13": [way/49782675, way/41339700] # the same
-  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
-  "run:s9": [way/41339709] # Turistinkuja
 
 ignore:
   "run:5": "Tahko Fun Line is not in OpenStreetMap"
   "run:25": "Tahko Kids Slopestyle is not in OpenStreetMap"
   "run:s6": "not in OpenStreetMap"
+  "run:s9": "OpenStreetMap draws it as one line with the lower part of 13"

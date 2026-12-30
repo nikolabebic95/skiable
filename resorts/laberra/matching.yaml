@@ -6,16 +6,16 @@ match:
   "lift:Téléski débutant": [way/327889131]
   "lift:Gîte d'Allières": [way/327889756]
   "lift:Gîte des Communs": [way/327890093]
-  "run:2": [way/522878451, way/673729431, way/1024510785, way/315159506]
-  "run:3": [way/522878447, way/315159506]
+  "run:2": [way/522878451, way/673729431, way/1024510785]
+  "run:3": [way/522878447]
   # 4 and 11 are one line on the map, which shows open if either is.
   "run:4": [way/315073951]
   "run:11": [way/315073951]
   "run:5": [way/783605090]
-  "run:12": [way/522878449, way/315159506]
+  "run:12": [way/522878449]
   "run:13": [way/522878450]
   "run:14": [way/51571503]
-  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  # One line on the map covers both, and small parts of 2, 3 and 12, which don't count for it; it shows open if 1 or 15 is.
   "run:1": [way/315159506] # Petite Berra
   "run:15": [way/315159506] # Les Pointes
 ignore:

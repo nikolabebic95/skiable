@@ -159,11 +159,10 @@ match:
   "run:Speedstrecke Fiescheralp": [way/1149900106]
   "lift:Y": [way/763320163]
   "run:81": [way/859184580, way/859184581]
-  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
-  "run:47b": [way/1252913099, way/30774892] # 47b Verbindung Kanzel
 
 ignore:
   "run:4b": OpenStreetMap has no line of its own for it
+  "run:47b": OpenStreetMap draws it only as the end of 59's line, which would show open with it
   "run:55a": OpenStreetMap doesn't have this loop
   "run:55b": OpenStreetMap doesn't have this link from 55 to 47
   "run:Verbindung Salzgäb": not named on the operator's map, and no line in OpenStreetMap fits it

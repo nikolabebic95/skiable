@@ -1,6 +1,6 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or would misplace.
 # Keys: "<run|lift>:<name on the page>". Values: OpenStreetMap ids (npm run find -- folgaria <text>).
-# Verified against OpenSkiData / OSM 2026-12-28.
+# Verified against OpenSkiData / OSM, the lengths on the page and the ski map on alpecimbra.it 2026-12-30.
 match:
   # Names made of two places also match other lifts and runs with one of them.
   "lift:Vezzena - Virgo Maria": [way/96693481]
@@ -11,15 +11,28 @@ match:
   "run:Dosso della Madonna I": [way/1267916038]
   "run:Dosso della Madonna II": [way/97177173]
   "run:Ortesino": [way/96887654, way/1595262224]
-  "run:Martinella Nord": [way/327412034, way/97158610]
-  "run:Plaut": [way/182261367, way/751803853, way/753212324]
+  # OpenStreetMap calls both Martinella Nord; on the ski map 10b is the one nearer the lift.
+  "run:Martinella Nord": [way/97158610]
+  "run:Agonistica": [way/327412034]
+  "run:Plaut": [way/182261367]
+  "run:Skiweg Coe - Piovernetta": [way/753212324, way/751803853] # "Plaut" too, but the nearly flat part after Passo Coe
   "run:Plaut - Bus de la Nef": [way/258608505, way/753257666, way/753257667]
   "run:Termental": [way/182261369]
-  "run:Trugalait": [way/96821947, way/1365099365] # the red parts; the blue one may be Trugalait facile
+  "run:Trugalait": [way/96821947, way/1365099365] # the red parts
+  "run:Trugalait facile": [way/258608507] # the blue one
+  "run:Trugalait Cengio": [way/1365099372, way/1365099364, way/96821948] # unnamed, from the top of Trugalait towards the Cengio Rosso lift
+  "run:Cargaore facile": [way/1365099375, way/50823790] # unnamed, the other blue run from the top of Cargaore
+  # Four runs from Cima Spill, of which OpenStreetMap has a red and a blue line. The blue one ends on Trugalait facile.
+  "run:Fondo Piccolo 4": [way/50823788]
+  "run:Cima Spill - Fondo Piccolo": [way/50823788]
+  "run:Cima Spill - Fondo Grande": [way/50823788]
+  "run:Fondo Piccolo 4 Facile": [way/1365099370, way/327412033, way/258608507]
+  "run:Maso Spilzi": [way/96887652, way/1105237471]
 
   # The page's numbers 29 and 30 are the other way round in OSM; these two go by name.
   "run:Fiorentini": [way/96883651]
-  "run:Larici": [way/96883647, way/1595265957]
+  "run:Larici": [way/96883647]
+  "run:Coston - Fiorentini": [way/1595265957] # "Larici" too, but number 31
 
   # Other names in OSM, same number and place
   "run:Mora-Costa": [way/96887650]
@@ -29,8 +42,13 @@ match:
   "run:Fondo Piccolo - Fondo Grande": [way/751660322, way/753260225, way/753260224, way/50823793]
   "run:Mazinga Snowpark": [way/1365099368, way/50823786]
   "run:Coston": [way/96883660, way/1595265958, way/1595266057] # "Dosso del gallo", from Monte Coston to Coston
-  "run:Val delle Lanze": [way/1595265955] # "Rives Rosso", number 26, below the Val delle Lanze lift
+  "run:Val delle Lanze": [way/1595265955, way/182261363] # "Rives Rosso", numbers 26 and 25b, along the Val delle Lanze lift
   "run:Val delle Lanze facile": [way/1595265956] # named "26b"
+  # 14a, then 14b and a link to the Martinella lift: together as long as the page says
+  "run:Martinella Nord facile": [way/128666993, way/753260225, way/753260224, way/50823793, way/327412032]
+  # Unnamed. The rest of the first is Pioverna; the second leaves Termental for Passo Coe.
+  "run:Costa d'Agra - Piovernetta": [way/182261366]
+  "run:Termental Coe": [way/1333760756]
   "run:Laghetto - skiweg collegamento": [way/278118274]
   "run:Vivaio - skiweg collegamento": [way/278118280, way/278118281]
   "run:Ninfea - skiweg collegamento": [way/1482455857]
@@ -40,29 +58,16 @@ match:
   "run:Campo Scuola Costa": [way/1105237472]
   "run:Primi Passi Fondo Grande": [way/1105237476]
   "run:Campo Scuola Coe": [way/182261368]
+  "run:Campo Scuola Serrada": [way/1365099379, way/1365099380]
+  "run:Baby Fondo Piccolo": [way/751649420]
+  "run:Primi Passi Fondo Piccolo": [way/751649415, way/1365099373]
 
 ignore:
   "run:Sommo Alto - Ortesino": not in OpenStreetMap
-  "run:Agonistica": not in OpenStreetMap
-  "run:Martinella Nord facile": not in OpenStreetMap
-  "run:Fondo Piccolo 4": OpenStreetMap has one run here, "Cima Spill"; which of the page's four it is isn't known
-  "run:Fondo Piccolo 4 Facile": OpenStreetMap has one run here, "Cima Spill"; which of the page's four it is isn't known
-  "run:Cima Spill - Fondo Piccolo": OpenStreetMap has one run here, "Cima Spill"; which of the page's four it is isn't known
-  "run:Cima Spill - Fondo Grande": OpenStreetMap has one run here, "Cima Spill"; which of the page's four it is isn't known
-  "run:Trugalait facile": perhaps the blue run named Trugalait in OpenStreetMap; not certain
-  "run:Trugalait Cengio": not in OpenStreetMap
   "run:Cargaore Variante": not in OpenStreetMap
-  "run:Cargaore facile": not in OpenStreetMap
   "run:Cengio Rosso facile": not in OpenStreetMap
-  "run:Baby Fondo Piccolo": not named in OpenStreetMap
-  "run:Primi Passi Fondo Piccolo": not named in OpenStreetMap
-  "run:Skiweg Coe - Piovernetta": not in OpenStreetMap; its number 23d is on the beginner run there
-  "run:Termental Coe": not in OpenStreetMap
   "run:Boarder Cross Coe": not in OpenStreetMap
-  "run:Costa d'Agra - Piovernetta": not in OpenStreetMap
   "run:Primi Passi Coston": not in OpenStreetMap
-  "run:Coston - Fiorentini": not in OpenStreetMap; its number 31 is on two other runs there
-  "run:Campo Scuola Serrada": not in OpenStreetMap
   "run:Campo Scuola Martinella": not in OpenStreetMap
   "run:Campo Scuola Basson": not in OpenStreetMap; its number 20 is on another run there
   "run:Cisk 1-2": not in OpenStreetMap

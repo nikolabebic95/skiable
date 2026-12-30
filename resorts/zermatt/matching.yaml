@@ -93,7 +93,6 @@ match:
   "run:8Bis Salette": [way/95750696] # 8b
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:6 Bassa": [way/23399743]
-  "run:1 Reine Blanche Media": [way/93486891, way/95750691]
 ignore:
   "lift:613725": "The Gornergrat railway, which is not on our map"
   "lift:613982": "The Gornergrat railway, which is not on our map"
@@ -105,4 +104,5 @@ ignore:
   "run:613989": "30 Mittelritz is not in OpenStreetMap"
   "run:614119": "10 Paradise, the yellow route from Blauherd to Paradies, is not in OpenStreetMap; 6a there is the red 6 Easy run"
   "run:18 Parco Giochi": "This play area is not in OpenStreetMap"
+  "run:1 Reine Blanche Media": "It ends partway down the line our map draws to the valley, so matching it would show the valley run open when only this part is"
   "run:5": "No name given, and both lines numbered 5 are listed as 5A and 5 Plan Maison-Cervinia"

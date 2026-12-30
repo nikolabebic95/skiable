@@ -19,8 +19,8 @@ match:
   "run:木落しBowl b": [way/455838265]
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:Blue ゲレンデ": [way/455838274]
-  "run:Crystal コース": [way/455838263]
 ignore:
   "run:スノボデビューエリア": "a practice area, not in OpenStreetMap"
+  "run:Crystal コース": "in OpenStreetMap it's only the end of the line for Aコース"
   "run:木落しBowlツリーラン": "not in OpenStreetMap"
   "run:山頂ツリーラン": "not in OpenStreetMap"

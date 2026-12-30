@@ -14,8 +14,8 @@ match:
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:1": [way/453548864] # 三笠ウィング
   "run:2": [way/453548864] # パラダイス
-  "run:11": [way/453549469] # パノラマD
 ignore:
+  "run:11": "only part of a longer line in OpenStreetMap that also follows the other パノラマ courses" # パノラマD
   "run:12": "not in OpenStreetMap" # ハードウッズ
   "run:13": "not in OpenStreetMap" # ミドルウッズ
   "run:14": "not in OpenStreetMap" # ライトウッズ

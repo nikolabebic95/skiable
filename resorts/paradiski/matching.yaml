@@ -166,9 +166,8 @@ match:
   "run:STADE DROMADAIRE": [way/784766551] # "SuperSlalom", along the Dromadaire lift
   "run:FUN SLOPE": [way/23950193, way/668766672, way/668766671]
   "run:BUFFALO KIDS": [way/51044554, relation/18572058]
-  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
-  "run:LES COQS": [way/49802720]
 ignore:
+  "run:LES COQS": "the map draws it as part of Grands Mélèzes, a run four times as long"
   "run:1ERS VIRAGES 1800": "the beginner slope next to its rope tow isn't on the map"
   "run:ROC": "not on the map: nothing runs straight from the top of the Rossa lift to Levasset"
   "run:RETOUR LAC NOIR": "a 150 m way back to the lift that isn't a line of its own on the map"
