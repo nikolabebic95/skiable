@@ -1,3 +1,4 @@
+import * as cheerio from 'cheerio';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import adapter from './adapter.ts';
 import { loadFixtures } from '../../scripts/lib/fixtures.ts';
@@ -27,6 +28,14 @@ describe('stoten adapter', () => {
     expect(run('Losvängen, övre')?.status).toBe('closed');
     expect(run('Losvängen, nedre')?.status).toBe('open');
     expect(run('Losvängen, nedre')?.source_id).toBeUndefined();
+  });
+
+  it('has no state for the twin lifts that disagree', () => {
+    const $ = cheerio.load(raw.official);
+    const cell = (name: string) => $('#tab-3 section').filter((_, el) => $(el).children('.name_cell').text().trim() === name).children('.open_cell');
+    for (const name of ['Trippelliften 1', 'Dubbelliften 1', 'Dubbelliften 2']) cell(name).html('<i class="icon-check-square"></i>');
+    const states = adapter.parse({ official: $.html() }, config).filter((i) => /^(Tripp|Dubb)elliften/.test(i.source_name)).map((i) => `${i.source_name} ${i.status}`);
+    expect(states).toEqual(['Trippelliften 1 unknown', 'Trippelliften 2 unknown', 'Dubbelliften 1 open', 'Dubbelliften 2 open']);
   });
 
   it('reads the day of the snow report', () => {

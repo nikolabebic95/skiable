@@ -7,15 +7,15 @@ match:
   "lift:かもしかリフト": [way/481830388] # Kamoshika
   "lift:ダイナミックリフト": [way/481830383] # Dynamic
   "lift:ジャンボリフト": [way/481830384] # Jumbo
-  "run:ダイナミックコース": [way/481830380, way/481830379] # Dynamic
+  "run:ダイナミックコース": [way/481830380, way/481830379, way/481830366] # Dynamic
   "run:ダイナミックコース1-2": [way/481830356]
   "run:ダイナミックコース1-3": [way/481830371]
   "run:チャレンジコース": [way/481830370] # Challenge
-  "run:かもしかコース": [way/481830360] # Kamoshika
-  "run:石子ゲレンデ": [way/481830355] # Ishiko
+  "run:かもしかコース": [way/481830360, way/481830368] # Kamoshika
+  "run:石子ゲレンデ": [way/481830355, way/481830378] # Ishiko
   "run:マイペースコース": [way/481830376, way/481830377] # My Pace
-  "run:パノラマコース": [way/481830375] # Panorama
-  "run:ジャンボコース": [way/481830364] # Jumbo
+  "run:パノラマコース": [way/481830375, way/481830359] # Panorama
+  "run:ジャンボコース": [way/481830364, way/481830363, way/481830362, way/481830361] # Jumbo
   "run:ファミリーゲレンデ": [way/481830373] # Family
-  "run:高原ゲレンデ": [way/481830358] # Kogen
+  "run:高原ゲレンデ": [way/481830358, way/481830354, way/481830357] # Kogen
   "run:ネイチャーゾーン": [way/481830365] # Nature Zone

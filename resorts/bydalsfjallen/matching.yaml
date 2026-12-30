@@ -15,18 +15,19 @@ match:
   "run:Paralellbacken": [way/1564419118]
   "run:Vargrännan": [way/1510214886]
   "run:Ostkroken": [way/1564419128]
+  "run:Lätten": [way/786598860] # the only red slope in Gräftåvallen, in the list and in OpenStreetMap
 
 ignore:
   "lift:Drom-Jonteliften": "not in OpenStreetMap"
   "lift:Pluppliften": "not in OpenStreetMap"
-  "run:Barnbacken": "Gräftåvallen's, which has no name in OpenStreetMap; the Barnbacken on the map is Bydalen's 25"
-  "run:Ravinen": "Gräftåvallen's slopes have no names in OpenStreetMap"
-  "run:Skogen": "Gräftåvallen's slopes have no names in OpenStreetMap"
-  "run:Transporten": "Gräftåvallen's slopes have no names in OpenStreetMap"
-  "run:Familjen": "Gräftåvallen's slopes have no names in OpenStreetMap"
-  "run:Hanget": "Gräftåvallen's slopes have no names in OpenStreetMap"
-  "run:Lätten": "Gräftåvallen's slopes have no names in OpenStreetMap"
+  # Gräftåvallen isn't on the resort's piste map. OpenStreetMap has two green and six blue lines there without names.
+  "run:Barnbacken": "Gräftåvallen's, one of two green slopes without a name in OpenStreetMap; the Barnbacken on the map is Bydalen's 25"
+  "run:Ravinen": "one of Gräftåvallen's blue slopes, which have no names in OpenStreetMap"
+  "run:Skogen": "one of Gräftåvallen's blue slopes, which have no names in OpenStreetMap"
+  "run:Transporten": "one of Gräftåvallen's blue slopes, which have no names in OpenStreetMap"
+  "run:Familjen": "one of Gräftåvallen's blue slopes, which have no names in OpenStreetMap"
+  "run:Hanget": "one of Gräftåvallen's blue slopes, which have no names in OpenStreetMap"
   "run:Barnbacken Drommen": "not in OpenStreetMap"
-  "run:Tallvägen": "not in OpenStreetMap, or one of its slopes without a name"
+  "run:Tallvägen": "19 on the piste map, between 18 and 20; not in OpenStreetMap"
   "run:Transporten (Ån)": "not in OpenStreetMap"
   "run:Skicrossbana": "not in OpenStreetMap; it runs beside Dromhanget"

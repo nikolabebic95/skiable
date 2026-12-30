@@ -5,12 +5,13 @@ match:
   "run:6a": [way/52265016] # one line in OpenStreetMap with 6b; it shows open if either of them is
   "run:6b": [way/52265016]
   "run:7": [way/52265032] # only the upper part is in the source
-  "run:8b": [way/1066643140, way/212613018, way/315397030, way/73200587, way/212613007, way/73200570]
+  "run:8b": [way/1066643140, way/1066643129, way/212613018, way/315397030, way/73200587, way/212613007, way/73200570] # way/1066643129 has the number of 9 in OpenStreetMap, but on the piste map it is 8b
   "run:9": [way/376723906]
   "run:19": [way/42947479, way/902138049]
   "run:21": [way/1066643079] # from the end of 19 to the bottom of lift E
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:8a": [way/376723906] # Familieløypa øvre del / Familyslope
+  "run:17": [way/42947476, way/48903350] # the lower part has no name in OpenStreetMap
 ignore:
   "run:0": "Langrennsløypa: cross-country"
   "run:11": "Øvre Tråstølen: not in OpenStreetMap"

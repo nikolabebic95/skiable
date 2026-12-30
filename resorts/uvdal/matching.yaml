@@ -6,8 +6,8 @@ match:
   "run:Vesleløypa": [way/297191299] # 4, down to the bottom of Vesleheisen
   "run:Slafen": [relation/3953149] # 6, Midgardsormen
   "run:Bjønnesvingen": [way/297166483, way/297166463] # 7 and 11, which have the same name
-  "run:Britaløypa": [way/297166462] # 8
-  "run:Bjønneløypa": [way/297191305, way/297191309] # 9
+  "run:Britaløypa": [way/297166462, way/297191308] # 8, with the end at the bottom of Stolheisen that it shares with 9
+  "run:Bjønneløypa": [way/297191305, way/297191309, way/297191308] # 9
   "run:Knuteløypa": [way/297166498] # 10
   "run:Snipbuløypa": [way/1573660462] # 13
   "run:Kulverten": [way/1573660459] # 14
@@ -21,14 +21,14 @@ match:
   "run:Flåtaløypa": [way/1454990651] # 26
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:Barnebakken": [way/297191299]
+  "run:Britahenget": [way/297191312] # 28, the steep cut beside 8
+  "run:Reinsløypa": [way/1573660454] # 20
+  "run:Fjelløypa": [way/1573660453] # 19, the upper part of one line with 16
+  "run:Bjønnemyra": [way/1573660453] # 16, the lower part of that line
+  "run:Viddasvingen": [way/1573660458] # 15, its part down to the bottom of Fjellheisen
+  "run:Bjønneparken": [way/297191313] # 1, its upper part; Heimdall in OpenStreetMap
 ignore:
-  "run:Bjønneparken": "not in OpenStreetMap"
   "run:Barnepark": "not in OpenStreetMap"
   "run:Slafenhenget": "not in OpenStreetMap"
-  "run:Hjerteløypa": "unclear which line it is in OpenStreetMap"
-  "run:Viddasvingen": "unclear which line it is in OpenStreetMap"
-  "run:Bjønnemyra": "unclear which line it is in OpenStreetMap"
-  "run:Fjelløypa": "unclear which line it is in OpenStreetMap"
-  "run:Reinsløypa": "unclear which line it is in OpenStreetMap"
+  "run:Hjerteløypa": "12, beside 16: it has no line of its own in OpenStreetMap"
   "run:Flåtaløypa Barn": "not in OpenStreetMap"
-  "run:Britahenget": "unclear which line it is in OpenStreetMap"

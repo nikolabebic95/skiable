@@ -1,5 +1,6 @@
 # Checked against the official piste map for 2026/27 (OpenSkiData 2026-12-24). OpenStreetMap has some older names.
 match:
+  "run:1": [way/24005358] # Bergs backe, new in 2026/27 and longer; OpenStreetMap has the old Barnbacken there, also number 1
   "run:2": [way/32144986] # Jättebacken, called Lillbacken until 2026
   "run:4": [way/32145000] # Pelikanen; OpenStreetMap calls it Mittlöpan, but has its number and course
   "run:6": [way/32144993, way/32144995, way/32144996] # Slalombacken; only one part is numbered
@@ -9,12 +10,12 @@ match:
   "lift:Knapplift - Toppliftarna 2": [way/32144989]
   "lift:Knapplift - Jätteliften": [way/32144985] # Superiorliften in OpenStreetMap: F on the map, along Jättebacken
   "lift:Ankarlift - Norrliften": [way/32145662]
+  # Side by side, and nothing says which line is which; the adapter gives them no state when they disagree
+  "lift:Ankarlift - Dalliftarna 1": [way/32144992, way/32144991]
+  "lift:Ankarlift - Dalliftarna 2": [way/32144992, way/32144991]
 
 ignore:
-  "run:1": "Bergs backe is new in 2026/27; OpenStreetMap still has the shorter Barnbacken"
   "run:12": "Funline is not in OpenStreetMap"
   "lift:Rullband - Isabandet": "New in 2026/27, not in OpenStreetMap"
   "lift:Rullband - Bergbandet": "New in 2026/27, not in OpenStreetMap"
   "lift:Rullband - Isabergsbandet": "Not in OpenStreetMap"
-  "lift:Ankarlift - Dalliftarna 1": "OpenStreetMap has both Dalliftarna, and not which is which"
-  "lift:Ankarlift - Dalliftarna 2": "OpenStreetMap has both Dalliftarna, and not which is which"

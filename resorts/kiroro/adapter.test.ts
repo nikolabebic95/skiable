@@ -23,6 +23,7 @@ describe('kiroro adapter', () => {
   });
 
   it("knows the page's other states, and doesn't guess at a new one", () => {
+    expect(find('8', parse(withState('open')))).toMatchObject({ status: 'open' });
     expect(find('792', parse(withState('active')))).toMatchObject({ status: 'open' });
     expect(find('792', parse(withState('slow')))).toMatchObject({ status: 'open', basis: 'running slowly' });
     expect(find('792', parse(withState('hold')))).toMatchObject({ status: 'closed', basis: 'on hold' });

@@ -3,6 +3,10 @@
 match:
   "run:3": [way/1595134056] # "Syterstråket" in the feed, Västlöpan on the piste map and in OpenStreetMap
   "run:4": [way/1595134053] # "Anslutning tillbaka till Gondolen" in the feed, Woodstock on the piste map and in OpenStreetMap
+  # The blue end down to the gondola has no number: Drottningen, Prinsen and Norrstråket all come out on it
+  "run:9": [way/1359397575, way/1359397574]
+  "run:10": [way/1160114743, way/1359397574]
+  "run:32": [way/1160114744, way/1359397574]
   "run:21": [way/1360834043] # Direkten
   "run:22": [way/1360071046] # Kungspassagen, with the start it shares with Direkten
   "run:24": [way/1360071256] # Snedspåret

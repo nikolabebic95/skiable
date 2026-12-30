@@ -23,13 +23,13 @@ match:
   "run:15": [way/48483683, way/48483682] # Transporten
   "run:16": [way/48483664] # Dalen
   "run:19": [way/339253228, way/339253237] # Nordsiå
+  "lift:2": [way/48411163, way/23317849] # the double lift; which line is 2 and which is 3 is unclear, so the adapter gives both unknown when they differ
+  "lift:3": [way/48411163, way/23317849] # see 2
+  "run:13": [way/48483665] # Linjå, the upper half of the line; it goes on as Storslalomen
+  "run:14": [way/48483665, way/48483684] # Storslalomen, the lower half of the one and the end of the other
+  "run:17": [way/48483684] # Humpeløypa, whose end the line shares with Storslalomen
 ignore:
-  "lift:2": "two parallel lifts; unclear which line is which in OpenStreetMap"
-  "lift:3": "two parallel lifts; unclear which line is which in OpenStreetMap"
-  "run:11": "unclear which line it is in OpenStreetMap"
-  "run:13": "unclear which line it is in OpenStreetMap"
-  "run:14": "unclear which line it is in OpenStreetMap"
-  "run:17": "unclear which line it is in OpenStreetMap"
+  "run:11": "not in OpenStreetMap; the line west of Slettekvævheisen comes from its top, not from Koblingen"
   "run:18": "not in OpenStreetMap"
   "run:20": "not in OpenStreetMap"
   "run:21": "not in OpenStreetMap"

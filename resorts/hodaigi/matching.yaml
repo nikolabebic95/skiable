@@ -29,5 +29,5 @@ match:
   "run:ダウンヒルコース②": [way/503235490]
   "run:第10コース①": [way/503235484]
 ignore:
-  "run:成平上部コース": "not a line of its own on the map"
-  "run:第10コース②": "not on the map"
+  "run:成平上部コース": "the first 200 m of 第9コース, a small piece of that line"
+  "run:第10コース②": "a short link on the resort's map, no line in OpenStreetMap"

@@ -25,6 +25,8 @@ match:
   "lift:l-398": [way/1047283220] # N
   "run:s-281": [way/144302757, way/195911358] # 2: the list has the run only as the snow park on it
   "run:s-283": [way/144302758] # 4 Lillbacken
+  # OpenStreetMap calls the end of 10 "Nallesvängen" (way/48550790), but on the piste map 10 is the run that comes down there, next to lift M.
+  "run:s-289": [way/144302761, way/1349023097, way/390620041, way/48550790] # 10 Björnstigen
   "run:s-960": [way/1584624198] # Skicross, "Snobben Skicross" in OSM
 
   # Klövsjö
@@ -42,7 +44,7 @@ match:
   "run:s-308": [way/1596760797, way/1596760798, way/1596760799, relation/23147230] # 19 Storhogna, "Storhognabacken" in OSM
 
 ignore:
-  "run:s-293": 14 Nallesvängen runs along lift G on the piste map. OpenStreetMap has the name on another line (way/48550790), by lift F
+  "run:s-293": 14 Nallesvängen runs along lift G on the piste map, where OpenStreetMap has no run
   "run:s-961": The snow park next to 14 Nallesvängen isn't in OpenStreetMap
   "run:s-962": Snigelområdet, the children's area at lift F, has no line of its own in OpenStreetMap
   "run:s-959": Valles skogsbana, a children's trail that isn't in OpenStreetMap

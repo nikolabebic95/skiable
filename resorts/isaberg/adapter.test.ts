@@ -9,9 +9,14 @@ const find = (kind: string, id: string) => items.find((i) => i.kind === kind && 
 
 describe('isaberg adapter', () => {
   it('reads runs by number and lifts by name, with partly open ones as open', () => {
-    expect([count('run', 'open'), count('run', 'closed'), count('lift', 'open'), count('lift', 'closed')]).toEqual([5, 7, 7, 3]);
+    expect([count('run', 'open'), count('run', 'closed'), count('lift', 'open'), count('lift', 'closed')]).toEqual([5, 7, 6, 2]);
     expect(find('run', '9')).toMatchObject({ source_name: 'Transporten', status: 'open', raw_status: 'open: Delvis öppen, mot Dalbacken' });
     expect(find('lift', 'Knapplift - Toppliftarna 1')?.status).toBe('open');
     expect(find('lift', 'Knapplift - Toppliftarna 2')?.status).toBe('closed');
+  });
+
+  it('has no state for the twin lifts that disagree', () => {
+    expect(find('lift', 'Ankarlift - Dalliftarna 1')?.status).toBe('unknown');
+    expect(find('lift', 'Ankarlift - Dalliftarna 2')?.status).toBe('unknown');
   });
 });

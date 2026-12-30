@@ -2,20 +2,20 @@
 # The colours in Fnugg's names and the places are enough for the runs below.
 match:
   "lift:Familie/barneheis, skålheis 150 m": [way/49260954]
-  "lift:Smalanutheisen, T-krok": [way/49260934]
+  "lift:Smalanutheisen, T-krok": [way/49260944] # the upper lift, up to 740 m; Fjelltrekket in OpenStreetMap
   "lift:Tjuvanutheisen, Skålheis": [way/49260940]
   "run:Super G trase svart/rød": [way/1121630233, way/49261972]
   "run:Smalanut svart/blå": [way/49260953, way/49261974]
-  "run:Smalanut Grønn": [way/49260945, way/49260949, way/49260950, way/49260951]
+  "run:Smalanut Grønn": [way/49260945, way/49260949, way/49260950, way/49260951, way/49260936] # the last one is the way from Djuvsbotn to Hovedbakken
   "run:Familiebakken grønn": [way/49261977]
-  "run:Hovedbakken grønn": [way/1121630232]
+  "run:Hovedbakken grønn": [way/1121630237, way/1121630232] # from the top of the parallel lifts
   "run:Bratthenget svart": [way/49261970]
   "run:Hovedbakken rød/blå": [way/49261971, way/1121630236, way/1121630231]
+  "lift:Parallellen, T-krok": [way/49260935, way/49260934] # the two parallel lifts; which is which is not known, so the adapter shows a state only when both are the same
+  "lift:Alpinisten, T-krok": [way/49260935, way/49260934] # see Parallellen
+  "run:Tjuanut rød 1": [way/49260943, way/49260942] # listed twice, one on each side of the lift; the adapter shows a state only when both are the same
+  "run:Tjuanut blå 1": [way/49260939] # the map has one on each side of the lift and OpenStreetMap only one of them; the adapter shows a state only when both are the same
+  "run:Tjuanut blå 2": [way/49260939] # see Tjuanut blå 1
 ignore:
-  "lift:Parallellen, T-krok": "two parallel lifts; unclear which line is which in OpenStreetMap"
-  "lift:Alpinisten, T-krok": "two parallel lifts; unclear which line is which in OpenStreetMap"
   "lift:skibånd familieområdet 40 m": "not in OpenStreetMap"
-  "run:Tjuanut blå 1": "unclear which side of Tjuvanutheisen it is on"
-  "run:Tjuanut blå 2": "unclear which side of Tjuvanutheisen it is on"
-  "run:Tjuanut rød 1": "listed twice; unclear which side of Tjuvanutheisen each is on"
   "run:Poma trase rød": "not on the piste map"

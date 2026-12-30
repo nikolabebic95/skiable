@@ -12,6 +12,13 @@ match:
   "run:Hovdenutløypa": [way/1024319672] # 28
   "run:Skarsløypa": [way/1024319670] # 29
   "run:Hytteløypa": [way/1024319673] # 31
+  "run:Tusseparken": [way/151284019] # 12, right of Dyreparkløypa
+  "run:Simlene": [way/82568196, way/82568198, way/64534780] # 2; the top is shared by 1 to 4
+  "run:Ytre Simlene": [way/778960019, way/64534780] # 3
+  "run:Familiecrossen": [way/778960018, way/64534780] # 4
+  "run:Mor Åse": [way/82568193, way/778960020, way/64534780] # 1
+  "run:Vesthenget": [way/152107123, way/778960021] # 5; the top is shared with 6
+  "run:Bratthenget": [way/82569846, way/778960021] # 6
+  "run:Gardsvegen": [way/151284016, way/778960017] # 15, with its start from Simlene
 ignore:
-  "run:Hakkebakkeskogen": "not in OpenStreetMap"
-  "run:Tusseparken": "not in OpenStreetMap"
+  "run:Hakkebakkeskogen": "8 on the map, between Gardsvegen and Kalvedansen; not in OpenStreetMap"
