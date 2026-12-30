@@ -3,13 +3,14 @@ import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/ty
 
 // Source: https://bogusbasin.org/your-mountain/trails-grooming/. The lifts, each with its trails, are JSON in an
 // attribute of the page. A trail served by several lifts is listed under each of them, with the same id.
-// Terrain parks and uphill routes are left out, as in the resort's own totals (doNotCountInTotals).
+// The resort leaves terrain parks and uphill routes out of its totals (doNotCountInTotals). The parks are kept here.
 
 interface Trail {
   id: number;
   title: string;
   openingStatus: string;
   doNotCountInTotals?: boolean;
+  trailType?: string;
   lastModified?: string;
 }
 interface Lift extends Trail {
@@ -37,7 +38,7 @@ const adapter: StatusAdapter = {
     const items: SourceItem[] = [];
     const seen = new Set<number>();
     const add = (kind: SourceItem['kind'], t: Trail, sector?: string) => {
-      if (t.doNotCountInTotals || seen.has(t.id)) return;
+      if ((t.doNotCountInTotals && t.trailType !== 'SNOWPARK') || seen.has(t.id)) return;
       seen.add(t.id);
       items.push({ kind, source_name: clean(t.title), status: readStatus(t.openingStatus), raw_status: t.openingStatus, ...(sector ? { sector } : {}) });
     };
