@@ -3,6 +3,9 @@ match:
   # Runs 26 and 24 share the slope down to 46.7486, 9.1306, where 26 leaves for Misanenga: that is the Vogeltobel crossing.
   "run:24a": [way/1037825855, way/573296589, way/1036105148, way/1036105147]
   "run:24b": [way/1036105146, way/1036105145, way/56355065]
-ignore:
-  "run:4a": the link from Stein to run 1a has no number or name in OpenStreetMap
-  "lift:B7": OpenStreetMap has three small "Kinderland" lifts at Cuolm Sura and none is certain to be this one
+  # OpenStreetMap numbers both 4. Infosnow's map has 4a from Stein to where it meets 1a.
+  "run:4a": [way/484353994]
+  "run:4": [way/56355063]
+  # All that OpenStreetMap numbers 20a, and the short "20" from the top of lift B6 to it
+  "run:20a": [way/1036348821, way/573296588, way/1036105152, way/625597409, way/30975429, way/1036348815, way/1036105134, way/1036348818, way/1037825854, way/1036348817, way/1036348816, way/1036348791, way/404045749, way/1036105151, way/625597408]
+  "lift:B7": [way/684097871, way/684097870] # the two magic carpets of the ski school's "Kinderland"

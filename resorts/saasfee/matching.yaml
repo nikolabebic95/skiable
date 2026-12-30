@@ -1,7 +1,7 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- saasfee <text>).
 # Saas-Fee, Saas-Grund and Saas-Almagell all have runs 1 to 6 or 7 in OpenStreetMap, so those are placed by hand.
-# Verified against OpenSkiData 2026-12-28.
+# Verified against OpenSkiData and both official maps 2026-12-30.
 match:
   # Saas-Fee
   "run:01": [way/31353582, way/50563074]
@@ -13,6 +13,10 @@ match:
   "run:03": [way/37273694]
   "run:04 R_49723": [way/52154856, way/149246347, way/50763451, way/779858384, way/26318044, way/30724101]
   "run:05": [way/148840753]
+  # The last is numbered 5 in OpenStreetMap and named Ritzi; on the official map it's the end of 5a.
+  "run:05a": [way/31691085, way/779855680, way/26318046, way/1476436476]
+  # The last two have the name but no number.
+  "run:04a": [way/1005865001, way/31691083, way/30724106]
   "run:06": [way/26318048]
   "run:07": [way/31726905]
   "run:09": [way/78249117, way/779858385, way/26318056]
@@ -36,8 +40,8 @@ match:
   "run:Furggu": [way/482082756, way/482082757, way/1241739438, way/1473714883]
   "run:Furggstalden": [way/482082759, way/482082760, way/1473714885]
   "run:Mittelwald": [way/482082761]
-  # "6 Furggstaldenstrasse" in OpenStreetMap.
-  "run:6": [way/1432315717, way/127879464]
+  # "6 Furggstaldenstrasse" in OpenStreetMap, and its end, which has only the number.
+  "run:6": [way/1432315717, way/127879464, way/1241741241]
   "lift:Furggstalden.": [way/81032055]
   "lift:Furggstalden SL": [way/333694468]
   "lift:Furggu": [way/333693999]
@@ -65,9 +69,9 @@ match:
   "lift:1382437": [way/235635452]
   "lift:1382438": [way/235635448]
   "lift:1382435": [way/333691487]
+  "lift:1382439": [way/235635447] # "Snowland", the carpet beside run 5
 ignore:
-  "run:04 R_49722": Not clear which line it is in OpenStreetMap
+  "run:04 R_49722": Not in OpenStreetMap; it's between the lower station of the Metro Alpin and the top of the Morenia chairlift
   "lift:Snow Tubing": Not for skiing
   "lift:Pinoccio-Lift zum Berg": Not in OpenStreetMap
   "lift:1382436": Not in OpenStreetMap
-  "lift:1382439": Not in OpenStreetMap
