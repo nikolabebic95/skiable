@@ -14,7 +14,7 @@ match:
   "run:Blossom": [way/48946323]
   "run:Conway's": [way/50427209]
   "run:Spraypaint": [way/151455223]
-  "run:Paintbrush": [way/50612343]
+  "run:Paintbrush": [way/50612343, way/1378401137] # the run and the terrain park on it
   "run:Bonezone": [way/53542866]
   # The green upper part, and the blue lower part
   "run:Main Run Pucci-Upper": [way/48948145]
@@ -22,24 +22,24 @@ match:
   "run:Mustang Sally-Upper": [way/48946325] # the blue part; the black rest is below
   "run:Vicky's": [way/50427217]
   "run:Nona's Bologna": [way/50427212]
+  "run:Schoolyard": [way/1378401136] # only its terrain park is on the map
+  "run:Palmer Snowcat": [way/1378207222] # Palmer Snowfield, where the snowcat goes; likely
+  "run:Mustang Sally-Lower": [way/139809940] # one line for this and the last pitch
+  "run:Mustang Sally-Last Pitch": [way/139809940]
+  "run:Alpine-Upper": [way/48946329] # one line for all its parts
+  "run:Alpine-Lower": [way/48946329]
+  "run:Alpine-To Summit Pass": [way/48946329]
+  "run:Kruser-Upper": [way/55555923] # one line for both halves
+  "run:Kruser-Lower": [way/55555923]
+  "run:Glade-Upper": [way/48946322] # one line for both halves
+  "run:Glade-Lower": [way/48946322]
+  "run:West Leg Road-Upper": [way/50427210] # one line for both halves
+  "run:West Leg Road-Lower": [way/50427210, way/909155604] # and on to Summit Pass
+  "lift:Timber Tiger": [way/257542070] # the unnamed carpet at the lodge
 
 ignore:
-  "lift:Heidi's": "a conveyor; not in OpenStreetMap"
-  "lift:Timber Tiger": "a conveyor; not in OpenStreetMap"
+  "lift:Heidi's": "the conveyor at Summit Pass; not in OpenStreetMap"
   "lift:Palmer Snowcat": "a snowcat, not a lift"
-  "run:Palmer Snowcat": "the terrain the snowcat goes to; no run of that name in OpenStreetMap"
-  "run:Mustang Sally-Lower": "the map has one line for this and the last pitch, and they can differ"
-  "run:Mustang Sally-Last Pitch": "the map has one line for this and the lower part, and they can differ"
-  "run:Alpine-Upper": "the map has one line for all its parts, and they can differ"
-  "run:Alpine-Lower": "the map has one line for all its parts, and they can differ"
-  "run:Alpine-To Summit Pass": "the map has one line for all its parts, and they can differ"
-  "run:Kruser-Upper": "the map has one line for both halves, and they can differ"
-  "run:Kruser-Lower": "the map has one line for both halves, and they can differ"
-  "run:Glade-Upper": "it's unclear where on the map's line the two halves meet, and they can differ"
-  "run:Glade-Lower": "it's unclear where on the map's line the two halves meet, and they can differ"
-  "run:West Leg Road-Upper": "it's unclear where on the map's line the two halves meet, and they can differ"
-  "run:West Leg Road-Lower": "it's unclear where on the map's line the two halves meet, and they can differ"
   "run:Snowshoe Trail": "not in OpenStreetMap"
   "run:Bruno's": "not in OpenStreetMap, only the lift"
-  "run:Schoolyard": "not in OpenStreetMap, only its terrain park"
   "run:Joszi": "not in OpenStreetMap"
