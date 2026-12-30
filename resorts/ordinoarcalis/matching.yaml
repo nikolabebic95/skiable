@@ -5,10 +5,14 @@ match:
   "lift:Abarsetar": [way/52036011] # the chairlift
   "lift:L'Abarsetar": [way/98005843] # the ski tow beside it
   "lift:Tristaina": [way/654208522]
+  "lift:Jardí de Neu": [way/261560213] # OSM names the carpet after the El Pont run beside it
+  "run:La Canal Gran": [way/52697941, way/52697944] # OSM's "les Tarteres" is its upper part
+  # La Pleta is the lower part of OSM's les Canals line, so that line shows the more open of the two.
+  "run:Les Canals": [way/52697940]
+  "run:La Pleta": [way/52697940]
 ignore:
-  "lift:Els Marrecs": "Not in OpenStreetMap by name; it calls two tows els Vailets"
-  "lift:Jardí de Neu": "Not in OpenStreetMap by name; it has one magic carpet, el Pont"
-  "lift:Les Marmotes": "See Jardí de Neu"
+  "lift:Els Marrecs": "Not in OpenStreetMap; its two tows named els Vailets are the double tow Els Vailets"
+  "lift:Les Marmotes": "Not in OpenStreetMap; its only magic carpet is Jardí de Neu"
   "lift:Pla de la coma 1": "Not in OpenStreetMap"
   "lift:Pla de la coma 2": "Not in OpenStreetMap"
   "lift:Pla de la coma 3": "Not in OpenStreetMap"
@@ -16,7 +20,6 @@ ignore:
   "run:El Pont": "Not in OpenStreetMap"
   "run:Jardí de Neu": "Not in OpenStreetMap"
   "run:L'Escola": "Not in OpenStreetMap"
-  "run:La Pleta": "Not in OpenStreetMap by name"
-  "run:Megaverda": "Not in OpenStreetMap by name; probably a route over several green runs"
-  "run:El Clot": "Not in OpenStreetMap by name"
-  "run:Mur - Orris": "Not in OpenStreetMap by name"
+  "run:Megaverda": "A route over El Túnel, Els Orris, La Basera and El Pont, not a run of its own"
+  "run:El Clot": "Not in OpenStreetMap"
+  "run:Mur - Orris": "Not in OpenStreetMap, nor on the resort's 2026/27 piste map, so it can't be placed"

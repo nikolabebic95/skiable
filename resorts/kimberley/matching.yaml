@@ -1,25 +1,27 @@
-# Runs with parts in the list share one line on the map, so they have no status: on 2026-12-28 the top of Rosa was open
-# and the bottom closed.
+# Checked against the resort's trail map (2023/24) and OpenSkiData 2026-12-24.
 match:
   "run:13": [way/374491349] # Bradford BVLD
+
+  # The list has these runs in parts, and the map one line for each, which shows as open when any part is
+  "run:Dreadnaught (Top)": [way/374491368]
+  "run:Dreadnaught (Bottom)": [way/374491368]
+  "run:Rosa (Top)": [way/374491392]
+  "run:Rosa (Bottom)": [way/374491392]
+  "run:Mambo": [way/374491384]
+  "run:Mambo (Right)": [way/374491384]
+  "run:Stemwinder": [way/374491397]
+  "run:Stemwinder (Bottom)": [way/374491397]
+  "run:Twilight": [way/374491401]
+  "run:Twilight (Top)": [way/374491401]
+  # The link from the top of North Star Express (way/1293104140) is called Caper too
+  "run:Caper": [way/1594984386, way/374491361, way/1293104140]
+  "run:Caper (Upper)": [way/1594984386, way/374491361]
+  "run:Caper (Lower)": [way/1594984386, way/374491361]
 
   "lift:NORTHSTAR EXPRESS QUAD": [way/101303240] # North Star Express
   "lift:OWLETTE MAGIC CARPET": [way/258236371] # Owlette
 
 ignore:
-  "run:Dreadnaught (Top)": "the map has one line for all its parts, and they can differ"
-  "run:Dreadnaught (Bottom)": "the map has one line for all its parts, and they can differ"
-  "run:Rosa (Top)": "the map has one line for all its parts, and they can differ"
-  "run:Rosa (Bottom)": "the map has one line for all its parts, and they can differ"
-  "run:Mambo": "the map has one line for all its parts, and they can differ"
-  "run:Mambo (Right)": "the map has one line for all its parts, and they can differ"
-  "run:Stemwinder": "the map has one line for all its parts, and they can differ"
-  "run:Stemwinder (Bottom)": "the map has one line for all its parts, and they can differ"
-  "run:Twilight": "the map has one line for all its parts, and they can differ"
-  "run:Twilight (Top)": "the map has one line for all its parts, and they can differ"
-  "run:Caper": "the map divides it differently, and its parts can differ"
-  "run:Caper (Upper)": "the map divides it differently, and its parts can differ"
-  "run:Caper (Lower)": "the map divides it differently, and its parts can differ"
   "run:1a": "not in OpenStreetMap" # Canada Way
   "run:19": "not in OpenStreetMap" # Jack the Bear
   "run:20": "not in OpenStreetMap" # White Pine

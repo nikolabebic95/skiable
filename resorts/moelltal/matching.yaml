@@ -3,6 +3,10 @@
 # An override replaces the automatic match for that key, so each list is the full set of ways.
 # Verified against OpenSkiData 2026-12-09.
 match:
+  # OSM's areas "8 Wurtenboden Trainingspiste" and "9 Familienabfahrt" along the lines of these runs. The
+  # official piste map has the same numbers there, and the list calls 9 "Eissee Familienabfahrt".
+  "run:8": [way/460817396, way/54657200]
+  "run:9": [way/460822406, way/1433347240, way/1189167743, way/54657188]
   # OSM names the 5 line "5 Wurtenboden 2" (the official 6 is Wurtenboden 2, with its own OSM way "6"); the number,
   # and the polygon "5 Wurtenboden", say 5, so it goes to 5 Wurtenboden 1.
   "run:5": [way/440307756, way/54657192]
@@ -29,8 +33,6 @@ match:
   "lift:H": [way/54657187]
   "lift:I": [way/143449335]
 # Left unmatched on purpose (map features without status):
-# - "8 Wurtenboden Trainingspiste" (way/54657200) and "9 Familienabfahrt" (way/54657188): areas at the Wurtenboden
-#   whose numbers and names don't fit the official list (7 is the training slope, 9 the Eissee family run down to
-#   the Mittelstation).
+# - The "Variante" routes: dashed and without a number on the official piste map, and not on the official list.
 # - Unnamed connectors near the Gletscher Jet and Panoramabahn stations shared by several runs.
 # - "Sesselbahn 3000" (way/440291528): an old chairlift beside the Gletscher Jet that the official list doesn't have.

@@ -6,8 +6,9 @@ match:
   # Several runs share a number; the feed only tells them apart by difficulty, as OSM does.
   "run:6 R_102052": [way/230513347]
   "run:6 R_102053": [way/31184994]
-  # The intermediate 17 is the valley run to Matrei; its last ways are easy in OSM, but no easy 17 is in the feed.
-  "run:17 R_102064": [way/1037350577, way/1576742383, way/568730127, way/48165857, way/773874302, way/661655021, way/48165525, way/1576742382, way/48137623]
+  # The intermediate 17 is the valley run to Kals; its last ways are easy in OSM, but no easy 17 is in the feed.
+  # Three of its ways have no number in OSM: the piece between 2060 and 1940 m, and the branch to the top of the Figollift.
+  "run:17 R_102064": [way/1037350577, way/1576742383, way/568730127, way/48165857, way/773874302, way/661655021, way/48165525, way/1576742382, way/48137623, way/48165527, way/1578437406, way/769855179]
   "run:17 R_102065": [way/118386500, way/1563044638, way/568730128, way/1576739263, way/568730125]
   "run:17a R_102077": [way/1576739265, way/234302955]
   "run:17a R_102078": [way/118388591]
@@ -16,20 +17,26 @@ match:
   "run:20 R_102068": [way/258797090]
   # OSM names it "Skiroute 15" without a ref.
   "run:15": [way/1576745447]
+  # One ski route in two places, on the piste map as in OSM: beside Kals II, and from the Glocknerblick to the Tembler.
+  "run:16": [way/1576745448, way/1576741136]
+  # With its shortcut, "21 Abkürzung" in OSM.
+  "run:21": [way/48137622, way/1576741135, way/48165858, way/769855180, way/1037360881, way/1037357911]
   # Two lifts are called Glocknerblick: the drag lift and the 6-seater chairlift.
   "lift:L_102037": [way/31140159]
   "lift:L_102082": [way/723034998]
   # OSM calls it "Figol".
   "lift:Figollift": [way/25818018]
+  # The carpet beside the Gradonna hotel, without a name in OSM.
+  "lift:Zauberteppich Gradonna": [way/1576742384]
+  # The Kinderland is at the top of Goldried I, and OSM has two carpets there. OSM calls one of them Zauberteppich II, but the
+  # feed's II is listed with the carpets in Kals.
+  "lift:Zauberteppich Kinderland": [way/1252523852, way/343329007]
 ignore:
-  "run:7": no piste 7 in OpenStreetMap
-  "run:17b": no piste 17b in OpenStreetMap
-  "run:19": no piste 19 in OpenStreetMap
-  "run:16": OpenStreetMap has two "Skivariante 16" far apart (way/1576745448 and way/1576741136); can't tell which one the feed means
+  "run:7": not in OpenStreetMap or on the resort's piste map
+  "run:17b": not in OpenStreetMap or on the resort's piste map
+  "run:19": not in OpenStreetMap or on the resort's piste map
   "run:Kinderland": kids' area isn't in OpenStreetMap
   "lift:Gamslift": not in OpenStreetMap
   "lift:Happeck": not in OpenStreetMap
-  "lift:Zauberteppich II": OpenStreetMap's Zauberteppich II (way/343329007) is on the Matrei side, while this one seems to belong with Zauberteppich I Kals
-  "lift:Zauberteppich I Kals": can't tell which carpet in OpenStreetMap it is
-  "lift:Zauberteppich Gradonna": can't tell which carpet in OpenStreetMap it is
-  "lift:Zauberteppich Kinderland": can't tell which carpet in OpenStreetMap it is
+  "lift:Zauberteppich II": in the Kinderland in Kals, whose carpets aren't in OpenStreetMap
+  "lift:Zauberteppich I Kals": in the Kinderland in Kals, whose carpets aren't in OpenStreetMap
