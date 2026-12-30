@@ -18,14 +18,16 @@ match:
   "run:4": [way/148806234]
   "run:5": [way/4380588, way/783684283, way/783684281]
   "run:8": [way/4380582, way/783687112, way/783687113]
-  # The line from 10 to Mauren and on to the valley station (way/783687114, way/783687115) gets no status: its first half is 10, its second 6.
-  "run:10": [way/4380587, way/148806223]
+  # The line from 10 to Mauren and on to the valley station (way/783687114, way/783687115) is 10 in its first half and 6 in its second, so it shows open when either is.
+  "run:10": [way/4380587, way/148806223, way/783687114, way/783687115]
   # Red on the map, blue in the source; the only line there.
   "run:11": [way/4380590]
   # 14 on the map. It shares its first stretch with 11.
   "run:15": [way/446057478]
   "run:16": [way/783684286, way/783684288]
   "run:17": [way/4380598]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:6": [way/29376880, way/783687114, way/783687115] # Tschuggen
 ignore:
   "lift:A09": Kleinskilift Stoss, not on the map
   "lift:LSE": the ski school's magic carpets at Stoss, not on the map

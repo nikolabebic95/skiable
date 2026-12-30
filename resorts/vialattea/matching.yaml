@@ -199,6 +199,8 @@ match:
   "lift:SC FRAITEVE SX": [way/44394881]
   "lift:TP JOLLY SX": [way/54621607] # "Jolly"; the piste map has carpets side by side here
   "lift:TP CLUB MED": [way/100875567]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:12 media bis": [way/331303776]
 ignore:
   "lift:SG4. COLLETTO VERDE": 'Not in OpenStreetMap; "Col Bœuf" there is another lift, which Montgenèvre reports'
   "run:99 Tris Variante": 'OpenStreetMap has no second line next to 99 tris'
@@ -214,7 +216,6 @@ ignore:
   "run:Racc. 95 bassa - 97": 'OpenStreetMap has only the top of 97 tris there, not this link'
   "run:100 nera": 'OpenStreetMap has no black line for 100'
   "run:52 var Baby Rock": 'No line in OpenStreetMap'
-  "run:12 media bis": 'OpenStreetMap draws it as part of 12 media'
   "run:16 bis nera": 'OpenStreetMap has only the red 16 bis'
   "run:11 tris": 'No line in OpenStreetMap'
   "run:Var. Capannina": 'No line in OpenStreetMap'

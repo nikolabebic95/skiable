@@ -9,7 +9,7 @@ import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/ty
 // "Ski vrtić" is the beginners' area with the baby lift.
 //
 // Okuke and Njivice are each reported in two halves, A and B. Nothing published says which part of the mountain is
-// which, so each pair is one item: its status when the halves agree, otherwise unknown.
+// which, so each pair is one item: open when either half is, unknown when they disagree otherwise.
 
 interface Entry { name: string; status: string; status_label?: string }
 interface Report { updated_at?: string; stale?: boolean; slopes?: Entry[]; services?: Entry[] }
@@ -43,7 +43,7 @@ const adapter: StatusAdapter = {
       const other = runs.get(key);
       if (!other) runs.set(key, { kind: 'run', source_name: key, status, raw_status });
       else {
-        if (other.status !== status) other.status = 'unknown';
+        if (other.status !== status) other.status = other.status === 'open' || status === 'open' ? 'open' : 'unknown';
         other.raw_status += `, ${raw_status}`;
       }
     }

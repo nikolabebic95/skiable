@@ -23,7 +23,7 @@ describe('killington adapter', () => {
   });
 
   it('reads the trails and parks of every area, without the uphill routes', () => {
-    expect(count('run', 'open')).toBe(22); // the page says 25 trails and 1 park, 4 of them parts below
+    expect(count('run', 'open')).toBe(26); // the page says 25 trails and 1 park
     expect(find('East Fall - Upper')).toEqual({ kind: 'run', source_name: 'East Fall - Upper', status: 'open', raw_status: 'open', sector: 'North Ridge Area' });
     expect(find('Killington/Pico Interconnect')).toBeUndefined();
   });
@@ -32,9 +32,9 @@ describe('killington adapter', () => {
     expect(items.filter((i) => i.source_name === 'The Stash').map((i) => [i.sector, i.source_id])).toEqual([['Bear Mountain', undefined], ['Skye Peak', 'park: The Stash']]);
   });
 
-  it('makes parts that share a line on the map unknown when they differ', () => {
+  it('keeps the state of each part that shares a line on the map while one is open', () => {
     const states = (...names: string[]) => names.map((n) => find(n)!.status);
-    expect(states('Great Eastern - Upper', 'Great Eastern - Lower')).toEqual(['unknown', 'unknown']); // open, closed
+    expect(states('Great Eastern - Upper', 'Great Eastern - Lower')).toEqual(['open', 'closed']);
     expect(states('Bittersweet - Upper', 'Bittersweet - Lower')).toEqual(['open', 'open']);
     expect(states('East Fall - Upper', 'East Fall - Lower')).toEqual(['open', 'closed']); // each has a line
   });

@@ -15,12 +15,13 @@ match:
   "run:Talabfahrt Vacca (9)": [way/1463685938]
   "run:Fuchs (3)": [way/458933086]
   "run:FIS-Hang (5)": [way/458933085]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Bünda (11)": [way/945543078]
 ignore:
   "lift:Förderband Fux": "the map has three practice carpets without names, the source four, so none can be told apart"
   "lift:Förderband Musiktunnel": "see Förderband Fux"
   "lift:Förderband Ovo": "see Förderband Fux"
   "lift:Förderband Schellenursli": "see Förderband Fux"
   "run:Kinderland": "the practice area, not on the map"
-  "run:Bünda (11)": "200 m along the Bünda lift; on the map it's part of the line of Bünda – Schwendi"
   "run:Stützlipiste": "the timed race course next to Danusa Rechts, not on the map as a line of its own"
   "run:Danusa-Fuchs Erlebnispiste": "the children's course under the Danusa chairlift, not on the map"

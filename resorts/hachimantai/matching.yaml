@@ -14,15 +14,16 @@ match:
   "run:panorama-コニーデAコース": [way/871518227, way/871518222] # Conide A
   "run:panorama-コニーデBコース": [way/871518219] # Conide B
   "run:panorama-ファミリーコース": [way/871518231] # Family
-  "run:shimokura-シルキーコース": [way/871517221, way/871517222] # Silky, upper part; the rest is one line with Silky Powder
+  "run:shimokura-シルキーコース": [way/871517221, way/871517222, way/871517223, way/871517224] # Silky, upper part; the rest is one line with Silky Powder
   "run:shimokura-ホワイトコース": [way/871517217] # White, above the steep part and its detour
   "run:shimokura-ダイヤモンドコース": [way/871517218] # Diamond
   "run:shimokura-グリーンBコース": [way/871517212] # Green B
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:shimokura-シルキーパウダーコース": [way/871517223, way/871517224] # Silky Powder
 ignore:
   "run:panorama-コニーデCコース": "not on the resort's piste map, so not identified" # Conide C
   "run:panorama-ビギナーパーク": "beginner area, not on the map"
   "run:panorama-ウインターランド": "snow play area, not a run"
-  "run:shimokura-シルキーパウダーコース": "one line with the end of Silky on the map" # Silky Powder
   "run:shimokura-グリーンAコース": "one line with the detour above it on the map" # Green A
   "run:shimokura-グリーンCコース": "one line with the connecting trail on the map" # Green C
   "run:shimokura-ツリーランエリア FUN": "tree-run area, not on the map"

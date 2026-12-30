@@ -12,15 +12,17 @@ match:
   # The page gives both halves of Jolanda code G3, as OSM does.
   "run:JOLANDA parte alta": [way/33202120]
   "run:JOLANDA parte bassa": [way/33202040, way/33202159]
-  # One way in OSM for both halves. The adapter makes them unknown when they disagree.
+  # One way in OSM for both halves, which shows open when either is.
   "run:B8": [way/914671436]
   "run:B9": [way/914671436]
   "run:SB": [way/914671426] # a toboggan run
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:B11": [way/33227169] # DIRETTA STAFFAL ALLENAMENTO
+  "run:B5": [way/33227169] # DIRETTA STAFAL
 
 ignore:
   "run:C19": not in OpenStreetMap
   "run:B10": OpenStreetMap has two runs "Sant Anna" without a code, and neither is clearly this one
-  "run:B11": the training part of Diretta Stafal, not separate in OpenStreetMap
   "run:V4B": not in OpenStreetMap
   "run:V4C": not in OpenStreetMap
   "run:V9": not in OpenStreetMap

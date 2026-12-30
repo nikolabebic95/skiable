@@ -23,13 +23,14 @@ match:
   "lift:masella:tosa": [way/47976031]
   "lift:masella:rasos": [way/47976030]
   "lift:masella:telecorda freestyle": [way/259995397]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:masella:plana superior": [way/312406772] # La Plana superior
 
 ignore:
   # La Molina and Masella both report this run along the ridge between them, not always with the same status
   "run:lamolina:dues estacions": "shared with Masella, which can report it differently"
   "run:masella:dues estacions superior": "shared with La Molina, which can report it differently"
   "run:masella:dues estacions inferior": "shared with La Molina, which can report it differently"
-  "run:masella:plana superior": "OpenStreetMap has it in one line with the longer La Plana del mig"
   "run:lamolina:debutants i": "not in OpenStreetMap"
   "run:lamolina:debutants ii": "not in OpenStreetMap"
   "run:lamolina:llac": "not in OpenStreetMap, which has only Masella's El Llac"

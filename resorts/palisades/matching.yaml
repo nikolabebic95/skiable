@@ -60,6 +60,8 @@ match:
   "run:Lakeview to Weasel": [way/452731670, way/452731669] # the lower half of the Summer Road line, which they share
   "lift:Ahsoka": [way/258145803] # Tucker, by Start Me Up
   "lift:Big Carpet": [way/258143191] # Sun Daddy, the longer of the two; the other is Little Carpet, which isn't listed
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Lost Lake Loop": [way/249144527]
 
 ignore:
   # Drawn on the resort's trail map, but OpenStreetMap has no line there
@@ -69,7 +71,6 @@ ignore:
   "run:Scott Meadow": "on the resort's trail map, but no line in OpenStreetMap"
   "run:Nottingham's Notch": "on the resort's trail map, but no line in OpenStreetMap"
   # Its line belongs to another run
-  "run:Lost Lake Loop": "the first bend of the Sunnyside line in OpenStreetMap, too small a part to colour all of it"
   "run:Easy Return Road": "not on the trail map; there is only one Return Road there and in OpenStreetMap, and the feed lists that too"
   # Faces, glades, cliffs and gates that the trail map names without drawing a line
   "run:Chicken Bowl": "only a name on the resort's trail map, no line in OpenStreetMap"

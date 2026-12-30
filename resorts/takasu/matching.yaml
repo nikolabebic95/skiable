@@ -13,13 +13,14 @@ match:
   "run:スカイラインAコース下部": [way/1140721090] # the easy スカイラインAコース
   "run:チャレンジツリーランエリア": [way/452713638] # チャレンジツリーラン
   "run:乙女ツリーランエリア": [way/1140721093] # オトメツリーラン
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:バンブーコース上部": [way/452698897]
+  "run:バンブーコース下部": [way/452698897]
+  "run:乙女コース(上部)": [way/452713637]
+  "run:乙女コース(下部)": [way/452713637]
+  "run:スカイラインBコース(上部)": [way/452713643]
+  "run:スカイラインBコース(下部)": [way/452713643]
 ignore:
-  "run:バンブーコース上部": "the map has one line for several parts, and they can differ"
-  "run:バンブーコース下部": "the map has one line for several parts, and they can differ"
-  "run:乙女コース(上部)": "the map has one line for several parts, and they can differ"
-  "run:乙女コース(下部)": "the map has one line for several parts, and they can differ"
-  "run:スカイラインBコース(上部)": "the map has one line for several parts, and they can differ"
-  "run:スカイラインBコース(下部)": "the map has one line for several parts, and they can differ"
   "run:ダイナランドとの山頂往来": "says whether you can cross to Dynaland, not a run"
   "run:第6ゲレンデ": "not in OpenStreetMap"
   "run:モーグルコース": "not in OpenStreetMap"

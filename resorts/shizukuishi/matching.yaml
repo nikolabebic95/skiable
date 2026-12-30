@@ -25,6 +25,6 @@ match:
   "run:E3": [way/876385959] # ダウンヒルコース下部; 弁慶 on the trail map
   "run:E4": [way/876385961] # ダウンヒル下部; 義経 on the trail map
   "run:E5": [way/876385962] # ダウンヒル下部; 義経バイパス on the trail map
-ignore:
-  "run:B4": "drawn as one way with D2 and joined to C4's line, and the three can differ"
-  "run:D2": "drawn as one way with B4 and joined to C4's line, and the three can differ"
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:B4": [way/876385952] # クリスタル連絡
+  "run:D2": [way/876385952] # パラダイス連絡

@@ -12,6 +12,8 @@ match:
   "run:64": [way/475945492, way/475945471] # Waxhüsi, 63a in OpenStreetMap
   "run:65": [way/148806217] # Seelipiste
   "run:65a": [way/148806205] # Rehbockpiste
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:63a": [way/475945482, way/237303383, way/475945491] # Rosshubel - sandige Boden
 ignore:
   "lift:B04": Guetfläck is not in OpenStreetMap
   "lift:G01": Gody, a children's lift, is not in OpenStreetMap
@@ -22,4 +24,3 @@ ignore:
   "run:41": Metschstand - Blatti is not in OpenStreetMap
   "run:54": Wolfspiste is not in OpenStreetMap; its 54 is the Speedstrecke, elsewhere
   "run:56a": Part of 56 in OpenStreetMap, or the blue 60a of the same name
-  "run:63a": The lower part of 63 in OpenStreetMap

@@ -48,8 +48,10 @@ match:
   "run:LA GDT": [way/79422762, way/207178872] # Gauthier de Tessière
   "run:LE PAN DE LA GRANGE": [way/146171347, way/1018746422, way/1018746423, way/965968115] # one piece is spelt "Plan"
   "run:LA SANCY": [way/491978438, way/79420987]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:CHAMBOURGUET": [way/1018471378, way/50848834]
+  "run:CHEMIN DE RONDE": [way/1018471378, way/50848834]
 ignore:
-  "run:CHAMBOURGUET": the bottom of the Chemin de Ronde, which OpenStreetMap draws as one run
   "run:LA CASCADE": not on Le Mont-Dore's piste plan; the Cascade on the map is Super-Besse's
   "run:LA SOURCE": not on Le Mont-Dore's piste plan; the Source on the map is Super-Besse's
   "run:LA DOGNE": not in OpenStreetMap under this name; it partly follows the Pan de la Grange

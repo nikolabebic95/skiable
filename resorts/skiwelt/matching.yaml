@@ -1,7 +1,7 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- skiwelt <text>).
 # SkiWelt gives several slopes the same number. A number matches every run on the map that carries it, and the most
-# open status wins, so slopes that could show a closed run as open are matched or ignored by name here.
+# open status wins, so slopes that could show another run's line as open are matched or ignored by name here.
 # Verified against OpenSkiData / OSM 2026-12-29.
 match:
   "lift:Osthang": [way/23443724] # mapped as "Osthangbahn"
@@ -80,6 +80,11 @@ match:
   "run:51a": [way/20463716, way/330991546, way/330984710, way/30066149, way/331095878, way/155344072, way/391480861]
   "run:67a": [way/331503406, way/331304253, way/331500740, way/1354501237]
   "run:100b": [way/154532328, way/391480820, way/1390224978]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Skiweg Mayerhof": [way/404313101]
+  "run:110a": [way/1597065999, way/404313101] # Hollernabfahrt
+  "run:Umfahrung Marast": [way/156164534]
+  "run:Kandleralm Abfahrt": [way/401295944, way/1468564030, way/401298163, way/1468564029, way/401296292, way/1468564028, way/479846369, way/156164534]
 ignore:
   "run:36": Kelchsau has no runs on the map; ref 36 nearby is KitzSki's Hahnenkamm
   "run:39": Kelchsau has no runs on the map; ref 39 nearby is KitzSki's Obwiesen
@@ -88,7 +93,6 @@ ignore:
   "run:Rennstrecke Brixen": not on the map; shares 2 with the Kälberalm Abfahrt
   "run:Umfahrung": not on the map; shares 7 with the Filzboden Abfahrt
   "run:Umfahrung Otten": not on the map; the drawn bypass cuts off a loop of the Holzalm Abfahrt (6a), which has no such short cut
-  "run:Umfahrung Marast": the bypass is mapped as a loop of the Kandleralm Abfahrt (11) itself, so it has no line of its own
   "run:Trainingsstrecke Keat": only drawn next to the Keatabfahrt; the map has no separate training slope; shares 43
   "run:Verbindung Tanzboden - Scheffau Mittelstation": probably the same link as 62, which the map has once; shares 60 with the Brandstadl runs
   "run:Skiroute Hochalm": not on the map; shares 72 with the connection from Filzboden to Aualm
@@ -106,5 +110,4 @@ ignore:
   "run:Skiweg Kummereralm": not on the map
   "run:Verbindung Parkplatz 4 - 4 EUB": not on the map
   "run:Mini Playground ©": not on the map
-  "run:Skiweg Mayerhof": mapped as part of the Hollernabfahrt (110a), without a line of its own
   "run:Verbindung Samerfeld": not on the map; SkiWelt does not draw it either

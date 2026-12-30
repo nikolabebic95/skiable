@@ -5,8 +5,8 @@
 //
 // The "Adventure Terrain" sector has gates, one per area, which repeat the names of areas and runs, so they're left out.
 //
-// Two runs called "Cat Walk" and two called "Sun Slope" are each one line on the map. They keep the same name on purpose: the
-// matching then gives the line a status only while both agree.
+// Two runs called "Cat Walk" and two called "Sun Slope" are each one line on the map. The matching would skip a name whose items
+// differ, so matching.yaml links both to the line, which shows open when either is.
 import type { RawResponses, ResortConfig, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 import { parseTimeRange } from '../../scripts/lib/hours.ts';
 import { lumiplayState } from '../_shared/lumiplay.ts';

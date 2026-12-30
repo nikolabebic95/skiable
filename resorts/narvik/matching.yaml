@@ -18,8 +18,9 @@ match:
   "run:10": [way/107881815] # Lyngen Flow, Black Kid in OpenStreetMap
   "run:13": [way/103929394] # Fjellveien
   "run:17": [way/1095555847] # Teknikern, 23 on the map; only the lower part is clear
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:6": [way/106938010] # Krysningssporet
 ignore:
-  "run:6": "OpenStreetMap has it in one line with Familiebakken"
   "run:9": "not in OpenStreetMap"
   "run:11": "not in OpenStreetMap"
   "run:12": "not on the piste map"

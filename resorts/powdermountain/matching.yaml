@@ -29,9 +29,13 @@ match:
   "run:Dead Horse": [way/1385465888, way/770893661]
   "run:Dead Horse Point": [way/1272570022, way/1385465338]
   "run:Short Fuse": [way/1274639940] # likely: "Short Shot" on the map and "Short Snort" on the trail map, black and at Timberline too
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Lower Snowchaser": [way/778986115]
+  # Two runs of each name in the list, one line on the map
+  "run:Cat Walk": [way/771502680]
+  "run:Sun Slope": [way/770893670]
 
 ignore:
-  "run:Lower Snowchaser": "the map has one line for it and the upper part of Snowchaser, and they can differ"
   "run:Hey Maybe Not": "not in OpenStreetMap; the trail map has it from the bottom of the Sunrise lift to East 40"
   "run:T.O.M.": "not in OpenStreetMap; the trail map has it between Weber Bowl and Boot Hill"
   "run:Hidden Lake": "not in OpenStreetMap or on the resort's trail map"

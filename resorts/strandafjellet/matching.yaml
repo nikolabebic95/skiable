@@ -18,6 +18,7 @@ match:
   "run:Barneparken": [way/1117075275] # 17
   "run:Snøkvit": [way/1117075276] # 19
   "run:Mini skicross": [way/1117075277] # 20
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Minialpinisten": [way/1117075276]
 ignore:
-  "run:Minialpinisten": "18 on the piste map: OpenStreetMap has one line for 18 and 19"
   "run:Parken": "the terrain park is not in OpenStreetMap"

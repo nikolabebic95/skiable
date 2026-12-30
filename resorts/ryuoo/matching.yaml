@@ -11,15 +11,16 @@ match:
   "run:Base ゲレンデ": [way/455838280]
   "run:Red ゲレンデ": [way/455838273, way/455838276]
   "run:Mid ゲレンデ": [way/455838278, way/455838279]
-  "run:Green ゲレンデ": [way/1570368813]
+  "run:Green ゲレンデ": [way/1570368813, way/455838274]
   "run:Aコース": [way/455838263]
   "run:Bコース": [way/455838262]
   "run:Cコース": [way/455838261]
   "run:木落しBowl a": [way/455838267, way/455838268]
   "run:木落しBowl b": [way/455838265]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Blue ゲレンデ": [way/455838274]
+  "run:Crystal コース": [way/455838263]
 ignore:
-  "run:Blue ゲレンデ": "the map's line for it also covers the upper part of Green, and they can differ"
   "run:スノボデビューエリア": "a practice area, not in OpenStreetMap"
-  "run:Crystal コース": "in OpenStreetMap it's only the end of the line for Aコース"
   "run:木落しBowlツリーラン": "not in OpenStreetMap"
   "run:山頂ツリーラン": "not in OpenStreetMap"

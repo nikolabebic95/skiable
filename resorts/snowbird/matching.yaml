@@ -29,11 +29,13 @@ match:
   "run:Chip's Bypass": [way/1037396994, way/1037396996, way/557342097]
   "run:Bookends Bowl": [way/1566310675, way/776844958] # with "Bookends Bowl Return Road"
   "run:Bookends Traverse": [way/978281031, way/1566310674]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Old Hollywood": [way/261414385, way/261414384]
+  "run:Harper's Ferry": [way/261414385, way/261414384]
 
 ignore:
   "lift:Chickadee Conveyor": not in OpenStreetMap
   "run:Westward Ho (from Alta)": the map's Westward Ho is in Alta, which reports it itself
-  "run:Old Hollywood": only its end is on the map, as the lower half of Harper's Ferry's line, which has its own state
   "run:Gad Gully": not in OpenStreetMap; it goes on from Organ Grinder to the Gad 2 lift
   "run:Old Same Place": not in OpenStreetMap; it's between Route 4 Gully and Lower Mach Schnell
   "run:Chickadee Chutes": not in OpenStreetMap, which only has Chickadee beside the lift

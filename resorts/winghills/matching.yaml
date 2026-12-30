@@ -14,11 +14,12 @@ match:
   "run:C1": [way/257625747, way/257625750] # スカイフロント・コース
   "run:C3": [way/257625753] # アトリウム・ゲレンデ
   "run:C6": [way/547539315, way/1595198039, way/1595198042, way/1595198040, way/1595198043] # 第2駐車場への帰路
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:C2": [way/257625742, way/257625743, way/257625752] # タワーリングダウンヒル・中間
+  "run:C4": [way/257625742, way/257625743, way/257625752] # グリーンシェードの小径
 ignore:
   "lift:ムービングベルト": "not in OpenStreetMap"
   "lift:ペアリフト": "not in OpenStreetMap"
-  "run:C2": "the map has C2 and C4 as one line, and they can differ" # タワーリングダウンヒル・中間
-  "run:C4": "the map has C2 and C4 as one line, and they can differ" # グリーンシェードの小径
   "run:A4": "tree-run area, not on the map"
   "run:C5": "kids' area, not on the map"
   "run:C7": "park, not on the map"

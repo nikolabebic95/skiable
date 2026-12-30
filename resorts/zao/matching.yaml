@@ -44,11 +44,12 @@ match:
   "run:連絡コース": [way/488304989]
   "run:菖蒲沼ゲレンデ": [way/482963815, way/888270055]
   "run:大平コース": [way/488304978, way/488304979]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:ザンゲ坂コース": [way/488304991, way/488304992]
+  "run:樹氷原コース": [way/488304991, way/488304992]
 ignore:
   "lift:23": "the map has a first and a second Yokokura pair lift, and the source only one" # 横倉ペア
   "run:ハーネンカムA・Bコース": "can't tell which line on the map it is"
   "run:百万人ゲレンデ": "can't tell which line on the map it is"
   "run:黒姫ゲレンデ": "can't tell which line on the map it is"
   "run:パラダイスゲレンデ": "not on the map"
-  "run:ザンゲ坂コース": "the map has both names on two lines, and the courses can differ"
-  "run:樹氷原コース": "the map has both names on two lines, and the courses can differ"

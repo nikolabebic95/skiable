@@ -1,6 +1,7 @@
 import * as cheerio from 'cheerio';
 import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 import { hoursOf } from '../_shared/powdr.ts';
+import { settleSharedLine } from '../_shared/shared-line.ts';
 
 // Source: https://killington.com/lifts-and-trails-status. One row per lift, with its hours, and one per trail, by area.
 // The page starts with a list of all lifts, and lists each one again in its area. The "Updated" time on it is the snow
@@ -14,7 +15,7 @@ const STATES: Record<string, { status: ItemStatus; basis?: string }> = {
   expected: { status: 'unknown', basis: 'expected, but not reported open yet' },
 };
 
-/** Parts of a trail that share a line in OpenStreetMap; all are unknown when they disagree. */
+/** Parts of a trail that share a line in OpenStreetMap. */
 const NOT_SEPARATE = [
   /^Bear Trax - /, /^Bittersweet - /, /^Chute - /, /^Cruise Control - /, /^Downdraft - /, /^Great Eastern - /,
   /^Great Northern - (Upper|Middle)$/, /^High Road - /, /^Needles Eye - (Middle|Lower)$/, /^Northbrook Trail - /,
@@ -54,10 +55,7 @@ const adapter: StatusAdapter = {
       else if (!lifts.get(name)?.sector) lifts.set(name, item);
     });
     if (!lifts.size || !items.length) throw new Error(`killington: ${lifts.size} lifts and ${items.length} trails on the page`);
-    for (const part of NOT_SEPARATE) {
-      const parts = items.filter((i) => part.test(i.source_name));
-      if (new Set(parts.map((i) => i.status)).size > 1) for (const i of parts) i.status = 'unknown';
-    }
+    for (const part of NOT_SEPARATE) settleSharedLine(items.filter((i) => part.test(i.source_name)));
     return [...items, ...lifts.values()];
   },
 };

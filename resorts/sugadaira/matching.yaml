@@ -53,11 +53,12 @@ match:
   "run:シュナイダーパノラマ初級": [way/1476917830]
   "run:シュナイダーハンネスA/B/C": [way/1476917837, way/1476917838]
   "run:裏ダボスウェーブ": [way/1476917827]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:大松山富士見": [way/1257259832]
+  "run:大松山新富士見": [way/1257259832]
+  "run:大松山ホワイトピーク(上部)": [way/1257259817]
+  "run:大松山ホワイトピーク(下部)": [way/1257259817]
 ignore:
-  "run:大松山富士見": "the map has one line for several parts, and they can differ"
-  "run:大松山新富士見": "the map has one line for several parts, and they can differ"
-  "run:大松山ホワイトピーク(上部)": "the map has one line for several parts, and they can differ"
-  "run:大松山ホワイトピーク(下部)": "the map has one line for several parts, and they can differ"
   "run:大松山アルプス": "can't tell which of the map's lines it is"
   "run:大松山ポール専用バーン": "can't tell which of the map's lines it is"
   "run:大松山 連絡路": "the map has one line for several parts, and they can differ"

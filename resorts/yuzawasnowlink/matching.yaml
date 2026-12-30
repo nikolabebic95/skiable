@@ -77,19 +77,21 @@ match:
   "run:1385": [way/504457822] # ブロンコ
   "run:1386": [way/504457838] # イライザ
   "run:1387": [way/504457826] # 下山コース ファルコン
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:1741": [way/504529066] # サンライズライン（上部）
+  "run:2669": [way/504529066] # サンライズライン（下部）
+  "run:1434": [way/226377113, way/226377144] # コスモスコース
 ignore:
   # Yuzawa Kogen lifts
   "lift:1424": "not on the map" # 100mフード付きスノーエスカレータ
   # Yuzawa Kogen runs
   "run:1431": "not named on the map" # ファミリーコース
   "run:1432": "not named on the map" # デビューコース
-  "run:1434": "the map has one line for this and part of Panorama, and they can differ" # コスモスコース
   "run:1435": "not named on the map" # スズランコース
   # Ishiuchi Maruyama lifts
   "lift:3451": "not on the map" # 中央ファミリーリフト
   # Ishiuchi Maruyama runs
   "run:1737": "not named on the map" # パラダイスコース
-  "run:1741": "the map has one line for both halves, and they can differ" # サンライズライン（上部）
   "run:1743": "not named on the map" # カモシカゲレンデ
   "run:1744": "not named on the map" # 尾根コース
   "run:1745": "not named on the map" # スポーツマンコース
@@ -97,6 +99,5 @@ ignore:
   "run:1752": "not named on the map" # 源五郎コース
   "run:1759": "not named on the map" # ダイナミックバイパス
   "run:1768": "not named on the map" # モンスターパイプ
-  "run:2669": "the map has one line for both halves, and they can differ" # サンライズライン（下部）
   "run:2673": "not named on the map" # 山頂エリア（非圧雪）
   "run:2674": "not named on the map" # ジャイアントエリア（非圧雪）
