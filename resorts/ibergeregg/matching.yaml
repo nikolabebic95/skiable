@@ -1,4 +1,4 @@
-# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-30).
 match:
   "lift:Luftseilbahn Illgau – Ried": [way/92927348]
   "lift:Luftseilbahn Illgau – St. Karl (Chäferliweg)": [way/92927760]
@@ -11,6 +11,7 @@ match:
   "run:3": [way/50879117]
   "run:4": [way/50879062]
   "run:5": [way/50879219]
+  "run:6": [way/50879219] # the FIS piste beside 5; they join halfway, and the map has one line for both
   "run:10": [way/458962403]
   "run:Grossenboden - Parkplatz Altberg - Handgruobi": [way/467615984] # blue 11
   "run:St. Karl - Handgruobi": [way/1549782042] # yellow 11
@@ -24,6 +25,5 @@ match:
   "run:Laucherenstöckli - Illgau (Skisafari)": [way/198421051, way/1228089779, way/1228089777, way/672734862, way/562318195] # starts with the same stretch as the next one
   "run:Laucherenstöckli - Ibergeregg": [way/773597472, way/773597477, way/773597473, way/773597478, way/558320217, way/562318195]
 ignore:
-  "run:2": Eggbrunnen is not on the map
-  "run:6": the FIS piste is not marked on the map
-  "run:18": not on the map
+  "run:2": Eggbrunnen, the outer run east of 3 on the resort's piste map, is not in OpenStreetMap
+  "run:18": the short run from the bottom of the Zwäcken lift to 21 is not in OpenStreetMap

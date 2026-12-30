@@ -6,8 +6,13 @@ match:
   # Each mountain has a Ravulaunas.
   "run:599": [way/29212064] # 15 Ravulaunas, Furtschellas
   "run:663": [way/55888135] # 05 Ravulaunas, Diavolezza
+  # The easier pieces of 19 beside 19a, down to the Chüderun lift.
+  "run:14476": [way/55888124, way/773553284, way/158374692, way/1051140071, way/29212060, way/55888125, way/29212061]
+  # OpenStreetMap calls all the lines at the Diavolezzafirn lift Firn (1). On the Infosnow map 3 is the one on the east side of
+  # the lift, and 2a the one from the cable car, which 1 joins on the way down.
+  "run:660": [way/513595542, way/513595541, way/235705395, way/158414911, way/55888136, way/158414913]
+  "run:1884661": [way/235705394]
+  "run:1884772": [way/502057476, way/235705395, way/158414911]
+  "run:3254": [way/55888117] # Morteratsch Gletscherabfahrt
 ignore:
-  "run:1884772": 2a Diavolezza Gletscher is not in OpenStreetMap
-  "run:1884661": 3 Sass Queder is not in OpenStreetMap
-  "run:3254": 31 Gletscherabfahrt is not in OpenStreetMap
   "run:14902": 35 Diavolezza Challenge, a ski-touring route up, is not in OpenStreetMap

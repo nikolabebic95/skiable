@@ -1,15 +1,23 @@
-# Compared with where every lift and piste is drawn on the Infosnow map.
+# Compared with where every lift and piste is drawn on the Infosnow map. OpenStreetMap numbers several runs differently.
 match:
+  "run:01": [way/885465011, way/885465014, way/1028511355, way/1255028534, way/1427081847, way/885465012, way/885465016, way/1255028532, way/23517937, way/26411890] # Spigapiste, with its start and links that have no number
+  "run:01a": [way/23517937, way/1028511375] # Talabfahrt Tannenheim - Cafrida, partly the same line as 01
+  "run:02a": [way/50894894] # Verbindung
   "run:04b": [way/23517909] # Verbindung Chrüzböden: no name, drawn in the same place
+  "run:13": [way/1028514760, way/383583397] # Tannenbodenpiste, 14 in OpenStreetMap
+  "run:14": [way/383583394, way/383583398, way/1028514759, way/383583395, way/383583396, way/1028514756, way/383583400]
   "run:20a": [way/50894887] # Kanonenleitung: no name, drawn in the same place
+  "run:20b": [way/336117462, way/885225469]
+  "run:20c": [way/50894888] # Arvetal, 20b in OpenStreetMap
+  "run:24a": [way/50894886, way/50894884] # Galgnipiste; the lower 320 m of the second line, which is 24 above that
+  "run:40": [way/1028511381, way/1028514754, way/1028511382, way/23517927, way/23517928]
+  "run:40a": [way/1255028517] # Sächserpiste - Grueb, the link from 40 to 21
+  "run:43a": [way/1255028535] # Verbindungspiste Zigerfurgglen-Panüöl
+  "run:64": [way/23517911] # Wernli FamilyRun
+  "run:65": [way/779860929] # CrossPiste
+  "run:Obersässpiste": [way/23521057, way/551418212, way/1028511366, way/1028511367, way/1028511365, way/23517918, way/551418211, way/1255028510, way/1028511369, way/23517925, way/1028511368]
+  "run:Talabfahrt Tannenboden - Chrüzpiste": [way/46262575, way/1255028539, way/46262573, way/145474057]
 ignore:
-  "run:01a": Talabfahrt Tannenheim - Cafrida is not in OpenStreetMap; its 1a is another piste, higher up
-  "run:02a": The Verbindung is not in OpenStreetMap; its 2a is the Prodalp-Schnabel, 01b here
-  "run:13": Tannenbodenpiste is part of 14 in OpenStreetMap
-  "run:20c": Arvetal is not in OpenStreetMap
-  "run:21a": Umfahrung Grueb is not in OpenStreetMap
-  "run:24a": Galgnipiste is not in OpenStreetMap by name or number
-  "run:40a": Sächserpiste - Grueb, the link from 40 to 21, is not in OpenStreetMap
-  "run:43a": Verbindungspiste Zigerfurgglen-Panüöl is not in OpenStreetMap
-  "run:61": The practice area at Prodalp is not in OpenStreetMap
+  "run:21a": Umfahrung Grueb, a short way round part of 21, is not in OpenStreetMap
+  "run:61": The practice area at Prodalp; the map has only its two carpets, without names
   "run:62": The practice area at Tannenboden is not in OpenStreetMap

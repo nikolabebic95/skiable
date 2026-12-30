@@ -18,7 +18,7 @@ status_sources:
   - key: intermaps
     name: Intermaps (Gstaad)
     url: https://winter.intermaps.com/gstaad/data?lang=en
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30
 
 # Operating hours, hand-maintained (the status source has none). Update each season.
 hours:

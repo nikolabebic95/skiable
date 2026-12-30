@@ -9,6 +9,10 @@ match:
   "run:17": [way/326805353, way/94231412]
   "run:20": [way/558620149, way/31114636, way/558620153, way/558620152]
   "run:21": [way/558620150, way/558620148, way/31114637, way/558620151]
+  # The relations cover all of 13 and 6. The app takes a line's own way first, so they only colour the short pieces that have no way.
+  "run:13b": [relation/7981258, way/326805354, way/818453116, way/326805356]
+  "run:6a": [relation/7981262, way/558620176, way/37994264, way/31976982, way/54517048, way/558620175, way/326805363, way/558620177]
+  "run:6c": [way/799819581] # "Kinderpiste Flurin": a guess, the children's slope beside the Tigignas - Park lift, at the end of 6
   # The source names both sections after their valley station.
   "lift:Savognin 10-er": [way/695866093]
   "lift:Tigignas 10-er": [way/186651151]
@@ -18,5 +22,3 @@ match:
   # "Tellerlift" in OpenStreetMap.
   "lift:Kleinskilift La Nars": [way/818425170]
   "lift:Zauberteppich La Nars": [way/817932518]
-ignore:
-  "run:6c": Children's piste, not in OpenStreetMap
