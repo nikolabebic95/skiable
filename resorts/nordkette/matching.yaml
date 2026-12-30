@@ -1,0 +1,14 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- nordkette <text>).
+# "The official map" is the Pistenplan on https://nordkette.com/.
+# Verified against OpenSkiData 2026-12-31.
+match:
+  # The website's "4 Übungslift" is 4 Übungshang on the official map.
+  "run:4 Übungslift": [way/116380636]
+  "run:2 Zweier Abfahrt": [way/148049129, way/832990319, way/706636480, way/227198921, way/768968946, way/769092621]
+  "lift:Hafelekar": [way/25282282]
+  "lift:Sessellift 3er Stütze": [way/25750412]
+  "lift:Sessellift Frau-Hitt-Warte": [way/227203761]
+  "lift:Förderband Zauberteppich": [way/706193014]
+ignore:
+  "run:Nordkette Skylinepark": a snow park, not a piste

@@ -62,7 +62,7 @@ platforms:
 excluded:
   - "Yellowstone Club, US (103 km): private club."
   - "Island Lake Cat Skiing, CA (89 km): no lifts."
-  - "Stubai, AT (103 km in OSM): a shared pass. We have the glacier; the other areas are small."
+  - "Stubai, AT (103 km in OSM) as one resort: a shared pass with separate operators. We have the glacier, Schlick 2000, Elfer and Serles, each on its own."
   - "Zauchensee (40) and Shuttleberg (35), AT: Ski amadé areas under 50 km."
   - "Mürren-Schilthorn, CH (39) and Valle Nevado, CL (47): under 50 km, separate operators from their neighbours."
   - "Hemsedal, NO; Brandnertal, AT; Solitude, US: just under 50 km."
@@ -93,9 +93,18 @@ have_under_50_km:
   - jahorina (34 km, own-site)
   - turracherhoehe (34 km, intermaps)
   - kaunertal (31 km, own-site)
+  - axamerlizum (26 km, intermaps)
   - moelltal (26 km, own-site)
   - kolasin (22 km, own-site)
+  - schlick2000 (21 km, stubai.at)
+  - glungezer (14 km, intermaps)
+  - muttereralm (13 km, intermaps)
+  - patscherkofel (12 km, own-site)
   - staraplanina (12 km, skijalistasrbije.rs)
+  - elfer (10 km, stubai.at)
+  - nordkette (8 km, own-site)
+  - ranggerkoepfl (8 km, own-site)
+  - serles (6 km, stubai.at)
   - zlatibor (6 km, skijalistasrbije.rs)
 batches:
   - order: 1

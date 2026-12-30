@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cliResorts, loadResortConfig, PUBLIC_DIR, resortIds } from './lib/resorts.ts';
 import { datasetPath, ensureOpenSkiData, osmIds, readFeatures, skiAreaIds, type OsdFeature } from './lib/openskidata.ts';
-import { expandBBox, intersectsBBox, stripCoords, type BBox } from './lib/geo.ts';
+import { boundsOf, expandBBox, intersectsBBox, stripCoords, type BBox } from './lib/geo.ts';
 import type { ProfilesFile, ResortConfig, RunProfile } from './lib/types.ts';
 import { writeSiteIndex } from './lib/site-index.ts';
 import { isMain } from './lib/cli.ts';
@@ -58,6 +58,14 @@ export function runProfile(f: OsdFeature): RunProfile | undefined {
   return { r: Math.round(ep.resolution! * 1000) / 1000, h: (ep.heights as number[]).map((h) => Math.round(h * 10) / 10) };
 }
 
+/** Whether a feature of a ski area that several resorts share belongs to the one with this ski_area_part: by its middle, so to only one of them. */
+export function inPart(coordinates: unknown, part: BBox | undefined): boolean {
+  if (!part) return true;
+  const [w, s, e, n] = boundsOf(coordinates);
+  const x = (w + e) / 2, y = (s + n) / 2;
+  return x >= part[0] && x < part[2] && y >= part[1] && y < part[3];
+}
+
 const COORD_RE = /"coordinates":\[+(-?[\d.]+),(-?[\d.]+)/;
 
 async function scan(file: string, targets: Target[], kind: 'runs' | 'lifts') {
@@ -74,7 +82,7 @@ async function scan(file: string, targets: Target[], kind: 'runs' | 'lifts') {
     if (f.properties.status && f.properties.status !== 'operating') continue;
     const areaIds = ((f.properties.skiAreas ?? []) as { properties: { id: string } }[]).map((a) => a.properties.id);
     for (const t of targets) {
-      const member = areaIds.some((a) => t.areaHashes.has(a));
+      const member = areaIds.some((a) => t.areaHashes.has(a)) && inPart(f.geometry.coordinates, t.cfg.ski_area_part);
       if (member || intersectsBBox(f.geometry.coordinates, t.cfg.bbox)) {
         (kind === 'runs' ? t.runs : t.lifts).push(member ? f : { ...f, properties: { ...f.properties, __context: true } });
       }

@@ -1,0 +1,37 @@
+id: nordkette
+name: Nordkette
+search_names: [Innsbruck, Seegrube, Hafelekar, Hungerburg]
+country: AT
+timezone: Europe/Vienna
+website: https://nordkette.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.371, 47.266, 11.406, 47.317]
+center: [11.384, 47.3]
+zoom: 13
+# One of the areas of the SKI plus CITY Pass Stubai Innsbruck (https://www.ski-plus-city.com/en/ski/), with its own operator and website.
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/6151454
+# The page's own time is when it was loaded, not when the status changed.
+status_sources:
+  - key: official
+    name: Nordkette – Lifte & Pisten
+    url: https://nordkette.com/lifte-pisten/
+matching_last_verified: 2026-12-31
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Nordkette – Fahrplan
+    url: https://nordkette.com/anlagen-fahrplan/
+  periods:
+    - from: "2026-11-20"
+      to: "2027-04-25"
+      opens: "08:30"
+      closes: "17:30"
+      note: These are the hours of the Seegrubenbahn, which runs until 23:30 on the first Friday of the month. The Hungerburgbahn from the city runs until 19:15, from 07:15 on weekdays and 08:00 on weekends and holidays
+    - item: "Hafelekar"
+      from: "2026-11-20"
+      to: "2027-04-25"
+      opens: "09:00"
+      closes: "16:45"

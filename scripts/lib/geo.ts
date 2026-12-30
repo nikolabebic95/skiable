@@ -24,6 +24,17 @@ export function intersectsBBox(coords: unknown, b: BBox): boolean {
   return false;
 }
 
+export function boundsOf(coords: unknown): BBox {
+  const b: BBox = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const [x, y] of positions(coords)) {
+    b[0] = Math.min(b[0], x);
+    b[1] = Math.min(b[1], y);
+    b[2] = Math.max(b[2], x);
+    b[3] = Math.max(b[3], y);
+  }
+  return b;
+}
+
 export function expandBBox(b: BBox, deg: number): BBox {
   return [b[0] - deg, b[1] - deg, b[2] + deg, b[3] + deg];
 }

@@ -1,0 +1,37 @@
+id: axamerlizum
+name: Axamer Lizum
+search_names: [Innsbruck, Axams, Birgitz, Götzens, Hoadl, Birgitzköpfl]
+country: AT
+timezone: Europe/Vienna
+website: https://www.axamer-lizum.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.265, 47.174, 11.322, 47.232]
+center: [11.297, 47.2]
+zoom: 13
+# One of the areas of the SKI plus CITY Pass Stubai Innsbruck (https://www.ski-plus-city.com/en/ski/), with its own operator and website.
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# OpenStreetMap has Axamer Lizum and Muttereralm as one ski area. They are two companies with a website and status each, and
+# the gondola that would connect them is only proposed, so they are two resorts and each takes its part of the area.
+ski_areas:
+  - relation/6151487
+ski_area_part: [11.26, 47.17, 11.3185, 47.24]
+# The website embeds this feed. Its lift "Sonnenlift Axams" is a village lift elsewhere, which the adapter drops.
+# winter.intermaps.com's robots.txt disallows the feeds; decided by Nikola on 2026-12-28: we use them, because we fetch rarely
+# and say who we are.
+status_sources:
+  - key: intermaps
+    name: Intermaps (Axamer Lizum)
+    url: https://winter.intermaps.com/axamer_lizum/data?lang=en
+    page_url: https://www.axamer-lizum.at/winter/skigebiet
+matching_last_verified: 2026-12-31
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Axamer Lizum – Betriebszeiten
+    url: https://www.axamer-lizum.at/
+  periods:
+    - from: "2026-11-26"
+      to: "2027-04-11"
+      opens: "08:30"
+      closes: "16:00"

@@ -1,0 +1,16 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- muttereralm <text>).
+# "The official map" is https://winter.intermaps.com/muttereralm_ski?lang=en.
+# Verified against OpenSkiData 2026-12-31.
+match:
+  # 3 and 4 share short pieces at both ends. Each gets only its own ways, so that neither is drawn open for the other.
+  "run:3": [way/411501501, way/1396186727, way/1396186729]
+  "run:4": [way/657212840, way/1396186728]
+  # OSM has the upper part and the valley part (1a, 5a) as one way. The adapter makes both unknown when they disagree.
+  "run:1": [way/324564232]
+  "run:1a": [way/324564232]
+  "run:5": [way/411501498, way/1396186725, way/1396186726]
+  "run:5a": [way/411501498, way/1396186725, way/1396186726]
+ignore:
+  "lift:Kinderland Mutters": the official map has two conveyors at the top of the Muttereralmbahn and OpenStreetMap one, without a name
+  "lift:E Zauberteppich": the official map has two conveyors at the top of the Muttereralmbahn and OpenStreetMap one, without a name

@@ -1,0 +1,24 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- schlick2000 <text>).
+# "The official map" is https://www.stubai.at/fileadmin/userdaten/schlick2000/dateien/Schlick_2000_Winterpanorama_Pisten_Anlagen_2024.jpg
+# The pistes were renumbered. In OSM most lines have the new number as their ref, but the areas and some lines have the old
+# number in their name ("3 Zirmachabfahrt" is part of 5). Those are placed by position.
+# Verified against OpenSkiData 2026-12-31.
+match:
+  "run:1": [way/324758792, way/776772105, way/776772092, way/324758780, way/324758790, way/28620667, way/906761037, way/1466768136, way/29262710, way/1466768135]
+  "run:1a": [way/29263518, way/877635174]
+  "run:4": [way/29389139, way/675853322, way/675853320, way/675853321, way/675853323]
+  "run:5": [way/1349638025, way/877635183, way/324758789, way/324758788]
+  "run:5a": [way/324758785, way/904815525]
+  "run:9": [way/29321429, way/776772099, way/877635180]
+  "run:11": [way/684578965, way/28628943]
+  "run:15": [way/684578960, way/324337399]
+  "run:16": [way/29263050, way/1466768133, way/134513365]
+  "lift:EUB Kreuzjochbahn I (6er Gondel)": [way/1526166754]
+  "lift:EUB Kreuzjochbahn II (6er Gondel)": [way/26506233]
+  "lift:4er Panoramabahn": [way/29263441]
+  "lift:4er Sennjochbahn": [way/29262933]
+  "lift:6er Zirmachbahn": [way/324328520]
+ignore:
+  "lift:Zauberteppich 1-4*": not in OpenStreetMap
+  "lift:Schneekarussell*": a carousel for children, not a lift
