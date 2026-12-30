@@ -63,6 +63,9 @@ match:
   "run:3 R_23620": [way/376163744]
   "run:4 R_23621": [way/376163738]
   "run:5 R_23622": [way/376163739]
+  # The Geols ski route: unnamed in OSM, dotted on the piste map beside the Geols gondola. It leaves run 3 at the top
+  # and joins it again further down; with the rest of run 3 it is 2.2 km, the feed says 2.0 km.
+  "run:8 R_23623": [way/751843135]
   # --- Lifts: the feed prefixes types and seat counts ("SL", "DSL", "8er EUB"), or spells them differently ---
   "lift:Schnee-Express": [way/26322055]
   "lift:Wedelexpress": [way/26322057]
@@ -98,7 +101,6 @@ match:
   "lift:Kinderskiwiese": [way/386749287, way/386749178]
 ignore:
   "run:10a": a planned run ("10a Projekt"), not on the map
-  "run:8 R_23623": no Spieljoch run on the map has number 8 or is named as the Geols ski route
   "run:1c": the training piste isn't on the map
   "run:Übungspisten": the practice slopes aren't on the map as runs
   "run:Übungspisten 1 + 2": the practice slopes aren't on the map as runs

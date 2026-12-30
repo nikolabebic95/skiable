@@ -8,5 +8,7 @@ match:
   "lift:Maisilifte": [way/462979775, way/1300051635] # Maisilift I + II
   "lift:Lechnerberglifte": [way/462979776, way/462979777] # Lechnerberg 1a + 1b
   "lift:Lechnerberglift 2": [way/226625461] # OSM: "Lechnerberg 2"
-
-# Not yet in OpenStreetMap: run 40 Lechnerbergpiste.
+  # The glacier areas lie around these numbered runs, which OSM also has as lines ("Gletscherpiste", twice).
+  "run:4a": [way/447345641, way/551335088]
+  "run:4b": [way/14498543, way/551335088]
+  "run:4c": [way/28670495, way/551335089]

@@ -21,7 +21,7 @@ status_sources:
     url: https://winter.intermaps.com/hochzillertal/data?lang=en
 # The website keeps the day's status after closing (watched December 2026).
 evening: live
-matching_last_verified: 2026-12-25
+matching_last_verified: 2026-12-30
 
 # Operating hours, hand-maintained (the status source has none). Update each season.
 # Hochfügen: https://www.hochfuegenski.com/am-berg/live-aktuelles/geoeffnete-lifte-pisten/

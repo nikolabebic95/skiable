@@ -15,7 +15,7 @@ status_sources:
   - key: official
     name: Le Massif lift and trail status (lemassif.com)
     url: https://www.lemassif.com/fr/montagne/hiver/remontees-pistes-et-damage
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30
 
 # Operating hours, hand-maintained (the status page has only some lifts' first ride). Update each season. Left out: the
 # gondola's 08:15 opening (the status page said 08:30 on 28 December) and the carpets.

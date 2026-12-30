@@ -3,10 +3,14 @@
 # Checked 2026-12-25.
 # 3b and 4a share a line in OpenStreetMap, as do 1 and 10; the app shows it open if either run is.
 match:
+  # "Skiweg" (way/1185556358) links 1 with 4, and "Bergstraße" (way/198062481) is the last bit of 1.
+  "run:1": [way/449812427, way/649984052, way/23404623, way/1186081619, way/178988001, way/1185556358, way/198062481]
   "run:3b": [way/784444495, way/23404742, way/1213805306, way/1185556382, way/98497722, way/1274362568]
   "run:4a": [way/449818261, way/449377707, way/23404741, way/1213805299, way/1213805302]
   "run:10": [way/32479733, way/1185556389, way/32479735, way/449812430]
   "run:11": [way/1185605652, way/1213805304, way/1185605649, way/1185605648, way/198062468, way/198062479, way/92908758, way/1213805301]
+  # 1900 m with a 500 m drop: it runs on to the middle station, which OpenStreetMap calls D1b.
+  "run:D1a": [way/1053039629, way/133151339, way/1053039630, way/1053039637, way/651701814, way/1053039640, way/387026149]
   "run:D1c": [way/387712020, way/1053039641]
   "run:D7a": [way/386979718, way/1053039626, way/1053039620, way/1053039619, way/1053039624, way/1053039623, way/1053039622, way/178996841]
   "run:D9": [way/237141968, way/1053420096]
@@ -26,4 +30,4 @@ match:
 ignore:
   "run:Skiroute Kreuzkogel": "not in OpenStreetMap"
 
-# No status in the source: Sonnenbahn (58), the conveyor on Fischbacherwiese, D1b, D2a and Heimalm.
+# No status in the source: Sonnenbahn (58), the conveyor on Fischbacherwiese, D2a and Heimalm.
