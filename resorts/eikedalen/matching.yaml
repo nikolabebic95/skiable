@@ -1,23 +1,24 @@
 # Checked against the resort's piste map, which has numbers and names.
 match:
+  # two lines beside each other, and nothing says which is which (see adapter.ts)
+  "lift:Tvillingtrekk 1": [way/204323153, way/204323154]
+  "lift:Tvillingtrekk 2": [way/204323153, way/204323154]
   "lift:Setertrekket": [way/225001759]
   "lift:Tallerkentrekket": [way/262430541]
   "lift:Fjellheisen": [way/262430543]
   "lift:Toppheisen": [way/1121985953]
   "lift:Veraheisen": [way/262430544]
   "lift:Tobiasheisen": [way/262430545]
-  "run:Treningsløypen": [way/225001756]
+  "run:Treningsløypen": [way/225001756, way/999527793]
   "run:Lysløypen": [way/544172442]
   "run:Bergensløypen": [way/225001757]
-  "run:Eikedalsløypen": [way/544172437]
+  "run:Eikedalsløypen": [way/544172437, way/999527796]
   "run:Østre Fjellheisløype": [way/544172439] # number 5 on the piste map; Kolleløypen in OpenStreetMap
   "run:Pomaløypen": [way/544172435]
   "run:Seterløypen": [way/225001762]
-  "run:Hardangerløypen": [way/225001761]
-  "run:Tobiasløypen": [way/544172428]
-  "run:Veraløypen": [way/544172429]
+  "run:Hardangerløypen": [way/225001761, way/999527789]
+  "run:Tobiasløypen": [way/544172428, way/1006244416]
+  "run:Veraløypen": [way/544172429, way/1006244415]
 ignore:
-  "lift:Tvillingtrekk 1": "side by side with number 2, and not clear which is which"
-  "lift:Tvillingtrekk 2": "side by side with number 1, and not clear which is which"
-  "run:Thealøypen": "not in OpenStreetMap"
-  "run:Bjørneløypen": "not in OpenStreetMap"
+  "run:Thealøypen": "on the other side of Veraheisen from Veraløypen, not in OpenStreetMap"
+  "run:Bjørneløypen": "from the top of Tobiasheisen to Eikedalsløypen, not in OpenStreetMap"

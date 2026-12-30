@@ -2,13 +2,13 @@
 # the Zeus slopes differently: Zeus 1 ends where it joins Zeus 2, which goes on to the middle of the website's Zeus III.
 match:
   "run:Zeus I": [way/535760427]
-  "run:Zeus II": [way/535760428]
+  "run:Zeus II": [way/535760428, way/1058361695]
   "run:Zeus III": [way/535760429]
   "run:Zeus III-1": [way/535760429] # the lower part of Zeus III, all that OpenStreetMap has as Zeus 3
   "run:Victoria I": [way/535760414]
   "run:Victoria II": [way/535760413]
   "run:Victoria III": [way/535760412]
-  "run:Hera I": [way/535760426]
+  "run:Hera I": [way/535760426, way/1058361696]
   "run:Hera II": [way/535760422]
   "run:Hera III": [way/535760421]
   "run:Apollo I": [way/535760423]

@@ -28,6 +28,7 @@ match:
 ignore:
   "lift:ロックン広場 スノーエスカレーター": "in the kids' area, not in OpenStreetMap"
   "run:ロックン広場": "kids' area, not in OpenStreetMap"
-  # The one unnamed line, next to 西山第2ロマンスリフト, is half as long as either course.
-  "run:みずならコース": "no line with this name in OpenStreetMap"
-  "run:とちの木コース": "no line with this name in OpenStreetMap"
+  # The one unnamed line, next to 西山第2ロマンスリフト, is an easy branch without a number on the course map. Both courses are
+  # advanced ones, further to the left.
+  "run:みずならコース": "not in OpenStreetMap"
+  "run:とちの木コース": "not in OpenStreetMap"

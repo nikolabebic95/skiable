@@ -8,13 +8,13 @@ match:
   "lift:第6高速カプセルリフト": [way/886350419]
   "run:No. 1 Slope A": [way/1568986817]
   "run:No. 1 Slope B": [way/1596661802]
-  "run:No. 2 Slope": [way/1596661794]
+  "run:No. 2 Slope": [way/1596661794, way/1596661800]
   "run:No. 3 Slope": [way/1596661792]
   "run:No. 4 Slope": [way/1596661790]
   "run:No. 5 Slope": [way/1596661796]
   "run:No. 6 Slope": [way/1596661788]
   "run:Rabbit Course": [way/1596661791]
-  "run:かもしかコース": [way/155729481, way/1596661799]
+  "run:かもしかコース": [way/1596661789, way/155729481, way/1596661799] # with the way there from the top of lift 6
   "run:Snow Park": [way/1596661797]
 ignore:
   "run:第4常設ポールコース タイムチャレンジャー": "a race course on the No. 4 slope, not on the map"

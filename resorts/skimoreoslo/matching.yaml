@@ -1,5 +1,5 @@
-# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the piste maps on the status page. The runs' numbers on the map
-# are older ones, so runs are matched by name.
+# Checked 2026-12-28 against OpenSkiData of 2026-12-24 and the piste maps on the status page. The runs' numbers in
+# OpenStreetMap are older ones, so runs are matched by name.
 match:
   "lift:B Kleiva": [way/30790457] # Kleivaheisen
   "lift:C Hyttli Tryvann": [way/45897795] # two lifts called Hyttliheisen from one bottom station; this one goes up to Tryvann
@@ -8,13 +8,16 @@ match:
   "lift:E Big Air Arena": [way/129559192] # Pipeheisen on the piste map, "Superpipe" here
   "lift:G Tårn 1": [way/129560981] # Elgtrekket, beside Elgløypa
   "lift:H Tårn 2": [way/129560983] # Ekornheisen, between Revekneika and Ekornbakken
-  "run:11 Wyllerlinken": [way/53238674] # unnamed; the only run from the top of Wyller to the bottom of Hyttliheisen
+  "run:01 Tårnbakken": [way/30878571, way/30878572] # the second is its start at Tryvann Ekspress
+  "run:04 Hyttlibakken": [way/49801758, way/169748895, way/169748915, way/807748529]
+  "run:05 Murstadbakken": [way/103270731, way/762407389, way/51762456] # starts with what OpenStreetMap calls Sørsvingen
+  "run:09 Skiveien": [way/53238664, way/103270732, way/807748530, way/51762457] # unnamed, past the top of Kleiva to Hyttlibakken
+  "run:11 Wyllerlinken": [way/53238674, way/809711473, way/808956913] # unnamed; from the tops at Wyller to the bottom of Hyttliheisen
   "run:13 Heimdal": [way/129625316]
   "run:18 Revekneika": [way/202460427]
 
 ignore:
   "run:04 Rødparken": "a terrain park inside Hyttlibakken, which has its own state"
-  "run:08 Blåparken": "a terrain park, not in OpenStreetMap"
-  "run:09 Skiveien": "OpenStreetMap has several unnamed pieces around here; can't tell which are Skiveien"
-  "run:10 Halfpipe": "not in OpenStreetMap"
-  "run:16 Big Air Arena": "not in OpenStreetMap"
+  "run:08 Blåparken": "a terrain park, this season in Eriksensvingen, which has its own state"
+  "run:10 Halfpipe": "beside Murstadbakken, not in OpenStreetMap"
+  "run:16 Big Air Arena": "the jumps beside the lift of that name, not in OpenStreetMap"

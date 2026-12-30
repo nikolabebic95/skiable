@@ -16,6 +16,14 @@ describe('eikedalen adapter', () => {
     expect(['Fjellheisen', 'Bergensløypen'].map(status)).toEqual(['closed', 'closed']);
   });
 
+  it('has no state for the twin lifts when they disagree', () => {
+    const changed = JSON.parse(raw.fnugg);
+    const lifts: { name: string; status: string }[] = changed.hits.hits[0]._source.lifts.list;
+    lifts.find((l) => l.name.includes('Tvillingtrekk 1'))!.status = '1';
+    const twins = adapter.parse({ fnugg: JSON.stringify(changed) }, config, undefined, '2026-12-28').filter((i) => i.source_name.startsWith('Tvilling'));
+    expect(twins.map((i) => i.status)).toEqual(['unknown', 'unknown']);
+  });
+
   it('reads the hours of the day', () => {
     expect(adapter.hours(raw, config, '2026-12-28')).toEqual([{ opens: '10:00', closes: '15:30', from: '2026-12-28', to: '2026-12-28' }]);
   });
