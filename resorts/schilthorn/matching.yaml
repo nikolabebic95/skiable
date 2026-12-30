@@ -1,12 +1,24 @@
 # Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
 # Some numbers differ from the ones in OpenStreetMap; those runs are matched by name.
+# Palace-Run, Riggli, Maulerhubel and the ski routes were compared with the 2026/27 piste map.
 match:
   "lift:schilthorn-10": [way/817161870, way/817161871, way/817161872, way/817161873, way/150268087]
   # Both are called Allmendhubel in OpenStreetMap: this is the drag lift, Allmiboden the chairlift.
   "lift:schilthorn-16": [way/150268609]
   "lift:schilthorn-19": [way/154475630]
   "run:schilthorn-1": [way/155330152]
+  # 5 goes from Allmendhubel down to the Allmiboden lift, over lines without a name in OpenStreetMap, and 5a from there to Mürren.
+  "run:schilthorn-5": [way/208096188, way/208096187, way/208096183, way/208096186]
+  "run:schilthorn-4021257": [way/208096175]
   "run:schilthorn-7": [way/373695816]
+  # The number 27 in the source is 27a on the piste map: Gimmeln to Gimmelwald.
+  "run:schilthorn-8": [way/468000311]
+  # A guess: "Schilt Apollo" in OpenStreetMap. The route and the Apollo sledging run lie side by side on the piste map.
+  "run:schilthorn-4021156": [way/208114584]
+  "run:schilthorn-64": [way/208096179, way/208096194]
+  # 8a is the part from the Riggli lift down to the Muttleren lift.
+  "run:schilthorn-67": [way/208096185, way/155330156]
+  "run:schilthorn-4021196": [way/208096191]
   "run:schilthorn-62": [way/208096190, way/208096189]
   "run:schilthorn-68": [way/208096170, way/1454949886]
   "run:schilthorn-70": [way/208114580]
@@ -14,8 +26,4 @@ match:
   "run:schilthorn-76": [way/208114565]
 ignore:
   "lift:schilthorn-1": "cable car and train from Lauterbrunnen, not a lift in our map data"
-  "run:schilthorn-4021196": "not in OpenStreetMap; it shares the name Riggli with run 8"
-  "run:schilthorn-4021257": "not in OpenStreetMap; it shares the name Palace-Run with run 5"
-  "run:schilthorn-8": "ski route, not in OpenStreetMap"
-  "run:schilthorn-77": "ski route, not in OpenStreetMap"
-  "run:schilthorn-4021156": "ski route, not in OpenStreetMap"
+  "run:schilthorn-77": "ski route, not in OpenStreetMap or on the piste map"

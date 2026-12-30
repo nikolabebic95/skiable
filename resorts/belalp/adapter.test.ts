@@ -10,9 +10,10 @@ const named = (name: string) => items.filter((i) => i.source_name === name).map(
 describe('belalp adapter', () => {
   it('reads the lifts and runs of 28 Dec 2026', () => {
     expect(count('lift')).toEqual([9, 10]);
-    expect(count('run')).toEqual([12, 33]);
+    expect(count('run')).toEqual([12, 34]);
     expect(named('Hohstock')).toEqual([['lift', 'F', 'closed']]);
     expect(named('Aussichtspunkt')).toEqual([['run', '9a', 'closed']]);
     expect(named('Fülmoos')).toEqual([['run', '53', 'open']]);
+    expect(named('Funslope Schneekringel')).toEqual([['run', undefined, 'closed']]);
   });
 });

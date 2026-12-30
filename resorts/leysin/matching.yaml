@@ -13,6 +13,7 @@ match:
   "run:Rouge": [way/98297905]
   "run:Rte de Mayen": [way/63407960, way/912969677]
   "run:Bleue Mayen": [way/1457073588, way/98297884, way/331897570, way/98297860]
+  "run:Le Fer": [way/810605373, way/48740098] # Mowi's line is the upper part of the unnamed way from the Choulet lift to the Route du Fer
   "run:Poteaux": [way/48740095, way/71433102, way/48740066] # way/48740093 is shared with Brion
   "run:Brion": [way/48740093, way/331897572, way/63407968, way/98328720]
   "run:Choulet": [way/48740061, way/48740062]
@@ -41,5 +42,4 @@ ignore:
   "lift:Solepraz": not in OpenStreetMap
   "lift:Tobogganing": the lift of the snow tubing park, not in OpenStreetMap
   "lift:Les Parchets II": not in OpenStreetMap
-  "run:Le Fer": not in OpenStreetMap
-  "run:6752c637619784d06a146c60": Le Crettex, a second short piece of 24 that isn't in OpenStreetMap
+  "run:6752c637619784d06a146c60": Le Crettex, 208 m of 24 at the foot of the Dorchaux I lift; the rest of 24 has its own state

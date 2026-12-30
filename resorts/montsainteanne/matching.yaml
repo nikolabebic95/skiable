@@ -3,6 +3,6 @@ match:
   "run:La Gondoleuse [Haut]": [way/200092791]
   "run:La Gondoleuse [Bas]": [way/200092792]
   "run:L'Amarok": [way/200086186] # "L'Amaroq" on the map
+  "run:La Passe à Alex": [way/244087689] # the 2026 trail map calls it La Passe à Pierrot on the drawing and La Passe à Alex in the list
 ignore:
-  "run:La Passe à Alex": "not in OpenStreetMap by name; can't tell if it's La Passe à Pierrot"
-  "run:L'Envolée (Pente école)": "not in OpenStreetMap by name"
+  "run:L'Envolée (Pente école)": "a beginner slope beside Première Glisse, not in OpenStreetMap"
