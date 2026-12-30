@@ -1,5 +1,6 @@
 # Checked by name, position, difficulty and length against the lines on the map (OpenSkiData 2026-12-24).
-# Also compared with the resort's own course map (https://yamaboku.co.jp/course/), which has the letters.
+# Also compared with the resort's own course map (https://yamaboku.co.jp/course/), which has the letters. Its names for K and N
+# are not those of OpenStreetMap; the lines are matched by where the course map draws them.
 match:
   "lift:lift1": [way/456260714] # 第1ペアリフト
   "lift:lift2": [way/456260713] # 第2ペアリフト
@@ -14,13 +15,13 @@ match:
   "run:h": [way/502985443] # H シュテムクリスチャニア
   "run:i": [way/503030620] # I ルッキーチロル
   "run:j": [way/503030619] # J ペピ・インスブルック
+  "run:k": [way/503030617] # K エアー; from the road down to J, フォール in OpenStreetMap
   "run:l": [way/503030618] # L バレー; unnamed on the map, from the third lift's road down to the bottom
-  "run:o": [way/164652881] # O パノラマコース; the road from the third lift, under its road name on the map
+  "run:n": [way/503030616] # N フォール; from road to road, バンプス in OpenStreetMap
+  "run:o": [way/164652881, way/502985446] # O パノラマコース; the road from the third lift, under its road name on the map
   "run:p": [way/502985442] # P ローズ; unnamed on the map, joins L from the road
+  "run:r": [way/503030615] # R タコチコース入口; starts at the end of the road and goes the way the arrow points
 ignore:
-  "run:k": "the map's names here don't agree with the resort's course map, which has K and N where the map has N and M" # K エアー
-  "run:m": "the map's names here don't agree with the resort's course map, which has K and N where the map has N and M" # M バンプス
-  "run:n": "the map's names here don't agree with the resort's course map, which has K and N where the map has N and M" # N フォール
+  "run:m": "not on the map: a small area beside the road just above N; the line called バンプス is where the resort draws N" # M バンプス
   "run:q": "not on the map" # Q スクリーン
-  "run:r": "the entrance to a tour course, not a run on the map" # R タコチコース入口
   "run:s": "not on the map" # S フォーフロスト
