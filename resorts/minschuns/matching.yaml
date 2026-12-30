@@ -1,7 +1,7 @@
-# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-30), and against where the source's own map draws them.
 match:
   # 1b is the upper part of 1. OpenStreetMap has them as one run but for the last stretch, so it shows the more open of the two.
   "run:1": [way/458937100, way/674226287]
   "run:1b": [way/458937100]
 ignore:
-  "run:12": "not in OpenStreetMap"
+  "run:12": "drawn on the source's map, but not in OpenStreetMap"

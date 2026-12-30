@@ -17,6 +17,9 @@ match:
   "lift:Soum": [way/49600324]
   "lift:Télécabine village": [way/51030758] # Vignec - Saint-Lary 1700
   "lift:Téléphérique pic lumière": [way/96286387]
+  "run:Mirabelle 1": [way/51522251, way/405007752, way/1138156233] # with the start they call just "Mirabelle"; Mirabelle 2 has its own line
+  "run:Balcon mouscades 1": [way/405007750, way/1030063860, way/405007757, way/1029656223, way/1138156240, way/246124928, way/324880861, way/324880896] # the last two are the common start of 1 and 2
+  "run:Balcon mouscades 2": [way/247409614, way/324880924, way/324880861, way/324880896]
 
 # Source items that are not on the map on purpose.
 ignore:

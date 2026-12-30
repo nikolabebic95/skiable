@@ -17,6 +17,9 @@ match:
   run:Riedmann I Abfahrt: [way/419790702, way/419790703]
   run:Riedmann II Abfahrt: [way/419790704]
   # Schatzberg
+  run:Koglmoosabfahrt: [way/1424458744] # from the middle station to the bottom of the Koglmooslift, blue
+  run:2: [way/98422318, way/1424465523] # with its branch from the Schatzbergalm
+  run:5a: [way/1462578531] # the only blue line beside 5, above the Moosa Stadl
   run:4: [way/98422347, way/1424458743] # Hohlriederalm, with the branch from the Koglmooslift
   run:27: [way/26704841, way/1185357080, way/1552537531] # "Skiroute 27 Thierbach"
   run:28: [way/1424461605] # "Skiroute 28 Mühltal"
@@ -24,25 +27,24 @@ match:
   run:20: [way/419790678] # the only black line down the Arenalift, where the race and training centre is
   run:23: [way/419790679] # top to bottom of the Mittermoosjochlift
   # Wiedersberger Horn
-  run:44: [way/419339254] # from the Hornboden, red
+  # OpenStreetMap has one line for each of the pairs 41 and 41a, 44 and 44a (its upper part), 67 and 67a (its upper part).
+  # Both parts get the line, which shows open while one of them is.
+  run:41: [way/419339259]
+  run:41a: [way/419339259]
+  run:44: [way/419339262, way/419339263] # from the Hornbodenlift under the Gmahbahn to the Kafner Ast, red
+  run:44a: [way/419339262] # its branch on to 43
   run:46: [way/419339253] # from the bottom of the Hornbodenlift, blue
   run:46a: [way/1472902359, way/419339257, way/779706845] # on to the middle station, blue
   run:46b: [way/419339258] # to the bottom of the Gmahbahn, blue
   run:47: [way/419339255] # to the bottom of the Pöglbahn, red
+  run:47a: [way/419339254] # "Gmah Abfahrt": from the top of the Gmahbahn to the Kafner Ast, red
   run:47b: [way/53375734, way/984871802] # to the Acherfeldlift, blue
   run:62: [way/779426520, way/1473225613] # from the Kohlgrubenlift to the bottom of the Muldenlift, blue
   run:63: [way/779706828, way/419339252] # beside the Hornbodenlift
-  run:67: [way/419242662, way/419242661] # the first is its lower part, to the bottom of the Pöglbahn; 67a shares the second
-  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
-  "run:41": [way/419339259] # FIS Abfahrt
-  "run:41a": [way/419339259] # FIS Abfahrt
-  "run:67a": [way/419242661] # Galtenberg Abfahrt
+  run:67: [way/419242661, way/419242662] # to the bottom of the Pöglbahn
+  run:67a: [way/419242661]
 ignore:
   lift:W13: the middle station of the Pöglbahn, which is one lift in OpenStreetMap and shows the status of W12
-  run:5a: no line of its own in OpenStreetMap
-  run:44a: can't tell which line is meant
-  run:47a: can't tell which line is meant
-  run:Koglmoosabfahrt: no line beside the Koglmooslift in OpenStreetMap
-  run:Übungslift Niederau: the page doesn't say which practice lift is meant
-  run:Abfahrt Kramsach: not found in OpenStreetMap
-  run:Pfarrerfeldabfahrt: not found in OpenStreetMap
+  run:Übungslift Niederau: the page doesn't say which practice lift is meant, and each one in Niederau has its own run on the list
+  run:Abfahrt Kramsach: not on the resort's piste map or in OpenStreetMap
+  run:Pfarrerfeldabfahrt: not on the resort's piste map or in OpenStreetMap

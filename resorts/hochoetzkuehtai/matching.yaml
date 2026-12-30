@@ -16,6 +16,8 @@ match:
   "run:8 R_70199": [way/1057671069, way/1039369963, way/53116727, way/53116731]
   "run:9 R_70200": [way/1057671070, way/23548169, way/1586542464]
   "run:10 R_70201": [way/1149651437, way/23548162, way/23548163, way/1173394398, way/23399193, way/23548161, way/53116734, way/53116733, way/159101109]
+  # The other 10, "Wiesberg", is the branch into the village; OSM numbers it 10 too.
+  "run:10 R_70202": [way/1173394398]
   "run:11 R_70203": [way/53049108]
   "run:12 R_70204": [way/1382318021, way/105335495, way/53246417, way/23399192]
   "run:13 R_70205": [way/53049111, way/53049112, way/53049109, way/23548164, way/1039369966, way/1382318019, way/53116730]
@@ -37,7 +39,8 @@ match:
   "run:8 R_71697": [way/389071349]
   "run:9 R_71698": [way/201629814, way/704826461, way/93716245, way/764208091, way/1578277673, way/704826460, way/704826462]
   "run:10 R_71688": [way/49244732, way/1578275963, way/49244721, way/764208082]
-  "run:11 R_71689": [way/1578275961, way/201629817, way/93716564, way/764208083]
+  # OSM's two "Ziehweg" ways carry on from the upper part of 11 to the valley stations, where the piste map draws 11.
+  "run:11 R_71689": [way/1578275961, way/201629817, way/93716564, way/764208083, way/778508312, way/778508313, way/1578275962]
   "run:12 R_71690": [way/150275373]
   "run:13 R_71691": [way/150275371]
   "run:14 R_71692": [way/1025474898]
@@ -46,9 +49,9 @@ match:
   "run:Skiroute 1": [way/675118341]
   "run:Skiroute 2": [way/704826459]
   "run:Skiroute 3": [way/1578277671]
-  # OSM has "Skiroute 5" in two places. The feed's route 5 is 400 m and its route 4, which OSM lacks, 700 m; the other one
-  # (way/704826457 and way/764208093, 800 m) may be route 4, so it gets no status.
-  "run:Skiroute 5": [way/1578274755]
+  "run:Skiroute 4": [way/1578277672]
+  # OSM has "Skiroute 5" in two places. The piste map draws it beside piste 5, so not way/1578274755 at the Kühtaile.
+  "run:Skiroute 5": [way/704826457, way/764208093]
   "run:Skiroute 6": [way/764208090, way/704826458]
   # Hochoetz lifts: the feed adds the lift type or uses other spellings.
   "lift:1": [way/27755623]
@@ -64,12 +67,11 @@ match:
   "lift:11": [way/201629811]
   "lift:12": [way/30816525]
   "lift:13": [way/655628223]
+  # OSM's ski route 1 "Gaiskogel", from the top of the Gaiskogelbahn; outside the mapped ski area, on its own number.
+  "run:1 Gaiskogel": [way/1577878807]
 ignore:
-  "run:10 R_70202": Wiesberg piste 10; all of OSM's Kühtai ways numbered 10 are the other piste 10 (DreiSeen)
-  "run:16 R_71696": Hochoetz piste 16 isn't in OpenStreetMap
-  "run:1 Gaiskogel": ski route isn't in OpenStreetMap; the name would match the Gaiskogel pistes
-  "run:WiesBerg-FreeStyle": not in OpenStreetMap
+  "run:16 R_71696": Hochoetz has no piste 16; same length as Kühtai's 16, so probably a duplicate
+  "run:WiesBerg-FreeStyle": not in OpenStreetMap; the parks there are the K-Park, which the feed lists on its own
   "run:Verbindung": connection that isn't identifiable in OpenStreetMap
-  "run:Skiroute 4": not in OpenStreetMap under that number (see Skiroute 5)
   "lift:14": Ötziband carpet isn't in OpenStreetMap
   "lift:15": Widiband carpet isn't in OpenStreetMap

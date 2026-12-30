@@ -1,12 +1,12 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- boscogurin <text>).
-# Verified against OpenSkiData 2026-12-28.
+# Verified against OpenSkiData 2026-12-30.
 match:
   # The easy and the medium one.
   "run:R_611652": [way/54912158]
   "run:R_611653": [way/54912163]
-  # way/662057328 has the same name, but it's an advanced run and this one is medium.
-  "run:Meschar": [way/401499845]
+  # Two lines have this name, one intermediate and one advanced. A guess that the source's only Meschar, a medium run, covers both.
+  "run:Meschar": [way/401499845, way/662057328]
   "run:zum Stägdtschi": [way/401499842, way/662020985]
   "lift:Ritzberg": [way/54911925]
   "lift:Sonnenberg": [way/54911966]

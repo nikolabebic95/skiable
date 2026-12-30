@@ -1,20 +1,27 @@
-# Checked against each item's name in the source and the lines on the map (OpenSkiData as extracted 2026-12-28). The resort publishes
-# no piste plan online. The other lines next to the Schattenhalb and Fussmatta lifts have no name, or one the source doesn't have
-# (Ochsner, Petermanda, Standard), so they stay without a state.
+# Checked against the official piste plan on jaun-bergbahnen.ch (drawn from the north, so east is on the left) and the lengths on its
+# live page, with OpenSkiData as extracted 2026-12-28. OpenStreetMap often has other names for these runs than the plan, so each run
+# is matched by where it is on the plan, not by its name.
 match:
   "lift:Gastlosenexpress – Ski": [way/169071998]
   "lift:Oberbach – Kinderlift": [way/313222035]
+  # East from the top, then along Vorderi Pilarda and down to the base. The last parts are "Petermanda" and "Bühl" in OpenStreetMap.
+  "run:Pilarda": [way/242093968, way/1095242984, way/1095242985, way/337481350, way/1095242988, way/1362960295, way/337481351, way/337481340, way/337481342]
   "run:Schortritzen": [way/337481352]
+  "run:Moos": [way/307854274, way/337481341] # "Bühl" in OpenStreetMap
+  "run:Eggweidli": [way/337481351, way/1362960294, way/337481349, way/313222052] # "Petermanda" and "Pilarda" in OpenStreetMap
+  "run:Steinweidli": [way/242093963, way/1362960300] # the second is a short link, "Schattenhalb" in OpenStreetMap
+  "run:Fussmatta": [way/337481347] # "Moos" in OpenStreetMap
   "run:Oberbach": [way/313241980, way/313241979]
-  "run:Hess": [way/337481346, way/337481345] # "Erika Hess" in OSM
-  "run:Schattenhalb/FIS": [way/313222052] # not way/1362960300: the same name, but on the other side of the mountain near Steinweidli
+  "run:Schattenhalb/FIS": [way/337481348] # "Ochsner" in OpenStreetMap
+  "run:Musersbergli": [way/337481354, way/337481353] # "Standard" in OpenStreetMap
+  "run:Ober Moos": [way/337481353] # shares the lower part of Musersbergli
+  "run:Hess": [way/337481346, way/337481345] # "Erika Hess" in OpenStreetMap
+  "run:Trainingspiste": [way/337481339]
+  "run:Bühl": [way/337481343]
+  "run:Egg-Pilarda": [way/337481344]
+  "run:Schwarze Piste": [way/337481338]
 ignore:
-  "lift:Pinocchio – Kleinskilift": "not on the map"
-  "run:Eggweidli": "no line on the map has this name"
-  "run:Fussmatta": "no line on the map has this name"
-  "run:Märliweg": "no line on the map has this name"
-  "run:Ober Moos": "no line on the map has this name"
-  "run:Trainingspiste": "no line on the map has this name"
-  "run:Schwarze Piste": "no line on the map has this name"
-  "run:Abfahrtsroute 1": "no line on the map has this name"
-  "run:Abfahrtsroute 2": "no line on the map has this name"
+  "lift:Pinocchio – Kleinskilift": "not in OpenStreetMap"
+  "run:Märliweg": "7 on the piste plan, not in OpenStreetMap"
+  "run:Abfahrtsroute 1": "19 on the piste plan, a route that isn't in OpenStreetMap"
+  "run:Abfahrtsroute 2": "20 on the piste plan, a route that isn't in OpenStreetMap"

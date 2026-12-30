@@ -1,3 +1,4 @@
 import { infosnowAdapter } from '../_shared/infosnow.ts';
 
-export default infosnowAdapter();
+// 162 is the Funslope Schneekringel.
+export default infosnowAdapter({ infosnow: { runSymbols: ['162'] } });

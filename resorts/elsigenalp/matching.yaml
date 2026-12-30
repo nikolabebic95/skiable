@@ -1,4 +1,4 @@
-# Checked against each item's name, number and difficulty in the source, the lines on the map (OpenSkiData as extracted 2026-12-28) and
+# Checked against each item's name, number and difficulty in the source, the lines on the map (OpenSkiData as extracted 2026-12-30) and
 # where the source's own map draws them.
 match:
   "lift:F01": [way/20016054]
@@ -13,12 +13,15 @@ match:
   "lift:F10": [way/262108889]
   "run:112": [way/783704056, way/783704054, way/783704055, way/20016065]
   "run:114": [way/20016066, way/949455819, way/783704051]
+  "run:115": [way/949455822] # Rennpiste Parsenn
   "run:118": [way/262108888, way/949455815, way/949455816, way/1348064063, way/262116825, way/783704061, way/212003410]
   "run:119": [way/20016069, way/783704057]
+  "run:121": [way/261812912] # Rennpiste Elsigenalp
   "run:122": [way/212009802, way/262116824]
   "run:123": [way/212009805]
   "run:124": [way/20016071]
   "run:125": [way/212003405]
   "run:126": [way/949455813]
+  "run:Auto-Jump": [way/1348064064]
 ignore:
-  "run:127": Kinderpiste, at the children's lifts, not on the map
+  "run:127": Kinderpiste, at the children's lifts F05, not on the map (the unnamed novice run way/783704058 is at F10)

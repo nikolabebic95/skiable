@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
 import { snowReportTime } from '../_shared/myswitzerland.ts';
+import { unknownWhenDifferent } from '../_shared/shared-line.ts';
 import type { SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 
 // Source: https://www.gruesch-danusa.ch/pistenbericht. A table per kind, under a heading with its counts; restaurants and other
@@ -30,6 +31,8 @@ const adapter: StatusAdapter = {
     for (const kind of ['lift', 'run'] as const) {
       if (!items.some((i) => i.kind === kind)) throw new Error(`grueschdanusa: no ${kind}s on the page`);
     }
+    // The map has three of the four practice carpets, without names.
+    unknownWhenDifferent(items.filter((i) => i.source_name.startsWith('Förderband')));
     return items;
   },
 

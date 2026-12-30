@@ -17,4 +17,4 @@ status_sources:
     name: RED Mountain snow report (redresort.com)
     url: https://www.redresort.com/snow-report/report-data
     crawl_delay_seconds: 10
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30

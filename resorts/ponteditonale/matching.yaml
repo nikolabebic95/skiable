@@ -31,5 +31,5 @@ ignore:
   "lift:Tubbo": a 150 m carpet, not in OpenStreetMap
   "lift:Discovery": a 105 m carpet, not in OpenStreetMap
   "lift:Atlantis": an 80 m carpet, not in OpenStreetMap
-  "run:Serodine Gara": not in OpenStreetMap
-  "run:San Bartolomeo": not in OpenStreetMap by this name
+  "run:Serodine Gara": "the race course; the page gives it the same altitudes and length as Serodine I and II, so nothing says which line it is on"
+  "run:San Bartolomeo": "950 m, 2030-1887 m; OpenStreetMap has no line of that name or length without a run"

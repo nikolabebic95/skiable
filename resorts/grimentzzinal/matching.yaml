@@ -9,7 +9,12 @@ match:
   "run:02": [way/773068811, way/1226736295, way/1187931242, way/1369115415, way/1550415041, way/1550415045, way/1550415044, way/1550415043, way/1187931244] # Avoin
   "run:06": [way/33205087, way/808216558, way/65776845, way/65774359] # Visivi
   "run:16a": [way/33205620, way/911847160] # Lona supérieure
-  # OpenStreetMap also gives 30 to the Route de Tsirouc and the Route du Biolec.
-  "run:30": [way/381512774, way/565564489, way/1457842703, way/65795039] # Chamois
-ignore:
-  "run:39": Skiathlon is not in OpenStreetMap
+  "run:10": [way/33205094, way/883749455, way/306146382] # Becs and Becs-de-Bosson
+  "run:01": [way/33205104, way/319851524, way/672937274] # Forêt
+  "run:37": [way/33475835, way/1226736293, way/33475841, way/33475829, way/33475836, way/33475838] # Combe
+  "run:48a": [way/65795038, way/565565352, way/565565350, way/565565349] # Aigle
+  # The last two are the Route du Biolec and the Route de Tsirouc, which leave Chamois and rejoin it. OpenStreetMap gives them 30 too: a guess.
+  "run:30": [way/381512774, way/565564489, way/1457842703, way/65795039, way/332443354, way/1466778144] # Chamois
+  # Unnamed in OpenStreetMap. Like Skiathlon on the source's map it runs from 33 to 37, beside 37.
+  "run:39": [way/1551949706]
+
