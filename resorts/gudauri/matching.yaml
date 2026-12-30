@@ -8,22 +8,24 @@ match:
   "run:038a98b8-43e1-4fe7-b947-3f132a7aa1a8": [way/1217683225] # Ski Way: top of New Goodaura to the bottom of Kikilo
   "run:6f2e3d58-426e-463d-a378-e4ddbd221891": [way/158817286] # Ski Way: top of Soliko to the bottom of Kudebi
   "lift:Beginners Ski Area": [way/473280434] # magic carpet at the bottom of New Goodaura
+  "run:d9841ac6-d017-46cc-b5d2-daeae5354def": [way/1259783832] # Ski Way: Tatra 1 across Soliko 1 to Zuma
+  "run:Kudebi 3": [way/158744062, way/1259783838] # the second piece has no name; the page draws the run to its end
+  "run:315353c7-b7f3-40c8-a8c5-f61538fb83ce": [way/668794712] # the short Soliko 1: no name on the map, from Soliko 1 to the bottom of Tatra 1
 ignore:
-  "run:fbf5c075-22b1-4b2f-a5e3-17dfa8aeaad0": "no clear match on the map (probably missing in OpenStreetMap)" # Ski Way
-  "run:Kobi 2": "the map has one line called Kobi"
-  "run:Tatra 2": "no clear match on the map (probably missing in OpenStreetMap)"
-  "run:38fcb70f-a296-4b76-a05a-5fb7770a4765": "no clear match on the map (probably missing in OpenStreetMap)" # Ski Way
-  "run:Soliko 2": "no clear match on the map (probably missing in OpenStreetMap)"
-  "run:Kobi 3": "the map has one line called Kobi"
-  "run:Firni 2": "no clear match on the map (probably missing in OpenStreetMap)"
-  "run:9f795fae-9646-404d-a227-887dbb7adac5": "no clear match on the map (probably missing in OpenStreetMap)" # Ski Way
+  "run:fbf5c075-22b1-4b2f-a5e3-17dfa8aeaad0": "the piste map draws it as a run of its own, and OpenStreetMap has no line there" # Ski Way
+  "run:Kobi 2": "drawn beside Kobi 1; the map has one line called Kobi"
+  "run:Tatra 2": "the piste map draws it as a run of its own, and OpenStreetMap has no line there"
+  "run:38fcb70f-a296-4b76-a05a-5fb7770a4765": "goes from Goodaura to New Goodaura; the nearest line on the map is Goodaura 2" # Ski Way
+  "run:Soliko 2": "the piste map draws it as a run of its own, and OpenStreetMap has no line there"
+  "run:Kobi 3": "drawn beside Kobi 1; the map has one line called Kobi"
+  "run:Firni 2": "the piste map draws it as a run of its own, and OpenStreetMap has no line there"
+  "run:9f795fae-9646-404d-a227-887dbb7adac5": "the piste map draws it as a run of its own, and OpenStreetMap has no line there" # Ski Way
   "lift:657dbdd5-029b-40c0-8843-8c3cf6f1f864": "a second, short line for the Kobi gondola on the piste map" # KOBI
   "lift:ALPINA": "no clear match on the map (probably missing in OpenStreetMap)"
   "lift:n1": "no clear match on the map (probably missing in OpenStreetMap)"
-  "run:New Goodaura 2": "no clear match on the map (probably missing in OpenStreetMap)"
+  "run:New Goodaura 2": "the piste map draws it as a run of its own, and OpenStreetMap has no line there"
   "lift:No Name": "no clear match on the map (probably missing in OpenStreetMap)"
-  "run:Tatra 3": "no clear match on the map (probably missing in OpenStreetMap)"
-  "run:7efe90d6-24f3-49ef-8e85-cf00f962114a": "no clear match on the map (probably missing in OpenStreetMap)" # Ski Way
-  "run:d9841ac6-d017-46cc-b5d2-daeae5354def": "no clear match on the map (probably missing in OpenStreetMap)" # Ski Way
-  "run:58deefae-9c28-406c-8a6a-e338ae507b0e": "no clear match on the map (probably missing in OpenStreetMap)" # Ski Way
-  "lift:BOMBORA": "no clear match on the map (probably missing in OpenStreetMap)"
+  "run:Tatra 3": "the piste map draws it as a run of its own, and OpenStreetMap has no line there"
+  "run:7efe90d6-24f3-49ef-8e85-cf00f962114a": "the piste map draws it as a run of its own, and OpenStreetMap has no line there" # Ski Way
+  "run:58deefae-9c28-406c-8a6a-e338ae507b0e": "the piste map draws it as a run of its own, and OpenStreetMap has no line there" # Ski Way
+  "lift:BOMBORA": "a 232 m drag lift that isn't in OpenStreetMap"

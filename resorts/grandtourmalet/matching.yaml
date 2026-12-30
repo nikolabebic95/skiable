@@ -65,10 +65,10 @@ match:
   "lift:TK Turon 1": [way/44976167]
   "lift:Tapis Tremplin": [way/44976200]
   "lift:Tapis Turon 2": [way/1234582865]
+  "run:Col": [way/226227615] # a guess: "Tourmalet (via Col)", the only run on the map with that name in it
+  "run:Ecureuils": [way/1234582871] # a guess: "Adour", the only green run by the Adour lift that no other listed run has
 
 ignore:
   "run:Granges 1 et 2": beginners' runs at Tournaboup, not on the map
   "lift:Tapis Granges": beginners' carpet at Tournaboup, not on the map
-  "run:Col": not on the piste plan; "Tourmalet (via Col)" on the map may be it, but nothing confirms it
-  "run:Laquette bleue": not on the piste plan; unclear which run by La Laquette it is
-  "run:Ecureuils": not on the piste plan; unclear which green run by the Adour lift it is
+  "run:Laquette bleue": "not on the piste plan; every blue line by La Laquette belongs to another listed run"

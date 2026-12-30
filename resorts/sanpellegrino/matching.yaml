@@ -7,13 +7,14 @@ match:
   "run:58": [way/664516006] # only its own way
   "run:60": [way/199276086] # only its own way
   "run:57": [way/393653039] # only its own way
-  "run:33": [way/145005767] # OSM "Lago Cavia", ref 33
+  "run:33": [way/145005767, way/198760140] # OSM "Lago Cavia", ref 33, and its other piece
   "run:44": [way/145005788, way/201014165] # only its own ways
   "run:49a": [way/913618783, way/199276088] # only its own ways
   "run:27": [way/145007897] # Plateau: only its own way
   "run:25": [way/145007904, way/913601363] # Saline - Lago Cavia
   "run:23": [way/199070684] # Laresei, medium; the easy Skiweg Laresei is no. 28
   "run:31": [way/1011504751, way/199070679] # OSM "Raccordo Pradazzo - Zingari" and its continuation, tagged ref 31
+  "run:29": [way/199118642, way/160042351] # Campo scuola Le Buse, without the Raccordo Panoramica - Le Buse that shares 15 m with it
 ignore:
   "run:31a": "Raccordo Zingari - Lago Cavia isn't in OpenStreetMap; by name it took five other runs"
   "run:54": "Gigante Funpark isn't in OpenStreetMap; no. 54 there is Variante Ciadin, another run"
