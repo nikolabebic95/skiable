@@ -10,7 +10,7 @@ match:
   "run:テクニカル": [way/453417689] # Technical
   "run:木の陰": [way/453417684]
   "run:兎待ち": [way/453417680]
-  "run:林間": [way/453417683]
+  "run:林間": [way/453417683, way/453417681]
   "run:かもしかA": [way/453417674]
   "run:かもしかB": [way/453417673]
   "run:迂回": [way/453417675]
@@ -22,4 +22,4 @@ match:
   "run:夢の平": [way/1496011625]
   "run:鍋つる": [way/1496011625]
 ignore:
-  "run:ダウンヒル": "the line in its place runs mostly outside the ski area on the resort's map" # Downhill
+  "run:ダウンヒル": "only the last 570 m of a 1,480 m line; the resort's map puts the rest outside the managed area" # Downhill

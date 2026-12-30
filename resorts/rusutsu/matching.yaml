@@ -69,8 +69,8 @@ match:
   "run:mi-hra": [way/506293686] # ヘブンリーリッジAコース
   "run:mi-hrb": [way/506293688] # ヘブンリーリッジBコース
   "run:mi-ht": [way/506293691] # ヘブンリートレイル
+  "run:wm-n": [way/506293707] # 林間コース in Japanese, Natural in English; between Tiger and the West Tiger Pair lift on the resort's map
 ignore:
-  "run:wm-n": "the site calls it Natural in English and Tree Run (林間) in Japanese, and the map has both" # 林間コース
   "run:sp-scp": "a park, not on the map" # サイドカントリーパーク
   "run:sp-fp": "a park, not on the map" # フリーダムパーク
   "run:sp-dp": "a park, not on the map" # デビューパーク

@@ -25,9 +25,9 @@ match:
   "run:チャレンジトラバース1": [way/319867693]
   "run:エンジョイコース": [way/319867693]
 ignore:
-  "run:カラマツコース": "OpenStreetMap's (way/319867689) is above the No. 2 lift; the course map has it beside that lift"
-  "run:チャレンジトラバース2": "not on the map"
-  "run:ファミリー林間コース": "not on the map"
+  "run:カラマツコース": "the course map has it beside the No. 2 lift; the line of that name in OpenStreetMap is by the No. 4 lift, where the course map has a no-skiing area"
+  "run:チャレンジトラバース2": "a short link on the course map, no line in OpenStreetMap"
+  "run:ファミリー林間コース": "on the course map it goes down from the left end of ジョイフルコース, no line in OpenStreetMap"
   "run:スノーパーク": "a park, not on the map"
   "run:ハーフパイプ": "not on the map"
   "run:わいわいパーク": "a park, not on the map"

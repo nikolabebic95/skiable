@@ -6,14 +6,14 @@ match:
   "lift:第二クワッドリフト": [way/254086285] # Quad 2
   "lift:第三クワッドリフト": [way/254086286] # Quad 3
   "run:The Rock": [way/254086264, way/254086265]
-  "run:View": [way/254090116]
+  "run:View": [way/254090116, way/254090117]
   "run:Powder": [way/254090121]
   "run:Tree": [way/254090119, way/254090118]
-  "run:Main Street": [way/254090103, way/254090105, way/254090108]
+  "run:Main Street": [way/254090103, way/254090105, way/254090108, way/254090149]
   "run:Freeride": [way/254090120]
   "run:Alpen": [way/254090109]
   "run:Forest": [way/254090104]
   "run:Fall Line": [way/254090107]
+  "run:Hotel Road": [way/108289979] # the only line by the hotel
 ignore:
-  "run:Hotel Road": "can't tell which line near the hotel it is"
-  "run:Road To Powder": "hike route, one line on the map with the end of View"
+  "run:Road To Powder": "hike route along the last quarter of View, which is listed itself"
