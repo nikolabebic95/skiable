@@ -16,3 +16,14 @@ const BIVIO = new Set(
 );
 
 export const isBivio = (item: IntermapsItem): boolean => BIVIO.has(item.id ?? '');
+
+/** In the `kappl_see` feed: Kappl's items. Anything new shows up as unmatched in See. */
+const KAPPL = new Set(
+  [
+    'L_98543 L_98544 L_98545 L_98546 L_98547 L_98548 L_98549 L_98550 L_98572 L_98573',
+    'R_98551 R_98552 R_98553 R_98554 R_98555 R_98556 R_98557 R_98558 R_98559 R_98560 R_98561 R_98562 R_98563 R_98564',
+    'R_98565 R_98566 R_98567 R_98568 R_98569 R_98574 R_98575 R_98576 R_98580',
+  ].flatMap((ids) => ids.split(' ')),
+);
+
+export const isKappl = (item: IntermapsItem): boolean => KAPPL.has(item.id ?? '');

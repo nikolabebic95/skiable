@@ -1,0 +1,48 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- see <text>).
+# Where several items share a way, the app shows it open if any of them is open.
+# "The official map" is https://winter.intermaps.com/kappl_see?lang=en. It shows Kappl and See together.
+# OpenStreetMap has many pistes here as a line and an area; both are listed.
+# Verified against OpenSkiData 2026-12-24.
+match:
+  # 1 and 2 share a 73 m piece. OSM splits it so that its first way (way/137166099) also belongs to the rest of 2, so that
+  # way is listed for 2 only: otherwise 2 would be drawn open whenever 1 is. The short piece follows 2.
+  "run:1": [way/137171224, way/137171228, way/137171229, way/137171225, way/1075286175, way/137171230, way/254661893, way/254661889, way/137171233, way/254661882, way/892649641, way/1103831913, way/1103835531, way/1103835532, way/1103835533, way/1103835534]
+  "run:2": [way/137166099, way/1202274732]
+  "run:3": [way/254661885]
+  "run:10": [way/51849349, way/1103835535]
+  "run:11": [way/254661894, way/1025564880, way/137423258, way/1025564876, way/1025564877, way/1025564869, way/254661895, relation/14695591, way/1103860720]
+  # OSM has the route the official map draws for 12, beside 13, as a way named only "12".
+  "run:12": [way/1025564879, way/254661894, way/1025564878, way/1202274730, way/1025564867, way/367208788, way/254661895, way/1580736793, way/1103860717, way/1103860719]
+  "run:13": [way/1025564880, way/1025564868, way/1025564867, way/1025564872, way/1025564871, way/1025564873, way/51850503, way/1025564876, way/1025564877, way/1025564866, way/1103860716]
+  # 14 and 15 are both beside the lift Almwiese; OSM names part of 15 "Almwiese" too.
+  "run:14": [way/1580734681]
+  "run:15": [way/51844515, way/1016649547, way/1103860709, way/1103860711]
+  # 20, 21, 23 and 25 were renumbered. In OSM ref 20 is still the old Rossmooswaldabfahrt (now the lower part of 21), and
+  # ref 23 is both the Kanonenrohr (still 23) and the old Medrigalmabfahrt, which the official map no longer draws. The new
+  # 20 and 25 are ways named only "20" and "25".
+  "run:20": [way/1580734679, way/1102844547]
+  "run:21": [way/254661892, way/1103860712, way/1016649555, way/254661896, way/1016649557, way/254661883, way/254661887, way/1103839114]
+  "run:22": [way/254661897, way/1103839113]
+  # way/254661890 is the arm of 23 to 32 on the official map; OSM has the old number 30 there.
+  "run:23": [way/1103860706, way/51849974, way/1103860703, way/254661890, way/1102844547]
+  "run:24": [way/51844702, way/1103860710, way/1103860708]
+  "run:25": [way/1580736792]
+  # On the official map 30 runs from 31 past the Ascherhütte and the lift Furglerblick to the Versingbahn and Medrig, and 32
+  # is the ski way between the lifts Zeinis and Furglerblick. OSM gives these ways the refs 30, 32 and 34.
+  "run:30": [way/391941281, way/1025564865, way/1101395245, way/51844511, way/1110581120, way/137442299, way/137442301, way/1016649552, way/1103860704, way/1103860718]
+  "run:32": [way/1125721392]
+  "run:31": [way/378888575, way/1103081772, way/1102844546]
+  "run:33": [way/51852521, way/1103860707]
+  "run:34": [way/1580734678, way/1580734677]
+  "run:41": [way/1365819697, way/1580734676]
+  "lift:6 EUB Medrigjoch": [way/51842448]
+  "lift:8 EUB Versing": [way/302156628]
+  "lift:6 KSB Zeinis": [way/51842454]
+  "lift:Förderband Almwiese": [way/1580734680]
+  # The official map draws all three conveyors at Medrig as this one item, though its length is that of Förderband II.
+  "lift:Förderband III": [way/1016649546, way/349336978, way/349336977]
+ignore:
+  "lift:Förderband III - Aufstiegshilfe Übungswiese": the official map doesn't draw it, and it said closed on 2026-12-30 when the resort's website had all three conveyors open; "Förderband III" covers them
+  "lift:Förderband II": an 80 m conveyor that is neither on the official map nor on the resort's website, where Förderband II is 18 m long
+  "lift:Rauhkopflift für Nachtskilauf": not on the official map or in OpenStreetMap; its altitudes are those of the Zeinisbahn

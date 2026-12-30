@@ -1,0 +1,35 @@
+id: see
+name: See
+search_names: [Paznaun, Medrigjoch, Medrig]
+country: AT
+timezone: Europe/Vienna
+website: https://www.kappl-see.com
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [10.44, 47.05, 10.53, 47.088]
+center: [10.485, 47.069]
+zoom: 13
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# Kappl and See share a pass, a website and the feed, but are run by two companies and only a bus connects them
+# (https://www.kappl-see.com/de/bergbahnen-ks), so they are two resorts.
+ski_areas:
+  - relation/4017822
+# The feed also lists Kappl, which the adapter drops. Its date covers both areas, so one of them could stop updating unnoticed.
+# winter.intermaps.com's robots.txt disallows the feeds; decided by Nikola on 2026-12-28: we use them, because we fetch rarely
+# and say who we are.
+status_sources:
+  - key: intermaps
+    name: Intermaps (Kappl and See)
+    url: https://winter.intermaps.com/kappl_see/data?lang=en
+matching_last_verified: 2026-12-30
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Kappl & See – Betriebszeiten Winter 2026/27
+    url: https://www.kappl-see.com/de/tickets-preise/skipasspreise-betriebszeiten
+  periods:
+    - from: "2026-12-11"
+      to: "2027-04-04"
+      opens: "08:30"
+      closes: "16:00"
+      note: The Medrigjoch gondola runs until 17:00, last ride up 16:30

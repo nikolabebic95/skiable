@@ -1,0 +1,14 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- kappl <text>).
+# The lifts have a letter in the feed and on the piste map, but not in OpenStreetMap; E and F match by name.
+# Verified against OpenSkiData 2026-12-24.
+match:
+  "lift:A": [way/137308253]
+  "lift:B": [way/137317970]
+  "lift:C": [way/137310223]
+  "lift:D": [way/137320924]
+  # The four conveyors "Sunny I" to "Sunny IV".
+  "lift:G": [way/137308254]
+  "lift:H": [way/137308252]
+  "lift:I": [way/137308250]
+  "lift:J": [way/1125721394]
