@@ -1,7 +1,8 @@
 # Checked against the piste map of 2025 (https://fnugg.no/content/uploads/sites/8/2025/11/Myrkdalen_pistemap_6.8_web2480px.jpg).
+match:
+  "lift:Haretrekket": [way/323012945, way/678235516] # one of the two parallel lifts G, Mikkel and Mikkeline; which is unclear, so the adapter gives both unknown when they differ
+  "lift:Eventyrtrekket": [way/323012945, way/678235516] # see Haretrekket
 ignore:
-  "lift:Haretrekket": "one of the two parallel lifts G, Mikkel and Mikkeline in OpenStreetMap; unclear which"
-  "lift:Eventyrtrekket": "one of the two parallel lifts G, Mikkel and Mikkeline in OpenStreetMap; unclear which"
   "lift:I": "Husagrotrekket: not in OpenStreetMap"
   "lift:J": "Hagamyrtrekket: not in OpenStreetMap"
   "run:22": "Storhaugcrossen: not in OpenStreetMap"

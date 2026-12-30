@@ -10,5 +10,5 @@ match:
   "run:Rindabotn Grønn": [way/1539356855]
   "run:Kalvavatni": [way/1119925486, way/1119925487]
 ignore:
-  "run:Barnetrekket - Hodlekve": "not in OpenStreetMap"
-  "run:Barnetrekket - Rindabotn": "not in OpenStreetMap"
+  "run:Barnetrekket - Hodlekve": "only the last 200 m or so of a longer line of another run in OpenStreetMap"
+  "run:Barnetrekket - Rindabotn": "only the last 200 m or so of a longer line of another run in OpenStreetMap"

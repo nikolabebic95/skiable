@@ -9,30 +9,31 @@ match:
   "lift:799": [way/264453839] # Nagamine No.2 Express
   "lift:800": [way/327029525] # Family Lift
   "lift:1600": [way/1037700107] # Gateway Express
-  "run:1": [way/327028783] # Asari Dynamic
   "run:2": [way/327029109] # Asari Expert A
   "run:3": [way/327029110] # Asari Expert B
   "run:4": [way/327028781] # Asari Course2-A
   "run:5": [way/327028788] # Asari Course2-B
   "run:6": [way/327028779] # Asari Course2-C
-  "run:7": [way/327028780, way/327028789] # Asari Panorama
   "run:8": [way/1365450896, way/327030385] # Asari Course1-A
   "run:9": [way/327030389] # Asari Course1-B
-  "run:10": [way/327028782] # Nagamine Course 1
+  "run:10": [way/327028782, way/327058507] # Nagamine Course 1
   "run:11": [way/327030383] # Nagamine Course 2-A
   "run:12": [way/327058121] # Nagamine Course 2-B
   "run:13": [way/327059672] # Nagamine Course 2-C
-  "run:14": [way/327028776] # Yoichi Course1-A
-  "run:15": [way/327028790] # Yoichi Course1-B
+  "run:14": [way/327028776, way/327057267] # Yoichi Course1-A
+  "run:15": [way/327028790, way/327057271, way/327057268] # Yoichi Course1-B
   "run:16": [way/327030382] # Yoichi Course2-A
   "run:17": [way/327030387] # Yoichi Course2-B
-  "run:18": [way/327028785] # Center A
-  "run:19": [way/327028777] # Center B
-  "run:20": [way/327028784] # Center C
-  "run:21": [way/327029526] # Family Course
+  "run:18": [way/327028785, way/327057269] # Center A
+  "run:19": [way/327028777, way/327057272] # Center B
+  "run:20": [way/327028784, way/327059673] # Center C
+  "run:21": [way/327029526, way/327056634] # Family Course
   "run:22": [way/1364659218] # Center Link
   "run:23": [way/1495962108] # Gateway Course
   "run:24": [way/1364659217, way/1364659216] # Powder Ride(Ungroomed)Due to lack of snow
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:1": [way/327028783, way/327058118, way/327028786] # Asari Dynamic
+  "run:7": [way/327028780, way/327028789, way/327058118, way/327028786] # Asari Panorama
 ignore:
   "run:tree-1": "tree-run area, not on the map" # Powder Ridge
   "run:tree-2": "tree-run area, not on the map" # Orange Light

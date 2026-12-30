@@ -151,6 +151,18 @@ describe('a resort whose "closed" is doubtful', () => {
   });
 });
 
+describe('items that look alike on the map', () => {
+  const alike = (...given: string[]) => {
+    const lifts = { list: [{ name: '1 - Up', status: '1' }, { name: '2 - Left', status: given[0] }, { name: 'Right', status: given[1] }] };
+    return fnuggAdapter(7, { alike: [['lift:2', 'lift:Right']] }).parse(raw({ ...open, lifts }), config, undefined, MONDAY).map((i) => i.status);
+  };
+
+  it('are unknown while their states differ, and keep a state they share', () => {
+    expect(alike('1', '0')).toEqual(['open', 'unknown', 'unknown', 'closed']);
+    expect(alike('0', '0')).toEqual(['open', 'closed', 'closed', 'closed']);
+  });
+});
+
 describe('a Fnugg response that lost its data', () => {
   it('fails instead of showing nothing', () => {
     expect(() => fnuggAdapter(9).parse(raw(open), config, undefined, MONDAY)).toThrow('no resort 9');

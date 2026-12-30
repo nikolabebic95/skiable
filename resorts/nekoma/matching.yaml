@@ -12,6 +12,8 @@ match:
   "run:course_05": [way/253675333] # Batow1
   "run:course_06": [way/253675332, way/253675302] # Batow2
   "run:course_08": [way/253675335] # Zunai2, called "8" on the map
+  "run:course_19": [way/253675315] # Peak2, called Peak 3 on the map but between Peak1 and Peak3
+  "run:park_02": [way/1528413608, way/1528413609] # Opening Park SOUTH, called Step Up Park South on the map
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:course_07": [way/253675334] # Zunai1
   "run:course_071": [way/253675334] # Zunai1 lower
@@ -21,9 +23,7 @@ match:
 ignore:
   "lift:スノーエスカレーター(北エリア)": "magic carpet, not on the map"
   "lift:スノーエスカレーター(南エリア)": "magic carpet, not on the map"
-  "run:course_19": "the line in its place is called Peak 3 on the map" # Peak2
   "run:course_30": "not on the map" # Black valley2 detour
-  "run:park_02": "the park in its place has another name on the map" # Opening Park SOUTH
   "run:park_50": "park or route, not on the map" # Step Up Park North
   "run:park_04": "park or route, not on the map" # Flowing Park
   "run:park_01": "park or route, not on the map" # Global Park
