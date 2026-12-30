@@ -14,7 +14,7 @@ match:
   "run:12 R_84728": [way/30752577, way/1582513997, way/871957817]
   "run:12 R_84760": [way/566215466, way/1582513995, way/872254593]
   # The piste map draws the "Weltcuphang" as the lower part of 42.
-  "run:42": [way/95137657, way/1434030877]
+  "run:42": [way/30752540, way/95137657, way/1434030877]
   # The difficult 35 and "35 blau".
   "run:35 R_84740": [way/508236927]
   "run:35 R_84741": [way/508236926]

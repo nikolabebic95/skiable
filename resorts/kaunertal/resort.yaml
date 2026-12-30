@@ -20,7 +20,7 @@ status_sources:
     url: https://www.kaunertaler-gletscher.at/en/kaunertal-glacier/nowbox.html
 # The website keeps the day's status after closing (watched December 2026).
 evening: live
-matching_last_verified: 2026-12-09
+matching_last_verified: 2026-12-30
 
 # Operating hours, hand-maintained (the status source has none). Update each season.
 hours:

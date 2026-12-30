@@ -1,6 +1,6 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- katschberg <text>).
-# Verified against OpenSkiData 2026-12-24.
+# Verified against OpenSkiData 2026-12-30.
 match:
   # The feed's 8, 9 and 11a include the parts that OSM and the piste map number 8a, 9a and 11b: 8 starts at the
   # Tschaneck, and 11a is 3.2 km long, which only fits the whole Direttissima. way/1577273460 is its area.
