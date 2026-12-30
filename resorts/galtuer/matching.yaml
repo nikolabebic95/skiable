@@ -1,0 +1,33 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- galtuer <text>).
+# Where several items share a way, the app shows it open if any of them is open.
+# "1 R_33359" is one of two runs numbered 1, a piste and a ski route, with its Intermaps id (see adapter.ts).
+# "The official map" is https://winter.intermaps.com/galtuer?lang=en.
+# Verified against OpenSkiData 2026-12-24.
+match:
+  # Pistes 1, 2 and 3 start together at the Birkhahnbahn; 1 and 2 end together at its valley station.
+  "run:1 R_33359": [way/23109101, way/23231235, way/1161400257, way/313840649, way/313840652]
+  "run:2 R_33360": [way/23109101, way/23231238, way/1556536344, way/1556536343, way/23167058, way/23231252, way/1161400257, way/313840649, way/313840652]
+  "run:3 R_33361": [way/23109101, way/1556536345, way/23231237, way/135325088, way/24376531]
+  # 3a is the link from the Ballunspitzbahn to 8. OSM has it on the same line as 3, which would then be drawn open for 3a
+  # alone, so only its arm from the Alpkogelbahn is listed.
+  "run:3a": [way/148240321]
+  "run:4 R_33363": [way/23109109]
+  # way/23167034 is the arm of 8 to the Klein-Zeinislift on the official map.
+  "run:8": [way/135325087, way/23109117, way/23167034]
+  # way/23109125 is the bend of 10 past the Rückbringerlift on the official map.
+  "run:10": [way/1161400251, way/23109125]
+  # The official map draws 15 from the Klein-Zeinislift and 8 to the Kopsseebahn, where OSM has the way "Variante".
+  "run:15": [way/135325089, way/135324750]
+  # OSM has the upper part of 16 as a way named only "16", like that of 18.
+  "run:16": [way/1582517534, way/1161400262]
+  "run:18": [way/23109105, way/1161400266]
+  # The ski routes, "R1" to "R4" in OSM.
+  "run:1 R_33375": [way/1161400265, way/1243556472]
+  "run:2 R_33376": [way/1161400264]
+  "run:3 R_33377": [way/1243556470, way/1161400253]
+  "run:4 R_33390": [way/1161400261]
+  "lift:Förderband": [way/468762060]
+ignore:
+  "run:12a": the official map draws it from the Breitspitzbahn to the start of 12, which in OpenStreetMap is the first part of 19; matching it would draw 19 open too
+  "run:Variante": always unknown, and not on the official map or the resort's website
