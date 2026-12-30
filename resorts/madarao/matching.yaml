@@ -35,7 +35,6 @@ match:
   "run:2650": [way/993979198, way/997072030, way/997072038, way/997072043] # クリスタル中間部
   "run:2651": [way/993979197] # クリスタル上部
   "run:2652": [way/997072039, way/997072040, way/997072041] # パウダーライン
-  "run:2653": [way/1558725756] # スカイラブ上部
   "run:2654": [way/995347749] # スカイラブ下部
   "run:2655": [way/995347751] # スカイビュー
   "run:2656": [way/1372824387, way/1372824388] # FreeRidePark
@@ -51,7 +50,6 @@ match:
   "run:1872": [way/997072035] # ハートランドライン
   "run:1873": [way/997076421] # クイーンズダウンヒル(上部)
   "run:1875": [way/997072032] # ジグザグライン
-  "run:1879": [way/997074825] # グリーンライン
   "run:1874": [way/997074824] # フォレストライン(上部)
   "run:1876": [way/997074828] # ビレッジライン(無圧雪)
   "run:1877": [way/997074826] # ホワイトライン(無圧雪)
@@ -65,11 +63,14 @@ match:
   "run:1881": [way/1374134139, way/1372980123] # あんずダウンヒル(ツリーラン)
   "run:1883": [way/1374134141, way/1372980126] # ぶどう沢/budouzawa(ツリーラン)
   "run:1884": [way/1374134142, way/1372980125] # ぶどう谷/budoudani(ツリーラン)
+  "run:2660": [way/995347748] # アドベンチャーアイル
+  "run:1885": [way/997076422, way/997076423] # クイーンズダウンヒル(下部)
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:1886": [way/997076420, way/997074825] # フォレストライン(下部)
+  "run:1879": [way/997074825] # グリーンライン
+  "run:1866": [way/1558725756] # スカイラブライン
+  "run:2653": [way/1558725756] # スカイラブ上部
 ignore:
-  "lift:4252": "not in OpenStreetMap" # ムービングベルト
-  "run:2660": "not in OpenStreetMap" # アドベンチャーアイル
-  "run:4251": "not in OpenStreetMap" # Madarao Snow Base
-  "run:1885": "can't tell which of the map's lines it is" # クイーンズダウンヒル(下部)
-  "run:1886": "not in OpenStreetMap" # フォレストライン(下部)
-  "run:1866": "not in OpenStreetMap; the Sky Love on the map is Madarao's" # スカイラブライン
-  "run:1882": "not in OpenStreetMap" # りんごランド/ringoland(ツリーラン)
+  "lift:4252": "no line on the map" # ムービングベルト
+  "run:4251": "no line on the map" # Madarao Snow Base
+  "run:1882": "no line on the map" # りんごランド/ringoland(ツリーラン)
