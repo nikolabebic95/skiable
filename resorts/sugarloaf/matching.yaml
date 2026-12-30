@@ -29,11 +29,24 @@ match:
   "run:The Birches": [way/198539213] # Birches Slope
   "lift:SuperQuad": [way/137778468] # Sugarloaf SuperQuad
   "lift:Snubber": [way/1549238938, way/137779428] # one chair, which the map splits at its mid-station
+  # One line on the map for both halves
+  "run:Double Bitter": [way/198538779]
+  "run:Lower Double Bitter": [way/198538779]
+  "run:Sheer Boom": [way/961456431]
+  "run:Lower Sheer Boom": [way/961456431]
+  "run:Upper Skidder": [way/137918272]
+  "run:Lower Skidder": [way/137918272]
+  # Glades with their number as a digit on the map
+  "run:Cant Dog One": [way/1510195783]
+  "run:Cant Dog Two": [way/1510195784]
+  "run:Birler Glade One": [way/1510205575]
+  "run:Birler Glade Two": [way/1510205576]
+  "run:Edger Glade One": [way/1510205579]
+  "run:Edger Glade Two": [way/1510205580]
+  "run:Sweeper Glade One": [way/1510205578]
+  "run:Sweeper Glade Two": [way/1510205577]
 
 ignore:
-  "run:Lower Double Bitter": "not in OpenStreetMap as a run of its own"
-  "run:Lower Sheer Boom": "not in OpenStreetMap as a run of its own"
-  "run:Lower Skidder": "not in OpenStreetMap as a run of its own"
   "run:Alice's Winterland Glade": "not in OpenStreetMap"
   "run:Branding Ax Glade": "not in OpenStreetMap"
   "run:Kickback": "not in OpenStreetMap"
@@ -61,15 +74,7 @@ ignore:
   "run:Ram Pasture Glade": "not in OpenStreetMap"
   "run:Androscoggin Glade": "not in OpenStreetMap"
   "run:Little Androscoggin Glade": "not in OpenStreetMap"
-  "run:Birler Glade One": "not in OpenStreetMap"
-  "run:Birler Glade Two": "not in OpenStreetMap"
-  "run:Edger Glade One": "not in OpenStreetMap"
-  "run:Edger Glade Two": "not in OpenStreetMap"
   "run:Slashfire": "not in OpenStreetMap"
-  "run:Sweeper Glade One": "not in OpenStreetMap"
-  "run:Sweeper Glade Two": "not in OpenStreetMap"
-  "run:Cant Dog One": "not in OpenStreetMap"
-  "run:Cant Dog Two": "not in OpenStreetMap"
   "run:Red Horse Glade": "not in OpenStreetMap"
   "run:Blacksmith Glade": "not in OpenStreetMap"
   "run:High Ball Glade": "not in OpenStreetMap"

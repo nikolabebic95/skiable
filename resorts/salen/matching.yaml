@@ -21,6 +21,9 @@ match:
   "lift:l-166": [way/151067490] # L20 Tjädern 2
   "lift:l-168": [way/1535207150, way/154646337] # L27 Fasanen 1
   "lift:l-169": [way/1535207150, way/154646337] # L27 Fasanen 2
+  # A third line, "Orren", runs beside these two. It has Orren 2's top, but its own length, so both get it.
+  "lift:l-160": [way/151062378, way/1255682914] # Orren 1
+  "lift:l-161": [way/151062380, way/1255682914] # Orren 2
   # The carpets have no names in OpenStreetMap.
   "lift:l-480": [way/261289918] # LR1 Söderåstorget
   "lift:l-483": [way/559864805] # LR4 Valleberget 3, the one at the top

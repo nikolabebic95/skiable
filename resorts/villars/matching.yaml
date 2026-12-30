@@ -5,15 +5,21 @@ match:
   "lift:Tapis Frience": [way/1462648176]
   "lift:19M": [way/28748761] # not 20M "Ruvine - Meilleret"
   "run:01": [way/1454294255, way/1454294254, way/690946218, relation/19893343] # Bretaye to Col de Soud; the line is called "04 Montjoie", the area "Populaire-Bretaye"
+  "run:02": [way/225673485, way/690946220, way/690949551, way/94583311] # "Lapins": the status map draws 02 along the lines called "Montjoie"
   "run:Montjoie": [way/690946220, way/690949551, way/94583311] # below Col de Soud only
+  "run:05": [way/690949558, way/690949557, way/690949556, way/690949555, way/225673451, relation/2998689] # the area "Montjoie" holds 05's line
   "run:06": [way/690949552, way/690949553, way/690949554, relation/2998692]
   "run:08": [way/690949564, relation/2998690]
+  "run:09": [way/690949565, way/690949566, way/690949567, relation/2998705, way/1156557909] # the last has no name, and ends at the same lift
   "run:10": [way/690949569, relation/2998700, way/225673460]
+  "run:13": [way/690950787, way/690950788, relation/2998704, way/225673472] # the areas "L'Aigle" and "Les Chamois"
   "run:15": [way/671071430, relation/2998703]
-  "run:16": [way/690950776, way/690950777, way/690950779, way/690950780, way/225673456]
+  "run:16": [way/690950779, way/225673456]
+  "run:16b": [way/690950777, way/690950776, way/690950780] # the western of the two "16 Lac Noir" lines, as on the status map
   "run:17": [way/690950766, way/690950767, way/690950768, way/690950769, relation/2998691]
-  "run:18": [relation/2998696, way/690950770] # the "Slalom Piste" line runs down this area
+  "run:18": [relation/2998696, way/690950770, way/225673509, way/225673507] # the "Slalom Piste" line runs down this area, and those called "Les Oeils" and "Stade"
   "run:24": [way/690946216, way/1593962702, relation/17595572]
+  "run:25": [way/225673502, way/1462648169, way/1462648170, way/1462648175, way/1462648172, way/1462648173] # the last four have no names
   "run:40": [way/690946189, relation/19880141]
   "run:41": [way/690946203, way/1593962698, relation/2998701]
   "run:42": [way/690946208, way/225673512]
@@ -22,23 +28,25 @@ match:
   "run:46": [way/690946204, way/1593962696, way/690946201, relation/23098084]
   "run:49": [way/690946209, way/225673442] # the area is called "Ruvines" but lies at Les Chaux, so it isn't P26
   "run:Ecureil": [relation/2998699]
+  # The three lifts at Palace: the longest, then the two carpets by height.
+  "lift:Tapis Palace Villars (grand)": [way/60008545] # "École suisse de ski"
+  "lift:Tapis Palace Villars (supérieur)": [way/1462648174]
+  "lift:Tapis Palace Villars (inférieur)": [way/1462648171]
+  # Meilleret. The runs have no names or numbers in OpenStreetMap, so they were placed with the numbers on the source's own
+  # status map. Where two runs share a stretch, both have it.
+  "run:P21": [way/907515658, way/50727228, way/29279507, way/29279482, way/50760433, way/67053096, way/67053087, way/50760437, way/29279506]
+  "run:P23": [way/1457060025, way/1457060026, way/50759431]
+  "run:P24": [way/29279500, way/51042724, way/263625853] # the last two, a red line further down, are a guess
+  "run:P25": [way/29279477, way/50760436, way/38416595]
+  "run:P26": [way/50727227, way/29279489, way/29279478]
+  "run:P27": [way/47199744, way/944377819, way/944377820, way/29279486, way/29279484, way/50727227]
+  "run:P27a": [way/30102328]
+  "run:P29": [way/47199731, way/29279541, way/944377818, way/944377817, way/944377816, way/944377815]
+  "run:P31": [way/29279527, way/29279512, way/66231591, way/66231589, way/66231596, way/50760434, way/29279489, way/29279478]
+
 ignore:
   "lift:A": the rack railway, not a ski lift in OpenSkiData
   "lift:BVB Villars - Col de Soud": the rack railway
   "lift:BVB Col de Soud - Bretaye": the rack railway
   "lift:18M": not in OpenStreetMap
-  "lift:Tapis Palace Villars (supérieur)": OpenStreetMap has three small lifts at Palace without matching names
-  "lift:Tapis Palace Villars (inférieur)": OpenStreetMap has three small lifts at Palace without matching names
-  "lift:Tapis Palace Villars (grand)": OpenStreetMap has three small lifts at Palace without matching names
-  "run:02": the area called "Lapins" in OpenStreetMap holds the lines called "Montjoie", so its run isn't certain
-  "run:16b": OpenStreetMap has only the easy Lac Noir run
-  "run:P21": the Meilleret runs have no names or numbers in OpenStreetMap
-  "run:P23": the Meilleret runs have no names or numbers in OpenStreetMap
-  "run:P24": the Meilleret runs have no names or numbers in OpenStreetMap
-  "run:P25": the Meilleret runs have no names or numbers in OpenStreetMap
-  "run:P26": the Meilleret runs have no names or numbers in OpenStreetMap
-  "run:P27": the Meilleret runs have no names or numbers in OpenStreetMap
-  "run:P27a": the Meilleret runs have no names or numbers in OpenStreetMap
-  "run:P28": the Meilleret runs have no names or numbers in OpenStreetMap
-  "run:P29": the Meilleret runs have no names or numbers in OpenStreetMap
-  "run:P31": the Meilleret runs have no names or numbers in OpenStreetMap
+  "run:P28": about 100 m of black run beside P27a, not in OpenStreetMap
