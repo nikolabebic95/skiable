@@ -17,16 +17,16 @@ match:
   "run:8": [way/106938010] # Familiebakken, with the part of Krysningssporet above it
   "run:10": [way/107881815] # Lyngen Flow, Black Kid in OpenStreetMap
   "run:13": [way/103929394] # Fjellveien
-  "run:17": [way/1095555847] # Teknikern, 23 on the map; only the lower part is clear
+  "run:17": [way/1095555847] # Teknikern, 23 on the map; only the lower part is clear, shared with Senja Drop
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:6": [way/106938010] # Krysningssporet
+  "run:11": [way/107881818] # Lofoten Loop, the old Boomerangen; the only run down the west ridge
+  "run:12": [way/1095555850, way/1095555847] # Senja Drop, the old S-en; not on the newest map, placed by the 2023 one
+  "run:14": [way/1095555853] # Solbuen, 12 on the map; the line goes on past it to Nordlysheisen
+  "run:15": [way/1095555845, way/1095555843, way/1095555844] # Luohkkaš; which line is 15 and which is 16 is unclear, so the adapter gives both unknown when they differ
+  "run:16": [way/1095555845, way/1095555843, way/1095555844] # Mikkelbakken; see 15
 ignore:
   "run:9": "not in OpenStreetMap"
-  "run:11": "not in OpenStreetMap"
-  "run:12": "not on the piste map"
-  "run:14": "unclear which line it is in OpenStreetMap; the piste map has another name for 14"
-  "run:15": "unclear which of the lines at Kalvetråkket it is"
-  "run:16": "unclear which of the lines at Kalvetråkket it is"
   "run:19": "not in OpenStreetMap"
   "run:20": "not in OpenStreetMap"
   "run:21": "not in OpenStreetMap"

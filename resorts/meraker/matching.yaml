@@ -12,6 +12,5 @@ match:
   "run:Løype 8a": [way/1101869822] # with a stretch of 8, but following 8 would show a closed 8a as open
   "run:Løype 6 og 7 Barneområde": [way/1101869812, way/1101869813]
   "run:Løype 9 Park": [way/1101869818]
-ignore:
-  "lift:5": "barnetrekk: one of two children's lifts beside each other, and nothing says which"
-  "lift:7": "Barnetrekk: one of two children's lifts beside each other, and nothing says which"
+  "lift:5": [way/1101869815, way/1101869814] # the two children's lifts beside each other; which is which is not known, so the adapter gives both unknown when they differ
+  "lift:7": [way/1101869815, way/1101869814] # see 5

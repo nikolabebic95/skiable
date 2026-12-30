@@ -2,7 +2,7 @@
 # Where OpenStreetMap has one line for two sections, they share it, and it shows open if either of them is.
 match:
   "lift:I": [way/52463035] # Fyriegg Exspressen in OpenStreetMap
-  "run:19b": [way/1020947239]
+  "run:19b": [way/1020947239, way/1597526109] # shared with 19c, and its own end into 21
   "run:19c": [way/1020947239]
   "run:21a": [way/1020947242]
   "run:21b": [way/1020947242]
@@ -17,8 +17,8 @@ match:
   "run:19a": [way/1597526114] # Linken
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:37": [way/1022096617] # Fjellinken
+  "lift:L": [way/1597526111] # Barneheisen
+  "run:36": [way/1597526113] # Barnebakken
 ignore:
-  "lift:L": "Barneheisen: not in OpenStreetMap"
   "run:3": "Kofferten: not in OpenStreetMap"
-  "run:36": "Barnebakken: not in OpenStreetMap"
   "run:39": "Transporten: not in OpenStreetMap"

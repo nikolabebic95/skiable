@@ -1,21 +1,21 @@
 # Checked against the piste map of 2015 (https://fnugg.no/content/uploads/sites/68/2015/10/L%C3%B8ypekart.jpg), which has no run names.
-# Only the runs that are clear from their lift are matched.
+# They are matched by their place on it and Fnugg's colours.
 match:
   "lift:Skibåndet": [way/334292094] # Barneparken on the map, the only belt
   "lift:Familietrekket": [way/262282544] # Trekk 5 in OpenStreetMap
   "lift:Trekk1": [way/262282545]
   "run:Familiebakken": [way/1123526931] # along Familietrekket
   "run:Trekk 4 nedfarten": [way/1123526920, way/1123526929]
+  "run:Vesthenget": [way/1123526928] # the only red run west of lift 3
+  "run:Bratthenget": [way/1123526924] # the black run
+  "run:Trekk 3 henget vest": [way/334290567] # the slope at lift 3; vest and øst share it, and it shows open if either of them is
+  "run:Trekk 3 henget øst": [way/334290567] # see Trekk 3 henget vest
+  "run:Sletta": [way/1123526927, way/1123526923] # one of the two other green runs; which is unclear, so the adapter gives both unknown when they differ
+  "run:Millionknausen": [way/1123526927, way/1123526923] # see Sletta
+  "run:Bestemorløypa": [way/1123526926] # a guess: the one long blue run left
 ignore:
   "run:Skibåndet": "not in OpenStreetMap"
   "run:Skicross-løypa": "not in OpenStreetMap"
   "run:Skogsløypa - Trekk 4": "not in OpenStreetMap"
-  "run:Vesthenget": "unclear which line it is in OpenStreetMap"
-  "run:Bratthenget": "unclear which line it is in OpenStreetMap"
-  "run:Sletta": "unclear which line it is in OpenStreetMap"
-  "run:Millionknausen": "unclear which line it is in OpenStreetMap"
-  "run:Trekk 3 henget vest": "unclear which line it is in OpenStreetMap"
-  "run:Trekk 3 henget øst": "unclear which line it is in OpenStreetMap"
-  "run:Parken": "unclear which line it is in OpenStreetMap"
-  "run:Bestemorløypa": "unclear which line it is in OpenStreetMap"
-  "run:Villmannsdalen": "unclear which line it is in OpenStreetMap"
+  "run:Parken": "a terrain park, not in OpenStreetMap"
+  "run:Villmannsdalen": "no black line is left in OpenStreetMap"

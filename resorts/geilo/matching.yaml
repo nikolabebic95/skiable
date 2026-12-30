@@ -12,7 +12,7 @@ match:
   "lift:Trollklubben skibånd": [way/1149993201]
   "lift:Kikut skibånd": [way/261996294]
   "run:27": [way/99731164] # down to the town; Traversen, 27 on the 2026 map, is another run
+  "run:55": [way/574089401] # a snow park in OpenStreetMap, with the same name and number
 ignore:
-  "run:19": "Rypestien: not in OpenStreetMap"
-  "run:55": "Geiloparken: not in OpenStreetMap"
+  "run:19": "Rypestien: 49 on the 2026 map, a trail from Fugleleiken to Havsdalen; not in OpenStreetMap"
   "run:61": "Hufseløypa: not in OpenStreetMap"
