@@ -8,10 +8,16 @@ match:
   # One line for both halves. Its other way, way/776095132, is also part of an unnamed run to the Summit Express.
   "run:Upper Enigma": [way/776095154]
   "run:Lower Enigma": [way/776095154]
+  # OSM calls both "South Of The Border", a name the resort doesn't list. On its 2026-27 trail map En Fuego is the
+  # westernmost black run and Next Up joins it from After You, as these do.
+  "run:En Fuego": [way/1356799058]
+  "run:Next Up": [way/1356799059]
+  # The lower part of the same line, below Showtime Return.
+  "run:Lower Showtime": [way/1472837064, way/776095114]
+  "run:Grand Finale": [way/776095114]
+  # With its start from Upper Serenity and its link back to it, blue on the trail map.
+  "run:Ladle": [way/1356799050, way/1356309573, way/1356799055]
 ignore:
-  "run:Calle Ocho": "not in OpenStreetMap"
-  "run:En Fuego": "not in OpenStreetMap"
-  "run:Grand Finale": "not in OpenStreetMap"
-  "run:Lumberjack Land": "not in OpenStreetMap; it has Lumberjack Way, which the report lists separately"
+  "run:Calle Ocho": "not in OpenStreetMap; it's just west of the top of Lower Bliss"
+  "run:Lumberjack Land": "a play area under the Tamarack Express, not in OpenStreetMap; Lumberjack Way is another run"
   "run:Mutton Buster": "not in OpenStreetMap, which only has the carpet of that name"
-  "run:Next Up": "not in OpenStreetMap"

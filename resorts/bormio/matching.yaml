@@ -15,9 +15,8 @@ match:
   "run:B1 Heaven 3000": [way/1133541564, way/1108120763, way/1133544513, way/1133544514, way/767637491, way/768330408]
   "run:B2 Muro Heaven 3000": [way/99016133, way/1133526932, way/1133526934, way/1133526935, way/1373332768, way/1133526936]
   "run:C1 Bimbi al Sole": [way/1133548193, way/1133548195]
-  "run:C2 Bimbi al Sole": [way/1133548194, way/1592203095]
-  # The area "Bimbi al Sole 3" (way/768334070, 2579-2010 m) covers C2 as well, so it has no status.
-  "run:C3 Bimbi al Sole": [way/32488557, way/808149256, way/1135773930, way/1360977768, way/1360977767]
+  "run:C2 Bimbi al Sole": [way/1133548194, way/1592203095, way/768334070] # the area "Bimbi al Sole 3" (2579-2010 m) covers C2 and C3
+  "run:C3 Bimbi al Sole": [way/32488557, way/808149256, way/1135773930, way/1360977768, way/1360977767, way/768334070]
   "run:D Cevedale": [way/32488472, way/1133544515]
   "run:E Ortles": [way/32488471, way/1133554890]
   "run:F1 Praimont": [way/32488513, way/1133549298, way/1133549300]
@@ -26,9 +25,13 @@ match:
   # The area way/768365023 is named "Sant'Ambrogio 2", OSM's other name for this run (2184-1999 m).
   "run:F3 Praimont": [way/32488626, way/1133931717, way/1133934154, way/1135286716, way/1135286717, way/768365023]
   "run:G Variante Praimont 1": [way/1592293562, way/393006384, way/1133558109]
-  "run:I Variante Praimont 3": [way/99014978, way/1133564662, way/1133564660, way/1133564661, way/1133890453]
-  # The area "Sant'Ambrogio 1" (way/1133890454, 2413-2196 m) covers the lower part of I as well, so it has no status.
-  "run:J S. Ambrogio": [way/1133890450]
+  "run:I Variante Praimont 3": [way/99014978, way/1133564662, way/1133564660, way/1133564661, way/1133890453, way/768339449, way/1133890454]
+  # The area "Sant'Ambrogio 1" (way/1133890454, 2413-2196 m) covers J and the lower part of I.
+  "run:J S. Ambrogio": [way/1133890450, way/1133890454]
+  # The operator's map has one track from F2 across the tops of K and M to C3 and back to M: H is its start at F2, N the
+  # bends between M and C3. OSM has all of it as Skiweg Palo 2, which is one line on our map.
+  "run:H Variante Praimont 2": [way/122109202]
+  "run:N Panoramica": [way/122109202, way/1133559635, way/1133558112, way/1108120775, way/1595782821]
   "run:K Muro Stella Alpina": [way/99016134, way/1133560990]
   "run:L Stella Alpina": [way/32488558, way/768339442]
   "run:M Betulle": [way/767637488, way/767991975, way/768334068]
@@ -47,5 +50,3 @@ ignore:
   "run:C4 Bimbi al Sole": not on the operator's list, and OpenStreetMap has only three parts
   "run:B4 Stella Alpina": not on the operator's list; B4 is an older code for L Stella Alpina, which has its own state
   "run:A Paul Newman": not on the operator's list, nor in OpenStreetMap
-  "run:H Variante Praimont 2": not in OpenStreetMap
-  "run:N Panoramica": not in OpenStreetMap by this name
