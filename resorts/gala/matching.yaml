@@ -10,9 +10,9 @@ match:
   "run:Valsfjell grønn": [way/474147223, way/1158738238, way/474147222, way/757387748]
   "run:Trollheisen": [way/1579973947] # the only run there
   "run:Gålågynten": [way/1579973946] # the only run there
+  "run:Blåbærfjell familiebakke": [way/474147215, way/613747873] # 5 on the piste map, the outermost run to the north
 ignore:
   "lift:Knerten": "not in OpenStreetMap"
-  "run:Blåbærfjell familiebakke": "not clear which of the two other runs on Blåbærfjell"
   "run:Blåbærfjell bordercross": "not in OpenStreetMap"
   "run:Blåbærfjell freestyle": "not in OpenStreetMap"
   "run:Blåbærfjell park": "not in OpenStreetMap"

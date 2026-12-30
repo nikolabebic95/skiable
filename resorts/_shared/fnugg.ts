@@ -11,6 +11,7 @@
 // season, so what the resort says about those comes first.
 //
 // There are no ids. A number or letter in front of a name becomes the item's source_id, unless two items share it.
+import { unknownWhenDifferent } from './shared-line.ts';
 import type { HoursPeriod, ItemKind, ItemStatus, RawResponses, ResortConfig, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 
 /** Every resort uses exactly this url, so that they share one request. */
@@ -72,6 +73,9 @@ export interface FnuggOptions {
   /** For a resort that has been seen running lifts while its switch or its weekly hours said closed: during the season,
    *  those two make the status unknown, not closed, as long as a lift is listed as open. */
   doubtClosed?: boolean;
+  /** Groups of items that can't be told apart on the map, by their keys in matching.yaml ("lift:2", "run:Sletta"): while the
+   *  states in a group differ, all of them are unknown. */
+  alike?: string[][];
 }
 
 /** What the resort as a whole says, when that overrules the state of each lift and run. */
@@ -124,7 +128,11 @@ export function fnuggAdapter(id: number, options: FnuggOptions = {}) {
         if (!items.some((i) => i.kind === kind && i.status !== 'unknown')) throw new Error(`${config.id}: no ${kind}s with a state on Fnugg`);
       }
       const overall = resortWide(resort, today, options);
-      return overall ? items.map((i) => ({ ...i, ...overall })) : items;
+      if (overall) return items.map((i) => ({ ...i, ...overall }));
+      for (const keys of options.alike ?? []) {
+        unknownWhenDifferent(items.filter((i) => keys.includes(`${i.kind}:${i.source_id ?? i.source_name}`)));
+      }
+      return items;
     },
     hours(raw: RawResponses, config: ResortConfig, today: string): HoursPeriod[] {
       const resort = resortIn(raw, config, id);
