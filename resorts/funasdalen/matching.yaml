@@ -7,10 +7,13 @@ match:
   # On either side of Parkliften: the blue one is Lillparken (Novan in OpenStreetMap), the red one Funäsparken (Trôtparken)
   "run:Lillparken": [way/260297663]
   "run:Funäsparken": [way/260307541]
-  "run:Novan": [way/1365718679]
-  # The black upper part, way/260307539, may be Brännan
+  # The piste map has one slope where OpenStreetMap has Novan and, beside it, the older Lilltrôt
+  "run:Novan": [way/1365718679, way/260297662]
+  # The black upper part of Lövhusbacken in OpenStreetMap is 7 Brännan on the piste map
+  "run:Brännan": [way/260307539]
   "run:Lövhusbacken": [way/260297666]
+  # 9 on the piste map starts at Lundinsmotet, by a line without a name
+  "run:Crossen": [way/260308818, way/1365718676, way/1365718677]
 
 ignore:
-  "run:Brännan": "not in OpenStreetMap by name; it may be the black upper part of Lövhusbacken"
-  "run:Byslingan": "not in OpenStreetMap"
+  "run:Byslingan": "18 on the piste map, the green way round to Funäsgondolen; not in OpenStreetMap"

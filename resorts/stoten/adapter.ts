@@ -1,6 +1,7 @@
 import * as cheerio from 'cheerio';
 import type { ItemKind, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 import { parseTimeRange } from '../../scripts/lib/hours.ts';
+import { unknownWhenDifferent } from '../_shared/shared-line.ts';
 import { inRecentYear } from '../_shared/yearless.ts';
 
 // Source: https://www.stoten.se/backar-vader/, with slopes in #tab-1 and lifts in #tab-3 (the other tabs are cross-country
@@ -13,6 +14,9 @@ const TABS: [id: string, kind: ItemKind][] = [
   ['tab-3', 'lift'],
 ];
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+
+/** Lifts side by side that the map doesn't number, so nothing says which line is 1 and which is 2. */
+const TWINS = [/^Trippelliften \d$/, /^Dubbelliften \d$/];
 
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 
@@ -41,6 +45,7 @@ const adapter: StatusAdapter = {
         items.push(item);
       }
     }
+    for (const twins of TWINS) unknownWhenDifferent(items.filter((i) => i.kind === 'lift' && twins.test(i.source_name)));
     return items;
   },
 

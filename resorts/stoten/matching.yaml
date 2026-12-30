@@ -25,10 +25,11 @@ match:
   "run:19": [way/1589747573, way/807882826, way/807882827, way/1589747571]
   "lift:World Cup Express": [way/49875880] # "WC Express" on the map
   "lift:Solliften": [way/261331814] # "Sollitften" on the map
+  # Side by side, and nothing says which line is which; the adapter gives them no state when they disagree
+  "lift:Trippelliften 1": [way/261331636, way/261331635, way/50004686]
+  "lift:Trippelliften 2": [way/261331636, way/261331635, way/50004686]
+  "lift:Dubbelliften 1": [way/261331475, way/49875882]
+  "lift:Dubbelliften 2": [way/261331475, way/49875882]
 
 ignore:
-  "lift:Trippelliften 1": "OpenStreetMap has three lines called Trippelliften side by side, without numbers"
-  "lift:Trippelliften 2": "OpenStreetMap has three lines called Trippelliften side by side, without numbers"
-  "lift:Dubbelliften 1": "OpenStreetMap has two lines called Dubbelliften side by side, without numbers"
-  "lift:Dubbelliften 2": "OpenStreetMap has two lines called Dubbelliften side by side, without numbers"
   "lift:Snurris": "not in OpenStreetMap"

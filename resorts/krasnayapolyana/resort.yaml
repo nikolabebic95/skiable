@@ -23,4 +23,4 @@ status_sources:
     url: https://krasnayapolyanaresort.ru/ski-slopes
     page_url: https://krasnayapolyanaresort.ru/ski-slopes
     headers: { RSC: "1" }
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30

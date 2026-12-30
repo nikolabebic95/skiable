@@ -40,6 +40,7 @@ match:
   "run:Борей ниже 1295": [way/549369749, way/549766377]
   "run:Азалия выше 1535": [way/852620774, way/555430761, way/551651306, way/852620775, way/556477370, way/556477368, way/551651305]
   "run:Азалия ниже 1535": [way/852620774, way/555430761]
+  "run:Шале": [way/550606814, way/313715805] # the end, down to the bottom of the Шале lift; its top is on the line of Б 52
   "run:Плато": [way/467901131, way/467901121, way/467901130, way/330356239, way/467819325]
   "run:Нагано 98": [way/467819350, way/328934858]
   "run:Озерная": [way/467901103, way/467819321] # the second is "Озёрная улица"
@@ -50,7 +51,6 @@ match:
   "lift:Подъемник на детском склоне": [way/329346703]
 ignore:
   "run:Роза Стар выше 1170": the line on OpenStreetMap is nearly all below 1170 m
-  "run:Роза Блейд ниже 1170": OpenStreetMap only has its area, not a line
-  "run:Шале": not on OpenStreetMap
-  "run:Незабудка": not on OpenStreetMap
+  "run:Роза Блейд ниже 1170": not on OpenStreetMap; it goes down next to Роза Стар
+  "run:Незабудка": not on OpenStreetMap; it links Примула and Фиалка by the Крокус lift
   "run:Тюбинг": tubing, not a ski run

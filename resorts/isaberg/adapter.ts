@@ -1,5 +1,6 @@
 import { load } from 'cheerio';
 import type { SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { unknownWhenDifferent } from '../_shared/shared-line.ts';
 
 // Source: the tables "Våra backar" and "Våra liftar" on the resort's website. A partly open run or lift is marked open,
 // with a note. The letters of the lifts aren't used: some repeat, and they differ from the resort's own map.
@@ -22,6 +23,8 @@ const adapter: StatusAdapter = {
       };
     });
     for (const kind of ['run', 'lift']) if (!items.some((i) => i.kind === kind)) throw new Error(`isaberg: no ${kind}s on the page`);
+    // Side by side on the map without numbers, so nothing says which line is 1 and which is 2.
+    unknownWhenDifferent(items.filter((i) => /Dalliftarna \d$/.test(i.source_name)));
     return items;
   },
 };
