@@ -17,7 +17,7 @@ status_sources:
     url: https://skiloveland.com/trail-lift-report/
 # The website keeps the day's status after closing (watched December 2026).
 evening: live
-matching_last_verified: 2026-12-25
+matching_last_verified: 2026-12-30
 
 # Operating hours, hand-maintained (the report has none). Update each season.
 hours:

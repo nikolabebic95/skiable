@@ -21,6 +21,13 @@ describe('loveland adapter', () => {
     expect(find('PTARMIGAN LIFT')).toMatchObject({ kind: 'lift', status: 'closed' });
   });
 
+  it('has no state for the South Chutes when they differ, and leaves the North Chutes alone', () => {
+    const changed = raw.official.replace(/icon_closed\.png((?:(?!<tr)[\s\S])*?South Chute # 1)/, 'icon_open.png$1');
+    const chutes = adapter.parse({ official: changed }, config).filter((i) => /^(North|South) Chutes?\b/.test(i.source_name));
+    expect(chutes.filter((i) => i.source_name.startsWith('South')).map((i) => i.status)).toEqual(['unknown', 'unknown', 'unknown']);
+    expect(chutes.filter((i) => i.source_name.startsWith('North')).map((i) => i.status)).toEqual(['closed', 'closed', 'closed']);
+  });
+
   it("doesn't guess at a state it doesn't know, and refuses a page without the tables", () => {
     const odd = adapter.parse({ official: raw.official.replace('Lift 2 - OPEN', 'Lift 2 - ON HOLD').replaceAll('icon_closed.png', 'icon_hold.png') }, config);
     expect(odd.find((i) => i.source_name === 'Lift 2')).toMatchObject({ status: 'unknown', raw_status: 'ON HOLD' });

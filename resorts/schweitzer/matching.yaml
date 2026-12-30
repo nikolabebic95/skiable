@@ -21,10 +21,11 @@ match:
   "run:Stomping Grounds Terrain Park": [way/328737125]
   "lift:Sunnyside Double": [way/129602926]
   "lift:Stella Express": [way/129602929]
+  "run:Gypsy": [relation/4598608, way/328737074] # with Lower Gypsy
+  "run:Bunny Hills": [way/328737107] # Terrain Garden, the park beside the Musical Carpet; the feed's only other one without a line is Bermuda
 
 ignore:
   "run:Bermuda": "not in OpenStreetMap"
-  "run:Bunny Hills": "not in OpenStreetMap"
   "run:Dogleg": "not in OpenStreetMap"
   "run:F Chute": "not in OpenStreetMap"
   "run:G Chute": "not in OpenStreetMap"

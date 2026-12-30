@@ -15,8 +15,13 @@ describe('northstar adapter', () => {
     expect(runs).toHaveLength(105);
     expect(runs.filter((r) => r.status === 'open')).toHaveLength(90);
     expect(lifts).toHaveLength(19);
-    expect(lifts.filter((l) => l.status === 'open')).toHaveLength(14);
+    expect(lifts.filter((l) => l.status === 'open')).    toHaveLength(14 - 3);
   });
+
+      it('has no state for the four mid-mountain carpets when they differ', () => {
+        const names = ['Hemlock Carpet', 'Jeffrey Pines Carpet', 'Juniper Carpet', 'Sugar Pine Carpet'];
+        expect(names.map((n) => find(n)?.status)).toEqual(names.map(() => 'unknown'));
+      });
 
   it("doesn't keep the runs open as long as the Highlands Gondola", () => {
     expect(find('Highlands Gondola')?.hours).toEqual({ opens: '07:45', closes: '20:00' });

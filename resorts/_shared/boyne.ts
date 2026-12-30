@@ -3,7 +3,7 @@
 //   lift:  { name, type, status, openTime: "09:00", closeTime: "16:00", comment }
 //   trail: { name, type, status, comment }
 // The states and how to read them are those of the report page itself, which counts "scheduled" and "delayed" as not open.
-// Terrain parks, gates and tubing have lists of their own, outside the report's trail count, and aren't read.
+// Terrain parks, gates and tubing have lists of their own, outside the report's trail count, and aren't read, except the parks a resort asks for.
 import type { Hours, HoursPeriod, ItemStatus, RawResponses, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 import { parseTime, widest } from '../../scripts/lib/hours.ts';
 
@@ -21,6 +21,7 @@ interface Area {
   name: string;
   lifts?: { lift?: Lift[] | null } | null;
   trails?: { trail?: Item[] | null } | null;
+  freestyleTerrain?: { parks?: { park?: Item[] | null } | null } | null;
 }
 interface Report {
   liftsUpdated?: string | null;
@@ -31,6 +32,8 @@ interface Report {
 export interface BoyneOptions {
   /** For a report that has hours for only some of its areas: publish them per area, not as the whole resort's. */
   hoursPerArea?: boolean;
+  /** Terrain parks to give as runs too: those with a line of their own on the map. The others lie on trails, some with the same name. */
+  parks?: RegExp;
 }
 
 type Reading = { status: ItemStatus; basis?: string };
@@ -87,7 +90,7 @@ function hoursOf(l: Lift): Hours | undefined {
 }
 
 /** The adapter for a resort whose `boyne` source is its report. */
-export function boyneAdapter({ hoursPerArea = false }: BoyneOptions = {}) {
+export function boyneAdapter({ hoursPerArea = false, parks }: BoyneOptions = {}) {
   return {
     parse(raw, config) {
       return areasOf(raw, config.id).flatMap((a): SourceItem[] => {
@@ -104,7 +107,8 @@ export function boyneAdapter({ hoursPerArea = false }: BoyneOptions = {}) {
           const hours = hoursOf(l);
           return { ...item('lift', l), ...(hours ? { hours } : {}) };
         });
-        return [...trails.map((t) => item('run', t)), ...lifts];
+        const parkRuns = (a.freestyleTerrain?.parks?.park ?? []).filter((p) => parks?.test(clean(p.name)));
+        return [...[...trails, ...parkRuns].map((t) => item('run', t)), ...lifts];
       });
     },
 

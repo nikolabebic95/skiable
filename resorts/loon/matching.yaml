@@ -5,9 +5,10 @@ match:
   "run:Link": [way/143797785] # The Link
   "lift:River's Edge Double": [way/455840260] # River's Edge
   "lift:Tote Road Connector": [way/242368822] # Tote Road Quad
+  "run:Lil' Stash": [way/1489649650, way/1247968696] # a terrain park
 
 ignore:
   "run:Homeowner Trails": "not in OpenStreetMap"
-  "run:Sarsaparilla": "not in OpenStreetMap"
+  "run:Sarsaparilla": "OpenStreetMap has only the Sarsaparilla carpet"
   "lift:Children's Center Carpet": "not in OpenStreetMap"
   "lift:Little Sass Carpet": "not in OpenStreetMap"

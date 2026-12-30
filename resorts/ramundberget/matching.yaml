@@ -20,10 +20,11 @@ match:
   # Both are Solliftsbacken on the map; the long one from the top of Osthangsbanan is Solliftsleden
   "run:Solliftsleden": [way/1018893132]
   "run:Solliftbacken": [way/1018893098]
+  # Side by side, and both are Stjärnliften 1 in OpenStreetMap; the adapter gives them no state while they differ
+  "lift:Stjärnliften 1": [way/261152516, way/49159075]
+  "lift:Stjärnliften 2": [way/261152516, way/49159075]
 
 ignore:
-  "lift:Stjärnliften 1": "both Stjärnliften are named 1 in OpenStreetMap, side by side; unclear which one this is"
-  "lift:Stjärnliften 2": "both Stjärnliften are named 1 in OpenStreetMap, side by side; unclear which one this is"
   "run:Drömlandet": "not in OpenStreetMap"
   "run:Fallet": "not in OpenStreetMap"
   "run:Guldgruvan": "not in OpenStreetMap"

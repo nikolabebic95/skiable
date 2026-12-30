@@ -36,6 +36,15 @@ describe('Boyne adapter', () => {
     expect(run(state, comment).status).toBe(status);
   });
 
+  it('gives only the terrain parks it is asked for', () => {
+    const park = (name: string, status: string) => ({ name, status });
+    const parks = { parks: { park: [park('Stash', 'Closed'), park('Run', 'Open')] } };
+    const raw = report([{ ...area('Front', [chair(null, null)]), freestyleTerrain: parks }]);
+    const runs = (a: typeof adapter) => a.parse(raw, config).filter((i) => i.kind === 'run').map((i) => [i.source_name, i.status]);
+    expect(runs(adapter)).toEqual([['Run', 'open']]);
+    expect(runs(boyneAdapter({ parks: /^Stash$/ }))).toEqual([['Run', 'open'], ['Stash', 'closed']]);
+  });
+
   it('leaves out uphill and Nordic trails', () => {
     const lift = [chair(null, null)];
     const raw = report([area('Front', lift), area('Uphill Routes', []), area('Nordic', [], [{ name: 'Loop', status: 'Open' }]), area('Back', [], [{ name: 'XC', type: 'Cross Country', status: 'Open' }])]);

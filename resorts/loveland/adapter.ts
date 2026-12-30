@@ -1,11 +1,15 @@
 import * as cheerio from 'cheerio';
 import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { unknownWhenDifferent } from '../_shared/shared-line.ts';
 
 // Source: https://skiloveland.com/trail-lift-report/. One table of trails per lift, with the lift's state in its
 // heading ("Lift 2 - OPEN", "Lift 7 -OPEN") and each trail's as an icon. The page has no date, and says it "is not
 // updated for daily closures/holds due to weather/mechanical issues", so every status says so as its basis.
 
 const BASIS = "the resort's daily report, not updated for weather or mechanical holds";
+
+/** Each is three runs, and nothing says which of the map's lines is which. */
+const CHUTES = [/^South Chutes?( # \d)?$/, /^North Chutes?( # \d)?$/];
 
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 
@@ -38,6 +42,7 @@ const adapter: StatusAdapter = {
     for (const kind of ['run', 'lift']) {
       if (!items.some((i) => i.kind === kind)) throw new Error(`loveland: no ${kind}s on the page`);
     }
+    for (const chutes of CHUTES) unknownWhenDifferent(items.filter((i) => i.kind === 'run' && chutes.test(i.source_name)));
     return items;
   },
 };

@@ -1,13 +1,12 @@
 # Checked against each item's area and difficulty in the feed and its line on the map (OpenSkiData 2026-12-24).
 match:
   "run:Runout": [way/44977840] # Castlerock Runout; the feed lists it under Castlerock Peak
+  "lift:Schoolhouse Lift": [way/235487980] # Sun Kid Teaching Lift, the only other carpet at the Lincoln Peak base
+  "lift:Easy Up": [way/235497470] # Tommy's Toy, the tow this carpet replaced in 2025
 
 ignore:
   # Would otherwise land on another run
   "run:Lower Snowball Woods": "a glade, not in OpenStreetMap; Lower Snowball is another run in the feed"
-  # Unclear, or a different lift
-  "lift:Easy Up": "a carpet built in 2025, not in OpenStreetMap; the map still has Tommy's Toy, the tow it replaced"
-  "lift:Schoolhouse Lift": "the map has one other carpet at the Lincoln Peak base, Sun Kid Teaching Lift; unclear whether it's this one"
   # Nothing on the map with that name
   "run:Rob Roy": "not in OpenStreetMap"
   "run:Big Birch": "not in OpenStreetMap"

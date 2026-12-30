@@ -3,7 +3,6 @@
 # Many runs have no name in OSM. Those are placed by the operator's 2026 trail map, which numbers the runs like the
 # source does: https://files.skimap.org/v5eml2236dy47kra3ib166sllxb7.pdf. Checked 2026-12-25.
 match:
-  "run:Turistična proga": [way/81693785] # 1
   "run:Otroški poligon Bellevue": [way/1126653575] # 3, beside the Bejbika conveyors
   "run:Miranova proga A2": [way/81692479] # 5, along the Poštela chairlift
   "run:Miranova proga A1": [way/80803977] # 6, along the Radvanje chairlift
@@ -22,14 +21,16 @@ match:
   "lift:Vlečnica Areh": [way/6240713]
   "lift:Otroški trak Bejbika 1": [way/1126653573]
   "lift:Otroški trak Bejbika 2": [way/1126653574]
+  "run:Turistična proga": [way/81693785, way/80913422] # 1, down to the valley
+  # 13 and 14 cross on the way down from Areh, so between Videc and Partizanka they cover the same two lines
+  "run:Glažarska pot": [way/302663484, way/10887298, way/302663480] # 13
+  "run:Areška pot": [way/302663484, way/10887298, relation/4121459] # 14
+  "run:Cvirnova proga": [way/302663480, way/302663467] # 15, 40% of the first line and all of the second
 
 ignore:
-  "run:Andrejeva proga": "not identifiable in OpenStreetMap"
-  "run:Glažarska pot": "13 and 14 cross between Videc and Areh, and the trail map doesn't show which OpenStreetMap line is which"
-  "run:Areška pot": "see Glažarska pot"
-  "run:Cvirnova proga": "its OpenStreetMap line goes on past the end of the run, along Glažarska or Areška pot"
+  "run:Andrejeva proga": "2 on the trail map, along the Sleme chairlift; it has no line of its own in OpenStreetMap"
   "run:Povezava Žigart": "isn't in OpenStreetMap"
   "lift:Otroški trak Areh": "isn't in OpenStreetMap"
   "lift:Vlečnica Vali": "isn't in OpenStreetMap"
 
-# No status in the source: the lower half of Turistična (way/80913422) and the second Cojzarica drag lift.
+# No status in the source: the second Cojzarica drag lift (way/51922385).

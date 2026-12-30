@@ -9,15 +9,23 @@ match:
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:Lower Creek Trail": [way/624146746]
   "run:Creek Trail": [way/624146746]
+  # The easy runs start at this carpet; the map has another one without a name beside Lift 7
+  "lift:Rainbow Magic Carpet": [way/1056534022]
+  # The report has three of each, the map four lines all called South Chutes and three called North Chutes; the adapter gives
+  # a group no state while its parts differ
+  "run:South Chute # 1": [way/624146736, way/624146737, way/1471511883, way/1361594838]
+  "run:South Chute # 2": [way/624146736, way/624146737, way/1471511883, way/1361594838]
+  "run:South Chutes": [way/624146736, way/624146737, way/1471511883, way/1361594838]
+  "run:North Chutes # 1": [way/624146738, way/624146739, way/624146740]
+  "run:North Chutes # 2": [way/624146738, way/624146739, way/624146740]
+  "run:North Chute": [way/624146738, way/624146739, way/624146740]
+  # With their "Ungroomed" side, which is a line of its own on the map and nothing in the report
+  "run:Awesome": [way/624120263, way/1471863542]
+  "run:Fire Bowl": [way/624146747, way/1471511882]
+  "run:Bennett's Bowl": [way/624146742, way/1471511881]
+  "run:Deuces Wild": [way/624146732, way/1471863541]
 
 ignore:
-  "lift:Rainbow Magic Carpet": "can't tell which of the two unnamed carpets by Lift 7 it is"
   # The report has three of each, the map four lines all called South Chutes and three called North Chutes
-  "run:South Chute # 1": "can't tell which of the map's South Chutes it is"
-  "run:South Chute # 2": "can't tell which of the map's South Chutes it is"
-  "run:South Chutes": "can't tell which of the map's South Chutes it is"
-  "run:North Chutes # 1": "can't tell which of the map's North Chutes it is"
-  "run:North Chutes # 2": "can't tell which of the map's North Chutes it is"
-  "run:North Chute": "can't tell which of the map's North Chutes it is"
   "run:Blackjack": "not in OpenStreetMap, only North and South Blackjack"
   "run:Castle Rock": "not in OpenStreetMap"

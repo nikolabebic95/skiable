@@ -8,7 +8,8 @@ const config = {} as ResortConfig;
 const parse = (official: string) => adapter.parse({ official }, config);
 const items = parse(html);
 const get = (name: string, from = items) => from.find((i) => i.source_name === name);
-const count = (kind: SourceItem['kind'], status?: string) => items.filter((i) => i.kind === kind && (!status || i.status === status)).length;
+const parks = items.filter((i) => i.sector === 'Terrain parks');
+const count = (kind: SourceItem['kind'], status?: string) => items.filter((i) => i.kind === kind && !parks.includes(i) && (!status || i.status === status)).length;
 
 describe('Purgatory adapter', () => {
   it("agrees with the page's own totals: 92/114 trails and, with the ski school's carpet, 9/12 lifts open", () => {
@@ -16,6 +17,12 @@ describe('Purgatory adapter', () => {
     expect([count('lift', 'open'), count('lift')]).toEqual([8, 12]);
     expect(get('Ski School Magic Carpet #10')).toMatchObject({ status: 'closed', basis: 'open for ski school only' });
     expect(items.every((i) => i.status !== 'unknown')).toBe(true);
+  });
+
+  it('reads the terrain parks', () => {
+    expect(parks.map((i) => [i.source_name, i.status])).toEqual([
+      ['Horns', 'open'], ['Halo', 'open'], ['Headwaters', 'open'], ['Pitchfork', 'closed'], ['Pitchfork Halfpipe', 'closed'], ['Nastar Race Area', 'closed'],
+    ]);
   });
 
   it('gives lifts their own hours and trails those of their area', () => {

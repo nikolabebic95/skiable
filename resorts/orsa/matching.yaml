@@ -7,7 +7,7 @@ match:
   "run:Snowpark": [way/1572031351, way/1572031357]
   # By name this would also take the off-piste areas and Ravinen
   "run:Biffen - Offpist": [way/1572031339, way/1572031352]
+  "run:Slingan": [relation/21914745, way/1572031303] # 13 Norrskenet, the old name: Slingan is listed between Helan (12) and Till mellanbacken (14)
 
 ignore:
   "lift:Skidkarusellen": "a ski carousel, not in OpenStreetMap"
-  "run:Slingan": "new course this winter; it stands where OpenStreetMap has 13 Norrskenet, which may be the old one"

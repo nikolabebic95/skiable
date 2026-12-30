@@ -5,7 +5,7 @@ import type { Hours, ItemStatus, SourceItem, StatusAdapter } from '../../scripts
 // Source: https://www.purgatory.ski/mountain/weather-conditions-webcams/, plain HTML:
 //   lifts:  li.m-lift-status-<state> with the name in h3, "Hours: 9am-4pm" and the state in .m-status
 //   trails: .m-lifts-and-trails > li per area (h3, "39/56 Trails Open • Hours: 9am-4pm") with li.m-filter-target
-// Terrain parks (li.m-terrain-status-<state>) are left out.
+//   parks:  li.m-terrain-status-<state>, laid out like the lifts; given as runs
 
 // The states the page can filter by.
 const STATES: Record<string, { status: ItemStatus; basis?: string }> = {
@@ -61,9 +61,21 @@ const adapter: StatusAdapter = {
       });
     });
 
-    for (const kind of ['run', 'lift']) {
-      if (!items.some((i) => i.kind === kind)) throw new Error(`purgatory: no ${kind}s on the page`);
-    }
+    if (!items.some((i) => i.kind === 'run')) throw new Error('purgatory: no runs on the page');
+
+    $('li[class*="m-terrain-status-"]').each((_, li) => {
+      const park = $(li);
+      const hours = readHours(park.text());
+      items.push({
+        kind: 'run',
+        source_name: clean(park.find('h3').first().text()),
+        ...readState(park.find('.m-status').last().text()),
+        sector: 'Terrain parks',
+        ...(hours ? { hours } : {}),
+      });
+    });
+
+    if (!items.some((i) => i.kind === 'lift')) throw new Error('purgatory: no lifts on the page');
     return items;
   },
 };

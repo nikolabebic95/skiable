@@ -1,5 +1,6 @@
 import type { SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
 import { flightText, jsonAfter } from '../_shared/next-flight.ts';
+import { unknownWhenDifferent } from '../_shared/shared-line.ts';
 
 // Source: https://www.ramundberget.se/en/information/lift-status-winter, a Next.js page. Its data has the arrays
 // "lifts" and "pistes", each entry with a name and `open`. The page itself only shows the lifts by name.
@@ -9,6 +10,9 @@ interface Entry {
   name: string;
   open?: boolean | null;
 }
+
+/** Two lifts beside each other, both called 1 on the map. */
+const TWINS = /^Stjärnliften [12]$/;
 
 const adapter: StatusAdapter = {
   parse(raw) {
@@ -26,7 +30,9 @@ const adapter: StatusAdapter = {
       status: e.open === true ? 'open' : e.open === false ? 'closed' : 'unknown',
       raw_status: String(e.open),
     });
-    return [...lifts.map(item('lift')), ...runs.map(item('run'))];
+    const items = [...lifts.map(item('lift')), ...runs.map(item('run'))];
+    unknownWhenDifferent(items.filter((i) => i.kind === 'lift' && TWINS.test(i.source_name)));
+    return items;
   },
 };
 
