@@ -1,11 +1,8 @@
-# Runs with parts in the list have one line on the map, which shows open while any part is: on 2026-12-28 the top of Rosa was
-# open and the bottom closed. The short second line of Caper (way/1293104140) has no status: nothing says which part it is.
+# Checked against the resort's trail map (2023/24) and OpenSkiData 2026-12-24.
 match:
   "run:13": [way/374491349] # Bradford BVLD
 
-  "lift:NORTHSTAR EXPRESS QUAD": [way/101303240] # North Star Express
-  "lift:OWLETTE MAGIC CARPET": [way/258236371] # Owlette
-  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  # The list has these runs in parts, and the map one line for each, which shows as open when any part is
   "run:Dreadnaught (Top)": [way/374491368]
   "run:Dreadnaught (Bottom)": [way/374491368]
   "run:Rosa (Top)": [way/374491392]
@@ -16,9 +13,13 @@ match:
   "run:Stemwinder (Bottom)": [way/374491397]
   "run:Twilight": [way/374491401]
   "run:Twilight (Top)": [way/374491401]
-  "run:Caper": [way/1594984386, way/374491361]
+  # The link from the top of North Star Express (way/1293104140) is called Caper too
+  "run:Caper": [way/1594984386, way/374491361, way/1293104140]
   "run:Caper (Upper)": [way/1594984386, way/374491361]
   "run:Caper (Lower)": [way/1594984386, way/374491361]
+
+  "lift:NORTHSTAR EXPRESS QUAD": [way/101303240] # North Star Express
+  "lift:OWLETTE MAGIC CARPET": [way/258236371] # Owlette
 
 ignore:
   "run:1a": "not in OpenStreetMap" # Canada Way

@@ -12,6 +12,8 @@ match:
   "run:Malina": [way/694499490]
   "run:Bypass Malina": [way/694499487, way/694499489] # 5a
   "run:Ski route Pamporovo - Tourist": [way/98512792]
+  "run:Snezhanka 6A": [way/98519373] # likely: no name in OSM; both start where 10 and 10a part and lead down to 6
+  "run:Snezhanka 6B": [way/98519388] # no name in OSM; joins the top of the lift Malina - Studenets to 6, as on the resort's map
   "run:Orlovetz": [way/98519372]
   "run:Delyovo dere": [way/98519364, way/98512809] # 10, by the coordinates in the source; OSM has one name for 10 and 10a
   "run:Ladies slalom": [way/303748576] # 10a, likewise
@@ -35,11 +37,10 @@ match:
   "lift:Mini drag - Snezhanka": [way/98512787] # the only small lift at the peak
   "lift:Big transport trail - Malina": [way/1464368907] # Malina has two conveyors; this is the longer one
   "lift:Small transport trail - Malina": [way/1464368908]
+  "lift:Small transport trail - Studenetz": [way/550244982] # likely: OSM has it as a drag lift, but it's the only small lift at Studenets
   "lift:Lift Mechi chal (Chepelare)": [way/144829159]
 
 ignore:
-  "run:Snezhanka 6A": "not identifiable in OpenStreetMap"
-  "run:Snezhanka 6B": "not identifiable in OpenStreetMap"
   "run:Snezhanka 13": "isn't in OpenStreetMap at the coordinates in the source"
   "run:Perelik (South)": "isn't in OpenStreetMap"
   "run:Smolyan Lakes": "isn't in OpenStreetMap"
@@ -49,5 +50,4 @@ ignore:
   "lift:Smolyan lakes - Snezhanka peak": "isn't in OpenStreetMap"
   "lift:Drag lift - Academic": "isn't in OpenStreetMap"
   "lift:Mini drag - South": "isn't in OpenStreetMap"
-  "lift:Small transport trail - Studenetz": "isn't in OpenStreetMap"
   "lift:Mini drag - Mechi chal": "isn't in OpenStreetMap"

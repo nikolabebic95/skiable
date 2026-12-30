@@ -17,7 +17,7 @@ match:
   "run:14b leicht": [way/299803496, way/1472058496, way/507963317, way/206873916, way/206873924, way/1348957612, way/1348957613]
   "run:14b mittel": [way/1447546279, way/1348957611, way/49801627, way/1447546280, way/1348957610]
   # OSM also has these three as areas without a number, under the same names.
-  "run:5a": [way/48214568, way/1471773154, way/1479807782, way/1102899059, way/1446772817, way/1104058286]
+  "run:5a": [way/48214568, way/1471773154, way/1479807782, way/1102899059, way/1446772817, way/1104058286, way/1104058285]
   "run:5b": [way/1023623642, way/1122586092]
   "run:19": [way/1023634270, way/1122586093]
   # OSM has 17a as 17 (17b has its own ref).
