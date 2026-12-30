@@ -1,3 +1,3 @@
 import { boyneAdapter } from '../_shared/boyne.ts';
 
-export default boyneAdapter();
+export default boyneAdapter({ parks: /^Lil' Stash$/ });

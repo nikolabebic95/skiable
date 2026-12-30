@@ -15,7 +15,7 @@ status_sources:
   - key: official
     name: Ramundberget lift status
     url: https://www.ramundberget.se/en/information/lift-status-winter
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30
 # The status page has no hours. Closed from 12 to 15 April.
 hours:
   source:

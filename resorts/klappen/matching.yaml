@@ -8,8 +8,6 @@ match:
   # Snow parks
   "run:36": [way/1249128182, way/1249128177]
   "run:37": [way/1249128181, way/1249128176]
-  "run:38": [way/1249128183]
-  "run:39": [way/1249128180, way/1262985201]
   "run:41": [way/1482663118, way/1482663117]
   "run:7": [way/842879687, way/848664464, way/1248895395, way/1248895396]
   # Pieces without their number on the map
@@ -17,21 +15,25 @@ match:
   "run:28": [way/842879685, way/1262985219, way/1249128191, way/1248895397, way/222617260, way/1248895386]
   "run:29": [way/1248895398, way/1248895399, way/1249128185]
   "run:S14": [way/1249128192, way/1249128193]
+  "run:38": [way/1249128183, way/1249128179]
+  "run:39": [way/1249128180, way/1262985201, way/1262985200, way/1249128184]
+  # The ski in/out roads have no numbers in OpenStreetMap; placed by their ends on the resort's map
+  "run:S01": [way/1262917829, way/1262917823, way/1262917824]
+  "run:S02": [way/1200903078, way/1200903079]
+  "run:S05": [way/1262917839]
+  "run:S10": [way/1200903066, way/1200903065]
+  "run:S11": [way/222617266]
+  "run:S12": [way/1200903064, way/1200903062, way/1200903076]
+  "run:S13": [way/1262917851]
+  "run:S15": [way/1262985225]
+  "run:S16": [way/1262917856, way/1262917854, way/1262917855]
+  # Skogssnigeln (10) is the last third of this line, S07 most of the rest
+  "run:10": [way/222617261]
+  "run:S07": [way/222617261, way/842879723]
 
 ignore:
-  "run:10": "not in OpenStreetMap"
-  "run:S01": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S02": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S03": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S04": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S05": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S06": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S07": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S08": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S09": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S10": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S11": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S12": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S13": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S15": "ski-in/out road; not in OpenStreetMap, or without a clear name"
-  "run:S16": "ski-in/out road; not in OpenStreetMap, or without a clear name"
+  "run:S03": "ski-in/out road; no line in OpenStreetMap follows it on the resort's map"
+  "run:S04": "ski-in/out road; no line in OpenStreetMap follows it on the resort's map"
+  "run:S06": "ski-in/out road; no line in OpenStreetMap follows it on the resort's map"
+  "run:S08": "ski-in/out road; no line in OpenStreetMap follows it on the resort's map"
+  "run:S09": "ski-in/out road; no line in OpenStreetMap follows it on the resort's map"

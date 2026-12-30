@@ -13,6 +13,10 @@ match:
   "lift:J": [way/201229785]
   "lift:M": [way/1089387575, way/1089387576, way/55652975] # three magic carpets, of the lengths the page gives
   "lift:N": [way/1157902266]
+  # With pieces that have no number on the map
+  "run:6": [way/153576500, way/153303536]
+  "run:24": [way/51968925, way/153576542, way/155696070, way/153302142]
+  "run:35": [way/201173953, way/153302144, way/153302140]
 
 ignore:
   "run:19": "Lätta Vägen is not in OpenStreetMap"

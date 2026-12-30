@@ -5,4 +5,4 @@ match:
   "lift:Bedanc": [way/332883856] # lift 17, OSM "Bedanec"
 
 ignore:
-  "lift:Brincelj": "isn't in OpenStreetMap"
+  "lift:Brincelj": "isn't in OpenStreetMap by name; nothing shows that it's one of the two short unnamed carpets by Dolenčev rut"

@@ -8,18 +8,20 @@ match:
   "lift:I. Prinsknappen": [way/1128080660] # unnamed, beside Prinsbacken
   "lift:M. Kungslodge åkband": [way/1127525717] # unnamed; the only carpet away from the Björnbuse area
   "run:12": [way/995278578] # Träningsbacken
+  "lift:G. Lilla Björn": [way/260840327] # two lifts side by side, one line on the map ("Björnliften")
+  "lift:J. Stora björn": [way/260840327]
+  "lift:L. Busbandet": [way/1127606619] # unnamed
+  "lift:K. Björnbusens åkband": [way/1127606620] # unnamed, the other carpet of the Björnbuse area
+  # Skidväg 1, "Första avstig västlift, mot prins" in the list: this unnamed road starts at the T-bar and ends near the top of Prinsbacken
+  "run:30": [way/1597022655]
+  "run:Snow Park": [way/1474762043] # a line of its own, also called Snow Park
+  "run:Restaurangbacken Big Airbag": [way/1267296053] # an outline of its own called Big Air Bag, 35 m or more from run 6's line
 
 ignore:
-  "lift:G. Lilla Björn": "OpenStreetMap has one Björnliften; can't tell if it's Lilla or Stora"
-  "lift:J. Stora björn": "OpenStreetMap has one Björnliften; can't tell if it's Lilla or Stora"
-  "lift:K. Björnbusens åkband": "OpenStreetMap has two unnamed carpets here; can't tell which is which"
-  "lift:L. Busbandet": "OpenStreetMap has two unnamed carpets here; can't tell which is which"
   "run:10": "not in OpenStreetMap"
-  "run:30": "the ski roads have no names or numbers in OpenStreetMap"
-  "run:31": "the ski roads have no names or numbers in OpenStreetMap"
-  "run:32": "the ski roads have no names or numbers in OpenStreetMap"
+  "run:31": "the ski roads have no names or numbers in OpenStreetMap, and the list doesn't say where this one is"
+  "run:32": "the ski roads have no names or numbers in OpenStreetMap, and the list doesn't say where this one is"
   "run:Snowracer Land": "a play area"
-  "run:Snow Park": "a snow park, not in OpenStreetMap"
   "run:Stefans Backe Snowpark": "a snow park on run 20, which has its own state"
   "run:Selftimer": "a timed course, not in OpenStreetMap"
   "run:Kopparbacken puckelpist": "moguls on run 8, which has its own state"
@@ -28,5 +30,4 @@ ignore:
   "run:3-Stolen Karusell": "a carousel"
   "run:Prinsbacken Terrängvågor": "waves on run 25, which has its own state"
   "run:Björnbuseparken": "a play area"
-  "run:Restaurangbacken Big Airbag": "an airbag on run 6, which has its own state"
   "run:Restaurangbacken Minipark": "a small park on run 6, which has its own state"

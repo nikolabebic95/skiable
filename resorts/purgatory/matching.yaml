@@ -15,12 +15,18 @@ match:
   "run:Lower Pauls Park": [way/378472006]
   "run:Deadspike": [way/52174208]
   "run:Lower Deadspike": [way/52174208]
+  # No. 10 is on the frontside, where the map has a carpet without a name; the one the map calls 10 is by the Columbine lift, like no. 11
+  "lift:Ski School Magic Carpet #10": [way/52042186]
+  "lift:Columbine Magic Carpet #11": [way/1341325281]
+  "run:Annie’s Angels Tread": [way/775615154] # Angel's Road; Angels Tread on the resort's map
+  # Terrain parks
+  "run:Horns": [way/1376897647] # Horbs on the map
+  "run:Headwaters": [way/1376897646]
+  "run:Pitchfork": [way/52182914]
+  "run:Pitchfork Halfpipe": [way/52182914] # one area with the park on the resort's map
 ignore:
-  # OpenStreetMap's "Ski School Magic Carpet #10" is next to the Columbine lift, but the page has no. 10 on the frontside,
-  # where OpenStreetMap has a carpet without a name. No. 10 is closed to the public and no. 11 isn't, so neither is guessed.
-  "lift:Ski School Magic Carpet #10": "unclear which of OpenStreetMap's two carpets this is"
-  "lift:Columbine Magic Carpet #11": "unclear which of OpenStreetMap's two carpets this is"
-  "run:Annie’s Angels Tread": "not in OpenStreetMap under this name; unclear whether it's its Angel's Road"
+  "run:Halo": "not in OpenStreetMap"
+  "run:Nastar Race Area": "not in OpenStreetMap"
   "run:Bottom Catharsis": "not drawn separately; Catharsis is another run on the page"
   "run:Legends Bypass": "not in OpenStreetMap; Legends is another run on the page"
   "run:Harris Park (glades)": "not in OpenStreetMap"

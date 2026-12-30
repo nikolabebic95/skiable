@@ -10,6 +10,12 @@ match:
   "run:The Straits": [way/216074683]
   "lift:Lookout Link Platter": [way/216067714]
   "lift:Rendezvous Triple": [way/155736418]
+  # Four carpets under old names on the map (Pegasus, Ursa Major, Little and Big Dipper); the adapter gives them no state while they differ
+  "lift:Hemlock Carpet": [way/258156014, way/258156015, way/258156012, way/258156013]
+  "lift:Jeffrey Pines Carpet": [way/258156014, way/258156015, way/258156012, way/258156013]
+  "lift:Juniper Carpet": [way/258156014, way/258156015, way/258156012, way/258156013]
+  "lift:Sugar Pine Carpet": [way/258156014, way/258156015, way/258156012, way/258156013]
+  "lift:The Spruces Carpet": [way/258155608, way/258155606] # two short ones without a name in the village
 
 ignore:
   # Listed next to a run of nearly the same name, which has its own line
@@ -18,16 +24,10 @@ ignore:
   "run:Lower Chute": "not in OpenStreetMap; The Chute is another run in the feed"
   # Nothing on the map with that name
   "run:Carpet Bowl": "not in OpenStreetMap"
-  "run:Wood Cutter": "not in OpenStreetMap; not certain that it's Woodchuck"
+  "run:Wood Cutter": "not in OpenStreetMap; Woodchuck there is a blue run under Vista Express, this is a green one at Northwest Territory"
   "run:Shortcut": "not in OpenStreetMap"
   "run:Wagon Wheel KAZ": "not in OpenStreetMap"
   "run:Lil Stash": "not in OpenStreetMap"
   "run:Why Not": "not in OpenStreetMap"
   "run:Bearly": "not in OpenStreetMap"
   "run:Lynx Luge": "not in OpenStreetMap"
-  # The carpets on the map have other names (Pegasus, Ursa Major, Big and Little Dipper) or none
-  "lift:Hemlock Carpet": "can't tell which carpet on the map it is"
-  "lift:Jeffrey Pines Carpet": "can't tell which carpet on the map it is"
-  "lift:Juniper Carpet": "can't tell which carpet on the map it is"
-  "lift:Sugar Pine Carpet": "can't tell which carpet on the map it is"
-  "lift:The Spruces Carpet": "can't tell which carpet on the map it is"

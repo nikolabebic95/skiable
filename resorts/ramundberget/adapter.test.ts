@@ -27,6 +27,12 @@ describe('ramundberget adapter', () => {
     expect(adapter.parse({ official: html }, config).map((i) => i.status)).toEqual(['open', 'unknown', 'unknown']);
   });
 
+  it('has no state for the two Stjärnliften when they differ', () => {
+    const data = JSON.stringify('{"lifts":[{"name":"Stjärnliften 1","open":true},{"name":"Stjärnliften 2","open":false},{"name":"A","open":true}],"pistes":[{"name":"B","open":true}]}');
+    const html = `<script>self.__next_f.push([1,${data}])</script>`;
+    expect(adapter.parse({ official: html }, config).map((i) => i.status)).toEqual(['unknown', 'unknown', 'open', 'open']);
+  });
+
   it('throws on a page it does not recognise', () => {
     expect(() => adapter.parse({ official: '<html><body>nope</body></html>' }, config)).toThrow(/ramundberget/);
     expect(() => adapter.parse({}, config)).toThrow(/missing/);

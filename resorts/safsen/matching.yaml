@@ -2,12 +2,14 @@
 match:
   "lift:D": [way/104997548] # Parkenliften, still Brantenliften in OpenStreetMap: the T-bar next to Familjeliften
   "lift:G": [way/1042043294] # the only magic carpet
+  # The skiing school area, by the names in OpenStreetMap and where they stand
+  "run:Filuriusbacken (skidskoleområdet)": [way/105012364] # Filuriland, beside Filuriusliften
+  "run:Lilla parken": [way/105012363] # Kidspark
+  # Both are listed right after Långsvängen; the map has one easy run there without a name, from Långsvängen to Älgkroken
+  "run:Virvelvinden": [way/1042043296]
+  "run:Gläntan": [way/1042043296]
 
 ignore:
-  "run:Virvelvinden": "OpenStreetMap has one unnamed run in that part, and it could also be Gläntan"
-  "run:Gläntan": "OpenStreetMap has one unnamed run in that part, and it could also be Virvelvinden"
   "run:Formel Filurius": "Not in OpenStreetMap"
-  "run:Filuriusbacken (skidskoleområdet)": "OpenStreetMap has Filuriland and Kidspark there, and it isn't clear which is which"
-  "run:Barnens Skidland": "OpenStreetMap has Filuriland and Kidspark there, and it isn't clear which is which"
-  "run:Lilla parken": "Not in OpenStreetMap"
+  "run:Barnens Skidland": "OpenStreetMap has only its carpet"
   "run:Big Criss Cross": "Not in OpenStreetMap"

@@ -5,10 +5,11 @@ match:
   "lift:Mansfield Gondola": [way/19699989]
   "lift:Over Easy Gondola": [way/46351339]
   "lift:Sunrise Lift": [way/46350308]
+  "run:Lookout": [way/203937491, way/203937489] # with Upper Lookout
+  "run:Main Street Race": [way/84506951, way/84506952] # Main Street on the map; its other parts in the feed have their own lines
 
 ignore:
   # Listed next to runs of nearly the same name, which have their own lines
-  "run:Main Street Race": "not drawn separately; may be part of OpenStreetMap's Main Street"
   "run:Smugglers": "not drawn separately; Upper, Lower and West Smugglers are other runs in the feed"
   "run:Toll Road": "not drawn separately; Upper and Lower Toll Road are other runs in the feed"
   "run:Lower Gulch Terrain Park": "not in OpenStreetMap; Lower Gulch is another run in the feed"
