@@ -7,6 +7,7 @@ import { clean, hoursOf, onlyFromToday, withStates, type State } from '../_share
 // /wp-json/kiroro/v1/lifts/en, which answers 403 to us, so only the page itself is read.
 
 const STATES: Record<string, State> = {
+  open: { status: 'open' },
   active: { status: 'open' },
   slow: { status: 'open', basis: 'running slowly' },
   wait: { status: 'closed', basis: 'waiting to start' },

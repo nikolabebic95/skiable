@@ -5,6 +5,7 @@ match:
   "lift:B": [way/138010060] # Kaiseregg
   "lift:C": [way/48447829] # Riggisalpboden
   "lift:D": [way/48447825] # Trainerlift
+  "lift:E": [way/777654534] # the ski school lift at the Riggisalp valley station
   "run:1": [way/39215317, way/159152791, way/128727071, way/159152775, way/159152787, way/159152779, way/159152794, way/159152790, way/159510078, way/159310521, way/159310519] # Riggisalp blau
   "run:2": [way/159152792, way/159310530] # Riggisalp rot oben
   "run:3": [way/1239983315, way/1021872104] # Riggisalp rot unten (FIS)
@@ -15,6 +16,5 @@ match:
   "run:8": [way/159152801] # Kaiseregg rot
   "run:9": [way/1239983320] # Kaiseregg schwarz ("Kanonenrohr" on the map)
 ignore:
-  "lift:E": one of two lifts for beginners; the map has a single unnamed one, and nothing says which it is
-  "lift:F": see E
+  "lift:F": the Drachenland lift at the Riggisalp top station is not on the map
   "run:10": the ski school ground is not on the map

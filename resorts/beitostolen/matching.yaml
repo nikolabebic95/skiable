@@ -23,11 +23,11 @@ match:
   "run:Henget i Raudalen": [way/771708674]
   "run:Turisten i Raudalen": [way/771708678]
   "run:Kulebakken i Carlheisen": [way/771692073] # Raudalen has another Kulebakken
+  "run:Treningsløypa i Raudalen": [way/771708673] # Kulebakken in OpenStreetMap, the only other run along Beitoheisen
+  "run:Ski Cross": [way/775240706] # unnamed, from the top of Barneheisen to Knuteløypa
   "run:Tverrløypa i Knausen": [way/771692056]
   "run:Bitihorn Express": [way/1360097806]
   "run:Parkløypa": [way/1360097807]
   "run:Interski-traseen": [way/771692070] # Interskibakken in OpenStreetMap
 ignore:
   "run:Kjelkebakken": "a sledging run"
-  "run:Treningsløypa i Raudalen": "no run of that name in OpenStreetMap"
-  "run:Ski Cross": "not in OpenStreetMap"

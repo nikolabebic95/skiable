@@ -15,4 +15,4 @@ status_sources:
   - key: official
     name: Yamaboku conditions of the day
     url: https://yamaboku-staff.yamaboku-site.workers.dev/api/conditions
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30

@@ -11,8 +11,10 @@ match:
   "run:12": [way/104106197] # Lunni
   "run:13": [way/237490583] # Kuukkeli
   "run:15": [way/104106194] # Metso
-  "run:18": [way/104106191] # Naakka
-  "run:22": [way/237491015] # Naali
+  "run:17": [way/237491016] # Haukka
+  "run:18": [way/104106191] # Naakka; the line shows open while 18 or 22, which ends on it, is
+  "run:20": [way/1117496254] # its name starts with 20
+  "run:22": [way/237491015, way/104106191] # Naali, then Naakka
   "lift:K1": [way/104106190] # the only chairlift
   "lift:K6": [way/104106196]
   "lift:i2": [way/1360886113] # unnamed
@@ -23,9 +25,7 @@ ignore:
   "run:5": "SkiCross is not in OpenStreetMap"
   "run:14": "IisakkiPark is not in OpenStreetMap"
   "run:16": "MINI Fun Slope is not in OpenStreetMap"
-  "run:17": "Haukka is close, but on the other side of lift i4 than on the official map"
-  "run:19": "not clear which short slope in OpenStreetMap this is"
-  "run:20": "not clear which short slope in OpenStreetMap this is"
+  "run:19": "not in OpenStreetMap, which has only 20 of the two short slopes there"
   "run:23": "not in OpenStreetMap"
   "run:24": "not in OpenStreetMap"
   "lift:i3": "the rope tow is not in OpenStreetMap"

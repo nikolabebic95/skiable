@@ -15,10 +15,10 @@ match:
   "run:G3": [way/1246264854] # 三将军
   "run:L4": [way/1092453757] # 小龙
   "run:小镇初级区": [way/1092500619] # the slope between the two magic carpets south of lift G
+  "run:巴克初级区": [way/1092500637] # a guess: the only other beginner slope at the bottom of lifts E and F
 ignore:
   "lift:MOMO魔毯": "magic carpet at the bottom of lift L, not in OpenStreetMap"
-  "lift:格蕾丝魔毯": "one of the two magic carpets south of lift G, but not clear which"
-  "run:巴克初级区": "beginner area at the bottom of lift E, not in OpenStreetMap; the slope next to lift F is another one"
+  "lift:格蕾丝魔毯": "not on the trail map; the three magic carpets on the map have no name, and nothing says which one this is"
   "run:MOMO树林道": "tree run, not in OpenStreetMap"
   "run:大将军树林道": "tree run, not in OpenStreetMap"
   "run:U型池": "halfpipe, not in OpenStreetMap"

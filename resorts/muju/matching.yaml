@@ -22,7 +22,7 @@ match:
   "run:썬다운": [way/975335044]
   "run:폴카": [way/975335053]
   "run:카덴자": [way/975335051] # 카텐챠 in OpenStreetMap
-  "run:모차르트": [way/975335049]
+  "run:모차르트": [way/1324578759, way/975335049] # with the way to its start (필그림)
   "lift:Gondola": [way/27909068]
   "lift:Chorus": [way/293598175]
   "lift:Harmony": [way/293598187]
@@ -35,7 +35,7 @@ match:
   "lift:Muju Express": [way/293598170]
   "lift:Liner": [way/293598186]
 ignore:
-  "run:안단테": "not in OpenStreetMap by name"
-  "run:스키학교강습장": "ski school area, not in OpenStreetMap"
+  "run:안단테": "a steep run of 425 m, not in OpenStreetMap"
+  "run:스키학교강습장": "the ski school's slope beside the School Bus lift, not in OpenStreetMap"
   "lift:멜로디": "not in OpenStreetMap"
   "lift:카누": "not in OpenStreetMap"

@@ -14,6 +14,9 @@ match:
   "run:SkiStar Snow Park Blue": [way/333368593] # 33, Jump Street
   "run:Valleløypa 2": [way/404476577] # 34, Begynnerløypa 2
   "run:Hjemveien": [way/23607126] # 46, Hjemvegen
+  # 49; the slope map draws it from the top of lift E, where OpenStreetMap has 53
+  "run:Sentrumsløypa": [way/371177854, way/781372273]
 
 ignore:
   "lift:Totteskogheisen": "R is not in OpenStreetMap"
+  "run:Sentrumsvingen": "on the slope map only the top 1,000 m of the 4,142 m line that Sentrumsløypa has, so it could make a closed run look open"

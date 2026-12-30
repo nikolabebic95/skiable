@@ -10,7 +10,7 @@ match:
   "run:お仙水コース": [way/455562648, way/172591310] # Osenmizu
   "run:メノウコース": [way/455562642] # Menou
   "run:ドリームコース": [way/455562651, way/455562652] # Dream
-  "run:しゃくなげコース": [way/455562646] # Shakunage, without a name on the map
+  "run:しゃくなげコース": [way/455562646, way/455562643, way/455562647] # Shakunage, without a name on the map; two ways down from lift 5
   "run:とがっきーA": [way/455562644] # Togakki A
   "run:とがっきーB": [way/455562645] # Togakki B
   "run:とがっきーC": [way/455562650] # Togakki C
@@ -27,6 +27,6 @@ match:
   "run:フレッシュコース": [way/1560647758] # Fresh
   "run:グランドコース": [way/1555349814] # Grand
   "run:中社中央バーン": [way/1560647759] # Chusha Chuo
+  "run:林間コース": [way/455562624] # Rinkan; its upper end, from Chusha lift 1 to lift 2, all that OpenStreetMap has
 ignore:
-  "run:越水中央バーン": "not on the map" # Koshimizu Chuo
-  "run:林間コース": "not on the map" # Rinkan
+  "run:越水中央バーン": "the slope beside lift 2, not in OpenStreetMap" # Koshimizu Chuo
