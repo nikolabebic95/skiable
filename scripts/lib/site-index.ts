@@ -15,6 +15,7 @@ export function writeSiteIndex(): ResortIndexEntry[] {
     return {
       id,
       name: cfg.name,
+      search_names: cfg.search_names,
       country: cfg.country,
       bbox: cfg.bbox,
       center: cfg.center,

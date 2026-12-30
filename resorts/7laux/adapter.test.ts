@@ -9,10 +9,10 @@ const items = parse(page);
 const find = (name: string, from = items) => from.find((i) => i.source_name === name);
 
 describe('7laux adapter', () => {
-  it('reads the runs and lifts of the three alpine sectors', () => {
-    expect(items.filter((i) => i.kind === 'run')).toHaveLength(49);
+  it('reads the runs and lifts of the alpine sectors, freeski and the snowpark', () => {
+    expect(items.filter((i) => i.kind === 'run')).toHaveLength(60);
     expect(items.filter((i) => i.kind === 'lift')).toHaveLength(22);
-    expect([...new Set(items.map((i) => i.sector))]).toEqual(['Prapoutel', 'Pipay', 'Pleynet']);
+    expect([...new Set(items.map((i) => i.sector))]).toEqual(['Prapoutel', 'Pipay', 'Pleynet', 'Freeski', 'Snowpark']);
   });
 
   it('reads planned openings and the closed sign as closed, and an unreported run as unknown', () => {

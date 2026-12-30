@@ -1,5 +1,6 @@
 id: panorama
 name: Panorama Mountain Resort
+search_names: [Invermere]
 country: CA
 # The East Kootenay keeps Alberta's time (UTC-6 all year), not the rest of British Columbia's.
 timezone: America/Edmonton

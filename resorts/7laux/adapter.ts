@@ -23,8 +23,8 @@ const STATUS: Record<string, { status: ItemStatus; basis?: string }> = {
   out_of_period: { status: 'closed', basis: 'out of season' },
 };
 const SIGN: Record<string, string> = { Ouvert: 'open', Fermé: 'closed' };
-/** The other sectors are the snowpark, freeride, fun trails, cross-country and other activities. */
-const ALPINE = new Set(['Prapoutel', 'Pipay', 'Pleynet']);
+/** The other sectors are fun trails, cross-country and other activities. */
+const ALPINE = new Set(['Prapoutel', 'Pipay', 'Pleynet', 'Freeski', 'Snowpark']);
 
 const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
 
