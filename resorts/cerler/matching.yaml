@@ -6,6 +6,11 @@ match:
   "run:Snowpark": [way/98598461] # "Terrain Park", beside its lift
   "run:Las Torcaces": [way/37747578]
   "run:Els Fallas": [way/1011462804] # "Les Falles"
+  # Beginner runs without a name, each beside its lift
+  "run:Infantil": [way/1516572294]
+  "run:Turberes": [way/1516572295]
+  "run:Puentet": [way/1580171296, way/27153839] # "Zona Snowy"
+  "run:Deb. Remáscaro": [way/1530376076] # "Ansils", the only beginner run at the base in Cerler
   "lift:El Molino": [way/19138503]
   "lift:Robellons": [way/19138365]
   "lift:Cogulla": [way/19138392]
@@ -21,9 +26,5 @@ match:
   "lift:Ampriu Park": [way/1516572300] # no name, along the terrain park Ampriu Park
   "lift:Castanesa": [way/991503599]
 ignore:
-  "run:Deb. Remáscaro": "Not in OpenStreetMap by name"
-  "run:Puentet": "Not in OpenStreetMap by name"
-  "run:Infantil": "Not in OpenStreetMap by name; there are several short runs without one beside the lift"
-  "run:Turberes": "See Infantil"
-  "run:La Canal": "Not in OpenStreetMap by name; Canal Amplla is another run in the report"
+  "run:La Canal": "The black run between Canal Amplla and Las Codornices is not in OpenStreetMap"
   "run:Cibollés": "An itinerary that is not in OpenStreetMap"

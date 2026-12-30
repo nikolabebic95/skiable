@@ -7,7 +7,9 @@ match:
   "run:16": [way/51100928, way/457283557, way/457283558] # Sporttirinne
   "run:21": [way/51100923, way/1378175581, way/457283557, way/457283558] # Maailman Cup
   "run:27": [way/51100931, way/457283558] # Tekniikkarinne
-  "run:14": [way/1378175565] # Ylläs Pro Park, 15 on the map, which has 14 on Hupirinne
+  # OpenStreetMap has other names on these two, but the official numbers, and their lengths fit
+  "run:14": [way/1378175588] # Ylläs Pro Park, "Hupirinne"
+  "run:15": [way/1378175565] # Treenirinne, "Ylläs Pro Park"
   "run:28": [way/201211132] # Ylläs Snow Park
   "run:31a": [way/787057622, way/216440084] # Yhdysalareitti Ylläsjärvelle, 31 on the map
   "run:62": [way/1378175495] # Junior Park
@@ -17,8 +19,12 @@ match:
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:31b": [way/1378175578, way/35766721] # Yhdysalareitti Äkäslompoloon
   "run:32": [way/1378175578, way/35766721] # Yhdysyläreitti
+  "run:36": [way/1238549784, way/51100932, way/35766535] # Kurun pitkäveto, "37+42" on the official map
+  "run:37": [way/1238549784, way/51100932] # Ylävelhonrinne
+  "run:42": [way/35766535] # Alavelhonrinne
+  # Two lifts with one name, told apart by the source's coordinates
+  "lift:Perhe (Ylläsjärvi)": [way/151260104]
+  "lift:Perhe (Äkäslompolo)": [way/23480595]
 
 ignore:
-  "run:15": "Treenirinne is not in OpenStreetMap"
-  "run:36": "Kurun pitkäveto is not in OpenStreetMap"
   "lift:Vekkuli-vanha": "not in OpenStreetMap, which has one Vekkuli"

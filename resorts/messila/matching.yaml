@@ -1,9 +1,7 @@
 # Checked against the official slope map (OpenSkiData 2026-12-24). The source has no status per lift.
 match:
-  "run:Kettu": [way/46418207] # Kettu I
+  "run:Kettu": [way/46418207, way/263230733] # Kettu I and Ketunhäntä, 735 m together; 820 m on the list
   "run:Park": [way/46418238, way/672628985] # Kettu II and the park around it
-
-ignore:
-  "run:Pikkukylä, pulkkamäki ja Pikku Parkki": "The children's area; it isn't clear which line in OpenStreetMap it is"
-  "run:Playground": "Not in OpenStreetMap"
-  "run:Siirtymäreitti": "OpenStreetMap has many short unnamed links, and it isn't clear which are meant"
+  "run:Siirtymäreitti": [way/321120204, way/321120193] # the unnamed links the slope map draws
+  "run:Pikkukylä, pulkkamäki ja Pikku Parkki": [way/369792524] # the unnamed children's slope beside the sledging hill
+  "run:Playground": [way/321120206] # a guess: the unnamed short run there, 165 m; 100 m on the list

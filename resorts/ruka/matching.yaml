@@ -3,6 +3,8 @@ match:
   "run:14": [way/1327477207] # Ruka Park Iso Linja, a park
   "run:15": [way/1327477209] # Ruka Park Pieni Linja, a park
   "run:23": [way/1327849074] # Ruka Park Junior, a park
+  "run:11": [way/1327477192, way/99857873, way/444733352] # Pessari jyrkkä
+  "run:33": [way/1328395460, way/1328395461, way/1328395464] # Masto II
   "lift:L": [way/1146805667]
   "lift:T": [way/1146805656] # both are called Taikamatto 50m
   "lift:U": [way/1146805663]

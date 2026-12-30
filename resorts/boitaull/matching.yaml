@@ -2,7 +2,8 @@
 match:
   "run:Border Cross": [way/1371218608]
   "run:Pala Gran Diagonal": [way/423216635] # 24, Pala Gran on the piste map
-  "run:Gran Diagonal": [way/423216631] # 23; a short piece at the bottom of Vista Aneto has the name too
+  "run:Gran Diagonal": [way/423216631] # 23
+  "run:Vista Aneto": [way/1221607877, way/423216633] # a guess: OpenStreetMap calls its last 128 m Gran Diagonal
   "run:Vista Aran Collbirrós": [way/297356289, way/423216632] # its last stretch is spelled Collbiros
   "run:Volta del Tuc": [way/423216623, way/423216627, way/423216624]
   # Lines that carry the name of a neighbouring run as well

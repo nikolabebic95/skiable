@@ -7,7 +7,9 @@ match:
   "run:10": [way/41339705, way/41428216, way/41339711] # Pitkä Tahko, in three unnamed parts
   "run:11": [way/41339710, way/41428214, way/41428215] # Panorama and its unnamed lower parts
   "run:12": [way/41428213, way/41428211] # Hallelujah and its unnamed lower part
-  "run:13": [way/41339709] # Aurinkolasku
+  # The lower part of Aurinkolasku (907 of its 1200 m) is also slope s9; the line shows open while either is
+  "run:13": [way/41339709, way/41428210, way/41428212] # Aurinkolasku
+  "run:s9": [way/41428210, way/41428212]
   "run:15": [way/572779067] # Tahko Freestyle Park, a park
   # OpenStreetMap has the name Pollenpotku on the easy way down from lift 7, which is s7 on the official map
   "run:17": [way/572779072]
@@ -30,5 +32,4 @@ match:
 ignore:
   "run:5": "Tahko Fun Line is not in OpenStreetMap"
   "run:25": "Tahko Kids Slopestyle is not in OpenStreetMap"
-  "run:s6": "not in OpenStreetMap"
-  "run:s9": "OpenStreetMap draws it as one line with the lower part of 13"
+  "run:s6": "the short link at the top between lifts 1 and 6 is not in OpenStreetMap"
