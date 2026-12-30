@@ -24,6 +24,15 @@ match:
   "run:Expo Haut": [way/30734986]
   "run:Gagnon Haut": [way/1253083656]
   "run:LTE": [way/1012872800]
+  # Renamed by the resort; OpenStreetMap still has the old names, Alpine (blogue.tremblant.ca/roger-mccarthy/)
+  # and Ligne de Pente (blogue.tremblant.ca/tremblant-renames-a-ski-trail-in-honour-of-lucile-wheeler/)
+  "run:Roger McCarthy": [way/31535166, way/1252083947]
+  "run:Lucille Wheeler": [way/30794029]
+  # The resort lists these as one run; the map has the lower part separately
+  "run:Dernier Cri": [way/31780327, way/1472777399, way/1253099521]
+  "run:Les Rapides": [way/671144566, way/1253083658]
+  # With Nansen "Alpine", which leaves Nansen and joins it again
+  "run:Nansen": [way/31250716, way/1007478761]
   # Terrain parks, which are not matched by name
   "run:Le P'tit Parc": [way/1472777398]
   "run:Parc Adrénaline": [way/1278031536]
@@ -37,7 +46,3 @@ match:
   "lift:Le Soleil": [way/30734563]
   "lift:Tapis Magique Orée": [way/1590526601]
   "lift:Télécabine Casino Express": [way/236298386] # not Télécabine Express, the one from the village
-
-ignore:
-  "run:Lucille Wheeler": "not in OpenStreetMap"
-  "run:Roger McCarthy": "not in OpenStreetMap"
