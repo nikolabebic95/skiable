@@ -47,7 +47,7 @@ match:
   "run:LES CHOUCAS": [way/29180039, way/770905338]
   "run:LES PLANS": [way/29179626]
   "run:LES MARMOTTES": [way/770896929]
-ignore:
-  "run:ECUREUILS": not in OpenStreetMap
-  "run:LE COL": not in OpenStreetMap under this name; the Col on the map is the red one
-  "run:LES PRES": not in OpenStreetMap
+  "run:ECUREUILS": [way/1324350566] # a beginners' area on the map
+  "run:LES PRES": [way/770896930]
+  "run:LE COL": [way/770896931] # "Col" on the map, the easy one; the red COL is another run
+ignore: {}

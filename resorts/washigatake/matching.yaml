@@ -22,3 +22,4 @@ ignore:
   "lift:50mムービングベルト": "not in OpenStreetMap"
   "run:パラレルコース下部": "not in OpenStreetMap"
   "run:ラビットコース下部": "OpenStreetMap only has the upper part"
+  "run:アタックコース": "the course map draws it beside 林間コース, and OpenStreetMap only has that one there"
