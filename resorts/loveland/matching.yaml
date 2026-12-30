@@ -26,6 +26,5 @@ match:
   "run:Deuces Wild": [way/624146732, way/1471863541]
 
 ignore:
-  # The report has three of each, the map four lines all called South Chutes and three called North Chutes
   "run:Blackjack": "not in OpenStreetMap, only North and South Blackjack"
   "run:Castle Rock": "not in OpenStreetMap"
