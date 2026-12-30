@@ -16,14 +16,17 @@ match:
   "lift:1980336_1": [way/1235220567]
   # Unterbäch: runs. Brandalp - Unterbäch is a black run and a blue one.
   "run:16781": [way/909763509, way/913594946]
-  "run:16688_16781": [way/909763511, way/1015895815, way/1353503685, way/1353503686]
-  "run:16780": [way/1015895816]
+  "run:16688_16781": [way/909763511, way/1015895815, way/1353503685, way/1353503686, way/1453954008, way/909763510, way/239243529, way/1353503687] # the last four are the sledging road, whose upper part the blue run uses
+  "run:16780": [way/1015895816, way/1015895817]
   "run:16782": [way/958208570, way/958208571, way/909763512]
   "run:16783": [way/913594942]
-  "run:16787_2": [way/482109253, way/482109250, way/1460831942]
+  "run:16787_2": [way/482109253, way/482109250, way/1460831942, way/1447698444]
   "run:16987": [way/913594940]
   "run:16789_2": [way/586926511, way/913594936, way/114729902]
-  "run:16785_1": [way/1388553351, way/1347564678]
+  # The source's map draws this as one item: the road from Unter Sänntum, the one from Breite Stäg towards Eischoll, and on to Brandalp.
+  "run:16785_1": [way/1388553351, way/1347564678, way/239243484, way/114108701, way/114108690, way/1443903791, way/114841650]
+  # Not on the source's map. A guess: OpenStreetMap has these lines under this name, and P9 is the same connection in Eischoll's list.
+  "run:16788": [way/114841645, way/239243524]
   # Eischoll: P1 red and P1 blue (1981781). The blue one is 2 in OpenStreetMap, but on the source's map 2 is only the short run that leaves it.
   "run:1433659": [way/482109266]
   "run:1981781": [way/1349529918, way/1461293310, way/1461293311]
@@ -38,5 +41,4 @@ match:
   "run:1980368": [way/114841624, way/1012502789, way/913594934]
   "run:1980367": [way/482109265]
   "run:1980366": [way/115086554]
-ignore:
-  "run:16788": "not on the source's map, and not certain which road between the two villages it is"
+
