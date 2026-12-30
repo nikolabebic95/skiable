@@ -11,7 +11,7 @@ match:
   # With the last stretch, which has no number in OpenStreetMap.
   "run:6": [way/40007371, way/30692444, way/1215627236, way/1499007805]
   "run:7": [relation/1217143, way/30692452, way/85620893, way/85620898]
-  # 11 is a ski route now; in OpenStreetMap 11 and 12 are the Bisse, which is 12 and 13 now. 12 starts at 7 and 13 ends at 9. Where one becomes the other isn't certain, so the stretch between them gets no status.
+  # 11 is a ski route now; in OpenStreetMap 11 and 12 are the Bisse, which is 12 and 13 now. 12 starts at 7 and 13 ends at 9. The source's map changes from 12 to 13 where the Bisse is furthest west and turns back.
   "run:11": [way/1499007806]
   "run:12": [way/1471430900, way/85616377]
-  "run:13": [way/764294962]
+  "run:13": [way/321017349, way/306038228, way/306038226, way/629633192, way/764294962]

@@ -19,11 +19,13 @@ match:
   "run:14580": [way/464508341] # 4a Chemin des Jeeps
   "run:12244": [way/464508341]
   "run:14732": [way/471962120] # 6 Mont-Lachaux, upper (12b in OpenStreetMap)
-  "run:14588": [way/471962116, way/471962110] # 6 Mont-Lachaux, lower
+  "run:14588": [way/471962116, way/471962110, way/29920242, way/214345022] # 6 Mont-Lachaux, lower, across 12 to the foot of the Nationale
   "run:12251": [way/471962113] # 6a, the black branch down to Barzettes
   "run:11837": [way/208126913] # 12 Nationale
   "run:14585": [way/208126913]
   "run:14587": [way/208126913]
+  "run:14591": [way/910616546] # 12b Nationale 2, unnamed on the map, from 8 to 12
+  "run:14592": [way/403286555, way/403286556, way/198735183] # 13 Charly, with the piece called Colorado (a guess)
   "run:14595": [way/31956456] # 15 upper; the map's Cabane de Bois line covers it and 15a
   "run:11833": [way/31956456] # 15a Cabane de bois
   "run:11840_1": [way/205760112] # 15 Brigitte, lower
@@ -31,6 +33,9 @@ match:
   "run:11810": [way/480709970] # 24a Toula Rouge
   "run:14603": [way/480709970]
   # Named or numbered differently on the map
+  "run:13350": [way/470377955] # 5a Ski Video, 6a in OpenStreetMap
+  "run:14605": [way/910616549] # 25 Prabaron starts at the end of the map's upper Prabaron, which is part of 26 on Infosnow's
+  "run:15217": [way/52469382, way/52469385]
   "run:11827": [way/471962121] # 5 Pas du loup, 3 in OpenStreetMap
   "run:1019297": [way/977843490, way/446536933] # 4f, 5 in OpenStreetMap
   "run:1980454": [relation/7077112] # 15b, 26b in OpenStreetMap
@@ -42,13 +47,12 @@ match:
   "run:12256": [relation/7076939] # 27 Colombire
   "run:14600": [way/201900440, way/52469391, way/480724020, way/82461712, way/480724019] # 23 Aminona
   "run:11809": [way/201900442] # 23b Arbiche
-  "run:13351": [relation/7076911] # 23c Tsampis
+  "run:13351": [relation/7076911, relation/7077114] # 23c Tsampis; the second is all of 23, but the app takes a line's own way first, so it only colours the end of 23c, which has no way
 ignore:
   "run:14579": "4, lower half: not in OpenStreetMap"
   "run:12270": "4e Traverse de Corbyre: not in OpenStreetMap"
   "run:11825": "6 Etoile-Marolires: not on the official map either, so there is nothing to place it by"
-  "run:14584": "9: an itinerary, not in OpenStreetMap"
-  "run:14591": "12b Nationale 2: only unnamed fragments in OpenStreetMap"
+  "run:14584": "9 Zabona: an itinerary from Bellalui to the foot of the Zabona lift, not in OpenStreetMap"
   "run:14594": "15 Les Gouilles: a short connection, not in OpenStreetMap"
   "run:14599": "19, the variant by the Creux de la Boverèche: OpenStreetMap has only the main Kandahar"
   "run:195661": "22b: an itinerary, not in OpenStreetMap by name"

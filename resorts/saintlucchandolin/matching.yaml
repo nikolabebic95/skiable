@@ -5,6 +5,8 @@ match:
   "lift:13241": [way/470416613] # 4 Forêt
   "lift:13243": [way/51106126] # 5 Tignousa, not the funicular to Tignousa
   "lift:13250": [way/50171956] # 13 Etables
+  "lift:13253": [way/1019461376, way/334118002] # 10 Minigliss, a guess: 13253_1 is a second one beside piste 4
+  "run:13882_2": [way/1148313887, way/28090795, way/1148206503, way/1148206504, way/1148152175, way/1148152178, way/1446777041, way/82939161, way/1066399078, way/82939190, way/1066399077] # 3 Route à Gozan, down to the bottom of the Tsapé lift
   "run:13284": [way/939263722] # 4 Ecole
   "run:13888": [way/50538658, way/50538659] # 5 Sources
   "run:7 Piste de luge": [way/50171954, way/1019461366] # La Luge
@@ -16,7 +18,9 @@ match:
   "run:13290": [way/65785323, way/65785356, way/70684354, way/81631187, way/28092561] # 21 Prilet
   "run:13871": [way/50538670, way/50171958, way/50538675] # 23 Tsapé
   "run:13873_1": [way/50538669, way/50538676] # 25 Crêt de la Motte: "Grande Remointze", drawn in the same place
-  "run:14270": [way/65785293, way/1004250337] # 31 Rouge de l'Epaule: no name, drawn in the same place
+  "run:13286_1": [way/1149923936, way/65785348] # 30 L'Epaule: the black start, "Rotsé" in OpenStreetMap, whose L'Epaule is the red 31 below it
+  "run:14270": [way/65785315, way/65785293, way/1004250337] # 31 Rouge de l'Epaule
   "run:13894": [way/939263718] # 36 Itinéraire Tsapé
   "run:16534": [way/1149923934] # 38 Itinéraire La Caille: no name, drawn in the same place
-  "run:13886": [way/51572136, way/1551951725, way/109341738] # 39 Itinéraire Le Poyo
+  "run:15671": [way/1019461385, way/1551951726, way/1368417733] # 37 Roua, with the links from Sources (a guess)
+  "run:13886": [way/51572136, way/1551951725, way/109341738, way/89429368, way/1469818322, way/89429385, way/70684355, way/109341750, way/1551951724, way/134039824] # 39 Itinéraire Le Poyo, drawn down to 15 Forêt

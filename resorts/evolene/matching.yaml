@@ -12,6 +12,10 @@ match:
   # OpenStreetMap also has a red run with number 1 and a blue one with number 2, which are other runs.
   "run:1": [relation/19311389, way/907676313, way/1411286616]
   "run:2": [relation/19311388, way/907676312]
+  "run:8": [way/907676314, way/921330303] # Le Concours is its upper piece
+  # The source draws L'Alpe on the lower third of what is one line, Guitza, on the map.
+  "run:Itinéraire n°1 - Guitza": [way/1024172875]
+  "run:L'Alpe": [way/1024172875]
   # 14 to 16 are the runs at the Arpilles lift, which have other numbers or none in OpenStreetMap: 14 runs into 5, 15 goes down along the lift, 16 goes around behind it.
   "run:14": [way/522889830]
   "run:15": [way/1037910163]
@@ -29,4 +33,3 @@ match:
   "run:Tzaté - Noire": [way/644855665, way/907676323]
 ignore:
   "lift:La Terraz": "not in OpenStreetMap"
-  "run:L'Alpe": "not in OpenStreetMap"
