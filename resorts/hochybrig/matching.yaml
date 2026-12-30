@@ -1,4 +1,4 @@
-# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-30).
 # Pistes 1 to 11 are found by their number.
 match:
   "lift:Weglosen-Seebli": [way/22995262]
@@ -12,8 +12,10 @@ match:
   "lift:Laucherenstöckli": [way/308686014]
   "lift:Roggen": [way/29148706]
   "lift:St. Johannesberg": [way/29148771]
+  "run:Trainingspiste": [way/562318175] # a guess: the only unnamed red run at the Sternen lift, beside the FIS-Piste that comes before it in the list
   "run:Fuederegg": [way/1348698970, way/1348698971]
   "run:Roggen": [way/46869242, way/46869244, way/46869248, way/46869277] # unnamed on the map, from the Roggenstock lift's top to its bottom
+  "run:Schwändi": [way/46869247, way/46869280] # a guess: the other two runs of the Roggen lift, listed between Roggen and St. Johannesberg
   "run:St. Johannesberg": [way/46869625, way/46869620, way/46869609] # unnamed on the map, down this lift
 ignore:
   "lift:Kulm": in the Ibergeregg area; ibergeregg has it from Mythenregion
@@ -23,6 +25,4 @@ ignore:
   "run:Abfahrtsroute Illgau (Skisafari)": a ski route in the Ibergeregg area; ibergeregg has it from Mythenregion
   "run:Abfahrsroute Ibergeregg": see Abfahrtsroute Illgau
   "run:Abfahrtsroute Laucheren": see Abfahrtsroute Illgau
-  "run:Trainingspiste": not named on the map
-  "run:Kinderlift": not named on the map
-  "run:Schwändi": the map has two unnamed lines near the hamlet of Schwändi, and nothing says which it is
+  "run:Kinderlift": the short practice run beside the carpets of the KABI-Kinderland is not on the map

@@ -1,4 +1,4 @@
-# Checked against each item's name and number in the source, the resort's piste map and the lines on the map (OpenSkiData as extracted 2026-12-28).
+# Checked against each item's name and number in the source, the resort's piste map and the lines on the map (OpenSkiData as extracted 2026-12-30).
 # 1 and 17 share the first piece below the top, which is listed under 17 only: its line goes on down to Plattja, so it would show open with 1.
 # Without status because the piste map gives them no number: Bärgji 2 down to its bottom station (way/482094359), the links to it from
 # Paradiesli (way/1019792777), and the lines and magic carpets of the family park, Talentschmiede and snow park at Hannigalp.

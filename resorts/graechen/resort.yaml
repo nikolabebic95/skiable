@@ -13,4 +13,4 @@ status_sources:
     name: Touristische Unternehmung Grächen
     url: https://www.graechen.ch/de/Info-Service/Lifte
     stop_at: pimcore_area_teaser-double # the lists come first; the rest is teasers and the menu
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30

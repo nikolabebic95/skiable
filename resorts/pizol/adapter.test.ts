@@ -10,8 +10,10 @@ const named = (name: string) => items.filter((i) => i.source_name === name).map(
 describe('pizol adapter', () => {
   it('reads the lifts and runs of 28 Dec 2026', () => {
     expect(count('lift')).toEqual([12, 12]);
-    expect(count('run')).toEqual([27, 40]);
+    expect(count('run')).toEqual([28, 41]);
     expect(named('Pardiel-Laufböden')).toEqual([['lift', 'B', 'open']]);
+    expect(named('Speedcheck Chli Täli')).toEqual([['run', undefined, 'open']]);
+    expect(named('Speedcheck Zanuz')).toEqual([]);
     expect(named('Valeis')).toEqual([['run', '15', 'open']]);
   });
 });

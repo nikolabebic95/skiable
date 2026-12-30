@@ -9,6 +9,6 @@ const open = (kind: string) => [items.filter((i) => i.kind === kind && i.status 
 describe('flumserberg adapter', () => {
   it("agrees with the resort's own page: 14 of 17 lifts", () => {
     expect(open('lift')).toEqual([14, 17]);
-    expect(open('run')).toEqual([44, 54]);
+    expect(open('run')).toEqual([46, 56]);
   });
 });

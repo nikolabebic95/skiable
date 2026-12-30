@@ -1,11 +1,12 @@
-# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-30), and against where the source's own map draws them.
 match:
   "lift:B": [way/29553826]
   "lift:H": [way/30126672]
-  # With the lines between the Tsantonnaire and Bougnonne lifts that have no number in OpenStreetMap.
-  "run:3": [way/265687837, way/266130306, way/266130324, way/265674537, way/266130321, way/40695854]
+  # With the lines between the Tsantonnaire and Bougnonne lifts that have no number in OpenStreetMap, and the Route de Jorasse.
+  "run:3": [way/265687837, way/266130306, way/266130324, way/265674537, way/266130321, way/40695854, way/257559447, way/257559487]
   # 4 also has a way down that starts on 5, which is 9 in OpenStreetMap.
   "run:4": [way/1010634821, way/265674535, way/1010634820, way/1343731692, way/1343731688, way/1343731691, way/265674536, way/1343731694]
+  "run:7": [way/265687843, way/1343789959, way/40697854, way/1343789957, way/1343778350] # with Lui Fleurie, which the source's map draws as part of it
   "run:9": [way/265687840]
   "run:10": [way/266130318]
   "run:11": [way/1041104675]
