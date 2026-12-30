@@ -1,17 +1,18 @@
 # Matched by position, length and drop on the slope maps on o2resort.com (OpenSkiData 2026-12-24); OpenStreetMap has no names.
-# It has most slopes as areas, and lines that run through several of them: those that cover slopes that can differ get no
-# status (way/823362866 Head and Passion 1, way/823362868 Head and Challenge 2, way/823362871 Challenge 1 and Glory 2).
+# It has most slopes as areas, and lines that run through several of them: those show open while any of their slopes is
+# (way/823362866 Head and Passion 1, way/823362868 Head and Challenge 2, way/823362871 Challenge 1 and Glory 2).
 match:
   "run:HAPPY": [way/791217773, way/823362870]
-  "run:GLORY2": [way/791217768]
+  "run:GLORY2": [way/791217768, way/823362871]
   "run:GLORY3": [way/823362865, way/823362867]
-  "run:PASSION1": [way/791217769]
-  "run:CHALLENGE1": [way/791217777]
-  "run:CHALLENGE2": [way/791217778]
+  "run:PASSION1": [way/791217769, way/823362866]
+  "run:CHALLENGE1": [way/791217777, way/823362871]
+  "run:CHALLENGE2": [way/791217778, way/823362868]
   "run:CHALLENGE3": [way/791217779, way/823362869]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:HEAD": [way/823362868, way/823362866]
 ignore:
   "run:DREAM1": not in OpenStreetMap
   "run:DREAM2": not in OpenStreetMap
-  "run:HEAD": the map only has it in one line with Challenge 2, and they can differ # way/823362868
   "run:GLORY1": not in OpenStreetMap
   "run:PASSION2": not in OpenStreetMap

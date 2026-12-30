@@ -1,5 +1,5 @@
 # Keys start with the resort, because both have runs called Pastors, Esquirols, Diagonal and so on.
-# In OpenStreetMap, La Molina's runs mostly have a number and Masella's don't (OpenSkiData 2026-12-24).
+# In OpenStreetMap, La Molina's runs mostly have a number and Masella's don't (OpenSkiData 2026-12-29).
 match:
   # Also names of runs in Masella
   "run:lamolina:diagonal": [way/312299792] # 31 La Diagonal
@@ -10,6 +10,15 @@ match:
   "run:masella:isards": [way/312392232]
   "run:masella:esquirols": [way/312406791]
   "run:masella:llac": [way/1347172067]
+  # OpenStreetMap has one area for each pair
+  "run:lamolina:comella i": [way/312299816, relation/9339642]
+  "run:lamolina:comella ii": [way/312299804, relation/9339642]
+  "run:lamolina:estadi i": [way/312299791, relation/9339704]
+  "run:lamolina:estadi ii": [way/312299789, relation/9339704]
+  # La Molina and Masella both report this run along the ridge between them; it's open if one of them says so
+  "run:lamolina:dues estacions": [way/1482300564, way/1482300561, way/1482300562, way/312372627, way/312370632]
+  "run:masella:dues estacions superior": [way/1482300564, way/1482300561, way/1482300562, way/312372627]
+  "run:masella:dues estacions inferior": [way/312370632]
   "run:lamolina:alabau": [way/312257432, relation/9333622] # the line is called Alabaus
   "lift:lamolina:tcb cadi moixero tram i tcb cadi moixero tram ii": [way/47853184, way/589088066] # both sections, reported as one
   # The page names the parts of these runs; placed by altitude and Masella's piste map
@@ -18,18 +27,16 @@ match:
   "run:masella:estadi inferior": [way/312392239]
   "run:masella:panoramica superior": [way/312372625]
   "run:masella:panoramica inferior": [way/312397070]
+  "run:masella:plana superior": [way/312406772] # shares its line with La Plana del mig
   "run:masella:plana del mig": [way/312406772, way/1083789751] # from the bottom of Jumbo Tosa; its line starts a bit earlier, on the upper part
+  "run:masella:pastors": [way/312406773] # the lower part of the line called Pastorets
+  "run:masella:pastorets": [way/312406773]
   "lift:masella:cinta": [way/259992829]
   "lift:masella:tosa": [way/47976031]
   "lift:masella:rasos": [way/47976030]
   "lift:masella:telecorda freestyle": [way/259995397]
 
 ignore:
-  # La Molina and Masella both report this run along the ridge between them, not always with the same status
-  "run:lamolina:dues estacions": "shared with Masella, which can report it differently"
-  "run:masella:dues estacions superior": "shared with La Molina, which can report it differently"
-  "run:masella:dues estacions inferior": "shared with La Molina, which can report it differently"
-  "run:masella:plana superior": "OpenStreetMap has it in one line with the longer La Plana del mig"
   "run:lamolina:debutants i": "not in OpenStreetMap"
   "run:lamolina:debutants ii": "not in OpenStreetMap"
   "run:lamolina:llac": "not in OpenStreetMap, which has only Masella's El Llac"
@@ -42,7 +49,6 @@ ignore:
   "run:lamolina:aperitiu": "not in OpenStreetMap"
   "run:lamolina:polvori": "not in OpenStreetMap"
   "run:lamolina:isards": "not in OpenStreetMap, which has only Masella's Isards"
-  "run:masella:pastors": "not in OpenStreetMap, which has only La Molina's Pastors and Masella's lift"
   "run:masella:pista facil": "not in OpenStreetMap"
   "run:masella:telecorda": "not in OpenStreetMap, which has only the lift"
   "run:masella:pla de masella": "not in OpenStreetMap"

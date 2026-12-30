@@ -1,7 +1,7 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- damuelsmellau <text>).
 # "1 R_69197" is one of several runs numbered 1, with its Intermaps id (see adapter.ts).
-# Verified against OpenSkiData 2026-12-24.
+# Verified against OpenSkiData and the slopes on the official panorama 2026-12-30.
 match:
   # Damüls, Faschina and the ski routes each count from 1. Placed by the name and the lift beside the run.
   "run:1 R_68637": [way/1471812623, way/1431383703, way/1471812622, way/1431383701, way/1462377612, way/1431383705, way/1431383704]
@@ -28,18 +28,26 @@ match:
   "run:28": [way/49272459, way/327488175]
   # The unnamed beginners' run beside the lift of that name.
   "run:Hasenlift": [way/49224220]
+  # The panorama draws it only as the line OpenStreetMap calls "Skiroute Züdmaje", also numbered 4.
+  "run:4 R_69159": [way/1590516564, way/49289156]
+  "run:17": [way/75651223, way/1448724038, way/1459674499, way/1228714055, way/1222073468, way/501240723] # with its tunnel, Wäldeletunnel
+  "run:Bunny`s Übungsgelände": [way/470580200] # unnamed, beside the Übungslift Sunnegg
+  # Best guesses. Uga: from the top of the Uga-Express between runs 1 and 2, where OpenStreetMap has the longer "Bunny Line"
+  # and a "Skiweg" that joins it. Sunnegg: the only "Skiweg" near its valley station. Mühlewald: the end of run 6, past the
+  # place of that name.
+  "run:Skiweg Uga": [way/1416372512, way/1430373761]
+  "run:Skiweg Sunnegg": [way/1454772745]
+  "run:Skiweg Mühlewald": [way/470590029, way/470590030]
   # The only practice lift at the top of the Mellaubahn, unnamed in OpenStreetMap.
   "lift:Easy Cheesy Lift": [way/1330246222]
+  # The three carpets of Bunny's Übungswelt are called Indianer 1-3 in OpenStreetMap.
+  "lift:Kinderwelt Bunny 1": [way/338418450]
+  "lift:Kinderwelt Bunny 2": [way/470203908]
+  "lift:Kinderwelt Bunny 3": [way/1457901615]
+  # Three carpets at Faschina, of which OpenStreetMap has two, without names: open if one of them is.
+  "lift:Skikindergarten": [way/1430710655, way/1430710656]
+  "lift:Skikindergarten 2": [way/1430710655, way/1430710656]
+  "lift:Skikindergarten 3": [way/1430710655, way/1430710656]
 
 ignore:
   "run:6 R_69161": Skiroute Wannenkopf is not in OpenStreetMap
-  "run:Skiweg Mühlewald": OpenStreetMap has several ways named just "Skiweg", and it isn't clear which is this one
-  "run:Skiweg Uga": OpenStreetMap has several ways named just "Skiweg", and it isn't clear which is this one
-  "run:Skiweg Sunnegg": OpenStreetMap has several ways named just "Skiweg", and it isn't clear which is this one
-  "run:Bunny`s Übungsgelände": A practice slope, not in OpenStreetMap
-  "lift:Skikindergarten": One of three carpets at Faschina; OpenStreetMap has two, without names
-  "lift:Skikindergarten 2": One of three carpets at Faschina; OpenStreetMap has two, without names
-  "lift:Skikindergarten 3": One of three carpets at Faschina; OpenStreetMap has two, without names
-  "lift:Kinderwelt Bunny 1": Not clearly one of the carpets named Indianer 1-3 in OpenStreetMap
-  "lift:Kinderwelt Bunny 2": Not clearly one of the carpets named Indianer 1-3 in OpenStreetMap
-  "lift:Kinderwelt Bunny 3": Not clearly one of the carpets named Indianer 1-3 in OpenStreetMap

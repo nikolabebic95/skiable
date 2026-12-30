@@ -24,9 +24,9 @@ describe('ravnaplanina adapter', () => {
     });
   });
 
-  it('calls a run unknown when only one of its halves is open', () => {
+  it('calls a run open when only one of its halves is', () => {
     const items = parse((r) => { r.slopes[2].status = 'open'; r.slopes[2].status_label = 'Otvorena'; });
-    expect(items.find((i) => i.source_name === 'Okuke A + B')).toMatchObject({ status: 'unknown', raw_status: 'A: Zatvorena, B: Otvorena' });
+    expect(items.find((i) => i.source_name === 'Okuke A + B')).toMatchObject({ status: 'open', raw_status: 'A: Zatvorena, B: Otvorena' });
     expect(states(items)['Njivice A + B']).toBe('closed');
   });
 

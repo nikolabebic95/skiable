@@ -15,7 +15,8 @@ match:
   "run:12": [way/522878449]
   "run:13": [way/522878450]
   "run:14": [way/51571503]
+  # One line on the map covers both, and small parts of 2, 3 and 12, which don't count for it; it shows open if 1 or 15 is.
+  "run:1": [way/315159506] # Petite Berra
+  "run:15": [way/315159506] # Les Pointes
 ignore:
   "lift:Tapis Jardin des neiges": not in OpenStreetMap
-  "run:1": one line on the map (way/315159506) covers it, 15 and parts of 2, 3 and 12
-  "run:15": one line on the map (way/315159506) covers it, 1 and parts of 2, 3 and 12

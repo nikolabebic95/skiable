@@ -14,10 +14,11 @@ match:
   "run:27b": [way/1022096617]
   "run:34a": [way/1546675775] # the upper part
   "run:34b": [way/1022096620] # the lower part
+  "run:19a": [way/1597526114] # Linken
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:37": [way/1022096617] # Fjellinken
 ignore:
   "lift:L": "Barneheisen: not in OpenStreetMap"
   "run:3": "Kofferten: not in OpenStreetMap"
-  "run:19a": "Linken: OpenStreetMap has this first stretch as part of 14"
   "run:36": "Barnebakken: not in OpenStreetMap"
-  "run:37": "Fjellinken: OpenStreetMap has it in one line with the longer 27b"
   "run:39": "Transporten: not in OpenStreetMap"

@@ -20,13 +20,14 @@ match:
   "run:Aurouze": [way/567883813]
   "run:Chaumettes": [way/761268366, way/253195723, way/253195722]
   "run:Sommarel": [way/253195707, way/253195712]
-  "run:Draille": [way/253195735, way/253195730, way/253195731]
+  "run:Draille": [way/253195735, way/253195730, way/253195731, way/253195742] # the last is the unnamed red link to Aigle, a guess
   "run:Jonction Super": [way/567887635]
   "run:Sapins": [way/568233400]
+  # Placed with the piste map of 2024/25.
+  "run:Fontettes": [way/1134529971, way/272290768, way/272290774] # "La Gaudy", and "Mélèzes", its second strand at the bottom
+  "lift:Tapis D-Izzy Land (SUPERDEVOLUY)": [way/1033647311] # the only carpet there, "Jardin d'Enfants (ESF)"
+  "run:D-Izzy Land (SUPERDEVOLUY)": [way/1594993507] # "Jardin des neiges", the area around that carpet
+  "run:D-Izzy Land (JOUE DU LOUP)": [way/567876954, way/1337688583] # "Bambi Loup" and the area around it
 ignore:
-  "lift:Tapis D-Izzy Land (SUPERDEVOLUY)": the only carpet there in OpenStreetMap is the ski school's
-  "run:D-Izzy Land (JOUE DU LOUP)": beginners' area; not in OpenStreetMap as a run of this name
-  "run:D-Izzy Land (SUPERDEVOLUY)": beginners' area; not in OpenStreetMap as a run of this name
-  "run:Fontettes": not in OpenStreetMap under this name; La Gaudy runs beside the lift
-  "run:Epervier": not in OpenStreetMap under this name
-  "run:Mélèze": a red run in Sommarel; OpenStreetMap's Mélèzes is a blue one at La Joue du Loup
+  "run:Epervier": not in OpenStreetMap; on the piste map a blue link from the top of TK Clos des Martins to Sommarel
+  "run:Mélèze": not in OpenStreetMap; on the piste map a short red run near the bottom of Sommarel. OpenStreetMap's Mélèzes is a blue one at La Joue du Loup

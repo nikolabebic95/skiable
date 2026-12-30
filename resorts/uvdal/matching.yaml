@@ -19,10 +19,11 @@ match:
   "run:Superspeed 2": [way/1454990652] # 24, one line with 25 in OpenStreetMap; it shows open if either of them is
   "run:Superspeed": [way/1454990652] # 25
   "run:Flåtaløypa": [way/1454990651] # 26
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Barnebakken": [way/297191299]
 ignore:
   "run:Bjønneparken": "not in OpenStreetMap"
   "run:Barnepark": "not in OpenStreetMap"
-  "run:Barnebakken": "OpenStreetMap has it in one line with Vesleløypa"
   "run:Slafenhenget": "not in OpenStreetMap"
   "run:Hjerteløypa": "unclear which line it is in OpenStreetMap"
   "run:Viddasvingen": "unclear which line it is in OpenStreetMap"

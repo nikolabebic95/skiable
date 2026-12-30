@@ -16,13 +16,14 @@ match:
   "lift:Mattstock": [way/37727977]
   "lift:Bärenfall": [way/129371682, way/1521936102]
   "lift:Arven": [way/85416384]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Arvenbüel - Leistkamm": [way/422718882]
+  "run:Arven - Arvenbüel": [way/422718882]
 ignore:
   "run:Sell 1": Can't tell it from Sell 2 (way/422718876, way/422718877)
   "run:Sell 2": Can't tell it from Sell 1 (way/422718876, way/422718877)
   "run:Leistkamm 1": Can't tell it from Leistkamm 2 (way/422718883, way/422718884)
   "run:Leistkamm 2": Can't tell it from Leistkamm 1 (way/422718883, way/422718884)
-  "run:Arvenbüel - Leistkamm": Shares way/422718882 with Arven - Arvenbüel
-  "run:Arven - Arvenbüel": Shares way/422718882 with Arvenbüel - Leistkamm
   "run:Nachtskilauf": Night skiing, not a run of its own
   "run:Ponlylift-Piste Stock": Not in OpenStreetMap
   "run:Pinocchio": Not in OpenStreetMap

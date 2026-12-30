@@ -21,10 +21,11 @@ match:
   "run:セントラルコース": [way/319867694]
   "run:パノラマコース": [way/319867697]
   "run:ファミリーコース": [way/319867699]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:チャレンジトラバース1": [way/319867693]
+  "run:エンジョイコース": [way/319867693]
 ignore:
   "run:カラマツコース": "OpenStreetMap's (way/319867689) is above the No. 2 lift; the course map has it beside that lift"
-  "run:チャレンジトラバース1": "the map has one line (way/319867693) for this and エンジョイコース, and they open separately"
-  "run:エンジョイコース": "the map has one line (way/319867693) for this and チャレンジトラバース1, and they open separately"
   "run:チャレンジトラバース2": "not on the map"
   "run:ファミリー林間コース": "not on the map"
   "run:スノーパーク": "a park, not on the map"

@@ -9,9 +9,10 @@ match:
   "run:9": [way/376723906]
   "run:19": [way/42947479, way/902138049]
   "run:21": [way/1066643079] # from the end of 19 to the bottom of lift E
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:8a": [way/376723906] # Familieløypa øvre del / Familyslope
 ignore:
   "run:0": "Langrennsløypa: cross-country"
-  "run:8a": "Familieløypa øvre del: OpenStreetMap has one line for 8a and 9, named 9"
   "run:11": "Øvre Tråstølen: not in OpenStreetMap"
   "run:12": "Alphaparken: not in OpenStreetMap"
   "run:15": "Tealøypa: not in OpenStreetMap"

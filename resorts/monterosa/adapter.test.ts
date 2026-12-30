@@ -30,12 +30,12 @@ describe('monterosa adapter', () => {
     expect(items.filter((i) => i.source_name.startsWith('JOLANDA parte')).map((i) => i.source_id)).toEqual([undefined, undefined]);
   });
 
-  it('calls both halves of the Fun Slope unknown when they disagree', () => {
+  it('keeps the state of each half of the Fun Slope while one is open', () => {
     expect([run('B8')?.status, run('B9')?.status]).toEqual(['open', 'open']);
     const gressoney = raw.gressoney.replace(/(>B9<[\s\S]*?)Open/, '$1Closed');
     expect(gressoney).not.toBe(raw.gressoney);
     const changed = adapter.parse({ ...raw, gressoney }, config);
-    expect([run('B8', changed)?.status, run('B9', changed)?.status]).toEqual(['unknown', 'unknown']);
+    expect([run('B8', changed)?.status, run('B9', changed)?.status]).toEqual(['open', 'closed']);
   });
 
   it('takes the oldest update time, month first', () => {

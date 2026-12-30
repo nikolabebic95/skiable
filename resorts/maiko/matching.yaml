@@ -30,9 +30,10 @@ match:
   "run:ByunByun Course": [way/459864998]
   "run:長峰ランランコース": [way/226645698, way/504461359] # the first part has the name of the road it follows in OpenStreetMap
   "run:オフピステゾーン": [way/504461358]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:ゴールドコース": [way/504461350]
+  "run:リーゼンコース": [way/504461350]
 ignore:
-  "run:ゴールドコース": "the map has one line (way/504461350) for this and リーゼンコース, and they open separately"
-  "run:リーゼンコース": "the map has one line (way/504461350) for this and ゴールドコース, and they open separately"
   "run:シルバーコース": "not clear on the map: way/504461348 could be this or part of ゴールドコース"
   "run:チャンピオンコース": "not on the map"
   "run:ファミリーコース": "not on the map"

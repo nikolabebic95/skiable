@@ -9,9 +9,9 @@ const items = adapter.parse(raw, config);
 const count = (kind: string, status?: string) => items.filter((i) => i.kind === kind && (!status || i.status === status)).length;
 
 describe('palarinsal adapter', () => {
-  it('agrees with the totals the page itself shows', () => {
+  it('agrees with the totals the page itself shows, plus the cable car between the sectors', () => {
     expect([count('run', 'open'), count('run')]).toEqual([29, 48]);
-    expect([count('lift', 'open'), count('lift')]).toEqual([23, 25]);
+    expect([count('lift', 'open'), count('lift')]).toEqual([24, 26]);
     expect(count('run', 'unknown') + count('lift', 'unknown')).toBe(0);
   });
 

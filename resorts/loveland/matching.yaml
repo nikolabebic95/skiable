@@ -6,6 +6,9 @@ match:
   "run:No. Turtle Creek": [way/208426793]
   "run:Wild Child Chutes": [way/624146734] # Wild Child
   "run:North Star Bowl": [way/624146766] # North Star
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Lower Creek Trail": [way/624146746]
+  "run:Creek Trail": [way/624146746]
 
 ignore:
   "lift:Rainbow Magic Carpet": "can't tell which of the two unnamed carpets by Lift 7 it is"
@@ -16,6 +19,5 @@ ignore:
   "run:North Chutes # 1": "can't tell which of the map's North Chutes it is"
   "run:North Chutes # 2": "can't tell which of the map's North Chutes it is"
   "run:North Chute": "can't tell which of the map's North Chutes it is"
-  "run:Lower Creek Trail": "no line of its own; the map's Creek Trail has the status of Creek Trail"
   "run:Blackjack": "not in OpenStreetMap, only North and South Blackjack"
   "run:Castle Rock": "not in OpenStreetMap"

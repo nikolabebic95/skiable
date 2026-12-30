@@ -10,15 +10,16 @@ match:
   "run:4": [way/1230292450, way/1495469119, way/1495469115, way/1495469116, way/1495469114]
   "run:5": [way/388954141]
   "run:7": [way/388954139]
-  # The map has 6 and the steep slope below it (11) as one line, which gets no status: either can be open without the other. This is 6's end.
-  "run:6": [way/1230292449]
+  # The map has 6 and the steep slope below it (11) as one line (way/388954140), which shows open when either is. The other is 6's end.
+  "run:6": [way/1230292449, way/388954140]
   "run:21": [way/1495472006]
   "run:22": [way/1495472003, way/1495472004, way/1495472005]
   "run:23": [way/1495472007]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:11": [way/388954140] # Tubelfärrich Steilhang
 ignore:
   "lift:B": the ski school's lift by the holiday centre, not on the map
   "lift:m": children's lift, not on the map
   "lift:n": children's lift, not on the map
-  "run:11": Tubelfärrich Steilhang, one line with 6 on the map
   "run:24": obere Gsässweid, not on the map
   "run:Pisten Kinderlifte": pistes at the children's lifts m and n, not on the map

@@ -23,8 +23,8 @@ match:
   "run:1788": [way/504309731, way/1237198315] # ベガ
   "run:1789": [way/1028658048] # ツリーヘラクレス
   "run:1790": [way/226379549] # ポラリス
-ignore:
-  "run:1779": "the map has one line for both halves, and they can differ" # ペルセウス①
-  "run:3936": "the map has one line for both halves, and they can differ" # ペルセウス②
-  "run:1786": "one line for both halves, which OpenStreetMap calls Andromeda" # プロキオン①
-  "run:3938": "one line for both halves, which OpenStreetMap calls Andromeda" # プロキオン②
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:1779": [way/504309719] # ペルセウス①
+  "run:3936": [way/504309719] # ペルセウス②
+  "run:1786": [way/1237783018, way/226377982] # プロキオン①
+  "run:3938": [way/1237783018, way/226377982] # プロキオン②

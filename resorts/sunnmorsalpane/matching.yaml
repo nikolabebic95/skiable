@@ -8,8 +8,9 @@ match:
   "run:Turisten (1100m)": [way/1116748532] # 3, Turstien on the map
   "run:Utforn (700m)": [way/1116748527] # 4
   "run:Sætreløypa (900m)": [way/1116748535, way/1116748533] # 7, one line with Styrkar'n in OpenStreetMap
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Styrkar'n (400m)": [way/1116748535, way/1116748533]
 ignore:
-  "run:Styrkar'n (400m)": "OpenStreetMap has it in one line with Sætreløypa"
   "run:Sollia (750m)": "not in OpenStreetMap"
   "run:Terrengpark (750m frikjøring)": "not in OpenStreetMap"
   "run:Barneløypa (250m)": "not in OpenStreetMap"

@@ -24,7 +24,7 @@ match:
   "run:Pipe Dream - Upper": [way/1509279998, way/1509284158] # 1177 m to 1083 m
   "run:Pipe Dream - Lower": [way/204614054] # 1083 m to 894 m
 
-  # Parts that share a line; the adapter makes them unknown when they differ
+  # Parts that share a line, which shows open while any of them is
   "run:Needles Eye - Middle": [way/204704935]
   "run:Needles Eye - Lower": [way/204704935]
   "run:Ovation - Headwall": [way/204689777]

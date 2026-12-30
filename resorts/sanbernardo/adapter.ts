@@ -1,4 +1,5 @@
 import type { Hours, ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { settleSharedLine, unknownWhenDifferent } from '../_shared/shared-line.ts';
 
 // Source: https://www.larosiere.ski/fr/ouvertures, a Next.js page. Its data is in self.__next_f.push([1,"..."]) scripts, which
 // join into one text with "openingDataWinter" -> "sectorBlocksByDomain": { larosiere: [block], lathuile: [block] }. A block is
@@ -25,11 +26,13 @@ const STATUS: Record<string, ItemStatus> = {
   'momentary-stop': 'closed',
 };
 
-/** Parts of a run or lift that OpenStreetMap doesn't separate; all are unknown when they disagree. */
+/** Parts of a run that share a line in OpenStreetMap. */
 const NOT_SEPARATE = [
   /^6 (- )?LA NOUVA\b/, /^7 SAN BERNARDO /, /^18 PONTEILLES /, /^20 PROMENADE /, /^23 TOURIASSE /, /^26 LIAISON /,
-  /^BELLECOMBE 1\b/, /^(PAPILLON|PERDRIX)$/,
+  /^(PAPILLON|PERDRIX)$/,
 ];
+/** Two lifts side by side, each with its own line, and nothing says which line is which. */
+const LOOK_ALIKE = /^BELLECOMBE 1\b/;
 
 interface Entry {
   name: string;
@@ -90,10 +93,8 @@ const adapter: StatusAdapter = {
       return [...(b.lifts ?? []).map((e) => item('lift', e)), ...(b.slopes ?? []).map((e) => item('run', e))];
     }));
 
-    for (const part of NOT_SEPARATE) {
-      const parts = items.filter((i) => part.test(i.source_name));
-      if (new Set(parts.map((i) => i.status)).size > 1) for (const i of parts) i.status = 'unknown';
-    }
+    for (const part of NOT_SEPARATE) settleSharedLine(items.filter((i) => part.test(i.source_name)));
+    unknownWhenDifferent(items.filter((i) => LOOK_ALIKE.test(i.source_name)));
 
     const numbered = (i: SourceItem) => (i.kind === 'run' && i.sector === SIDES.lathuile ? /^(\d+[A-Z]?) (?:- )?(.+)$/.exec(i.source_name) : null);
     const numbers = items.map((i) => numbered(i)?.[1]);

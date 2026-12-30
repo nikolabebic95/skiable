@@ -14,9 +14,10 @@ match:
   "run:Parken": [way/1098460349]
   "run:Staker`n": [way/1098460365, way/1098460362]
   "run:Nordløypa": [way/1098460348]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Appelsinsvingen": [way/1098460343]
 ignore:
   "run:Barneland": "not in OpenStreetMap"
-  "run:Appelsinsvingen": "OpenStreetMap has it as the upper part of Super'n"
   "run:Omkroken": "not on the piste map"
   "run:Saulisvingen": "not on the piste map"
   "run:Turisten": "not on the piste map"

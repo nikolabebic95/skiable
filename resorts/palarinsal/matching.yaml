@@ -1,8 +1,9 @@
 # Hand matching for items the automatic matcher can't place.
 # Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- palarinsal <text>).
-# Checked against sector, colour, kind of lift and place in OpenSkiData, 2026-12-28.
+# Checked against sector, colour, kind of lift and place in OpenSkiData, and the piste map on palarinsal.com, 2026-12-30.
 match:
-  "lift:El Planell mat": [way/98007176]
+  "lift:El Planell mat": [way/1242378367] # "el Planell I"
+  "lift:El Planell II mat": [way/98007176] # "el Planell", beside it
   "lift:Pedres Blanques mat": [way/1242378366]
   "lift:Pedres Blanques II mat": [way/261555164]
   "lift:El Cubil chairlift": [way/52010876]
@@ -21,7 +22,17 @@ match:
   "lift:Les Fonts chairlift": [way/52038527]
   "lift:Port Negre chairlift": [way/1349056256]
   "lift:Telecabina Els Orriols": [way/29376356]
+  "lift:Pal Arinsal cable car": [way/52114952]
+  # On the piste map the mats Esquirol I and II run beside the runs L'Escola I and II. OpenStreetMap calls the mats "l'Escola I"
+  # and "II", and has one run beside them, "Beginner Area".
+  "lift:Esquirol mat": [way/261559361]
+  "lift:Esquirol II mat": [way/261559362]
+  "run:Escola I": [way/1355803572]
+  "run:Escola II": [way/1355803572]
   "run:Coll de la Botella (Pal, blue)": [way/152826440]
+  "run:Coll de la Botella (Pal, red)": [way/152826458] # unnamed; the red short cut that leaves the blue one and rejoins it
+  "run:Setúria": [way/152826440] # the end of the same line, from the Botella chairlift to the Setúria one
+  "run:Cubil": [way/269525358, way/269525360] # unnamed; between Coms and Les Roques, starting from Coms
   "run:La Serra inferior": [way/152826454, way/1242377782] # the blue "la Serra"
   "run:La Serra superior": [way/152826453] # the red "la Serra"; "Serra Superior" is a ski mountaineering route
   "run:La Tossa (Pal)": [way/152826456]
@@ -31,15 +42,7 @@ match:
   "run:El Cortal": [way/52692970] # "el Cortalet", along the chairlift El Cortal
   "run:Margarita": [way/52692969] # "Margarida"
 ignore:
-  "lift:El Planell II mat": "OpenStreetMap has el Planell and el Planell I; no second one"
-  "lift:Esquirol mat": "Not in OpenStreetMap by name; it has l'Escola I and II there"
-  "lift:Esquirol II mat": "See Esquirol mat"
-  "lift:Jardí mat": "See Esquirol mat"
+  "lift:Jardí mat": "Not in OpenStreetMap"
   "run:Jardí de neu": "Not in OpenStreetMap by name"
   "run:Bosc de Solanyó": "Not in OpenStreetMap"
-  "run:Setúria": "Not in OpenStreetMap by name; Coll de la Botella ends at the same lift"
-  "run:Coll de la Botella (Pal, red)": "OpenStreetMap has only the blue one"
-  "run:Cubil": "Not in OpenStreetMap by name; there is more than one red run without a name beside the lift"
-  "run:Escola I": "Not in OpenStreetMap by name"
-  "run:Escola II": "Not in OpenStreetMap by name"
   "run:Jardí": "Not in OpenStreetMap by name"

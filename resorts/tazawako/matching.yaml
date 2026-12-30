@@ -18,9 +18,10 @@ match:
   "run:水沢チャンピオンコース": [way/505832363]
   "run:黒森山コース": [way/505832376]
   "run:かもしか林間コース": [way/505832377]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:国体コース(上部)": [way/505832373]
+  "run:国体コース(下部)": [way/505832373]
 ignore:
-  "run:国体コース(上部)": "the map has the upper and the lower half as one line (way/505832373), and they open separately"
-  "run:国体コース(下部)": "the map has the upper and the lower half as one line (way/505832373), and they open separately"
   "run:スノーパーク": "a park, not on the map"
   "run:道場パーク": "a park, not on the map"
   "run:スキルアップコース": "not on the map"

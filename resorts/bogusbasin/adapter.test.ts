@@ -11,10 +11,18 @@ const get = (kind: SourceItem['kind'], name: string) => items.find((i) => i.kind
 const count = (kind: SourceItem['kind'], status?: string) => items.filter((i) => i.kind === kind && (!status || i.status === status)).length;
 
 describe('Bogus Basin adapter', () => {
-  it("agrees with the page's own totals: 27/93 trails and 5/10 lifts open", () => {
-    expect([count('run', 'open'), count('run')]).toEqual([27, 93]);
+  it("agrees with the page's own totals, which leave out the terrain parks: 27/93 trails and 5/10 lifts open", () => {
+    const trails = items.filter((i) => i.kind === 'run' && !i.source_name.endsWith('Terrain Park'));
+    expect([trails.filter((i) => i.status === 'open').length, trails.length]).toEqual([27, 93]);
     expect([count('lift', 'open'), count('lift')]).toEqual([5, 10]);
     expect(items.every((i) => i.status !== 'unknown')).toBe(true);
+  });
+
+  it('lists each terrain park once, and no uphill routes', () => {
+    expect(items.filter((i) => i.source_name.endsWith('Terrain Park')).map((i) => i.source_name).sort()).toEqual([
+      'Explorer Terrain Park', 'Lower Shaker Terrain Park', 'Middle Shaker Ridge Terrain Park', 'Playground Terrain Park', 'Upper Shaker Ridge Terrain Park',
+    ]);
+    expect(items.some((i) => /uphill/i.test(i.source_name))).toBe(false);
   });
 
   it('lists a trail served by two lifts once', () => {

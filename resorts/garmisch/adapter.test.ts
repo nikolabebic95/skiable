@@ -18,19 +18,22 @@ describe('garmisch adapter', () => {
     expect(status('Wankbahn')).toBeUndefined();
   });
 
-  it('calls the upper half of 5b unknown when the lower one differs, and keeps halves that agree', () => {
-    expect([count('run', 'open'), count('run', 'closed'), count('run', 'unknown')]).toEqual([15, 8, 1]);
-    expect(status('5b Kandahar-Abfahrt oben')).toBe('unknown');
+  it('calls the upper half of 5b unknown only while just the lower one is open', () => {
+    expect([count('run', 'open'), count('run', 'closed'), count('run', 'unknown')]).toEqual([16, 8, 0]);
+    expect(status('5b Kandahar-Abfahrt oben')).toBe('open');
     expect(status('5b Kandahar-Abfahrt unten')).toBe('closed');
-    expect(status('5a Kandahar-Abfahrt unten')).toBe('open');
+    const feed = JSON.parse(raw.intermaps);
+    for (const s of feed.slopes) if (/^5b /.test(s.popup.title)) s.status = / unten$/.test(s.popup.title) ? 'open' : 'closed';
+    const changed = adapter.parse({ ...raw, intermaps: JSON.stringify(feed) }, config);
+    expect([status('5b Kandahar-Abfahrt oben', changed), status('5b Kandahar-Abfahrt unten', changed)]).toEqual(['unknown', 'open']);
   });
 
-  it('calls both halves of a run on one line unknown when they differ, but not those of run 1', () => {
+  it('keeps the state of each half of a run on one line while one is open', () => {
     const feed = JSON.parse(raw.intermaps);
     for (const s of feed.slopes) if (/^(1|4) .* unten$/.test(s.popup.title)) s.status = 'closed';
     const changed = adapter.parse({ ...raw, intermaps: JSON.stringify(feed) }, config);
-    expect(status('4 Olympia Abfahrt oben', changed)).toBe('unknown');
-    expect(status('4 Olympia Abfahrt unten', changed)).toBe('unknown');
+    expect(status('4 Olympia Abfahrt oben', changed)).toBe('open');
+    expect(status('4 Olympia Abfahrt unten', changed)).toBe('closed');
     expect(status('1 Kochelberg-Abfahrt oben', changed)).toBe('open');
     expect(status('1 Kochelberg-Abfahrt unten', changed)).toBe('closed');
   });
