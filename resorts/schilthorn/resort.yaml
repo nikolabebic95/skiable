@@ -14,4 +14,4 @@ status_sources:
   - key: report
     name: Jungfrau Ski Region slope report
     url: https://www.jungfrau.ch/api/live-data/resort?locale=de
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30

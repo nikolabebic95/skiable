@@ -8,12 +8,12 @@ match:
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:Get Up Stand Up (Upper)": [way/397737357]
   "run:Get Up Stand Up (Lower)": [way/397737357]
+  "run:Huckleberry Flats": [way/569763139] # Indian Flats on the map; the 2025/26 trail map draws Huckleberry Flats there, by the Silverlode Chair
+  "run:Terrain Park": [way/569763082]
+  "lift:Magic Carpet": [way/258636368] # unnamed, the only carpet, beside the T-Bar
 ignore:
-  "run:Huckleberry Flats": "not in OpenStreetMap by name; it may be the new name of Indian Flats (way/569763139), but no source says so"
-  "run:Magic Carpet Slope": "not in OpenStreetMap by name"
-  "run:T-Bar Slope": "not in OpenStreetMap by name"
-  "run:Pale Face": "not in OpenStreetMap by name"
-  "run:Chipotle's": "not in OpenStreetMap by name"
-  "run:Terrain Park": "not in OpenStreetMap by name"
-  "lift:Magic Carpet": "not in OpenStreetMap by name"
+  "run:Magic Carpet Slope": "not in OpenStreetMap"
+  "run:T-Bar Slope": "not in OpenStreetMap"
+  "run:Pale Face": "south of the Motherlode chair on the trail map, not in OpenStreetMap"
+  "run:Chipotle's": "not on the trail map or in OpenStreetMap"
   "lift:Kirkup Cat": "a snowcat, not a lift on the map"
