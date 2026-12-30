@@ -1,0 +1,13 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- serles <text>).
+# The numbers in OSM are older than the website's, so most pistes match by name.
+# Verified against OpenSkiData 2026-12-31.
+match:
+  # OSM calls both pistes at the valley station "6 Kinderland". The long one is beside the Lärchenlift.
+  "run:6": [way/29284871]
+  "run:7": [way/1060271269, way/1060271268]
+  "lift:Gondelbahn": [way/26779051]
+  "lift:SL Waldrasteck": [way/29284449]
+  "lift:SL Ochsenhütte": [way/29284467]
+ignore:
+  "lift:Kinderland Talstation": not in OpenStreetMap

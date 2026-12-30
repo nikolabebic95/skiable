@@ -1,0 +1,14 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- patscherkofel <text>).
+# Verified against OpenSkiData 2026-12-31.
+match:
+  # OSM has both sections of the gondola as one way. The adapter makes them unknown when they disagree.
+  "lift:Patscherkofelbahn Sektion I": [way/485884144]
+  "lift:Patscherkofelbahn Sektion II": [way/485884144]
+  # The same for the two conveyors in the Kinderland at the valley station, where OSM has one.
+  "lift:Zauberteppich I": [way/348787642]
+  "lift:Zauberteppich II": [way/348787642]
+  "lift:Kasererlift Igls": [way/25492348]
+ignore:
+  "run:10": OpenStreetMap has the Kinderland as a playground, not a piste
+  "run:10a": a second slope of the Kinderland; OpenStreetMap has this number on the Zielschuss of the Olympiaabfahrt

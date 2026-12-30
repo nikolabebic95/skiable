@@ -1,0 +1,7 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- glungezer <text>).
+# Verified against OpenSkiData 2026-12-31.
+match:
+  "lift:A 10 EUB- Glungezer I": [way/146759719]
+  "lift:B Kombilift Glungezer Sektion 2": [way/842247153]
+  "lift:D DSB Schartenkogellift": [way/54302055]

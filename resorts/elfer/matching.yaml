@@ -1,0 +1,8 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- elfer <text>).
+# Verified against OpenSkiData 2026-12-31.
+match:
+  "lift:Schlepplift Elfer I 'Elferhütte'": [way/29356639]
+  "lift:Schlepplift II 'Hölltal'": [way/29356714]
+  "lift:Schlepplift 'Krößbach'": [way/132799854]
+  "lift:8er-Einseilumlaufbahn": [way/26778085]

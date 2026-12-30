@@ -1,0 +1,59 @@
+id: ranggerkoepfl
+name: Rangger Köpfl
+search_names: [Innsbruck, Oberperfuss, Stiglreith, Peter Anich, Rosskogel]
+country: AT
+timezone: Europe/Vienna
+website: https://www.rangger-koepfl.at
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.177, 47.233, 11.243, 47.251]
+center: [11.21, 47.242]
+zoom: 13
+# One of the areas of the SKI plus CITY Pass Stubai Innsbruck (https://www.ski-plus-city.com/en/ski/), with its own operator and website.
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - way/539214952
+status_sources:
+  - key: official
+    name: Rangger Köpfl – Status
+    url: https://www.rangger-koepfl.at/status/status.php
+    page_url: https://www.rangger-koepfl.at/winter/status/
+matching_last_verified: 2026-12-31
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Rangger Köpfl – Infos & Downloads
+    url: https://www.rangger-koepfl.at/winter/infos-downloads/
+  periods:
+    - from: "2026-12-11"
+      to: "2027-02-28"
+      opens: "09:00"
+      closes: "16:30"
+      note: Peter Anich II runs until 16:00, or 16:15 according to the printed folder
+    - from: "2027-03-01"
+      to: "2027-03-29"
+      opens: "08:00"
+      closes: "16:30"
+      note: Peter Anich II runs until 16:00, or 16:15 according to the printed folder
+    - item: "6er/8er Kombibahn Peter Anich III"
+      from: "2026-12-11"
+      to: "2027-02-28"
+      opens: "09:00"
+      closes: "16:00"
+    - item: "6er/8er Kombibahn Peter Anich III"
+      from: "2027-03-01"
+      to: "2027-03-29"
+      opens: "08:00"
+      closes: "16:00"
+    - item: "Tellerlift Egghof"
+      from: "2026-12-11"
+      to: "2027-02-28"
+      opens: "09:00"
+      closes: "16:00"
+      note: Daily in the Christmas holidays, otherwise at weekends
+    - item: "Tellerlift Egghof"
+      from: "2027-03-01"
+      to: "2027-03-29"
+      opens: "08:00"
+      closes: "16:00"
+      note: At weekends

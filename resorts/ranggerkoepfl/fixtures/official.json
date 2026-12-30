@@ -1,0 +1,320 @@
+{
+    "RESORT_NAME": "Oberperfuss",
+    "ZULETZT_AKTUALISIERT": "29.12.2026 18:30",
+    "COPYRIGHT": "© 2026 - feratel media technologies AG",
+    "DURATION": "19",
+    "XOWNER": "FINET",
+    "UEBERSICHT": {
+        "ANZAHL_LIFTE_GESAMT": "5",
+        "ANZAHL_LIFTE_GEOEFFNET": "4",
+        "ANZAHL_PISTEN_GESAMT": "9",
+        "ANZAHL_PISTEN_GEOEFFNET": "6",
+        "ANZAHL_PISTEN_BLAU": "3",
+        "ANZAHL_PISTEN_ROT": "4",
+        "ANZAHL_PISTEN_SCHWARZ": "0",
+        "ANZAHL_PISTEN_ROUTEN": "2",
+        "ANZAHL_PISTEN_SONSTIGE": "0",
+        "ANZAHL_INFRA_GESAMT": "13",
+        "ANZAHL_INFRA_GOEFFNET": "11"
+    },
+    "LIFTE": {
+        "ANZAHL": "5",
+        "LIFT": [
+            {
+                "GUID": "7629F4B4-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "1",
+                "NAME": "Peter Anich I EUB",
+                "TYP": "4",
+                "TYPKRZ": "20_AN_04_EUB",
+                "TYPNAME": "EUB (Einseil-Umlauf-Bahn)",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "762A4840-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "2",
+                "NAME": "Peter Anich II EUB",
+                "TYP": "4",
+                "TYPKRZ": "20_AN_04_EUB",
+                "TYPNAME": "EUB (Einseil-Umlauf-Bahn)",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "762AC43F-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "3",
+                "NAME": "6er\/8er Kombibahn Peter Anich III",
+                "TYP": "3",
+                "TYPKRZ": "20_AN_03_GUB",
+                "TYPNAME": "GUB (gekoppelte Einseil-Umlauf-Bahn)",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "762B9EC8-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "4",
+                "NAME": "Tellerlift Egghof",
+                "TYP": "10",
+                "TYPKRZ": "20_AN_10_SL",
+                "TYPNAME": "Schlepplift",
+                "STATUS": "gesperrt \/ geschlossen",
+                "STATUSWERT": "2"
+            },
+            {
+                "GUID": "762C1833-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "5",
+                "NAME": "Kinderland Stiglreith",
+                "TYP": "53",
+                "TYPKRZ": "20_AN_53_FOERDERBAND",
+                "TYPNAME": "Förderband",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            }
+        ]
+    },
+    "PISTEN": {
+        "ANZAHL": "9",
+        "PISTE": [
+            {
+                "GUID": "762C71EC-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "8",
+                "NAME": "1 Prantnerabfahrt",
+                "TYP": "18",
+                "TYPKRZ": "30_PI_18_EUROLEICHT",
+                "TYPNAME": "Piste leicht",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "762C8EE1-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "9",
+                "NAME": "2 Panoramaabfahrt",
+                "TYP": "19",
+                "TYPKRZ": "30_PI_19_EUROMITTEL",
+                "TYPNAME": "Piste mittel",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "762CA487-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "10",
+                "NAME": "3 Venier Goldpiste",
+                "TYP": "19",
+                "TYPKRZ": "30_PI_19_EUROMITTEL",
+                "TYPNAME": "Piste mittel",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "762CCA0A-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "11",
+                "NAME": "4 Ranggerseite Nordabfahrt",
+                "TYP": "19",
+                "TYPKRZ": "30_PI_19_EUROMITTEL",
+                "TYPNAME": "Piste mittel",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "762CEF8B-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "12",
+                "NAME": "5 Sulzstichpiste",
+                "TYP": "18",
+                "TYPKRZ": "30_PI_18_EUROLEICHT",
+                "TYPNAME": "Piste leicht",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "762D0F00-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "13",
+                "NAME": "6 Übungspiste",
+                "TYP": "18",
+                "TYPKRZ": "30_PI_18_EUROLEICHT",
+                "TYPNAME": "Piste leicht",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "762D2BAD-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "14",
+                "NAME": "7 Egghofpiste",
+                "TYP": "19",
+                "TYPKRZ": "30_PI_19_EUROMITTEL",
+                "TYPNAME": "Piste mittel",
+                "STATUS": "gesperrt \/ geschlossen",
+                "STATUSWERT": "2"
+            },
+            {
+                "GUID": "762DFCD6-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "17",
+                "NAME": "1 Egghof – Umfahrung – Talstation",
+                "TYP": "22",
+                "TYPKRZ": "30_PI_22_EUROSKIROUTE",
+                "TYPNAME": "Skiroute (unpräpariert, keine Aussage über Schwierigkeitsgrad)",
+                "STATUS": "gesperrt \/ geschlossen",
+                "STATUSWERT": "2"
+            },
+            {
+                "GUID": "762E43F2-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "18",
+                "NAME": "2 Egghof – Steilhang – Talstation",
+                "TYP": "22",
+                "TYPKRZ": "30_PI_22_EUROSKIROUTE",
+                "TYPNAME": "Skiroute (unpräpariert, keine Aussage über Schwierigkeitsgrad)",
+                "STATUS": "gesperrt \/ geschlossen",
+                "STATUSWERT": "2"
+            }
+        ]
+    },
+    "INFRASTRUKTUR": {
+        "ANZAHL": "13",
+        "INFRA": [
+            {
+                "GUID": "762F33C6-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "24",
+                "NAME": "Rodelbahn Köpfl1er",
+                "TYP": "34",
+                "TYPKRZ": "50_IN_34_RODELBAHN",
+                "TYPNAME": "Rodelbahn",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "762F6590-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "25",
+                "NAME": "Rodelbahn Sulzstich2er",
+                "TYP": "34",
+                "TYPKRZ": "50_IN_34_RODELBAHN",
+                "TYPNAME": "Rodelbahn",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "762F8A19-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "26",
+                "NAME": "Rodelbahn Stiglreith3er",
+                "TYP": "34",
+                "TYPKRZ": "50_IN_34_RODELBAHN",
+                "TYPNAME": "Rodelbahn",
+                "STATUS": "gesperrt \/ geschlossen",
+                "STATUSWERT": "2"
+            },
+            {
+                "GUID": "762FEC55-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "29",
+                "NAME": "Panoramaloipe",
+                "TYP": "24",
+                "TYPKRZ": "50_IN_24_LANGLAUF",
+                "TYPNAME": "Langlaufloipe",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "175C3A5B-B5C8-11F1-89E9-0030591F8E4C",
+                "ID": "50",
+                "NAME": "Kunsteislaufplatz Stiglreith",
+                "TYP": "75",
+                "TYPKRZ": "50_IN_75_EISLAUFPLATZ",
+                "TYPNAME": "Eislaufplatz",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "76303103-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "32",
+                "NAME": "A Am Speichersee",
+                "TYP": "132",
+                "TYPKRZ": "50_IN_132_WINTERWANDERWEG",
+                "TYPNAME": "Winterwanderweg",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "76304581-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "33",
+                "NAME": "B Sonnrainweg",
+                "TYP": "132",
+                "TYPKRZ": "50_IN_132_WINTERWANDERWEG",
+                "TYPNAME": "Winterwanderweg",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "76305840-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "34",
+                "NAME": "C Stiglreith – Gfas – Speichersee",
+                "TYP": "132",
+                "TYPKRZ": "50_IN_132_WINTERWANDERWEG",
+                "TYPNAME": "Winterwanderweg",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "76306D8A-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "35",
+                "NAME": "D Gipfelwanderung",
+                "TYP": "132",
+                "TYPKRZ": "50_IN_132_WINTERWANDERWEG",
+                "TYPNAME": "Winterwanderweg",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "763083D7-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "36",
+                "NAME": "E Panoramawanderung Rangger Köpfl",
+                "TYP": "132",
+                "TYPKRZ": "50_IN_132_WINTERWANDERWEG",
+                "TYPNAME": "Winterwanderweg",
+                "STATUS": "gesperrt \/ geschlossen",
+                "STATUSWERT": "2"
+            },
+            {
+                "GUID": "7630BF38-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "38",
+                "NAME": "Rosskogelhütte",
+                "TYP": "37",
+                "TYPKRZ": "50_IN_37_HUETTE",
+                "TYPNAME": "Hütte",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "76314F38-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "39",
+                "NAME": "Sulzstich Hütte",
+                "TYP": "37",
+                "TYPKRZ": "50_IN_37_HUETTE",
+                "TYPNAME": "Hütte",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            },
+            {
+                "GUID": "76320468-DE2E-11EF-87CE-0030591F8E4C",
+                "ID": "40",
+                "NAME": "Panoramahütte Stiglreith",
+                "TYP": "37",
+                "TYPKRZ": "50_IN_37_HUETTE",
+                "TYPNAME": "Hütte",
+                "STATUS": "offen",
+                "STATUSWERT": "1"
+            }
+        ]
+    },
+    "WETTER": {
+        "ANZAHL": "0"
+    },
+    "LAWINEN": {
+        "ANZAHL": "0"
+    },
+    "PISTENBLITZER": {
+        "ANZAHL": "0"
+    },
+    "SONSTIGERELAIS": {
+        "ANZAHL": "0"
+    },
+    "ANZEIGEWERTE": {
+        "ANZAHL": "0"
+    }
+}

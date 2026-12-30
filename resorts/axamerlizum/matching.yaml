@@ -1,0 +1,25 @@
+# Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place, or places wrongly.
+# Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- axamerlizum <text>).
+# "The official map" is https://winter.intermaps.com/axamer_lizum?lang=en. It has GPS positions, which place each piste here.
+# Verified against OpenSkiData 2026-12-31.
+match:
+  # 1, 10 and 18 share short pieces at the valley station, and OSM lists 10 first there. By piste number 1 would get the ways
+  # of 10 and 18 too, and draw those ski routes open whenever 1 is.
+  "run:1": [way/30926975, way/1337702623, way/1586575548, way/1060271266, way/1060271265]
+  "run:10": [way/93697079]
+  "run:18": [way/93697080]
+  # OSM gives the number 2a to the ski way that is 2b on the official map.
+  "run:2b": [way/93697066]
+  # OSM draws the lower part of 5 and the valley run 5c as one way. It follows 5c, which is often closed while 5 is open:
+  # shared, it would show the way to the valley open.
+  "run:5": [way/895948216, way/93697069]
+  "run:5c": [way/93697068]
+  "lift:Talbodenlift": [way/93697082]
+  "lift:C Hoadl I": [way/1064844583]
+  "lift:D Hoadl II": [way/1526166177]
+ignore:
+  "run:2a": not in OpenStreetMap; the way with this number there is 2b
+  "run:3b": not in OpenStreetMap
+  "run:3c": not in OpenStreetMap
+  "run:12": not in OpenStreetMap, which has only the lift there
+  "run:Axamer Kögele - Skiroute": not in OpenStreetMap, and the official map doesn't draw it

@@ -117,6 +117,9 @@ export interface ResortConfig {
   zoom: number;
   /** OpenStreetMap source ids of the OpenSkiData ski areas, e.g. "way/319914086", or "skimap.org/510" for one that has none. */
   ski_areas: string[];
+  /** [west, south, east, north]: for a ski area that several resorts share, the part that is this resort's. A run or lift
+   *  belongs to the resort whose part has its middle, so the parts must not overlap. */
+  ski_area_part?: [number, number, number, number];
   /** Empty for a resort without a source we can read; without a schedule.yaml it's then shown without status. */
   status_sources: StatusSourceConfig[];
   /** Fetch at most this often (for sources that cost many requests); in between, the last good status is republished. */

@@ -1,0 +1,32 @@
+id: schlick2000
+name: Schlick 2000
+search_names: [Innsbruck, Stubai, Stubaital, Fulpmes, Telfes, Kreuzjoch, Sennjoch]
+country: AT
+timezone: Europe/Vienna
+website: https://www.stubai.at/skigebiete/schlick2000/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.282, 47.132, 11.349, 47.166]
+center: [11.316, 47.149]
+zoom: 13
+# One of the areas of the SKI plus CITY Pass Stubai Innsbruck (https://www.ski-plus-city.com/en/ski/), with its own operator and website.
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+ski_areas:
+  - relation/5974835
+# The regional Intermaps feed "innsbruck" has Schlick 2000 too, but still with its old piste numbers.
+status_sources:
+  - key: official
+    name: Schlick 2000 – Geöffnete Anlagen
+    url: https://www.stubai.at/skigebiete/schlick2000/schlick-live/geoeffnete-anlagen/
+matching_last_verified: 2026-12-31
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+hours:
+  source:
+    name: Schlick 2000 – Öffnungszeiten
+    url: https://www.stubai.at/skigebiete/schlick2000/winter/oeffnungszeiten/
+  periods:
+    - from: "2026-11-28"
+      to: "2027-04-11"
+      opens: "08:30"
+      closes: "16:00"
+      note: Last ride down from the Kreuzjoch at 16:00 and from Froneben at 16:30

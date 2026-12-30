@@ -1,0 +1,37 @@
+id: elfer
+name: Elfer
+search_names: [Innsbruck, Stubai, Stubaital, Neustift, Elferbahnen, Elferlifte, Krößbach]
+country: AT
+timezone: Europe/Vienna
+website: https://www.stubai.at/skigebiete/elferbahnen/
+# [west, south, east, north] incl. a small margin around the runs and lifts
+bbox: [11.258, 47.07, 11.343, 47.124]
+center: [11.31, 47.098]
+zoom: 13
+# One of the areas of the SKI plus CITY Pass Stubai Innsbruck (https://www.ski-plus-city.com/en/ski/), with its own operator and website.
+# OpenStreetMap ids of the OpenSkiData ski area(s); OpenSkiData's own ids change daily.
+# The second area is the practice slope in Krößbach, which the same company runs.
+ski_areas:
+  - relation/4561701
+  - way/599423842
+# The page lists the lifts but no pistes, so the runs have no status. The regional Intermaps feed "innsbruck" does list them,
+# but it isn't kept up to date (see resorts/muttereralm/resort.yaml), and on 2026-12-30 it had the lift Elferhütte closed while this page had it
+# open.
+status_sources:
+  - key: official
+    name: Elferbahnen – Geöffnete Anlagen
+    url: https://www.stubai.at/skigebiete/elferbahnen/elfer-live/geoeffnete-anlagen/
+matching_last_verified: 2026-12-31
+
+# Operating hours, hand-maintained (the status source has none). Update each season.
+# The website gives no first and last day; these are the dates of its winter prices
+# (https://www.stubai.at/skigebiete/elferbahnen/winter/tarife/).
+hours:
+  source:
+    name: Elferbahnen – Öffnungszeiten
+    url: https://www.stubai.at/skigebiete/elferbahnen/elfer-live/oeffnungszeiten/
+  periods:
+    - from: "2026-12-18"
+      to: "2027-03-07"
+      opens: "09:00"
+      closes: "16:00"
