@@ -26,7 +26,13 @@ describe('ponteditonale adapter', () => {
     expect(items.every((i) => i.sector)).toBe(true);
   });
 
-  it('calls twin runs unknown when they disagree', () => {
+  it('keeps the states of the Presanella twins, which are one line, when they disagree', () => {
+    expect([status(items, 'Presanella'), status(items, 'Presanella I')]).toEqual(['open', 'open']);
+    const changed = adapter.parse(withState('Presanella I', 'is-closed'), config);
+    expect([status(changed, 'Presanella'), status(changed, 'Presanella I')]).toEqual(['open', 'closed']);
+  });
+
+  it('calls twin runs with two lines unknown when they disagree', () => {
     expect(status(items, 'Valena')).toBe(status(items, 'Valena I'));
     const other = status(items, 'Valena') === 'open' ? 'is-closed' : 'is-open';
     const changed = adapter.parse(withState('Valena I', other), config);

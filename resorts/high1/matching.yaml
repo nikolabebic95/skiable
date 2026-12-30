@@ -28,5 +28,5 @@ match:
   "lift:Valley": [way/632081931]
   "lift:Mountain": [way/535760437]
   "lift:Palace": [way/535760439] # High1 Gondola, from the Palace Hotel
-ignore:
-  "run:Athena III-1": "part of Athena III, not separate in OpenStreetMap"
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Athena III-1": [way/535760419]

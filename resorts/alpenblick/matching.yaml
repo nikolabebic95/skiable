@@ -15,10 +15,11 @@ match:
   "run:アルペンダイナミック": [way/455512650]
   "run:ハッピーゲレンデ": [way/455397217]
   "run:ドリームコース": [way/455397215, way/455397216]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:レイクビューコース": [way/455512653]
+  "run:クワッドコース": [way/455512653]
 ignore:
   "run:カヤバコース(閉鎖中)": "not in OpenStreetMap"
-  "run:レイクビューコース": "the map has one line for several parts, and they can differ"
-  "run:クワッドコース": "the map has one line for several parts, and they can differ"
   "run:クワッドツリーランコース": "not in OpenStreetMap"
   "run:サイドツリーコース": "not in OpenStreetMap"
   "run:カナメゲレンデ": "not in OpenStreetMap"

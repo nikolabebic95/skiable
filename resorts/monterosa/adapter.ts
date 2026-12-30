@@ -1,5 +1,6 @@
 import * as cheerio from 'cheerio';
 import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/types.ts';
+import { settleSharedLine } from '../_shared/shared-line.ts';
 
 // Source: one snow report per village, e.g. https://monterosaski.eu/en/snow-report/gressoney-lt (server-rendered).
 // table.responsive-table with a "Lift" heading: tr.accordion__item__title with "21 - SANTANNA-BETTAFORCA" and the state;
@@ -11,7 +12,7 @@ import type { ItemStatus, SourceItem, StatusAdapter } from '../../scripts/lib/ty
 // Piste codes are the ones in OpenStreetMap, so they are the source_id, except codes used for several rows (G3, Skialp).
 // Lift numbers are not: OpenStreetMap has other numbers for the same lifts, so it would match the wrong ones.
 //
-// The two halves of the Fun Slope (B8, B9) are one way on the map, so both are unknown when they disagree.
+// The two halves of the Fun Slope (B8, B9) are one way on the map, which shows open when either is.
 
 const VILLAGES = { champoluc: 'Champoluc', gressoney: 'Gressoney-La-Trinité', alagna: 'Alagna' };
 const STATUS: Record<string, ItemStatus> = { Open: 'open', Closed: 'closed' };
@@ -46,8 +47,7 @@ function village(raw: Record<string, string>, key: string, sector: string): Sour
 const adapter: StatusAdapter = {
   parse(raw) {
     const items = Object.entries(VILLAGES).flatMap(([key, sector]) => village(raw, key, sector));
-    const funSlope = items.filter((i) => i.source_id === 'B8' || i.source_id === 'B9');
-    if (new Set(funSlope.map((i) => i.status)).size > 1) for (const i of funSlope) i.status = 'unknown';
+    settleSharedLine(items.filter((i) => i.source_id === 'B8' || i.source_id === 'B9'));
     return items.map(({ source_id, ...item }) =>
       source_id && items.filter((i) => i.source_id === source_id).length === 1 ? { ...item, source_id } : item);
   },

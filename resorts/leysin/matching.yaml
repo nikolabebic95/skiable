@@ -16,7 +16,7 @@ match:
   "run:Poteaux": [way/48740095, way/71433102, way/48740066] # way/48740093 is shared with Brion
   "run:Brion": [way/48740093, way/331897572, way/63407968, way/98328720]
   "run:Choulet": [way/48740061, way/48740062]
-  "run:Choulet - Solepraz": [way/48740101]
+  "run:Choulet - Solepraz": [way/48740101, way/48740100]
   "run:Solepraz Rouge": [way/48740102, way/912969678, way/912969679]
   "run:Solepraz noire": [way/399935285]
   "run:Les Parchets I": [way/524496148, way/1474637200, way/912969680, way/524496149] # one item for OSM's 21 and the black 20 beside it
@@ -35,10 +35,11 @@ match:
   "run:La Lècherette": [way/524494388] # 35; 37 and 39 aren't in the live list
   "run:6752c637619784d06a146c6c": [way/524494387] # La Mossette, blue, 36
   "run:6752c637619784d06a146c6d": [way/524494386] # La Mossette, red, 38
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Solepraz Bouquetins": [way/48740100]
 ignore:
   "lift:Solepraz": not in OpenStreetMap
   "lift:Tobogganing": the lift of the snow tubing park, not in OpenStreetMap
   "lift:Les Parchets II": not in OpenStreetMap
   "run:Le Fer": not in OpenStreetMap
-  "run:Solepraz Bouquetins": its line in OpenStreetMap (way/48740100) is shared about equally with Choulet - Solepraz
   "run:6752c637619784d06a146c60": Le Crettex, a second short piece of 24 that isn't in OpenStreetMap

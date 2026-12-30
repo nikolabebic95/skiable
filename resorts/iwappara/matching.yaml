@@ -20,11 +20,12 @@ match:
   "run:17": [way/504451734] # ナチュラルコース
   "run:18": [way/504451759] # ロマンスコース
   "run:19": [way/504451732] # ファインスノーバーン
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:16": [way/504451725, way/226375923, way/504451752] # クルーズコース
+  "run:20": [way/504451725, way/226375923, way/504451752] # アーチコース
 ignore:
   "run:04": "スマイルコース: not on the map"
   "run:08": "ビギナーコース: the map has one line (way/504451742) where this and テラスコース are, and it isn't clear which it is"
   "run:09": "テラスコース: the map has one line (way/504451742) where this and ビギナーコース are, and it isn't clear which it is"
   "run:11": "レーサーズコース: not on the map"
   "run:14": "ダイナミックコース: not on the map"
-  "run:16": "クルーズコース: the map has one line (way/504451725) for this and アーチコース, and they open separately"
-  "run:20": "アーチコース: the map has one line (way/504451725) for this and クルーズコース, and they open separately"

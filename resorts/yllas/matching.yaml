@@ -14,9 +14,11 @@ match:
   "lift:Ylläs 1 ja 2": [way/33433978, way/51441962] # two lifts side by side, reported as one
   "lift:Jokeri 1 ja 2": [way/33433980, way/51441960] # the same
   "lift:Ylläs Kids North": [way/1378175522] # a magic carpet, and the map's only one there
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:31b": [way/1378175578, way/35766721] # Yhdysalareitti Äkäslompoloon
+  "run:32": [way/1378175578, way/35766721] # Yhdysyläreitti
 
 ignore:
   "run:15": "Treenirinne is not in OpenStreetMap"
-  "run:31b": "its place on the official map is on the line that OpenStreetMap numbers 32"
   "run:36": "Kurun pitkäveto is not in OpenStreetMap"
   "lift:Vekkuli-vanha": "not in OpenStreetMap, which has one Vekkuli"

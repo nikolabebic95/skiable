@@ -8,7 +8,7 @@ match:
   "lift:EUCHERTS": [way/23255829] # the chairlift, not the magic carpet of that name
   "lift:LES LUTINS": [way/320459037]
   "lift:POLETTA": [way/1264152173, way/23656548] # Poletta 1 and 2, end to end; the site has one Poletta
-  # Side by side, and OpenStreetMap calls both "Bellecombe 1". The adapter makes them unknown when they disagree.
+  # Side by side, and OpenStreetMap calls both "Bellecombe 1". Nothing says which is which, so the adapter makes them unknown when they disagree.
   "lift:BELLECOMBE 1": [way/23656202, way/1029760683]
   "lift:BELLECOMBE 1 bis": [way/23656202, way/1029760683]
 
@@ -35,7 +35,7 @@ match:
   # OpenStreetMap calls both "Lutins". Likely: the piste map has two easy lines there, and the list has CABRI beside LUTINS.
   "run:LUTINS": [way/256303419] # along the carpet
   "run:CABRI": [way/257128548] # from below the Dahu lift to the carpet
-  # OpenStreetMap's Choucas is Papillon at the top and Perdrix below on the piste map; the adapter makes them unknown when they disagree.
+  # OpenStreetMap's Choucas is Papillon at the top and Perdrix below on the piste map; the lines they share show open when either is.
   "run:PAPILLON": [way/1242489524, way/1221820758, way/343482621, way/23860666, way/1235009606, way/257128542]
   "run:PERDRIX": [way/1221813386, way/151868985, way/1235009606, way/257128542]
   # With its two "bis" variants, which leave it and come back to it
@@ -46,7 +46,7 @@ match:
   "run:FAMILY PARK": [way/256303420, way/257128544] # Snowpark Poletta, which is also its id on the site
   "run:ESPACE LUDIQUE DU PETIT SAINT BERNARD": [way/1235728296]
 
-  # La Thuile runs. These are in parts on the site but not in OpenStreetMap; the adapter makes them unknown when they disagree.
+  # La Thuile runs. These are in parts on the site but not in OpenStreetMap, where the line shows open when either part is.
   "run:6 - LA NOUVA": [way/1236586509, way/47796288]
   "run:6 LA NOUVA BASSA": [way/1236586509, way/47796288]
   "run:7 SAN BERNARDO ALTA": &sanbernardo [way/242703419, way/1153070541, way/23856486, way/1234973414, way/242846671, way/1234973416, way/23856480, way/1234973418, way/1234964963, way/918215946, way/1234964964] # the last is the longer way round, on the road
@@ -77,8 +77,10 @@ match:
   "run:34": [way/241922136, way/343477943, way/1458293895, way/1154641349]
   "run:28": [way/242846674] # number 20 in OpenStreetMap, but the piste map has 28 there and the list calls it Raccordo too
   "run:36": [way/257129518, way/918215940, way/918215941, way/1234973432]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:32": [way/262734357] # POUSAZ
+  "run:33": [way/262734357] # MAISONNETTES
 
 ignore:
-  "run:32": Pousaz; its upper half is part of Maisonnettes' line on the map, which has its own state, and its lower half isn't in OpenStreetMap
   "run:9B": Petit Lac, not in OpenStreetMap
   "run:Snowpark": the Super Slope beside run 11, not in OpenStreetMap

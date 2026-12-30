@@ -12,12 +12,13 @@ match:
   "lift:デルタペア": [way/452719468]
   "run:ブラックベア": [way/452719464, way/1140721117]
   "run:ブラックベア下部": [way/1140721118, way/1140721119] # the easy way from ブラックベア to センターウェイ
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:パノラマコース上部": [way/452722843]
+  "run:パノラマコース下部": [way/452722843]
+  "run:パノラマウェイ": [way/1140721110]
+  "run:パノラマウェイ下部": [way/1140721110]
 ignore:
   "lift:100mムービングベルト": "not in OpenStreetMap"
   "lift:50mムービングベルト": "not in OpenStreetMap"
-  "run:パノラマコース上部": "the map has one line for several parts, and they can differ"
-  "run:パノラマコース下部": "the map has one line for several parts, and they can differ"
   "run:パラレルコース下部": "not in OpenStreetMap"
   "run:ラビットコース下部": "OpenStreetMap only has the upper part"
-  "run:パノラマウェイ": "the map has one line for several parts, and they can differ"
-  "run:パノラマウェイ下部": "the map has one line for several parts, and they can differ"

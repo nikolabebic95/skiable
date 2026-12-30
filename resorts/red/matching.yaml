@@ -5,9 +5,10 @@ match:
   "run:Ez Rider": [way/569763089] # "EZ Ryder" on the map
   "run:Roots Meadows": [way/904316732] # "Roots" on the map
   "lift:Grey Chair (quad)": [way/277944989]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Get Up Stand Up (Upper)": [way/397737357]
+  "run:Get Up Stand Up (Lower)": [way/397737357]
 ignore:
-  "run:Get Up Stand Up (Upper)": "the map has one line for both parts, and they can differ"
-  "run:Get Up Stand Up (Lower)": "the map has one line for both parts, and they can differ"
   "run:Huckleberry Flats": "not in OpenStreetMap by name; it may be the new name of Indian Flats (way/569763139), but no source says so"
   "run:Magic Carpet Slope": "not in OpenStreetMap by name"
   "run:T-Bar Slope": "not in OpenStreetMap by name"

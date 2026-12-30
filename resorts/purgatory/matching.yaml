@@ -10,15 +10,16 @@ match:
   "run:Lower BD&M": [way/52172075] # BD&M Expressway, the green part
   "run:Upper Bull Run": [way/378472001] # Bull Run, above Legends
   "run:Westfork": [way/378450079, way/52183254] # West Fork above, Westfork below
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:Upper Paul’s Park": [way/378472006]
+  "run:Lower Pauls Park": [way/378472006]
+  "run:Deadspike": [way/52174208]
+  "run:Lower Deadspike": [way/52174208]
 ignore:
   # OpenStreetMap's "Ski School Magic Carpet #10" is next to the Columbine lift, but the page has no. 10 on the frontside,
   # where OpenStreetMap has a carpet without a name. No. 10 is closed to the public and no. 11 isn't, so neither is guessed.
   "lift:Ski School Magic Carpet #10": "unclear which of OpenStreetMap's two carpets this is"
   "lift:Columbine Magic Carpet #11": "unclear which of OpenStreetMap's two carpets this is"
-  "run:Deadspike": "the map has one line for both halves, and they can differ"
-  "run:Lower Deadspike": "the map has one line for both halves, and they can differ"
-  "run:Upper Paul’s Park": "the map has one line for both halves, and they can differ"
-  "run:Lower Pauls Park": "the map has one line for both halves, and they can differ"
   "run:Annie’s Angels Tread": "not in OpenStreetMap under this name; unclear whether it's its Angel's Road"
   "run:Bottom Catharsis": "not drawn separately; Catharsis is another run on the page"
   "run:Legends Bypass": "not in OpenStreetMap; Legends is another run on the page"

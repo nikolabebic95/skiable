@@ -18,7 +18,8 @@ match:
   # Likewise a red Presena Paradiso (39) and a blue Variante (40); OSM calls both Variante.
   "run:Presena Paradiso": [way/59204384]
   "run:Variante Presena Paradiso": [way/1143699300, way/160916072, way/1143699299, way/225908937, way/1143699297, way/206984693]
-  # Nothing tells these twins apart, so both are linked to all the ways. The adapter makes them unknown when they disagree.
+  # Nothing tells these twins apart, so both are linked to all the ways. Presanella's is one line, open when either is; the others have two
+  # lines each, and the adapter makes them unknown when they disagree.
   "run:Presanella": [way/1260632425]
   "run:Presanella I": [way/1260632425]
   "run:Cadì Carosello": [way/767865147, way/206985805]

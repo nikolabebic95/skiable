@@ -11,9 +11,10 @@ match:
   "run:8": [way/453548868] # カラマツアベニュー
   "run:9": [way/1140794233] # 4B
   "run:10": [way/453548867] # ファミリー
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:1": [way/453548864] # 三笠ウィング
+  "run:2": [way/453548864] # パラダイス
 ignore:
-  "run:1": "the map has one line for this and パラダイス, and they can differ" # 三笠ウィング
-  "run:2": "the map has one line for this and 三笠ウィング, and they can differ" # パラダイス
   "run:11": "only part of a longer line in OpenStreetMap that also follows the other パノラマ courses" # パノラマD
   "run:12": "not in OpenStreetMap" # ハードウッズ
   "run:13": "not in OpenStreetMap" # ミドルウッズ
