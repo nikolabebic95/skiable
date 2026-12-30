@@ -1,4 +1,5 @@
-# Hand matching, checked by number, name, position, altitude and length, 2026-12-28.
+# Hand matching, checked by number, name, position, altitude and length, 2026-12-28. The resort's interactive map
+# (https://kk.polyanaski.ru/winter/) draws every run; checked against it 2026-12-30.
 match:
   "lift:A/A1": [way/452286083, way/86264236] # two gondolas side by side with one row
   "lift:A3": [way/232071033]
@@ -6,6 +7,8 @@ match:
   "lift:E1": [way/86264217] # "E" on OpenStreetMap
   # Alpika. OpenStreetMap has the numbers 1, 3, 4, 5, 10, 11 and 12.
   "run:1": [way/260000655]
+  "run:2": [way/246420988] # "3" on OpenStreetMap; the same place, length and drop
+  "run:4.3": [way/548768540] # the other "3", the easy way around the black part of 4
   "run:4 верх": [way/550102537] # the black part; the blue one below it is also "4"
   "run:5": [way/548768553]
   "run:10": [way/548768569]
@@ -35,15 +38,14 @@ match:
   "run:H": [way/246357061]
   "run:H1": [way/317116754]
   "run:I": [way/317116755]
-  "run:F1-G1": [way/317116751] # "F->G", with the same length and drop
+  "run:F1-G1": [way/317116751, way/800556555] # "F->G", with the same length and drop
+  # Best guess: the last third of "траверс на F", with the bends between G1 and the bottom of F. The start of it is 1389-F8.
+  "run:G1-F1": [way/246357048]
   "run:1389-B4": [way/800556556] # "Траверс на B", from the hotel at 1389 m to the B runs
 ignore:
-  "run:1.1": not on OpenStreetMap under this number
-  "run:2": not on OpenStreetMap under this number; "3" is about as long, but that isn't enough to be sure
-  "run:4.3": not on OpenStreetMap under this number
+  "run:1.1": not on OpenStreetMap as its own line; a 540 m way around the top of 1, which is listed itself
   "run:5.1": not on OpenStreetMap
   "run:F2": not on OpenStreetMap
-  "run:1389-F8": not on OpenStreetMap; "траверс на F" is ten times as long
+  "run:1389-F8": only the first 455 m of "траверс на F", which is 4232 m long and shows G1-F1
   "run:G1-F5": not on OpenStreetMap
   "run:H-F1": not on OpenStreetMap
-  "run:G1-F1": not on OpenStreetMap

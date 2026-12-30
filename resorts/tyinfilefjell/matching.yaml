@@ -2,6 +2,8 @@
 match:
   "lift:Barneheisen": [way/261804210] # Barneområde in OpenStreetMap
   "run:Giraffen Park (13)": [way/1257436333]
+  # The second part is a best guess: on the piste map the same green line goes on there, from Tøris down to Kileheisen
+  "run:Jotunheimen Panorama (Kjeringsleppet) (9)": [way/1257436344, way/1257436346]
 ignore:
   "lift:Barnebåndet": "not in OpenStreetMap"
   "run:Tyin Funpark": "not in OpenStreetMap"

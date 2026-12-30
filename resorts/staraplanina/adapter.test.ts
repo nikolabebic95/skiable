@@ -11,11 +11,16 @@ const run = (id: string) => runs.find((r) => r.source_id === id);
 const lift = (name: string) => lifts.find((l) => l.source_name === name);
 
 describe('staraplanina adapter', () => {
-  it('parses all lifts and runs, skipping the ski roads', () => {
+  it('parses all lifts, runs and ski roads', () => {
     expect(lifts).toHaveLength(6);
-    expect(runs).toHaveLength(9);
-    expect(runs.map((r) => r.source_id)).toEqual(['1', '1a', '2', undefined, '5', '5a', '7', '7a', '7b']);
-    expect(items.find((i) => i.source_name.startsWith('Ski put'))).toBeUndefined();
+    expect(runs).toHaveLength(13);
+    expect(runs.slice(0, 9).map((r) => r.source_id)).toEqual(['1', '1a', '2', undefined, '5', '5a', '7', '7a', '7b']);
+  });
+
+  it('gives ski roads no number, because theirs repeat run numbers', () => {
+    const roads = runs.filter((r) => r.sector === 'Ski putevi');
+    expect(roads.map((r) => r.source_name)).toEqual(['Ski put 2', 'Ski put 5', 'Ski put 6', 'Ski put 7']);
+    expect(roads.every((r) => r.source_id === undefined && r.raw_status === 'Ne')).toBe(true);
   });
 
   it('reports a closed resort before the season (early December)', () => {

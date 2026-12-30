@@ -1,17 +1,21 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- staraplanina <text>).
-# The adapter skips the source's "Ski putevi" (connecting ski roads 2, 5, 6, 7), whose numbers repeat run numbers.
-# OSM tags some of those connectors with the run's ref, so runs 2 and 5 are pinned to their own pistes and the
-# connectors stay without status rather than borrowing a run's.
-# Verified against OpenSkiData 2026-12-09.
+# The resort numbers its connecting ski roads ("Ski putevi") 2, 5, 6 and 7, repeating run numbers, and OSM tags some of
+# them with the run's ref. Runs and roads are told apart by the piste map, which draws the roads dashed:
+# https://www.skijalistasrbije.rs/sr/mapa-skijalista-stara-planina
+# Verified against OpenSkiData 2026-12-30.
 match:
-  # Piste 2 along the Sunčana dolina drag lift. Left out: way/723823779 (ref 2, unnamed, expert/backcountry),
-  # a connector from the top of Babin zub across to the Konjarnik/Sunčana dolina base, most likely ski road 2.
+  # Piste 2 along the Sunčana dolina drag lift.
   "run:2": [way/723823781]
-  # Piste 5 along the Babin zub chairlift. Left out: way/723823780 (ref 5, unnamed, Sunčana dolina top -> Babin zub)
-  # and way/723823775 (named "5", Rudine -> Babin zub base), connectors that look like ski road 5.
+  # Piste 5 along the Babin zub chairlift.
   "run:5": [way/916722654, way/723823777]
-
-# Not matched on purpose: way/723823774 (named "6", gondola top -> Rudine base) is ski road 6, which the adapter skips.
-# Run 7 keeps both OSM ref 7 "Jabučko ravnište" lines (gondola top -> base, and the longer one from Babin zub to the
-# base); one of them may be ski road 7, but OSM doesn't tell them apart.
+  # Piste 7 from the top of the gondola to its base.
+  "run:7": [way/723821351]
+  # From the top of Babin zub across to the Konjarnik/Sunčana dolina base.
+  "run:Ski put 2": [way/723823779]
+  # Two parts: Sunčana dolina -> run 5a, and the bottom of Babin zub -> Rudine drag lift.
+  "run:Ski put 5": [way/723823780, way/723823775]
+  # Between the Rudine drag lift and the top of the gondola.
+  "run:Ski put 6": [way/723823774]
+  # From run 5 on Babin zub down to the base of the gondola.
+  "run:Ski put 7": [way/723823776, way/916719173, way/723822026]

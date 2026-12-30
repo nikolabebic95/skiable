@@ -8,13 +8,13 @@ match:
   "run:Familieløypa": [way/1117075286, way/1117075285, way/1117075283, way/1117075279, way/1117075290, way/1117075280, way/1117075282] # 4
   "run:Kuffertløypa 6a": [way/1117075287, way/1117075293]
   "run:Kuffertløypa 6b": [way/1117075289]
-  "run:Roaldsvegen": [way/319728903, way/1117075258, way/1117075260, way/1117075261, way/1117075263] # 7
+  "run:Roaldsvegen": [way/319728903, way/1117075258, way/1117075260, way/1117075261, way/1117075263, way/1117075264] # 7
   "run:Skitreffen": [way/461126975, way/1117075278] # 8
   "run:Meraftaløypa": [way/1117075268] # 10
   "run:Stien": [way/1117075256, way/1117075262] # 12
   "run:World Cup løypa": [way/1117075267] # 13
   "run:Turisten": [way/1117075269] # 14; the line goes on as 11
-  "run:Fallet": [way/1117075272, way/1117075265] # 16
+  "run:Fallet": [way/1117075272, way/1117075266, way/1117075265] # 16
   "run:Barneparken": [way/1117075275] # 17
   "run:Snøkvit": [way/1117075276] # 19
   "run:Mini skicross": [way/1117075277] # 20
