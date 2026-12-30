@@ -2,12 +2,19 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { loadResort, mainCheckout, resortIds, validateRunConvention } from './resorts.ts';
+import { loadResort, mainCheckout, resortIds, validateRunConvention, validateSearchNames } from './resorts.ts';
 
 it('rejects a misspelt run_convention, which would silently colour a resort as if it were in Europe', () => {
   expect(() => validateRunConvention('north-america', 'resort.yaml')).toThrow(/run_convention "north-america"/);
   expect(() => validateRunConvention('japan', 'resort.yaml')).not.toThrow();
   expect(() => validateRunConvention(undefined, 'resort.yaml')).not.toThrow();
+});
+
+it('rejects search_names that YAML did not read as a list of names, which would break the search in the app', () => {
+  expect(() => validateSearchNames('Courchevel', 'resort.yaml')).toThrow(/search_names/);
+  expect(() => validateSearchNames(['Hakuba', 47], 'resort.yaml')).toThrow(/search_names/);
+  expect(() => validateSearchNames(['Courchevel'], 'resort.yaml')).not.toThrow();
+  expect(() => validateSearchNames(undefined, 'resort.yaml')).not.toThrow();
 });
 
 it('finds the main checkout from a worktree, whose map download it shares', () => {

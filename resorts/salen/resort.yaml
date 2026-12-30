@@ -1,5 +1,6 @@
 id: salen
 name: Sälen
+search_names: [Lindvallen, Högfjället, Tandådalen, Hundfjället]
 country: SE
 timezone: Europe/Stockholm
 website: https://www.skistar.com/en/ski-destinations/salen/
@@ -27,4 +28,4 @@ status_sources:
     url: https://www.skistar.com/en/ski-destinations/salen/winter-in-salen/weather-slopes/hundfjallet/SimpleView/
 # The website keeps the day's status after closing (watched December 2026).
 evening: live
-matching_last_verified: 2026-12-25
+matching_last_verified: 2026-12-30

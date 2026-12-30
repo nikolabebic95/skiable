@@ -33,6 +33,7 @@ import { showDebug } from './debug.ts';
 import { showLegend } from './legend.ts';
 import { conventionsOf, difficultyName, withConvention } from './difficulty.ts';
 import { resortMetrics, type Metrics } from './metrics.ts';
+import { openResortPicker } from './resort-picker.ts';
 import { anyKnown, metricsTable, summaryLines } from './resort-view.ts';
 import { addressUpdater, parseLink, viewLink, type LinkTarget } from './permalink.ts';
 
@@ -731,31 +732,10 @@ onFix((fix, error) => {
 
 function showResorts(): void {
   const fix = currentFix();
-  const rows = [...state.resorts]
-    .map((r) => ({ r, km: fix ? distanceKm([fix.lon, fix.lat], r.center) : undefined }))
-    .sort((a, b) => (a.km ?? 0) - (b.km ?? 0) || a.r.name.localeCompare(b.r.name));
-  openSheet(
-    'Resorts',
-    el(
-      'ul',
-      { class: 'resort-list' },
-      ...rows.map(({ r, km }) =>
-        el(
-          'li',
-          { class: r.id === state.resort?.id ? 'current' : undefined },
-          el(
-            'button',
-            {
-              class: 'resort-pick',
-              onclick: () => pickResort(r),
-            },
-            el('span', { class: 'resort-title' }, r.name),
-            el('span', { class: 'muted' }, `${r.country}${km !== undefined ? ` · ${km < 10 ? km.toFixed(1) : Math.round(km)} km away` : ''}`),
-          ),
-        ),
-      ),
-    ),
-  );
+  const rows = state.resorts
+    .map((r) => ({ ...r, km: fix ? distanceKm([fix.lon, fix.lat], r.center) : undefined }))
+    .sort((a, b) => (a.km ?? 0) - (b.km ?? 0) || a.name.localeCompare(b.name));
+  openResortPicker(rows, state.resort?.id, pickResort);
 }
 
 document.getElementById('resort-btn')!.addEventListener('click', showResorts);

@@ -15,4 +15,4 @@ status_sources:
     name: Vallter snow report (pirineu365.cat)
     url: https://api.pirineu365.cat/api/v1/web/stations/17/report?days_offset=0&format=json&language=ca
     page_url: https://pirineu365.cat/vallter/en-directe/infoneu/
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30

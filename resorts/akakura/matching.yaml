@@ -16,7 +16,7 @@ match:
   "lift:銀嶺第5ペア": [way/455394386]
   "run:パノラマコース": [way/455394401]
   "run:シルバーコース": [way/455394391]
-  "run:ラビットコース": [way/455394393]
+  "run:ラビットコース": [way/455394393, way/455394395, way/455394396] # and its black top and its end, unnamed in OpenStreetMap
   "run:ユートピアAコース": [way/455394402]
   "run:ユートピアBコース": [way/455394403]
   "run:スラロームコース": [way/455394410]
@@ -28,7 +28,6 @@ match:
   "run:銀嶺第1ゲレンデ": [way/455394390]
   "run:銀嶺第2ゲレンデ": [way/455394389]
   "run:銀嶺第5ゲレンデ": [way/455394384]
-ignore:
-  "run:ファミリーゲレンデ": "the map's lines are split differently from the courses"
-  "run:カラマツコース": "the map's lines are split differently from the courses"
-  "run:銀嶺第3ゲレンデ": "the map's lines are split differently from the courses"
+  "run:ファミリーゲレンデ": [way/455394408] # unnamed, from the Panorama lift past the top of くまどー第5
+  "run:カラマツコース": [way/455394412] # unnamed, along くまどー第5
+  "run:銀嶺第3ゲレンデ": [way/455394411, way/455394388] # unnamed, along 銀嶺第3

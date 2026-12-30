@@ -1,5 +1,6 @@
 id: devoluy
 name: Dévoluy
+search_names: [SuperDévoluy, La Joue du Loup]
 country: FR
 timezone: Europe/Paris
 website: https://www.ledevoluy.com/hiver/
@@ -15,4 +16,4 @@ status_sources:
   - key: lumiplan
     name: Dévoluy – Bulletin (lumiplan.pro)
     url: https://bulletinv3.lumiplan.pro/bulletin.php?station=super-devoluy&lang=fr&isSoir=false
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30

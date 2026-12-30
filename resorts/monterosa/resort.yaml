@@ -1,5 +1,6 @@
 id: monterosa
 name: Monterosa Ski
+search_names: [Champoluc, Gressoney, Alagna, Ayas]
 country: IT
 timezone: Europe/Rome
 website: https://monterosaski.eu
@@ -26,4 +27,4 @@ status_sources:
     url: https://monterosaski.eu/en/bollettino-neve-e-piste/alagna-valsesia
 # After closing, the website often shows more open than during the day, probably tomorrow's plan (watched December 2026).
 evening: live
-matching_last_verified: 2026-12-25
+matching_last_verified: 2026-12-30
