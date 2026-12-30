@@ -33,14 +33,20 @@ describe('sanbernardo adapter', () => {
     expect(find('2800')?.source_id).toBeUndefined();
   });
 
-  it('calls parts that are one way on the map unknown when they disagree', () => {
-    expect([find('6 - LA NOUVA')?.status, find('6 LA NOUVA BASSA')?.status]).toEqual(['unknown', 'unknown']);
+  it('keeps the state of parts that are one way on the map while one is open', () => {
+    expect([find('6 - LA NOUVA')?.status, find('6 LA NOUVA BASSA')?.status].sort()).toEqual(['closed', 'open']);
     expect([find('7 SAN BERNARDO ALTA')?.status, find('7 SAN BERNARDO BASSA')?.status]).toEqual(['open', 'open']);
     const changed = withState('7 SAN BERNARDO BASSA', 'closed');
-    expect([find('7 SAN BERNARDO ALTA', changed)?.status, find('7 SAN BERNARDO BASSA', changed)?.status]).toEqual(['unknown', 'unknown']);
+    expect([find('7 SAN BERNARDO ALTA', changed)?.status, find('7 SAN BERNARDO BASSA', changed)?.status]).toEqual(['open', 'closed']);
     const papillon = withState('PAPILLON', 'closed');
-    expect([find('PAPILLON', papillon)?.status, find('PERDRIX', papillon)?.status]).toEqual(['unknown', 'unknown']);
+    expect([find('PAPILLON', papillon)?.status, find('PERDRIX', papillon)?.status]).toEqual(['closed', 'open']);
     expect([find('25 BELVEDERE ALTA')?.status, find('25 BELVEDERE BASSA')?.status]).toEqual(['open', 'closed']);
+  });
+
+  it('calls the two Bellecombe 1 lifts unknown when they disagree', () => {
+    const twins = (from: typeof items) => from.filter((i) => i.source_name.startsWith('BELLECOMBE 1')).map((i) => i.status);
+    expect(twins(items)).toEqual(['open', 'open']);
+    expect(twins(withState('TK BELLECOMBE 1', 'closed'))).toEqual(['unknown', 'unknown']);
   });
 
   it('calls partly open and unfamiliar states unknown, and a stopped lift closed', () => {

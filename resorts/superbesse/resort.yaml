@@ -19,4 +19,4 @@ status_sources:
     name: Le Mont-Dore – Bulletin (lumiplan.pro)
     url: https://bulletinv3.lumiplan.pro/bulletin.php?station=mont-dore&lang=fr&isSoir=false
     optional: true # Super-Besse still publishes without it
-matching_last_verified: 2026-12-29
+matching_last_verified: 2026-12-30

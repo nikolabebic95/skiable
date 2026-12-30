@@ -32,13 +32,13 @@ match:
   run:47b: [way/53375734, way/984871802] # to the Acherfeldlift, blue
   run:62: [way/779426520, way/1473225613] # from the Kohlgrubenlift to the bottom of the Muldenlift, blue
   run:63: [way/779706828, way/419339252] # beside the Hornbodenlift
-  run:67: [way/419242662] # its lower part, to the bottom of the Pöglbahn
+  run:67: [way/419242662, way/419242661] # the first is its lower part, to the bottom of the Pöglbahn; 67a shares the second
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:41": [way/419339259] # FIS Abfahrt
+  "run:41a": [way/419339259] # FIS Abfahrt
+  "run:67a": [way/419242661] # Galtenberg Abfahrt
 ignore:
   lift:W13: the middle station of the Pöglbahn, which is one lift in OpenStreetMap and shows the status of W12
-  # OpenStreetMap has one line for each of these pairs, and their statuses can differ (41 open, 41a closed on 2026-12-25).
-  run:41: shares one line (way/419339259) with 41a
-  run:41a: shares one line (way/419339259) with 41
-  run:67a: shares one line (way/419242661) with the upper part of 67
   run:5a: no line of its own in OpenStreetMap
   run:44a: can't tell which line is meant
   run:47a: can't tell which line is meant

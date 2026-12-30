@@ -16,5 +16,5 @@ match:
   "run:11a": [way/23551017]
   "run:11b": [way/23551016]
   "run:12": [way/23551022, way/23551049, way/23551050, way/23551023]
-ignore:
-  "run:12a": "one line with run 12 in OpenStreetMap"
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:12a": [way/23551022, way/23551049, way/23551050] # Yeti

@@ -14,11 +14,12 @@ match:
   "run:かもしかA": [way/453417674]
   "run:かもしかB": [way/453417673]
   "run:迂回": [way/453417675]
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "run:すずらん": [way/453417692, way/149062435]
+  "run:パラダイス": [way/453417692, way/149062435] # Paradise
+  "run:しらかば": [way/453417682, way/453417685, way/453417693]
+  "run:ヨーデル": [way/453417682, way/453417685, way/453417693] # Yodel
+  "run:夢の平": [way/1496011625]
+  "run:鍋つる": [way/1496011625]
 ignore:
-  "run:すずらん": "one line on the map with パラダイス, which opens separately"
-  "run:パラダイス": "one line on the map with すずらん, which opens separately" # Paradise
-  "run:しらかば": "one line on the map with ヨーデル, which opens separately"
-  "run:ヨーデル": "one line on the map with しらかば, which opens separately" # Yodel
-  "run:夢の平": "one line on the map with 鍋つる, which opens separately"
-  "run:鍋つる": "one line on the map with 夢の平, which opens separately"
   "run:ダウンヒル": "the line in its place runs mostly outside the ski area on the resort's map" # Downhill

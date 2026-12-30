@@ -5,8 +5,8 @@ match:
   # Splits at the Adamswiesenlift valley station.
   "run:1 Kochelberg-Abfahrt oben": [way/1062648474, way/33876169]
   "run:1 Kochelberg-Abfahrt unten": [way/801991919, way/135273590]
-  # Splits at the Kandahar-Express valley station, in the middle of way/799275103, so that one belongs to both (see
-  # adapter.ts). The other upper ways are variants and the link to that lift; the lower ones come from the Tonihütte.
+  # Splits at the Kandahar-Express valley station, in the middle of way/799275103, so that one belongs to both
+  # and shows open when either is. The other upper ways are variants and the link to that lift; the lower ones come from the Tonihütte.
   "run:4 Olympia Abfahrt oben": [relation/11062840, way/799275103, way/1147663033, way/1147663034, way/135200908]
   "run:4 Olympia Abfahrt unten": [relation/11062840, way/799275103, way/801869609, way/912172499]
   # The areas of 1 (relation/11087087) and 5 (relation/11060962) are left out: each covers parts that can differ.
