@@ -12,7 +12,6 @@ match:
   "run:Danusa Rechts": [way/458933082] # number 2
   "run:Stützlipiste": [way/458933082] # the timed race course beside Danusa Rechts, on the same line in OpenStreetMap (Danusapiste/Stützlipiste)
   "run:Schwänzelegg – Bünda (11)": [way/945543077] # from the top of the gondola to the bottom of the Bünda lift
-  "run:Bünda (11)": [way/945543078] # along the Bünda lift, the start of the next one's line
   "run:Bünda – Schwendi (11)": [way/945543078] # from the Bünda lift down to run 6
   "run:Familienpiste (4)": [way/458933083, way/458933084]
   "run:Schwendi (6)": [way/458933081]
@@ -23,4 +22,5 @@ match:
   "run:FIS-Hang (5)": [way/458933085]
 ignore:
   "run:Kinderland": "the practice area, not on the map"
+  "run:Bünda (11)": "200 m along the Bünda lift; on the map it's part of the line of Bünda – Schwendi"
   "run:Danusa-Fuchs Erlebnispiste": "the children's course under the Danusa chairlift, not on the map"

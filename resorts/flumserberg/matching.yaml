@@ -9,8 +9,7 @@ match:
   "run:20a": [way/50894887] # Kanonenleitung: no name, drawn in the same place
   "run:20b": [way/336117462, way/885225469]
   "run:20c": [way/50894888] # Arvetal, 20b in OpenStreetMap
-  "run:21a": [way/23517926] # Umfahrung Grueb, on the same line as 21
-  "run:24a": [way/50894886, way/50894884] # Galgnipiste; its end is the same line as 24
+  "run:24a": [way/50894886, way/50894884] # Galgnipiste; the lower 320 m of the second line, which is 24 above that
   "run:40": [way/1028511381, way/1028514754, way/1028511382, way/23517927, way/23517928]
   "run:40a": [way/1255028517] # Sächserpiste - Grueb, the link from 40 to 21
   "run:43a": [way/1255028535] # Verbindungspiste Zigerfurgglen-Panüöl
@@ -19,5 +18,6 @@ match:
   "run:Obersässpiste": [way/23521057, way/551418212, way/1028511366, way/1028511367, way/1028511365, way/23517918, way/551418211, way/1255028510, way/1028511369, way/23517925, way/1028511368]
   "run:Talabfahrt Tannenboden - Chrüzpiste": [way/46262575, way/1255028539, way/46262573, way/145474057]
 ignore:
+  "run:21a": Umfahrung Grueb, a short way round part of 21, is not in OpenStreetMap
   "run:61": The practice area at Prodalp; the map has only its two carpets, without names
   "run:62": The practice area at Tannenboden is not in OpenStreetMap

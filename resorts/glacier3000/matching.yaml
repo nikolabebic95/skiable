@@ -17,7 +17,7 @@ match:
   "run:108": [way/24244704]
   "run:109": [way/1050956594, way/1449669666]
   "run:110": [way/1050956595]
-  # The lower part of 101's line.
+  # Martisberg part.1, 800 m of the same run, which is one line on the map (both ways have the same course).
   "run:113": [way/1488637445, way/47199789]
   "run:112": [way/534272214]
   "run:114a": [way/1314715273, way/1307284652]
