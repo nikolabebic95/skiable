@@ -4,6 +4,6 @@ match:
   "run:JUNIORBAKKEN": [way/1120033174]
   "run:SOGNEFJORDLØYPA": [way/1120033168, way/1246688208]
   "run:SELJEFLATLØYPA": [way/1120033178, way/1246688207, way/1120033176, way/1246688206]
-ignore:
-  "run:LAUSHELLØYPA": "not on the piste map"
-  "run:PANORAMALØYPA": "not on the piste map"
+  "run:TVANGEN LØYPA": [way/1120033181, way/1120033179, way/1120033177] # the last stretch to the base has no name
+  "run:PANORAMALØYPA": [way/1120033173] # no name on the map: the piste map's red run 10, from the top of Sognaheisen to the base
+  "run:LAUSHELLØYPA": [way/1246688205] # a guess: the only blue line left, and the list has this run as blue

@@ -16,7 +16,7 @@ status_sources:
   - key: official
     name: Bogus Basin trail report (bogusbasin.org)
     url: https://bogusbasin.org/your-mountain/trails-grooming/
-matching_last_verified: 2026-12-25
+matching_last_verified: 2026-12-30
 
 # Operating hours, hand-maintained (the report only has them as free text). Update each season.
 hours:

@@ -15,4 +15,4 @@ status_sources:
   - key: boyne
     name: Sugarloaf mountain report (sugarloaf.com)
     url: https://www.sugarloaf.com/api/reportpal?resortName=sl&useReportPal=true
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-30

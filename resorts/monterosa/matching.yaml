@@ -15,6 +15,8 @@ match:
   # One way in OSM for both halves, which shows open when either is.
   "run:B8": [way/914671436]
   "run:B9": [way/914671436]
+  "run:B10": [way/87656329, way/914671429, way/914671431, way/914671430] # both "Sant Anna": the piste map has B10 along the Sant'Anna carpets
+  "run:V3": [way/87656316, way/560997470, way/87656322] # the last has no code, and carries on where V3 ends, down to Pianalunga
   "run:SB": [way/914671426] # a toboggan run
   # Each shares a line on the map with another listed run or part; the line shows open while any of them is
   "run:B11": [way/33227169] # DIRETTA STAFFAL ALLENAMENTO
@@ -22,7 +24,6 @@ match:
 
 ignore:
   "run:C19": not in OpenStreetMap
-  "run:B10": OpenStreetMap has two runs "Sant Anna" without a code, and neither is clearly this one
   "run:V4B": not in OpenStreetMap
   "run:V4C": not in OpenStreetMap
   "run:V9": not in OpenStreetMap

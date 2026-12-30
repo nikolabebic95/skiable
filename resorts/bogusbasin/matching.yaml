@@ -20,5 +20,11 @@ match:
   "lift:Easy Rider Carpet": [way/319975150]
   "lift:Discovery Carpet": [way/319975149]
   "lift:Explorer Carpet": [way/1237638153]
+  # The trail report splits the park along Shaker Ridge into four; the map has it as one area, "Main Park".
+  "run:Playground Terrain Park": [way/1328694375]
+  "run:Upper Shaker Ridge Terrain Park": [way/1328694375]
+  "run:Middle Shaker Ridge Terrain Park": [way/1328694375]
+  "run:Lower Shaker Terrain Park": [way/1328694375]
+  "run:Explorer Terrain Park": [way/1328694372, way/1328694373] # "Explorer Park", an area and a line
 ignore:
   "run:Utopia": "not in OpenStreetMap"
