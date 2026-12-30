@@ -21,6 +21,12 @@ describe('grueschdanusa adapter', () => {
     expect(adapter.parse({ official: raw.official.replace('title="Offen"', 'title="In Vorbereitung"') }, config)[0].status).toBe('unknown');
   });
 
+  it('has no state for the practice carpets when they disagree', () => {
+    const official = raw.official.replace(/(Förderband Ovo[^]*?title=)"Offen"/, '$1"Geschlossen"');
+    const carpets = adapter.parse({ official }, config).filter((i) => i.source_name.startsWith('Förderband'));
+    expect(carpets.map((i) => i.status)).toEqual(['unknown', 'unknown', 'unknown', 'unknown']);
+  });
+
   it('dates the states by the snow report, and works without it', () => {
     expect(adapter.sourceChangedAt!(raw, config)).toBe('2026-12-28T04:05:00');
     expect(adapter.sourceChangedAt!({ official: raw.official }, config)).toBeUndefined();

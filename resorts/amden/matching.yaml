@@ -2,9 +2,14 @@
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- amden <text>).
 # The runs have no names or numbers in OpenStreetMap. They were placed with the official piste map:
 # https://www.amden-weesen.ch/_Resources/Persistent/fc3ac4973140f55aa2a6ff31e2b8c8f106b0a002/Amden-Winter-20-Web.jpg
-# Verified against OpenSkiData 2026-12-28.
+# Verified against OpenSkiData 2026-12-30.
 match:
   "run:Arven 1": [way/422718879]
+  # Nothing says which of the two lines is 1 and which 2, so both items have both; the adapter gives them a state only when they agree
+  "run:Sell 1": [way/422718876, way/422718877]
+  "run:Sell 2": [way/422718876, way/422718877]
+  "run:Leistkamm 1": [way/422718883, way/422718884]
+  "run:Leistkamm 2": [way/422718883, way/422718884]
   "run:Bärenfall 1": [way/1417915897]
   "run:Bärenfall 2": [way/1417915896, way/1418051530]
   "run:Mattstock 1": [way/1417915898]
@@ -20,10 +25,6 @@ match:
   "run:Arvenbüel - Leistkamm": [way/422718882]
   "run:Arven - Arvenbüel": [way/422718882]
 ignore:
-  "run:Sell 1": Can't tell it from Sell 2 (way/422718876, way/422718877)
-  "run:Sell 2": Can't tell it from Sell 1 (way/422718876, way/422718877)
-  "run:Leistkamm 1": Can't tell it from Leistkamm 2 (way/422718883, way/422718884)
-  "run:Leistkamm 2": Can't tell it from Leistkamm 1 (way/422718883, way/422718884)
   "run:Nachtskilauf": Night skiing, not a run of its own
   "run:Ponlylift-Piste Stock": Not in OpenStreetMap
   "run:Pinocchio": Not in OpenStreetMap

@@ -1,11 +1,12 @@
-# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-28).
-# La Route is on the map but not in the source.
+# Checked against each item's name and number in the source and the lines on the map (OpenSkiData as extracted 2026-12-30).
+# La Route, which is also the sledge run down to the village, is on the map but not in the source.
 match:
   "lift:Les Marécottes - La Creusaz": [way/39523532]
   "lift:X": [way/39523529] # Le Vélard
   "lift:Y": [way/1097364483] # Le Luisin
   "lift:Z": [way/1456314652]
   "run:1": [way/465038005, way/465038006, way/1456314659] # Eau Neuve
+  "run:2": [way/1568503112] # Eau Neuve, ungroomed; a guess: the short black way down that leaves 1 on the piste plan, without a name
   "run:3": [way/465037999, way/465038000, way/1456314657, way/1456314661] # Les Perrons
   "run:4": [way/1456314654] # Les Lettons
   "run:6": [way/1456314655, way/1456314662, way/1456314663, way/465038001] # Le 7
@@ -13,5 +14,4 @@ match:
   "run:8": [way/465038004] # Le Grand Reck
   "run:9": [way/1456314653] # Jardin des neiges
 ignore:
-  "run:2": the ungroomed route of Eau Neuve; the map doesn't say which line it is
-  "run:5": Tsanté is not named on the map or on the resort's piste plan
+  "run:5": Tsanté is not named on the map or on the resort's piste plan; several red pieces there could be it

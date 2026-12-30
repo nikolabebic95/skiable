@@ -1,4 +1,4 @@
-# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-28), and against where the source's own map draws them.
+# Checked against each item's name, number and difficulty in the source and the lines on the map (OpenSkiData as extracted 2026-12-30), and against where the source's own map draws them.
 # Areas on the map that cover more than one of its runs are left without status, and so is the sledge run down from Fleschen.
 match:
   "lift:Richenen": [way/37346966]
