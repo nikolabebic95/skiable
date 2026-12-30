@@ -7,14 +7,14 @@ match:
   "run:3": [way/661472738, way/661472734]
   "run:4": [way/661472736]
   "run:5": [way/661472730]
-  "run:6": [way/661472729]
+  "run:6": [way/661472729, way/661472728] # the second one is the end it shares with 8
   "run:7": [way/661472732] # Brøtaløypa on the piste map
-  "run:8": [way/661472727]
+  "run:8": [way/661472727, way/661472728]
   "run:9": [way/661472737]
   "run:14": [way/1013476085] # to the right of the Fjellstølheisen, seen from below
 ignore:
-  "run:1": "Barnebakken: not in OpenStreetMap"
+  "run:1": "Barnebakken: not in OpenStreetMap, which has only the lift beside it"
   "run:2": "Skogsvingen: not in OpenStreetMap"
-  "run:11": "Terrengpark: not in OpenStreetMap"
-  "run:13": "Fjellparkløypa: not in OpenStreetMap"
+  "run:11": "Terrengpark: beside 3 on the piste map, not in OpenStreetMap"
+  "run:13": "Fjellparkløypa: on the other side of the Fjellstølheisen from 14, not in OpenStreetMap"
   "run:15": "Danebuløypa: not in OpenStreetMap"

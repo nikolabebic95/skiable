@@ -9,6 +9,7 @@ describe('meraker adapter', () => {
   it('reads every lift and run', () => {
     expect(items.filter((i) => i.kind === 'lift')).toHaveLength(6);
     expect(items.filter((i) => i.kind === 'run')).toHaveLength(8);
-    expect(items.every((i) => i.status !== 'unknown')).toBe(true);
+    // The two children's lifts can't be told apart on the map, and one is open and the other closed.
+    expect(items.filter((i) => i.status === 'unknown').map((i) => i.source_id)).toEqual(['5', '7']);
   });
 });

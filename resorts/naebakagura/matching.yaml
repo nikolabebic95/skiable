@@ -21,3 +21,6 @@ match:
   "run:kagura T2": [way/504305382] # 田代第1ゲレンデA
   "run:kagura T3": [way/504305381] # 田代第1ゲレンデB
   "run:kagura V2": [way/614568975] # こぶこぶコース
+  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
+  "lift:naeba DG": [way/390181227] # ドラゴンドラ; on both pages
+  "lift:kagura DG": [way/390181227] # ドラゴンドラ

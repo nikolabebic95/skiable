@@ -32,7 +32,7 @@ match:
   "run:17": [way/503404973] # チャレンジコース
   "run:18": [way/503404972] # チャレンジ39度のカベ
   "run:19": [way/503404970] # ユートピアA
-  "run:21": [way/163525741, way/163525723, way/163525732, way/1499174255] # 林間コース
+  "run:21": [way/163525741, way/163525723, way/163525732, way/1499174255, way/1499174256, way/1499174257] # 林間コース
   "run:22": [way/503280480] # 牛首コース
   "run:23": [way/503280478, way/503280479] # 黒鞍コース
   # OpenStreetMap has 西 (west) and 東 (east) the wrong way round; its English names and the resort's map agree on these.
@@ -41,7 +41,7 @@ match:
   "run:26": [way/503280500, way/503280497] # スカイラインコース
   "run:27": [way/503280498] # グランプリコース
   "run:28": [way/503280496] # ジャンピングコース
-  "run:29": [way/503280486] # 日影ゲレンデA
+  "run:29": [way/503280486, way/163526724] # 日影ゲレンデA
   "run:31": [way/503280477, way/503280476] # 日影の壁
   "run:32": [way/503280475] # 伊勢宮ゲレンデ
   "run:33": [way/503280504] # 長坂ゲレンデ
@@ -49,16 +49,16 @@ match:
   "run:35": [way/503280499] # 柄沢ゲレンデ
   "run:36": [way/503280495] # はちまん
   "run:37": [way/1446650251] # 林間ショートカット
-  "run:39": [way/163526678, way/163526682] # クマタカコース
+  "run:39": [way/163526678, way/163526682, way/503280502] # クマタカコース
   "run:40": [way/503280501, way/503280492, way/503280491] # キツネコース
   "run:41": [way/503280494] # 柄沢連絡
   "run:42": [way/163523347] # カモシカコース
   "run:43": [way/163523384] # タヌキコース
   "run:44": [way/163523315] # ウサギコース
+  "run:11": [way/1446649230] # 湯の峰ゲレンデ, 水無ゲレンデB on the map; it links ブナ林 to the start of 水無
+  "run:30": [way/1446650055, way/503280485] # 日影ゲレンデB, no name on the map
 ignore:
-  "run:11": "way/1446649230 is where it should be, but OpenStreetMap calls that Mizunashi B" # 湯の峰ゲレンデ
-  "run:20": "can't tell which line on the map it is" # ユートピアB
-  "run:30": "can't tell which line on the map it is" # 日影ゲレンデB
-  "run:38": "not on the map" # 長坂連絡
+  "run:20": "on the last quarter of the way of チャレンジコース, which is listed itself" # ユートピアB
+  "run:38": "on the resort's map between the two bases, no line in OpenStreetMap" # 長坂連絡
   "run:スノーパーク": "not on the map"
   "run:ハーフパイプ": "not on the map"
