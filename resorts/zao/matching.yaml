@@ -26,30 +26,29 @@ match:
   "lift:37": [way/309920432] # 温泉第4クワット
   "lift:38": [way/309920450] # 大森クワトロ
   "lift:39": [way/309920447] # 黒姫第1クワトロ
-  "run:横倉ゲレンデ": [way/888270062, way/888270063, way/888270064, way/888270065]
-  "run:大森ゲレンデ": [way/488304998, way/488305008]
-  "run:大森ジャイアントコース": [way/488305001]
+  "run:横倉ゲレンデ": [way/888270062, way/888270063, way/888270064, way/888270065, way/488304994, way/488304993, way/888270061, way/488304999, way/488304995, way/488305000, way/888270068, way/888270069] # with 横倉の壁
+  "run:大森ゲレンデ": [way/488304998, way/488305008, way/488304996, way/488304997]
+  "run:大森ジャイアントコース": [way/488305001, way/888270066, way/888270067] # with its two ways in at the top
   "run:高鳥コース": [way/488304961]
-  "run:上の台ゲレンデ": [way/1243422780]
-  "run:ハーネンカムCコース": [way/488304968]
-  "run:竜山ゲレンデ": [way/27089380, way/27089384, way/888270030, way/888270032]
-  "run:サンライズゲレンデ": [way/488304974, way/488304975, way/488304977]
+  "run:上の台ゲレンデ": [way/1243422780, way/888270029]
+  "run:ハーネンカムCコース": [way/488304968, way/488304965, way/488304967]
+  "run:竜山ゲレンデ": [way/27089380, way/27089384, way/888270030, way/888270032, way/888270031, way/888270033, way/888270034]
+  "run:サンライズゲレンデ": [way/488304974, way/488304975, way/488304977, way/488304973, way/888270071, way/888270070]
   "run:中森ゲレンデ": [way/888270036, way/888270037, way/888270038]
-  "run:ユートピアゲレンデ": [way/888270056, way/888270057, way/888270058]
+  "run:ユートピアゲレンデ": [way/888270056, way/888270057, way/888270058, way/488305005]
   "run:黒姫スーパージャイアントコース": [way/488305010, way/488305011]
   "run:黒姫コネクションコース": [way/488305004]
-  "run:中央ゲレンデ": [way/888270045, way/888270046, way/888270047, way/888270048, way/888270049, way/888270050, way/888270051]
-  "run:ダイヤモンドバレーゲレンデ": [way/482960371, way/888270041, way/888270043, way/888270044]
+  "run:中央ゲレンデ": [way/888270045, way/888270046, way/888270047, way/888270048, way/888270049, way/888270050, way/888270051, way/888270052, way/888270053, way/888270054]
+  "run:ダイヤモンドバレーゲレンデ": [way/482960371, way/888270041, way/888270043, way/888270044, way/888270042, way/888270039, way/888270040]
   "run:パラダイス迂回コース": [way/488304990]
   "run:連絡コース": [way/488304989]
   "run:菖蒲沼ゲレンデ": [way/482963815, way/888270055]
   "run:大平コース": [way/488304978, way/488304979]
-  # Each shares a line on the map with another listed run or part; the line shows open while any of them is
-  "run:ザンゲ坂コース": [way/488304991, way/488304992]
-  "run:樹氷原コース": [way/488304991, way/488304992]
-ignore:
-  "lift:23": "the map has a first and a second Yokokura pair lift, and the source only one" # 横倉ペア
-  "run:ハーネンカムA・Bコース": "can't tell which line on the map it is"
-  "run:百万人ゲレンデ": "can't tell which line on the map it is"
-  "run:黒姫ゲレンデ": "can't tell which line on the map it is"
-  "run:パラダイスゲレンデ": "not on the map"
+  # By the resort's course map: numbers of the lifts, and where the slope names stand.
+  "lift:23": [way/309920454, way/854826601] # 横倉第1ペア; the map gives the second Yokokura lift number 25
+  "run:ザンゲ坂コース": [way/488304992, way/488304991] # one course on the resort's map, ザンゲ坂・樹氷原コース
+  "run:樹氷原コース": [way/488304992, way/488304991]
+  "run:ハーネンカムA・Bコース": [way/488304964, way/488304962, way/488304963, way/888270035, way/888270028]
+  "run:百万人ゲレンデ": [way/488305002] # beside lift 28 and on down; likely
+  "run:黒姫ゲレンデ": [way/488305007, way/488305009, way/488305006, way/888270059, way/888270060, way/488305033] # the slopes round the Super Giant course; likely, the last a guess
+  "run:パラダイスゲレンデ": [way/1243422778] # "セーラーコース", beside lift 17; likely

@@ -16,4 +16,4 @@ match:
   "lift:Telecadira J.Pujol Planella": [way/28257040]
 
 ignore:
-  "run:Pista de l'Esquirol": "not in OpenStreetMap"
+  "run:Pista de l'Esquirol": "the 140 m slope beside Cinta Morens (Esquirol on the resort's map), not in OpenStreetMap"

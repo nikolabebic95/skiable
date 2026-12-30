@@ -9,14 +9,14 @@ match:
   "run:Marmotte": [way/30910289] # "Marmottes"
   "run:Bois": [way/30909790] # "Les Bois"
   "run:Liaison Grand Chamois": [way/30910297] # "choucas - chamois", down to the foot of the lift
-  "run:Sorbiers Rouge": [way/30910658] # "Sorbiers", red
-  "run:Stade": [way/460403015] # Merdassier's, not the one at Crêt du Loup
-  "run:Juments 2000": [way/30959198] # "Jument 2000"
+  "run:Sorbiers Rouge": [way/30910658, way/258666839] # "Sorbiers", red
+  "run:Stade": [way/460403015, way/258666882] # Merdassier's, not the one at Crêt du Loup; the second is its blue end
+  "run:Juments 2000": [way/30959198, way/30959199] # "Jument 2000"; the second is the way to it from Crêt du Loup
   "run:Var": [way/551081026] # "Le Var"
   "run:Plan": [way/1450078427, way/30953198, way/1450078426, way/1194777848, way/438556073, way/1046528502, way/1046528501, way/460418597] # "Le Plan"
   "run:Choucas": [way/30247609] # "Les Choucas" in Balme
   "run:Le Neve": [way/30821522] # "Névé"
-  "run:Les Joux": [way/32013932, way/30245447, way/32013933, way/30821413] # and "Joux"
+  "run:Les Joux": [way/32013932, way/30245447, way/32013933, way/30821413, way/30245446] # and "Joux"; the last from the top of Etale
   # Unnamed, but the only green runs beside the lifts of the same name.
   "run:P'tit Bossonnet": [way/460418595]
   "run:Riffroids": [way/460418591]
@@ -28,26 +28,36 @@ match:
   "run:Guy Perillat": [way/1131183005, way/30239948]
   "run:La Noire": [way/30239949]
   "run:L'Envers": [way/32013930, way/30821517, way/32013931]
+  # By the resort's maps (La Clusaz 2022-23, Manigod): colour and place beside the lifts, as OpenStreetMap has no name or another one.
+  "run:Airelles": [way/30910661] # "Petit Chamois"
+  "run:Genepi": [way/551645774, way/258666873] # from the top of Petit Chamois
+  "run:Sorbiers Bleu": [way/258666840] # "Grand Choucas", beside Petit Choucas
+  "run:Papillons": [way/568728748, way/568728747] # round the Chevrette learners' slope and over to Blanchot
+  "run:Girolles": [way/30910651, way/568728749, way/258666867] # with its way over to the Choucas lifts
+  "run:Joubarbes": [way/551645772, way/568728396] # the second is its way from the top of Grand Chamois; a guess
+  "run:Opoualand": [way/30910288] # "chevreuil - croix fry"; likely
+  "run:Louveteau": [way/495924774, way/258666871] # "Mini-Loup", beside P'tit Loup
+  "run:Le Merle": [way/30242905, way/30242906, way/258666881, way/460418594] # with its links from Crêt du Loup and Grenêche
+  "run:Le Merle variante": [way/30243734]
+  "run:Mur à Jules": [way/665204612] # the black one beside Névé
+  "run:Etoile des Neiges": [way/258666883, way/258666877, way/258666879] # its two ends; the middle runs on Le Plateau, which is far longer
+  "run:Bergerie Variante": [way/568730722] # the cut-off before the hairpin; OpenStreetMap has it in one way with Bergerie; likely
+  "run:Bergerie": [way/568730722, way/30247604]
+  "run:Torchere": [way/30247623, way/551078048] # with its link to the top of Bergerie
+  "run:Botion": [way/568731622, way/1546814335, way/1546814336] # with its links to Torchère and Lachat
+  "run:Régine Cavagnoud": [way/30249569, way/30249570, way/30249666] # both its branches
+  "run:Les Laquais": [way/258666850, way/258666876]
+  "run:Les Prises": [way/30910720, way/1546814338] # the second is its link from Etale; a guess
 ignore:
   "lift:Mélèzes": a carpet; not in OpenStreetMap
-  "lift:Flocons": not in OpenStreetMap
-  "run:Opoualand": children's area; not in OpenStreetMap
-  "run:Slidepark": snow park; not in OpenStreetMap
-  "run:Baby Flocon": beginners' area; not in OpenStreetMap
-  "run:Sorbiers Bleu": OpenStreetMap only has the red Sorbiers
-  "run:Bergerie Variante": not in OpenStreetMap under this name
-  "run:Le Merle variante": not in OpenStreetMap under this name
-  "run:Etoile des Neiges": not in OpenStreetMap under this name; only unnamed ends of a run by the lift
-  "run:Perce-Neige": not in OpenStreetMap under this name
-  "run:Crocus": not in OpenStreetMap under this name
-  "run:Andran": not in OpenStreetMap under this name
-  "run:Dahu": not in OpenStreetMap under this name; Le Dahu is a blue run at L'Aiguille
-  "run:Papillons": not in OpenStreetMap under this name
-  "run:Ephémère": not in OpenStreetMap under this name
-  "run:Airelles": not in OpenStreetMap under this name
-  "run:Genepi": not in OpenStreetMap under this name
-  "run:Les Ecureuils": not in OpenStreetMap under this name
-  "run:Louveteau": not in OpenStreetMap under this name
-  "run:Candide Thovex": not in OpenStreetMap under this name
-  "run:La Source": not in OpenStreetMap under this name
-  "run:Mur à Jules": not in OpenStreetMap under this name
+  "lift:Flocons": on the resort map, but not in OpenStreetMap
+  "run:Slidepark": a snow park; not in OpenStreetMap
+  "run:Baby Flocon": on the resort map, but not in OpenStreetMap
+  "run:Perce-Neige": on the resort map, but not in OpenStreetMap
+  "run:Crocus": on the resort map, but not in OpenStreetMap
+  "run:Andran": on the resort map, but not in OpenStreetMap
+  "run:Dahu": on the resort map, but not in OpenStreetMap; Le Dahu is another run, at L'Aiguille
+  "run:Ephémère": neither on the resort's maps nor in OpenStreetMap
+  "run:Les Ecureuils": neither on the resort's maps nor in OpenStreetMap; the L'Ecureuil there is Le Grand-Bornand's
+  "run:Candide Thovex": neither on the resort's maps nor in OpenStreetMap
+  "run:La Source": on the resort map, but not in OpenStreetMap
