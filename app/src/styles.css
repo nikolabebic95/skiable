@@ -572,6 +572,77 @@ button {
   content: ' ●';
   color: var(--blue);
 }
+.resort-list li.best {
+  background: #e8eefb;
+  box-shadow: -8px 0 #e8eefb, 8px 0 #e8eefb;
+}
+/* As tall as it gets from the start, so the list doesn't jump while typing, but never behind the keyboard. */
+#sheet.searchable {
+  padding: var(--covered-top, 0px) 0 var(--covered-bottom, 0px);
+}
+#sheet.searchable .sheet-card {
+  height: 80vh;
+  max-height: calc(100% - var(--safe-top));
+}
+/* Hides the sides of the highlighted row scrolling behind. */
+#sheet.searchable .sheet-head,
+.resort-search {
+  box-shadow: -8px 0 #fff, 8px 0 #fff;
+}
+.resort-search {
+  position: sticky;
+  top: 62px; /* below .sheet-head */
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 8px 0;
+}
+.resort-search input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  padding: 0 60px 0 16px;
+  border: 2px solid #767676;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 19px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.resort-search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.resort-search input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.resort-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.resort-search .clear {
+  position: absolute;
+  right: 0;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .resort-pick {
   flex: 1;
   min-height: var(--tap);

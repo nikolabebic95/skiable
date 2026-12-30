@@ -1,5 +1,6 @@
 id: chamonix
 name: Chamonix
+search_names: [Brévent, Flégère, Grands Montets, Balme, Vallorcine, Argentière, Le Tour]
 country: FR
 timezone: Europe/Paris
 website: https://www.montblancnaturalresort.com/en
@@ -18,4 +19,4 @@ status_sources:
   - key: lumiplan
     name: Chamonix – Bulletin (lumiplan.pro)
     url: https://bulletinv3.lumiplan.pro/bulletin.php?station=chamonix&lang=fr&isSoir=false
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-29

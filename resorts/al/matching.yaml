@@ -3,10 +3,10 @@ match:
   "lift:Primhovdaheisen": [way/1596137388] # newer than the piste map; the only lift there
   "lift:Paralellheisen": [way/262071397, way/48151552]
   "run:3": [way/267731874]
-  "run:4": [way/267562769, way/267562773, way/267562774, way/267731868, way/708974374, way/267731877]
+  "run:4": [way/267562769, way/267562773, way/267562774, way/267731868, way/708974374, way/267731877, way/267731870] # the last is Veslestølvegen, beside it
   "run:5": [way/267562768, way/267562770, way/267731869, way/267562781, way/267562778, way/267562783, way/267731865, way/267731872]
-  "run:6": [way/267731873]
-  "run:8": [way/267562779, way/267738324, way/267738329, way/267731862, way/267738312]
+  "run:6": [way/267731873, way/267731876]
+  "run:8": [way/267562779, way/267738324, way/267738329, way/267731862, way/267738312, way/267731863]
   "run:9": [way/267562767, way/267562780, way/267562772, way/267562853]
   "run:10": [way/227588371, way/267562782]
   "run:11": [way/267738314]

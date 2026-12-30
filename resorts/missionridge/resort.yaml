@@ -1,5 +1,6 @@
 id: missionridge
 name: Mission Ridge
+search_names: [Wenatchee]
 country: US
 timezone: America/Los_Angeles
 website: https://www.missionridge.com
@@ -16,7 +17,7 @@ status_sources:
     name: Mission Ridge mountain report (missionridge.com)
     url: https://www.missionridge.com/mountain-report/
     crawl_delay_seconds: 10 # robots.txt
-matching_last_verified: 2026-12-25
+matching_last_verified: 2026-12-29
 
 # Operating hours, hand-maintained (the mountain report has none). Update each season.
 hours:

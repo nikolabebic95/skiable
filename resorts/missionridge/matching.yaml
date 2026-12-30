@@ -13,20 +13,21 @@ match:
   "run:Tumwater 2": [way/62226708, way/62226567]
   # Off-piste areas
   "run:Outback": [way/1484808115, way/1330302872] # Otto's Outback, the area and the line through it
-  "run:Windy Ridge": [way/1484808112] # the area, not the traverse below it that's also named after it
+  "run:Windy Ridge": [way/1484808112, way/1484807629, way/1484807628, way/1484807627, way/1484807377, way/1484782522] # the area and its chutes, not the traverse named after it
   "run:Microwave": [way/1484808113]
+  "run:Castle Peak": [way/1330302868, way/1330302869, way/1330302870, way/1330302871]
+  "run:Central Park": [way/1330305273, way/1330305274, way/1330305275]
+  "run:WaWa": [way/557857076] # one line for both halves
+  "run:Lower WaWa": [way/557857076]
+  "run:Strawberry Short Cut": [way/557857072] # unnamed, off Mimi above Midway; likely
+  "run:Hot Dog Hill": [way/62226914] # unnamed, where the trail map has it
+  "run:Bomber Access Road": [way/557857074] # unnamed, from Boundary Road to Bomber Bowl
+  "run:Windy Ridge Road": [way/557857077, way/63849518] # unnamed, the road below the chutes; likely
 
 ignore:
-  "run:Strawberry Short Cut": "not in OpenStreetMap"
   "run:Pika Peak": "not in OpenStreetMap, only its rope tow"
   "run:Nertz": "not in OpenStreetMap"
-  "run:Hot Dog Hill": "not in OpenStreetMap"
   "run:Pyramid Park": "not in OpenStreetMap"
   "run:Tower 10": "not in OpenStreetMap"
-  "run:Bomber Access Road": "not in OpenStreetMap"
-  "run:Windy Ridge Road": "can't tell if it's the map's Windy Ridge/Microwave Traverse"
-  "run:Lower WaWa": "not in OpenStreetMap"
-  "run:Castle Peak": "not in OpenStreetMap"
-  "run:Central Park": "not in OpenStreetMap"
-  "run:LibTech's 100LAPS Park": "can't tell if it's the map's unnamed terrain park"
-  "run:Lil Bombers Park": "can't tell if it's the map's unnamed terrain park"
+  "run:LibTech's 100LAPS Park": "at the 100 LAPS tow; not in OpenStreetMap, whose unnamed terrain park is at the summit"
+  "run:Lil Bombers Park": "on lower Mimi; not in OpenStreetMap, whose unnamed terrain park is at the summit"
