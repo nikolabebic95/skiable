@@ -7,6 +7,6 @@ match:
   "lift:Fontanell": [way/330295861]
   "lift:Lagunc": [way/330295794]
   "lift:Alpe di Nara 2000": [way/330296062] # "Bassa di Nara" in OSM and on the plan: the lift above Pian Nara
-ignore:
-  "run:8": "Sci Lift 2000; number 8 on the plan is another run, the way down to Leontica, so it's not clear which one this is"
-  "run:9": "Competizione, along the right of run 1 on the plan; not on the map"
+  "run:9": [way/386223302, way/388321150, way/388321106] # Competizione, along the right of run 1 on the plan
+  # A guess: number 8 on the plan is the way down to Leontica, and this is the black run beside the lift Alpe di Nara 2000 (10 there)
+  "run:8": [way/553338316] # Sci Lift 2000

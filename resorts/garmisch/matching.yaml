@@ -3,18 +3,18 @@
 # Verified against OpenSkiData 2026-12-24 and the official piste map.
 match:
   # Splits at the Adamswiesenlift valley station.
-  "run:1 Kochelberg-Abfahrt oben": [way/1062648474, way/33876169]
-  "run:1 Kochelberg-Abfahrt unten": [way/801991919, way/135273590]
+  "run:1 Kochelberg-Abfahrt oben": [way/1062648474, way/33876169, relation/11087087]
+  "run:1 Kochelberg-Abfahrt unten": [way/801991919, way/135273590, relation/11087087]
   # Splits at the Kandahar-Express valley station, in the middle of way/799275103, so that one belongs to both
   # and shows open when either is. The other upper ways are variants and the link to that lift; the lower ones come from the Tonihütte.
   "run:4 Olympia Abfahrt oben": [relation/11062840, way/799275103, way/1147663033, way/1147663034, way/135200908]
   "run:4 Olympia Abfahrt unten": [relation/11062840, way/799275103, way/801869609, way/912172499]
-  # The areas of 1 (relation/11087087) and 5 (relation/11060962) are left out: each covers parts that can differ.
+  # The areas of 1 (relation/11087087) and 5 (relation/11060962) cover the whole runs, so they belong to all their parts.
   # 5a and 5b share the top (way/799124724, just "5" in OSM). The rest of 5a is one line, so it belongs to both halves.
-  "run:5a Kandahar-Abfahrt oben": [way/799124724, way/256613604, way/1472589096]
-  "run:5a Kandahar-Abfahrt unten": [way/256613604, way/1472589096, way/383068630]
-  "run:5b Kandahar-Abfahrt oben": [way/799124724, way/100995049]
-  "run:5b Kandahar-Abfahrt unten": [way/1472589095]
+  "run:5a Kandahar-Abfahrt oben": [way/799124724, way/256613604, way/1472589096, relation/11060962]
+  "run:5a Kandahar-Abfahrt unten": [way/256613604, way/1472589096, way/383068630, relation/11060962]
+  "run:5b Kandahar-Abfahrt oben": [way/799124724, way/100995049, relation/11060962]
+  "run:5b Kandahar-Abfahrt unten": [way/1472589095, relation/11060962]
   # Some pieces have the run's name but no number (the last id of each).
   "run:13": [relation/11062771, relation/11062844, way/1147663035]
   "run:15": [way/1148324461, way/1147663043, way/205541421, way/1147663044, way/475173539, way/1254192144, way/1147663042]

@@ -4,20 +4,20 @@ match:
   "run:pyha-1": [way/110325122, way/278658286] # Kultakeron rinteet, the lower part has a slightly different name
   "run:pyha-5b": [way/323824032]
   "run:pyha-5c": [way/1020000265, way/1152486843] # unnamed
+  "run:pyha-6b": [way/1152486838, way/1152486839] # unnamed, from the upper part of 6 to 5, in two branches
   "run:pyha-15": [way/111808831] # Polar Madness, a park
   "run:pyha-16": [way/1153732875] # unnamed
   "lift:pyha-C": [way/177207643] # Huippuhissi
   "lift:pyha-D": [way/263366788] # Perhehissi
   "lift:pyha-E": [way/110317811] # Pohjoisrinteen hissi
   "run:luosto-3": [way/1202918942, way/1202918944, way/1202918945, way/1202918952] # the last part is unnamed
+  "run:luosto-6": [way/1202918951] # Seikkailureitti, unnamed; 362 m, 350 m on the list
   "run:luosto-7": [way/1202918953] # unnamed, beside lift B; Pyhä has a Perherinne too
   "run:luosto-13": [way/1202918947] # unnamed
   "lift:luosto-B": [way/177207877] # Perhe- ja Lastenhissi; Pyhä has a Perhehissi too
 
 ignore:
-  "run:pyha-6b": "several short unnamed links in OpenStreetMap could be this one"
   "run:luosto-1": "Kilparinne is not in OpenStreetMap"
   "run:luosto-4": "the tree ride area is not in OpenStreetMap"
-  "run:luosto-6": "Seikkailureitti is not in OpenStreetMap"
   "run:luosto-9": "Snow Park is not in OpenStreetMap"
   "lift:luosto-C": "the magic carpet is not in OpenStreetMap"
