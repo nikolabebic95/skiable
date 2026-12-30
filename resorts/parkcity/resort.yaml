@@ -1,5 +1,6 @@
 id: parkcity
 name: Park City Mountain
+search_names: [Canyons]
 country: US
 timezone: America/Denver
 website: https://www.parkcitymountain.com

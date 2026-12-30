@@ -1,5 +1,6 @@
 id: aletsch
 name: Aletsch Arena
+search_names: [Riederalp, Bettmeralp, Fiesch]
 country: CH
 timezone: Europe/Zurich
 website: https://www.aletscharena.ch
