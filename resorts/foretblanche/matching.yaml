@@ -8,42 +8,89 @@ match:
   "run:EDELWEISS (Vars)": [way/1118383976]
   "run:CHEMIN DES ECUREUILS": [way/22935313]
   "run:LES ECUREUILS": [way/30099903, way/30099867]
-  "run:Ecureuil": [way/22953962]
+  "run:Ecureuil": [way/22953962, way/606260691]
 
-  # Two runs share a piece on the map (way/1167740207), which would give each the other's status.
-  "run:Marmottes (Risoul)": [way/1167740206, way/30116482]
-  "run:Chardons": [way/30168286, way/22954070, way/30168289]
+  "run:Marmottes (Risoul)": [way/1167740206, way/30116482, way/1167740207]
+  "run:Chardons": [way/30168286, way/22954070, way/30168289, way/1167740207, way/1529353891]
 
-  # Only the lower part: the list's run starts at 2360 m, where the map's upper part (way/30116479) ends.
-  "run:Pinatiaux": [way/22954068]
+  "run:Pinatiaux": [way/22954068, way/30116479]
 
   # Named differently, or without the article.
-  "run:CLAPIER": [way/22935307, way/1167740215, way/1167740216, way/30099879, way/30099880]
+  "run:CLAPIER": [way/22935307, way/1167740215, way/1167740216, way/30099879, way/30099880, way/1167740218, way/1483951853]
   "run:ADROIT": [way/48922505]
-  "run:ECRINS": [way/1583380894, way/30099882]
+  "run:ECRINS": [way/1583380894, way/30099882, way/1483951848]
   "run:CROCUS": [way/1483951840]
   "run:ACCES VARS": [way/30136463, way/662864069, way/662864070]
-  "run:CABRIS": [way/30099892]
+  "run:CABRIS": [way/30099892, way/30099876]
   "run:CEMBROS": [way/22935297]
   "run:HEUREUX": [way/1483951857, way/22955381]
   "run:L'ETERLOU": [way/30099905]
-  "run:PLANS": [way/30099868, way/30099898, way/30099897]
-  "run:SAGNES": [way/1483951858]
+  "run:PLANS": [way/30099868, way/30099898, way/30099897, way/1451980949, way/1451980948]
+  "run:SAGNES": [way/1483951858, way/606265941]
   "run:CRETES": [way/30136469]
   "run:OLYMPIQUE INF": [way/22953950]
-  "run:OLYMPIQUE SUP": [way/30099891]
-  "run:SIBIERES": [way/1209041304, way/30099884]
+  "run:OLYMPIQUE SUP": [way/30099891, way/1451980950, way/1451980951]
+  "run:SIBIERES": [way/1209041304, way/30099884, way/1193993328]
   "run:TETRAS": [way/22935309]
   "run:STADE DE VITESSE": [way/30281625] # "KL", the speed skiing track
   "run:Florins": [way/30099873]
   "run:Florins Superieur": [way/30168291]
-  "run:Route des Florins": [way/30116477, way/1167740209]
+  "run:Route des Florins": [way/30116477, way/1167740209, way/1167740211]
   "run:Plane": [way/30136480]
-  "run:Aigles": [way/30168296]
-  "run:Coqs": [way/30168285]
+  "run:Aigles": [way/30168296, way/1193474043]
+  "run:Coqs": [way/30168285, way/30136481]
   "run:Lac": [way/30136476]
   "run:Epervier": [way/606262395]
   "run:Sources": [way/588333172]
+  # The resort's panorama (the background of its Lumiplay map) draws these under the list's name, where OpenStreetMap has another name or none.
+  "run:La Grande Bleue": [way/22955660, way/29121710, way/1195999845, way/100151020, way/1195999842, way/1167740226, way/1167740225, way/253711884]
+  "run:Edelweiss (Risoul)": [way/30116492, way/30168293]
+  "run:Hysope": [way/1529350323, way/1193907090]
+  "run:BLANCHONS": [way/1167740213]
+  "run:STADE SLALOM UBAC": [way/100152391, way/100152392, way/100152395]
+  # A guess: of the two unnamed reds there, this one starts at the Mayt chairlift, where the panorama starts Berardie.
+  "run:BERARDIE": [way/1167740212]
+  # Guesses by place and altitude: from the col to Saluces, on the panorama left of 'saluces'; and from the Peyrol chairlift (2508 m) along Saluces to Risoul.
+  "run:Route à Carlos": [way/662864077, way/662864075, way/662864074, way/662864076]
+  "run:ACCES RISOUL": [way/1483951855, way/662864078, way/518759421, way/518759420, way/1310991341, way/253711885]
+  "run:Saluces": [way/662864078, way/518759421, way/518759420, way/1310991341, way/253711885, way/606146811, way/30116478, way/606146813]
+  "run:SERRE BANET": [way/22955333, way/1483951855]
+  # Unnamed on the map: the beginners' runs beside their magic carpets, by length and altitude.
+  "run:BABY ECRINS": [way/1483951845, way/1483951846, way/1483951847]
+  "run:CLAUX": [way/1195999850, way/1195999851, way/1195999849, way/1483951842]
+  # One line on the map for two runs; it shows the more open of the two. Both stations list Col Sans Nom.
+  "run:COL SANS NOM (Vars)": [way/30099875]
+  "run:Col Sans Nom (Risoul)": [way/30099875]
+  "run:GRAND UBAC": [way/1193474045, way/100152391]
+  "run:Cimbros": [way/30136478, way/22954069, way/30116479]
+  # Unnamed pieces and links on the way of these runs.
+  "run:Pelinche": [way/588333167, way/1529353890, way/588333168, way/339893029, way/1310991327, way/100151023]
+  "run:Clos Chardon": [way/30116475, way/30116476]
+  "run:Perdrix": [way/100151022, way/1195999843]
+  "run:Faucon": [way/588333173, way/606260690]
+  "run:Goupil": [way/30168292, way/1193907091, way/30168295]
+  "run:Serpent": [way/22954085, way/30168294, way/30168295]
+  "run:Vallon vert": [way/1310991353, way/22955659, way/267571377, way/1195999844, way/1328442176, way/1311013131, way/1491570910]
+  "run:Choucas": [way/30136470, way/1193474043]
+  "run:CONI": [way/30136468, way/30136467]
+  "run:VALLON": [way/662864080, way/606265940, way/22955597, way/100151018]
+  "run:ALPET": [way/30136466, way/1193907092]
+  "run:PEYNIER": [way/22935299, way/672256647]
+  "run:MELEZES": [way/22729645, way/1253491077, way/1253491078]
+  "run:JAS DU BOEUF": [way/1483951854, way/1483951851, way/1483951852]
+  "run:GENTIANES": [way/30099887, way/1483951856]
+  "run:COMBE": [way/30099877, way/1193993329, way/30099878, way/1098665258]
+  "run:ESCONDUS": [way/22935308, way/1193993327]
+  # The Eyssina park beside the Crevoux drag lifts, one area on the map.
+  "run:LIGNE VERTE FREESTYLE EYSSINA": [way/30418386]
+  "run:LIGNE BLEUE FREESTYLE EYSSINA": [way/30418386]
+  "run:LIGNE ROUGE FREESTYLE EYSSINA": [way/30418386]
+  "run:LIGNE NOIRE FREESTYLE EYSSINA": [way/30418386]
+  "run:BIG AIR EYSSINA": [way/30418386]
+  "run:LIGNE SLOPE STYLE EYSSINA": [way/30418386]
+  "run:BOARDERCROSS DE L'EYSSINA": [way/30418386]
+  # Risoul's beginners' area has two drag lifts by its own page, this and Exercice, and so does the map.
+  "lift:R18 Accueil Bas": [way/1035369234]
 
   # The list puts the lift type, or Risoul's lift number, in front of the name.
   "lift:TMX CHABRIERES": [way/21482324]
@@ -67,22 +114,9 @@ match:
   "lift:R5 Plate": [way/21103717]
   "lift:R12 Mélézet": [way/21103724, way/320316002]
 ignore:
-  "run:COL SANS NOM (Vars)": One line on the map (way/30099875) for a run both stations list, with different lengths and possibly different states
-  "run:Col Sans Nom (Risoul)": One line on the map (way/30099875) for a run both stations list, with different lengths and possibly different states
-  "run:Edelweiss (Risoul)": Not on the map under this name; the Edelweiss there is the blue run in Vars
-  "run:MARMOTTES (Vars)": Not on the map under this name; the Marmottes there is the run in Risoul
-  "run:BABY ECRINS": Not on the map as a run; only its magic carpet is
-  "run:CLAUX": Not on the map as a run; only its magic carpet is
-  "run:ACCES RISOUL": Not on the map under this name
-  "run:CRETES DE PATEGOUS": Not on the map under this name
-  "run:BERARDIE": Not on the map under this name
-  "run:BLANCHONS": Not on the map under this name
-  "run:PATEGOUS (stade)": Not on the map under this name
-  "run:ROCHETTE (stade)": Not on the map under this name
-  "run:STADE SLALOM UBAC": Not on the map under this name
-  "run:Espace Initiation": Not on the map under this name
-  "run:Hysope": Not on the map under this name
+  "run:MARMOTTES (Vars)": Not on the map, and not on the panorama either; the Marmottes on both is the run in Risoul
+  "run:CRETES DE PATEGOUS": Not on the map, and not on the panorama either
+  "run:PATEGOUS (stade)": Not on the map; the panorama draws it from the top of the Mayt chairlift, between Sagnes and Berardie
+  "run:ROCHETTE (stade)": Not on the map, and not on the panorama either
+  "run:Espace Initiation": Not on the map as a run; the beginners' area at the top of the Telepulse has only its lifts there
   "run:Piou-Piou": Not on the map as a run; only its magic carpet is
-  "run:Route à Carlos": Not on the map under this name
-  "run:La Grande Bleue": Not on the map under this name; Valbelle starts at the same altitude, but nothing confirms it is this run
-  "lift:R18 Accueil Bas": Not on the map under this name

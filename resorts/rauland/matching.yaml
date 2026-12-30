@@ -16,7 +16,7 @@ match:
   "lift:L": [way/238871138]
   "run:1": [way/676215330]
   "run:2": [way/676666156] # Spurven in OpenStreetMap
-  "run:3a": [way/1126159701]
+  "run:3a": [way/676666159] # unnamed, from the top of lift E, where the piste map starts 3a; likely
   "run:4": [way/676215333, way/676052958, way/676215334] # 4a, 4b and 4c
   "run:5": [way/676052957]
   "run:6": [way/676215329, way/676215331]
@@ -24,7 +24,7 @@ match:
   "run:8": [way/676666160, way/676666163] # 8b and 8a; the second line starts as 13
   "run:9": [way/676666162]
   "run:10": [way/678194118]
-  "run:11": [way/678194122, way/676666157] # 11a and 11b
+  "run:11": [way/678194122, way/676666157, way/676666161] # 11a, 11b and its end
   "run:12": [way/678194125]
   "run:Fjellsteggen (A) til topp Fjellrupa": [way/676666163, way/676666165] # the first line ends as 8a, so it shows open if either of them is
   "run:Fjellsteggen (B) fra topp Fjellrupa til Tverrli": [way/676666166]
@@ -37,10 +37,10 @@ match:
   "run:20": [way/678213440, way/678213441]
   "run:21": [way/678213435, way/678213442] # Fnugg calls it Kirkebakken, like 24; 21 is Familieløypa on the piste map
   "run:22": [way/678213443]
-  "run:24": [way/678194121]
+  "run:24": [way/678194121, way/678194119] # the second is Fjellvegen in OpenStreetMap; likely
   "run:25": [way/675588505] # Vierli
+  "run:3b": [way/1126159701] # Rugde in OpenStreetMap
 ignore:
-  "run:3b": "Rugde: not in OpenStreetMap"
   "run:23": "Silkedalen: not in OpenStreetMap"
   "run:26": "Holtar barneområde: not in OpenStreetMap"
   "run:27": "Ringeriket: not in OpenStreetMap"

@@ -13,9 +13,17 @@ const count = (list: typeof items, status: string) => list.filter((i) => i.statu
 describe('oberstdorf-kleinwalsertal adapter', () => {
   it('reads every lift and run of the seven mountains', () => {
     expect([count(lifts, 'open'), count(lifts, 'closed'), lifts.length]).toEqual([37, 9, 46]);
-    expect([count(runs, 'open'), count(runs, 'closed'), runs.length]).toEqual([56, 41, 97]);
+    expect([count(runs, 'open'), count(runs, 'closed'), runs.length]).toEqual([59, 41, 100]);
     expect([...new Set(items.map((i) => i.sector))]).toEqual([
       'Fellhorn', 'Kanzelwand', 'Nebelhorn', 'Söllereck', 'Heuberg', 'Ifen', 'Walmendingerhorn',
+    ]);
+  });
+
+  it('reads the Crystal parks from the facilities, and nothing else there', () => {
+    expect(runs.filter((r) => /Crystal|Adler|Nordwandsteig|Coaster/.test(r.source_name)).map((r) => [r.source_name, r.sector, r.status])).toEqual([
+      ['Crystal Peak Fellhorn', 'Fellhorn', 'open'],
+      ['Crystal Slope Fellhorn', 'Fellhorn', 'open'],
+      ['Funpark Crystal Ground', 'Kanzelwand', 'open'],
     ]);
   });
 

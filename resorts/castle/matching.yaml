@@ -5,7 +5,7 @@ match:
   "run:Minus One": [way/840003660] # Minus 1
   "run:Minus Two": [way/840003661] # Minus 2
   # From the Tamarack chair's top, one line each way
-  "run:Skyline Traverse North": [way/151454456]
+  "run:Skyline Traverse North": [way/151454456, way/1338097084] # and "Syline Traverse", from its end back to the chair
   "run:Skyline Traverse South": [way/151441595]
   "run:North Road": [way/151454461, way/1465421913, way/1465421912] # North Run, The Meadows (Noth Run)
   "run:9 to 5": [way/151454174] # 9-5
@@ -15,7 +15,14 @@ match:
   "run:Chinook": [way/1465230895, way/1465230894, way/151454545] # Upper, Bowl, Middle; Lower Chinook is its own run
   "run:Huckleberry Bowl": [way/151441590, way/1465230902] # Upper, Lower
   "run:OK Corral": [way/840016034, way/1465231829] # upper, Lower
+  # The two Shotguns meet and go down as one, "Shotgun" and "Shotgun Lower"
+  "run:North Shotgun": [way/366522680, way/1465230910, way/1465230911]
+  "run:South Shotgun": [way/366522692, way/1465230910, way/1465230911]
+  "run:Funk's Bowl": [way/1465230905, way/1465389183] # and its exit
+  "run:Side Show": [way/840016036, way/1465231831, way/1465231830] # and its two accesses
+  "run:North Bowl": [way/151454542, way/151454546] # and North Bowl Access
+  "run:Whiskey Jack": [way/151441593, way/1465230909] # and its access
 
 ignore:
-  "run:Tumbleweed Terrain Park": "not in OpenStreetMap, only the run Tumbleweed beside it"
-  "run:Meadows S/M Park": "not in OpenStreetMap, only North Road through the Meadows"
+  "run:Tumbleweed Terrain Park": "not in OpenStreetMap; on the trail map it's beside the bottom of Tumbleweed"
+  "run:Meadows S/M Park": "not in OpenStreetMap; it's beside the lower part of North Road"

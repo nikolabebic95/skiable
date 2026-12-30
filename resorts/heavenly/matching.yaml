@@ -2,7 +2,7 @@
 # Where OpenStreetMap has one line for several stretches, they share it, and it shows open if any of them is.
 match:
   "run:49er": [way/313466490]
-  "run:California Trail Lower": [way/313466518]
+  "run:California Trail Lower": [way/313466518, way/1389656314] # the trail map draws both branches at the bottom
   "run:California Trail Upper": [way/313466518]
   "run:Cloud Nine": [way/313466524]
   "run:Comstock Lower": [way/313466527]
@@ -25,6 +25,46 @@ match:
   "run:Maggie's": [way/313466623]
   "run:Ridge Run Lower": [way/313466690]
   "run:Ridge Run Upper": [way/313466690]
+  # The list has each canyon as one item, the map has its chutes. Rim Trail leads out of both.
+  "run:Mott Canyon":
+    - way/313466505 # Bill's
+    - way/313466559 # Ernie's
+    - way/313466579 # Hemlock
+    - way/313466587 # Hully Gully
+    - way/313466631 # Mott Canyon Trail
+    - way/313466640 # North 40
+    - way/313466652 # On Hold
+    - way/313466671 # Pinenuts
+    - way/313466683 # Promised Land
+    - way/313466691 # Rim Trail
+    - way/313466705 # Snake Eyes
+    - way/313466709 # Southern Comfort
+    - way/313466743 # Widow Maker
+    - way/1389656312 # The "Y"
+  "run:Killebrew Canyon":
+    - way/313466516 # Boundry Chutes
+    - way/313466657 # Outer Limits
+    - way/313466691 # Rim Trail
+    - way/1389656303 # Pipeline
+    - way/1389656304 # Ramarah's
+    - way/1389656305 # Bobs Boulevard
+    - way/1389656306 # Stateline
+    - way/1389656307 # Sweetwater
+    - way/1389656308 # Under the Gun
+    - way/1389656309 # The Fingers
+    - way/1389656310 # Meadows
+    - way/1390253280 # Pac-Man
+  "run:Groove Trail": [way/313466571] # Groove Park, the line that isn't the terrain park
+  "run:The Meadow": [way/1575986157] # drawn as bunny hill
+  "lift:The Meadow Carpet": [way/1575986158] # unnamed; the only carpet by the tram on the trail map too
+  # Best guesses
+  "run:Big Easy": [way/313466546] # Easy Street, the only line down from the Big Easy lift
+  "run:Canyonland Left": [way/313466582] # the skier's left of the two lines called Canyonland
+  "run:Canyonland Right": [way/313466581]
+  "run:Mombo": [way/313466633, way/313466730] # with Upper Mombo, since the list has a separate Mombo Lower
+  "run:Mombo Lower": [way/313466633]
+  "run:Pinnacles": [way/313466673, way/1389656299] # two lines, both called Pinnacles
+  "run:Pinnacle Glades": [way/313466673, way/1389656299]
   "lift:Boulder Carpet": [way/258139827] # unnamed; the only carpet at the Boulder base
   "lift:Canyon": [way/313466519]
   "lift:Comet": [way/313466525]
@@ -42,28 +82,16 @@ match:
   "lift:Tube Lift": [way/313466728]
 
 ignore:
-  # Listed next to a run of nearly the same name, which has its own line
-  "run:Mombo Lower": "not drawn separately; Mombo is another run in the feed"
-  "run:Pinnacle Glades": "not in OpenStreetMap; Pinnacles is another run in the feed"
-  # Something similar is on the map, but it isn't certain which line it is
-  "run:Canyonland Left": "OpenStreetMap has two lines called Canyonland and doesn't say which is which"
-  "run:Canyonland Right": "OpenStreetMap has two lines called Canyonland and doesn't say which is which"
-  "run:Groove Trail": "may be the run OpenStreetMap calls Groove Park"
-  "run:Lakeview Terrain Park": "not in OpenStreetMap"
-  "run:Mott Canyon": "OpenStreetMap has its chutes and Mott Canyon Trail, not the canyon as a whole"
-  "run:Killebrew Canyon": "OpenStreetMap has its chutes, not the canyon as a whole"
-  # Nothing on the map with that name
-  "run:Pioneer Trail": "not in OpenStreetMap"
-  "run:Sky Chute": "not in OpenStreetMap"
-  "run:Sky Chute 2": "not in OpenStreetMap"
-  "run:The Meadow": "not in OpenStreetMap; Meadows there is an expert run"
-  "run:Ridge Way": "not in OpenStreetMap"
-  "run:Boulder Carpet Run": "not in OpenStreetMap"
-  "run:Big Easy": "not in OpenStreetMap"
+  # On the list, but no line on the map could be it
+  "run:Lakeview Terrain Park": "not in OpenStreetMap; its only other park here is up at Upper Powder Bowl, far from Lakeview Lodge"
+  "run:Pioneer Trail": "not in OpenStreetMap, only the Pioneer lift"
+  "run:Sky Chute": "not in OpenStreetMap, and not on the resort's trail map"
+  "run:Sky Chute 2": "not in OpenStreetMap, and not on the resort's trail map"
+  "run:Ridge Way": "not in OpenStreetMap, and not on the resort's trail map"
+  "run:Boulder Carpet Run": "not in OpenStreetMap, only its carpet"
   "run:Black Bear Hollow": "not in OpenStreetMap"
   "run:Red Fir": "not in OpenStreetMap"
   "run:Tubing Run": "for tubing, not skiing"
-  "lift:Enchanted Forest": "can't tell whether it's the unnamed carpet by the tram"
-  "lift:The Meadow Carpet": "can't tell whether it's the unnamed carpet by the tram"
+  "lift:Enchanted Forest": "not in OpenStreetMap; it's beside First Ride, not the unnamed carpet by the tram"
   "lift:Bear Cave": "not in OpenStreetMap"
   "lift:Red Fir": "not in OpenStreetMap"

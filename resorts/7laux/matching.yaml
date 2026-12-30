@@ -22,14 +22,14 @@ match:
   "run:Mataru supérieure": [way/48756215]
   "run:Mataru inférieure": [way/48436024]
 
-  # The only red piece; the green ones are ignored below.
+  # The only red piece; the green ones are below.
   "run:Chanterelle Pleynet rouge": [way/48714782]
 
   # Named differently, or in several pieces.
   "run:Jasse": [way/343426102]
   "run:La Biche": [way/787916640, way/755582881]
   "run:Crêt Granier": [way/31669740]
-  "run:Vallons du Pra": [way/50948059, way/858843781, way/102867826]
+  "run:Vallons du Pra": [way/50948059, way/858843781, way/102867826, way/352030419, way/687037619]
 
   # The page puts the lift type in front of the name. The two Lac lifts are a surface lift (TK) and a chairlift (TSF).
   "lift:TK Lac": [way/31670142]
@@ -45,16 +45,22 @@ match:
   "lift:TSD Aigle": [way/31669319]
   "lift:TSD Oursière": [way/31670628]
   "lift:TSF Pincerie": [way/31669317]
+  "run:Coulemelle supérieure": [way/610553609, way/492171956, way/31670898] # one line for both parts
+  "run:Coulemelle inférieure": [way/610553609, way/492171956, way/31670898]
+  "run:Clapierre supérieure": [way/1090326472, way/299441278, way/1090961102] # one line for both parts
+  "run:Clapierre inférieure": [way/1090326472, way/299441278, way/1090961102]
+  "run:Chanterelle Prapoutel": [way/609795073, way/673895423, way/48435659] # one line through all three sectors
+  "run:Chanterelle Pipay": [way/609795073, way/451729039] # the blue line is likely Pipay's, from its place
+  "run:Chanterelle Pleynet verte": [way/609795073, way/517362186]
+  "run:Plan": [way/294813824, way/294813829, way/294813827] # unnamed, along the two Plan lifts
+  "run:Marcassins": [way/294813828] # unnamed, along its lift
+  "run:Blanchons": [way/294813819] # unnamed, along its lift
+  "run:Plagnes": [way/211309288] # Les Plagnes
+  "run:Variante": [way/352030420]
+  "run:Boardercross": [way/50948061, way/294813797]
 ignore:
-  "run:Clapierre supérieure": The map has one line for both parts, which can have different states
-  "run:Clapierre inférieure": The map has one line for both parts, which can have different states
-  "run:Coulemelle supérieure": The map has one line for both parts, which can have different states
-  "run:Coulemelle inférieure": The map has one line for both parts, which can have different states
-  "run:Chanterelle Prapoutel": The map has one 5.4 km line through all three sectors, which can have different states
-  "run:Chanterelle Pipay": The map has one 5.4 km line through all three sectors, which can have different states
-  "run:Chanterelle Pleynet verte": The map has one 5.4 km line through all three sectors, which can have different states
   "run:Plan du Pra inférieure": Not on the map; it has only the red upper part and the black run
-  "run:Plan": Not on the map as a run; only its lifts are
-  "run:Blanchons": Not on the map as a run; only its lift is
-  "run:Marcassins": Not on the map as a run; only its lift is
   "run:Oursons": Not on the map as a run; only its magic carpet is
+  "run:Ligne Snowpark Bleue": "not in OpenStreetMap"
+  "run:Ligne Snowpark Rouge": "not in OpenStreetMap"
+  "run:Ligne Snowpark Verte": "not in OpenStreetMap"

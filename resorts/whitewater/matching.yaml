@@ -1,4 +1,5 @@
-# Checked against OpenSkiData (names, difficulties, elevations) and the report's areas 2026-12-28.
+# Checked against OpenSkiData (names, difficulties, elevations) and the report's areas 2026-12-28,
+# and against the resort's 2026/27 trail map 2026-12-29.
 match:
   "lift:Raven Chair": [way/1039462415]
   "lift:Glory Chair": [way/326976587] # Glory Ridge
@@ -17,16 +18,24 @@ match:
   "run:Upper Ramble On": [way/475723213]
   "run:Lower Ramble On": [way/475723213]
 
+  # One of its lines has only the number 1, no name
+  "run:Silver King Ski Way": [way/1574321965, way/326022435, way/481750662, way/1574321966]
+  # No name on the map: collects the Glory runs from Copper Corner down to the chair, like Glory Ski Way on the trail map
+  "run:Glory Ski Way": [way/479973445]
+  # The last part of Summit Ski Way on the map, under the Summit Chair to Bonanza, is Gold Pan on the trail map
+  "run:Summit Ski Way": [way/326976588]
+  "run:Gold Pan": [way/326976588]
+
   # Avalanche closure areas. Goat's is two lines, split where Lower Goat's Ski Way comes in
   "run:Upper Goat's": [way/1574321971]
   "run:Lower Goat's": [way/1574321973]
   "run:Upper Powder Keg": [way/1148417422] # Powder Keg Bowl
   "run:Trash Traverse": [way/479973444] # Trash Chutes Traverse
+  # Probably the unlabelled closure line between Motherlode and Joker on the 2024/25 trail map: closing it shuts off Joker
+  "run:Joker": [way/475723229]
+  "run:Joker Line": [way/475723229]
 
 ignore:
-  "run:Sleeper Ski Way": "not in OpenStreetMap"
-  "run:Gold Pan": "not in OpenStreetMap"
-  "run:Glory Ski Way": "not in OpenStreetMap"
-  "run:Shrine Ski Way": "not in OpenStreetMap"
-  "run:Blasters Ridge": "not in OpenStreetMap"
-  "run:Joker Line": "an avalanche closure line, not the run Joker, which is listed on its own"
+  "run:Sleeper Ski Way": "not in OpenStreetMap (between Bonanza and Motherlode)"
+  "run:Shrine Ski Way": "not in OpenStreetMap (new in 2026/27)"
+  "run:Blasters Ridge": "an avalanche closure that is neither in OpenStreetMap nor on the trail map"

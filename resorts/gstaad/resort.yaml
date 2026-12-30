@@ -25,7 +25,7 @@ status_sources:
     url: https://winter.intermaps.com/gstaad/data?lang=en
 # The website keeps the day's status after closing (watched December 2026).
 evening: live
-matching_last_verified: 2026-12-25
+matching_last_verified: 2026-12-29
 
 # Operating hours, hand-maintained (the status source has none). Update each season.
 # Each area has its own season. These are Saanenmöser-Saanerslochgrat's, the longest.

@@ -1,7 +1,7 @@
 # Hand matching for items the automatic matcher can't place, or places wrongly.
 # Some pieces of run carry two OpenStreetMap ways where runs meet, so a run found by name also takes its neighbour's way.
 # Keys: "<run|lift>:<source_name>". Values: OpenStreetMap ids (npm run find -- portesdumontblanc <text>).
-# Checked against sector, colour and place in OpenSkiData, 2026-12-28.
+# Checked against sector, colour and place in OpenSkiData and the resort's piste map, 2026-12-29.
 match:
   "lift:TSD CHRISTOMET": [way/36113794]
   "lift:TSD PERTUIS": [way/40842193]
@@ -23,10 +23,10 @@ match:
   "run:CONTROVERSE": [way/760196567, way/760196566, way/1263504220] # Torraz and Christomet halves
   "run:TREFFLEANNAISE": [way/1263489652, way/1263490835, way/760192106, way/568302528] # "Tréfléannaise" Bonjournal, Haut and Bas
   "run:BOENET": [way/1263504219, way/315443824, way/1263490834] # with Haut and Bas
-  "run:ETERLOU": [way/315443859, way/1263504222] # Haut and Bas; not the black link from Varosses
-  "run:VAROSSES": [way/315443823, way/315443841, way/1263504221] # with Haut and Bas
+  "run:ETERLOU": [way/315443859, way/1263504222] # Haut and Bas; the black link from Varosses goes with Varosses
+  "run:VAROSSES": [way/315443823, way/315443841, way/1263504221, way/1079818898, way/1079304061] # with Haut and Bas, "Bolets" and the black link to Eterlou
   "run:GOULET": [way/315443831, way/1249640181] # with Bas
-  "run:RHODOS": [way/315443834, way/1263493026, way/1546816693] # the black one at La Giettaz, not the red one at Combloux
+  "run:RHODOS": [way/315443834, way/1263493026, way/1546816693] # the black one at La Giettaz; the red one at Combloux is Stade
   # The same names in two sectors.
   "run:LA CROIX": [way/48706091, way/1433872137] # blue, Combloux
   "run:CROIX": [way/49010933, way/1116886627, way/49010937, way/50402357, way/50402355] # red, Cordon
@@ -36,7 +36,7 @@ match:
   "run:FIEUX": [way/49010935, way/1484403972]
   # Without the neighbour's way.
   "run:7 NAINS": [way/479052577, way/479052578]
-  "run:BEL AVA": [way/1415505915, way/838288410, way/1431960102, way/1431826661, way/1431826662, way/1415505916, way/315443817, way/35272494]
+  "run:BEL AVA": [way/1415505915, way/838288410, way/1431960102, way/1431826661, way/1431826662, way/1415505916, way/315443817, way/35272494, way/48706087, way/48706090, way/1080784405, way/1431820796]
   "run:BEL AVA BIS": [way/315443820, way/1431820794, way/1431820793]
   "run:BONJOURNAL": [way/1079304058]
   "run:GELINOTTE": [way/1080470959, way/315443830, way/1080470958]
@@ -47,13 +47,16 @@ match:
   "run:PLAINE JOUX": [way/48732967]
   "run:ETOILE": [way/346245514, way/1134840275]
   "run:PRES": [way/50405501, way/1134840271]
-  "run:CHEVREUILS": [way/315443826]
-ignore:
-  "run:BABY STADE": not in OpenStreetMap under this name
-  "run:BAGHERA": not in OpenStreetMap under this name; only unnamed runs near the Mowgli lift
-  "run:ECUREUIL": not in OpenStreetMap under this name
-  "run:JARDINEIGE": beginners' area; not in OpenStreetMap under this name
-  "run:CUCHET": not in OpenStreetMap under this name
-  "run:MELEZES BIS": not in OpenStreetMap under this name
-  "run:STADE": not in OpenStreetMap under this name
-  "run:DANDRY": not in OpenStreetMap under this name; its lift is mapped as disused
+  "run:CHEVREUILS": [way/315443826, way/229415749, way/315443838] # with the ridge and the traverse that lead to it
+  "run:BLANCHOTS": [way/760239167, way/1263504226, way/1263504224, way/1079304057, way/1267473740, way/1079304056]
+  "run:GENTIANE": [way/48706096, way/48706095]
+  "run:PAPA": [way/568312788, way/568312787, way/48706094, way/1431960067, way/48732979]
+  # Without a name, or with another one, in OpenStreetMap; placed by the resort's piste map.
+  "run:STADE": [way/48732966, way/48732975] # "Rhodos" at Combloux
+  "run:MELEZES BIS": [way/48732973] # one line with Mélèzes
+  "run:BABY STADE": [way/50405502, way/1449891886, way/1449891887]
+  "run:ECUREUIL": [way/1449891888]
+  "run:BAGHERA": [way/50405507, way/50405508, way/259726130, way/50405504]
+  "run:JARDINEIGE": [way/1252040737, way/1252040738]
+  "run:DANDRY": [way/93584777]
+  "run:CUCHET": [way/1546816698] # a guess

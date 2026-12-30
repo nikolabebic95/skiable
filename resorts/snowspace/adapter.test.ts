@@ -13,7 +13,7 @@ const open = (list: typeof items) => list.filter((i) => i.status === 'open').len
 describe('snowspace adapter', () => {
   it('reads Flachau, Wagrain, St. Johann and Hahnbaum, without Flachauwinkl-Kleinarl and Zauchensee', () => {
     const count = (sector: string) => [lifts, runs].map((l) => l.filter((i) => i.sector === sector).length);
-    expect(['Flachau', 'Wagrain', 'St. Johann', 'Hahnbaum'].map(count)).toEqual([[15, 18], [22, 29], [11, 17], [2, 3]]);
+    expect(['Flachau', 'Wagrain', 'St. Johann', 'Hahnbaum'].map(count)).toEqual([[15, 18], [22, 29], [11, 18], [2, 3]]);
     expect([open(lifts), open(runs)]).toEqual([44, 47]);
     expect(lifts.filter((l) => l.source_name === 'Panorama Link')).toHaveLength(1);
   });
@@ -22,6 +22,12 @@ describe('snowspace adapter', () => {
     expect(runs.filter((r) => /^3[15] /.test(r.source_name)).map((r) => r.source_name).sort()).toEqual([
       '31 Hirschkogel (blue)', '31 Hirschkogel (red)', '35 Obergass (blue)', '35 Obergass (red)',
     ]);
+  });
+
+  it('adds the red 36 from Ski amadé, which the resort leaves out', () => {
+    const run = (name: string) => runs.filter((r) => r.source_name === name).map((r) => [r.sector, r.status]);
+    expect(run('36 Talabfahrt Alpendorf')).toEqual([['St. Johann', 'open']]);
+    expect(run('36 Talabfahrt Alpendorf (red)')).toEqual([['St. Johann', 'closed']]);
   });
 
   it('throws when an area is gone', () => {

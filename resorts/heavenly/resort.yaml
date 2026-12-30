@@ -23,4 +23,4 @@ hours:
     url: https://www.skiheavenly.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
   periods:
     - { opens: "09:00", closes: "16:00" } # 7 days a week in season 2026/27
-matching_last_verified: 2026-12-28
+matching_last_verified: 2026-12-29

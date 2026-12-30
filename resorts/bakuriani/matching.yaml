@@ -1,15 +1,29 @@
-# Checked against the piste map of mta.ski/en/resorts/bakuriani, which draws each item under its id: by position, and by which lift ends a run connects. The privately run Crystal area and the lifts in the town are not on mta.ski, so they have no status.
+# Checked against the piste map of mta.ski/en/resorts/bakuriani, which draws each item under its id: by position, by which lift ends a run connects, and by the lengths listed there. Several names are listed twice or more, for a run and its variants, and only one of them tends to be opened; they're matched by id because by name they only match while they all have the same status. A part the map doesn't draw separately is on the run it belongs to. The privately run Crystal area and the lifts in the town are not on mta.ski, so they have no status.
 match:
   "run:Mitarbi 1": [way/463856721] # Mitarbi
+  "run:9d7e38d2-0f5f-4429-90d6-5c4f29ea15ee": [way/1252528257, way/551106571] # Mitarbi 3
+  "run:8b7d7a53-e2d1-4bf8-a193-87969b871710": [way/1252528257, way/551106571] # Mitarbi 3: a short link from it to Mitarbi 5
   "run:103e1bb6-f004-417b-8686-21ddc8008cad": [way/662743823] # Mitarbi-Kokhta: top of Mitarbi to the bottom of Mitarbi 3
   "run:cf18a3a4-bd34-4979-aec1-2035c55b8190": [way/662743825] # Mitarbi-Kokhta: "Mitarbi - Kohkta", top of Mitarbi 3 to Kokhta
+  "run:2b6a0897-72e5-4b18-a624-81fbf05d1ce7": [way/662743826] # Kokhta-Mitarbi: all the way to Mitarbi 2
+  "run:470128fb-ce7b-4dff-b52e-fe54075fcaa5": [way/1253965269] # Kokhta-Mitarbi: the shorter start by the Kokhta-Plato lift (460 m)
+  "run:d72fd382-d296-4cc9-807c-7a6ffd9f7f75": [way/463638168] # Kokhta-Plato: its first metres, at the top of the lift
+  "run:7a6152cb-1370-4a21-b14a-8371f2068cfe": [way/463638168, way/1254807578, way/1254807580] # Kokhta-Plato: the whole run
+  "run:6c030dc9-1567-4a46-a476-dc690fdfb888": [way/463639262] # Kokhta-Plato: the second way down to the lift's bottom
+  "run:11146a7a-ec50-48ac-b288-700f341884d0": [way/463639996, way/1252520945, way/1254807577] # Kokhta-Gora 1
+  "run:5eb35df1-aa3d-490f-8d95-a32018e3d8c9": [way/463639996] # Kokhta-Gora 1: its end at the lift
   "run:Didveli 1": [way/442469243] # Didveli
+  "run:1c080de1-1d63-44e0-b019-1a37b830c865": [way/1079514226] # Shno: ends on Didveli 1
+  "run:f059a3db-ef25-488c-ab0b-fa1c1a22e491": [way/1252499096, way/1079514226] # Shno: ends at the bottom of Deka
+  "run:695e6243-e9bb-4d8b-938e-45e774633f9e": [way/1253645536] # Ski Cross: unnamed on the map, from the top of the lift to Didveli 1
+  "run:1277d1cd-f562-4511-96c8-43ae2a52a129": [way/1358115946] # Panorama 2
+  "run:451ebea7-c507-47b6-89f4-aecb04ec18d3": [way/1358115946] # Panorama 2: a more direct end
   "run:Oto": [way/1253645542] # unnamed on the map, from the top to the bottom of the Slope Style lift
-  "run:Half Pipe 1": [way/1079519899] # unnamed on the map, from the top to the bottom of the Half Pipe lift
+  "run:Half Pipe 1": [way/1079519899] # unnamed on the map, from the top to the bottom of the Half Pipe lift, east of it
+  "run:Half Pipe 2": [way/1349484636, way/1349484637] # unnamed on the map, west of the lift
 ignore:
-  "run:Slope Style": "no clear match on the map (probably missing in OpenStreetMap)"
-  "run:Lado": "no clear match on the map (probably missing in OpenStreetMap)"
-  "run:Toboggan": "no clear match on the map (probably missing in OpenStreetMap)"
-  "run:Ski Cross": "no clear match on the map (probably missing in OpenStreetMap)"
-  "run:Tsakadze": "no clear match on the map (probably missing in OpenStreetMap)"
-  "run:Half Pipe 2": "no clear match on the map (probably missing in OpenStreetMap)"
+  "run:Slope Style": branches off Oto towards the bottom of the lift; nothing is drawn there on the map
+  "run:Lado": links Half Pipe 2 to the bottom of the Ski Cross lift; nothing is drawn there on the map
+  "run:Toboggan": a sledging track from the top of the gondola, not on the map
+  "run:67c79ceb-7851-4260-9b72-fca9e883c199": the lower Ski Cross, east of Didveli 1; nothing is drawn there on the map
+  "run:Tsakadze": straight down along the Deka lift; nothing is drawn there on the map

@@ -1,26 +1,35 @@
 # Hand matching for items the automatic matcher (piste number > name > fuzzy name) can't place or would get wrong.
 # Keys: "<run|lift>:<source_id or source_name>". Values: OpenStreetMap ids (npm run find -- snowspace <text>).
-# Checked 2026-12-25.
+# Checked 2026-12-29 against the resort's own interactive map (winter.intermaps.com/salzburger_sportwelt).
 # Many piste numbers in OpenStreetMap are from an older scheme (its 25a is the Kogelalmabfahrt, the site's a skiweg),
 # so the adapter gives no numbers to match by.
 match:
-  "run:2 Abfahrt Skiweg (Starjet 2 Bergstation bis Spacejet 2 Talstation)": [way/449713484, way/170002016, way/449723268, way/23660089, way/456994231, way/449531832, way/23660094, way/199093035, way/729217791, way/729217790, way/449531282]
-  "run:Bingojet Übungspiste": [way/151643606, way/445856987]
-  "run:Dinojet Übungspiste": [way/199079433, way/452448959]
-  "run:Hofleiten Übungspiste": [way/445858216]
-  "run:Piggyjet Übungspiste": [way/1067628039]
-  "run:Speedyjet Übungspiste": [way/1469066971]
+  "run:2 Abfahrt Skiweg (Starjet 2 Bergstation bis Spacejet 2 Talstation)": [way/449713484, way/170002016, way/449723268, way/23660089, way/456994231, way/449531282]
+  "run:5b Übungspiste Bingojet": [way/151643606, way/445856987]
+  "run:5c Übungspiste Dinojet": [way/199079433, way/452448959]
+  "run:1b Übungspiste Hofleitenjet": [way/445858216]
+  "run:1a Übungspiste Piggyjet": [way/1067628039]
+  "run:5d Übungspiste Speedyjet": [way/1469066971]
   "run:1 Hermann Maier Weltcupstrecke (Abfahrt Starjet 1)": [way/30754014]
-  "run:3 Abfahrt Starjet 3": [way/199093064, way/23660079, way/23660099, way/23660087, way/23660104, way/449533028]
+  # The operator's map draws L as the direct way down to the Starjet 2 bottom station.
+  "run:L Abfahrt Starjet 2": [way/449713485, way/23660103]
+  "run:3 Abfahrt Starjet 3": [way/1598206179, way/199093064, way/23660079, way/23660099, way/23660087, way/23660104, way/449533028]
   "run:4 Abfahrt Achterjet": [way/199103993, way/449721275]
+  # OpenStreetMap has it as 4b, with its start called "zur Weltcupstrecke"; its own 4a is the red run L.
+  "run:4a Verbindungsabfahrt (Waldgasthof - Abfahrt Achterjet)": [way/199093083, way/30754016, way/199093049]
   "run:5 Abfahrt Spacejet 1": [way/23660092, way/151643490]
   "run:5a Zeitmessstrecke": [way/23660102]
   "run:6 Abfahrt Spacejet 2": [way/449713483]
   "run:7 Abfahrt Spacejet 3 (rechts)": [way/199093075, way/449700655, way/449533029]
   "run:7a Abfahrt Spacejet 3 (links)": [way/449710951, way/23660083]
-  "run:11 Rote 8er Talabfahrt": [way/675267280, way/675267279, way/23660082, way/729220626, way/729220627]
+  # From the Rote 8er over 12 Skiweg Rote 8er and on to the Achterjet top station; OpenStreetMap calls that last part 2.
+  "run:10 Verbindung Panorama Link – Achterjet": [way/151643563, way/449531832, way/23660094, way/199093035, way/729217791, way/729217790]
+  "run:11 Skiweg Rote 8er": [way/28848602]
+  "run:11 Rote 8er Talabfahrt": [way/199093037, way/675267280, way/675267279, way/23660082, way/729220626, way/729220627]
   "run:12 Abfahrt Rote 8er": [way/199093072, way/23660081, way/675267281, way/23660085]
   "run:12 Skiweg Rote 8er": [way/151643563]
+  # OpenStreetMap calls the practice slopes around the Schnurlift and the Zauberteppich "WAGRAINI's Winterwelt".
+  "run:13a Wagrainis Übungshang": [way/199093046, way/449537945, way/449537946, way/449693188, way/325933629, way/449539133, way/325933628]
   "run:13c Übungshang Edelweiss": [way/199093044, way/199093079, way/325933627]
   "run:14 Kammabfahrt": [way/23659564]
   "run:14 Steilhang Mulde": [way/199093084, way/23659563]
@@ -30,14 +39,16 @@ match:
   "run:16a Hintere Widmoos": [way/151643578]
   "run:16b Vordere Widmoos - FIS Strecke": [way/23659572, way/253232936]
   "run:17 Abfahrt Flying Mozart": [way/30754022, way/23659568, way/1587703108, way/23659569, way/1587703106, way/1349525643, way/23659570, way/49152305]
+  "run:18a Übungshang Flying Mozart": [way/449536780]
   "run:18b Bergschleppliftabfahrt": [way/199093043]
   "run:18c Eggliftabfahrt": [way/223613070, way/199093042]
   "run:21 Kühberg Talabfahrt": [way/1558760776, way/1558760779]
-  "run:22 Grafenberg Abfahrt 1": [way/49225070, way/1558760778, way/1558760770, way/1558572107, way/1579210114]
+  "run:22 Grafenberg Abfahrt 1": [way/49225070, way/1558760778, way/1558760770, way/1558572107, way/1579210114, way/1598089864]
   "run:22 Vierer Abfahrt": [way/1558760777, way/449688232]
   "run:23a Piste Grafenberg Schlepplift": [way/1558802659]
   "run:23b Übungshang Grafenberg": [way/449539135]
-  "run:24 Hachau Abfahrt": [way/49225038, way/49245666, way/1558760771]
+  # The way from the Hachau top to the Sonntagskogelbahnen is part of it on the operator's map.
+  "run:24 Hachau Abfahrt": [way/49225038, way/49245666, way/1558760771, way/49225062, way/1157486126, way/1598089864]
   "run:25 Sonntagskogel 1": [way/1157486115, way/49225048, way/1157486116, way/253232930]
   "run:25 Spathkogel": [way/253232938, way/49225061]
   "run:25 Spathkogel Steilhang": [way/253232943]
@@ -49,15 +60,18 @@ match:
   "run:31 Hirschkogel (red)": [way/125069855]
   "run:32 Stegbach Abfahrt": [way/125069842, way/125073203]
   "run:32a Schlangengrube": [way/1157486089, way/125069828]
-  "run:33 Einfahrt Kessel": [way/547259393, way/1157486082, way/1157486079, way/1157486080, way/1157486081, way/1157486083, way/299863172, way/1289820084, way/258442174, way/547259392, way/125069811, way/1157486091]
+  "run:33 Einfahrt Kessel": [way/547259393, way/1157486082, way/1157486079, way/1157486080, way/1157486081, way/1157486083, way/299863172, way/1289820084, way/258442174, way/547259392, way/125069811, way/1157486091, way/49225321, way/449539706, way/118142500]
   "run:33 Hexenschuss": [way/253232942]
   "run:34 Buchau Skiweg": [way/159474520, way/1157411692, way/547259409, way/125064160, way/125064144, way/125064145]
   "run:34 Buchau Abfahrt": [way/1157486072, way/143370559, way/125064142]
-  "run:35 Obergass (blue)": [way/253232939, way/49225053, way/449864908, way/547259386, way/49225049]
+  "run:35 Obergass (blue)": [way/253232939, way/49225053, way/449864908, way/547259386, way/49225049, way/1598150198, way/449867119]
   "run:35 Obergass (red)": [way/49225046, way/547259385, way/1189234246, way/125064092, way/1157486086, way/125064123]
+  # The page also has it in Flachau's table, by mistake.
+  "run:35 Obergass": [way/49225046, way/547259385, way/1189234246, way/125064092, way/1157486086, way/125064123]
   "run:35a Übungshang Obergass": [way/125064176]
   "run:35b Übungshang Obergass": [way/1157486077, way/1157486078]
   "run:36 Talabfahrt Alpendorf": [way/159474516, way/1157411686, way/159474512, way/159474519, way/159474515, way/125064125, way/49245641, way/547259407, way/119058890, way/547259384, way/1157411670, way/1157411675, way/1157411676, way/449852810, way/547259408, way/1157411637, way/125064122, way/1157411636, way/1157411654]
+  "run:36 Talabfahrt Alpendorf (red)": [way/1157411674, way/449852812, way/159474521, way/547259397]
   "run:37a Übungshang Kreisten": [way/125064165, way/1053039618, way/1053039617]
   "run:Übungshang Hubangerl (Hahnbaum)": [way/144329705]
   "run:Großunterberg (Hahnbaum)": [way/550664427]
@@ -83,6 +97,7 @@ match:
   "lift:22 Grafenbergbahn 2": [way/1551817348]
   "lift:23a Schlepplift Grafenberg": [way/1558568450]
   "lift:23b Übungslift Grafenberg": [way/449539136]
+  "lift:Übungslift Flying Mozart": [way/449536781]
   "lift:14 Topliner - Mulde": [way/23659562]
   "lift:35b Übungslift Obergassalm": [way/125064134]
   "lift:Tellerlift Kreistenalm": [way/463742199]
@@ -90,19 +105,12 @@ match:
   "lift:65 SL Hahnbaum": [way/810834059]
 
 ignore:
-  "run:L Abfahrt Starjet 2": "not in OpenStreetMap"
-  "run:6a Abfahrt Spacejet 2": "not in OpenStreetMap"
-  "run:Spacejet 3 Piste": "not in OpenStreetMap"
-  "run:4a Verbindungsabfahrt (Waldgasthof - Abfahrt Achterjet)": "unclear which of 4a and 4b in OpenStreetMap it is"
-  "run:10 Verbindung Panorama Link – Achterjet": "not in OpenStreetMap"
-  "run:11 Skiweg Rote 8er": "unclear in OpenStreetMap, where 11 is only the Talabfahrt"
-  "run:13a Wagrainis Übungshang": "OpenStreetMap only has WAGRAINI's Winterwelt, which the site lists separately"
-  "run:18a Übungshang Flying Mozart": "not in OpenStreetMap"
-  "run:32 Skiroute Alpendorf | Stegbach": "not in OpenStreetMap"
-  "run:Umfahrung Hahnbaumalm (Hahnbaum)": "unclear whether it is the Familienabfahrt (3) in OpenStreetMap"
+  "run:6a Abfahrt Spacejet 2": "not in OpenStreetMap: a second line next to the middle of 6"
+  "run:5f Minijet": "not in OpenStreetMap"
+  "run:32 Skiroute Alpendorf | Stegbach": "not in OpenStreetMap, which only has 32 and 32a there"
+  "run:Umfahrung Hahnbaumalm (Hahnbaum)": "not in OpenStreetMap: on the operator's map it goes down next to the Hetzenbichl lift, across from the Übungshang"
   "lift:5f Minijet": "not in OpenStreetMap"
-  "lift:Übungslift Flying Mozart": "not in OpenStreetMap"
   "lift:Tubingbahn": "not in OpenStreetMap"
 
-# No status: the red stretches of 36 Talabfahrt (Ski amadé lists them separately, the resort's own page doesn't),
-# "24 Skiweg Sonntagskogel", 4a and 4b in Flachau, and the runs above Hahnbaum.
+# No status, because no list has them: Hahnbaum and the Familienabfahrt above it, the Skiwege Top Liner and Wagrainer
+# Höhe - Wagrain Dorf, the short ways to lifts, the Funpark, the Speed Check and the ski touring routes.

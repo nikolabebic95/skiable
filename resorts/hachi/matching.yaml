@@ -1,4 +1,5 @@
-# Checked by name, position, difficulty and length against the lines on the map (OpenSkiData 2026-12-24).
+# Checked by name, position, difficulty and length against the lines in OpenSkiData, and against the resorts' piste maps
+# (skimap.org/skimaps/view/46719 for Hachi, 42536 for Hachikita), 2026-12-29.
 match:
   "lift:hachi/林間ペアリフト": [way/1568529371]
   "lift:hachi/ファミリートリプルリフト": [way/97189992]
@@ -42,19 +43,19 @@ match:
   "run:hachikita/アルペン林間コース": [way/452149626]
   "run:hachikita/山麓林間コース": [way/452149627]
   "run:hachikita/ネイチャーゾーン": [way/452149620]
+  "run:hachikita/チャレンジコース": [way/452149619] # a guess: OpenStreetMap calls it "マロニエ広場", but that is by the lifts below; the Challenge Course is here
 ignore:
-  "lift:hachi/大久保第2リフト": "not on the map"
-  "run:hachi/ハチ林間コース": "not on the map"
-  "run:hachi/ダウンヒルコース": "not on the map"
-  "lift:hachikita/アルペンペアリフト": "not on the map"
-  "run:hachikita/チャレンジコース": "not on the map"
-  "run:hachi/THE PARKS": "a park or attraction, not on the map"
-  "run:hachi/ミニデュアルスラローム": "a park or attraction, not on the map"
-  "run:hachi/ハチキッズパーク": "a park or attraction, not on the map"
-  "run:hachi/スノーランド": "a park or attraction, not on the map"
-  "run:hachikita/ミニスノーパーク": "a park or attraction, not on the map"
-  "run:hachikita/クッションキッカー トンデミー": "a park or attraction, not on the map"
-  "run:hachikita/タイムチャレンジ": "a park or attraction, not on the map"
-  "run:hachikita/パノラマこぶコース": "a park or attraction, not on the map"
-  "run:hachikita/上級者向けトレーニングこぶコース": "a park or attraction, not on the map"
-  "run:hachikita/ハチ北キッズパーク": "a park or attraction, not on the map"
+  "lift:hachi/大久保第2リフト": "neither on the piste map nor in OpenStreetMap"
+  "run:hachi/ハチ林間コース": "on the piste map along the 林間 lift, but not in OpenStreetMap"
+  "run:hachi/ダウンヒルコース": "on the piste map along the ダウンヒル lift, but not in OpenStreetMap"
+  "lift:hachikita/アルペンペアリフト": "neither on the piste map nor in OpenStreetMap"
+  "run:hachi/THE PARKS": "a park or attraction, no line in OpenStreetMap"
+  "run:hachi/ミニデュアルスラローム": "a park or attraction, no line in OpenStreetMap"
+  "run:hachi/ハチキッズパーク": "a park or attraction, no line in OpenStreetMap"
+  "run:hachi/スノーランド": "a park or attraction, no line in OpenStreetMap"
+  "run:hachikita/ミニスノーパーク": "a park or attraction, no line in OpenStreetMap"
+  "run:hachikita/クッションキッカー トンデミー": "a park or attraction, no line in OpenStreetMap"
+  "run:hachikita/タイムチャレンジ": "a park or attraction, no line in OpenStreetMap"
+  "run:hachikita/パノラマこぶコース": "a mogul field on the Panorama slope, no line of its own in OpenStreetMap"
+  "run:hachikita/上級者向けトレーニングこぶコース": "a mogul field, no line of its own in OpenStreetMap"
+  "run:hachikita/ハチ北キッズパーク": "a park or attraction, no line in OpenStreetMap"

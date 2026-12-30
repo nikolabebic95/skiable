@@ -11,8 +11,8 @@ const count = (list: typeof items, status: string) => list.filter((i) => i.statu
 
 it('reads the lifts and runs of both sides', () => {
   expect([...new Set(items.map((i) => i.sector))]).toEqual(['Arosa', 'Lenzerheide']);
-  expect([lifts.length, count(lifts, 'open'), count(lifts, 'closed')]).toEqual([43, 42, 1]);
-  expect([runs.length, count(runs, 'open'), count(runs, 'closed')]).toEqual([140, 93, 47]);
+  expect([lifts.length, count(lifts, 'open'), count(lifts, 'closed')]).toEqual([50, 48, 2]);
+  expect([runs.length, count(runs, 'open'), count(runs, 'closed')]).toEqual([149, 96, 53]);
   // Its runs are repeated inside it, and the last descent isn't when it closes.
   expect(lifts[0]).toEqual({
     kind: 'lift', source_name: 'Weisshorn 1. Sektion', status: 'open', raw_status: 'open', sector: 'Arosa', hours: { opens: '08:20', closes: '16:20' },
@@ -21,6 +21,15 @@ it('reads the lifts and runs of both sides', () => {
   expect(runs.find((r) => r.source_id === '1b')).toEqual({
     kind: 'run', source_name: 'Skibob Piste', source_id: '1b', status: 'closed', raw_status: 'closed', sector: 'Arosa',
   });
+});
+
+it('reads snow parks as runs and children\'s areas as lifts, Parpan as both', () => {
+  const find = (name: string) => items.filter((i) => i.source_name === name).map((i) => [i.kind, i.sector, i.status]);
+  expect(find('Snowpark Tschuggen')).toEqual([['run', 'Arosa', 'closed']]);
+  expect(find('Kinderland Auarara')).toEqual([['lift', 'Lenzerheide', 'open']]);
+  expect(find('Kinderland Parpan')).toEqual([['lift', 'Lenzerheide', 'open'], ['run', 'Lenzerheide', 'open']]);
+  const without = adapter.parse({ official: raw.official.replaceAll('funpark-', 'other-') }, cfg);
+  expect(without).toHaveLength(183);
 });
 
 it('keeps the two runs numbered 46 apart', () => {
