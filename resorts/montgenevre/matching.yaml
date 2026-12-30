@@ -11,9 +11,9 @@ match:
   "run:Chamois": [way/392788411]
   "run:Pres": [way/100627259]
   # Two runs of one name, told apart by colour.
-  "run:Chauvet rouge (réservée compétition)": [way/652720904]
+  "run:Chauvet rouge (réservée compétition)": [way/652720904, way/44398743] # the second is Prarial in OpenStreetMap, where the piste map has Chauvet
   "run:Chauvet noire (réservée compétition)": [way/44398748]
-  "run:Rhodos": [way/44400601] # the black one
+  "run:Rhodos": [way/44400601, way/44398083] # the black one, and its short blue start
   "run:Montquitaine": [way/606605448, way/606605451] # the blue one
   # Without the neighbour's way: some short lines carry the ways of two runs.
   "run:Col": [way/44398744]
@@ -37,11 +37,11 @@ match:
   "lift:TK CLOT": [way/44395985]
   "lift:TSF4 COL BOEUF": [way/189264389] # starts in Claviere
   "lift:TK OBELISQUE": [way/475657398] # the drag lift, not the carpet of the same name
+  "run:Citadelle": [way/404426815] # unnamed, between the snowpark and TK Alp
+  "run:Obelisque": [way/769413210] # unnamed, along its drag lift
+  "run:Les Melezes": [way/44398746] # unnamed, in the beginner area the piste map calls Mélèzes
+  "run:Place des Neiges": [way/44398078] # unnamed, down to the square at the Chalvet gondola; likely, it isn't on the piste map
 ignore:
-  "run:Obelisque": "not in OpenStreetMap under this name"
-  "run:Place des Neiges": "not in OpenStreetMap under this name"
-  "run:Les Melezes": "not in OpenStreetMap under this name"
-  "run:Citadelle": "not in OpenStreetMap under this name"
-  "run:Club Geant": "not in OpenStreetMap under this name"
-  "run:Pharo rouge": 'not in OpenStreetMap under this name; both lines called "Pharo" are the blue one'
-  "lift:TP LA BUTTE": "not in OpenStreetMap under this name"
+  "run:Club Geant": "not in OpenStreetMap, nor on the piste map"
+  "run:Pharo rouge": "a short red variant of Pharo on the piste map; not in OpenStreetMap, which has only the blue run"
+  "lift:TP LA BUTTE": "the small lift beside TK Clôt on the piste map; not in OpenStreetMap"
