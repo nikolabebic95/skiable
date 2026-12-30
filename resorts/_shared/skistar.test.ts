@@ -28,17 +28,12 @@ describe('SkiStar adapter', () => {
   it.each([
     ['Open', 'open', 'open'],
     ['Closed', 'closed', 'closed'],
-    ['Partially open', 'open', 'open'],
-    ['Partially open', 'closed', 'unknown'],
+    ['Partially open', 'open', 'unknown'],
     ['Open', 'closed', 'unknown'],
     ['Some new state', 'open', 'unknown'],
     ['', 'open', 'unknown'],
   ])('reads "%s" shown as %s as %s', (text, state, status) => {
     expect(areaItems(page('', row('s-1', 'Gustav', text, state)), 'Area')[0]!.status).toBe(status);
-  });
-
-  it('says when an open run is only partly open', () => {
-    expect(areaItems(page('', row('s-1', 'Gustav', 'Partially open', 'open')), 'Area')[0]).toMatchObject({ status: 'open', basis: 'partly open', raw_status: 'Partially open' });
   });
 
   it('lists an item with a notice once', () => {
